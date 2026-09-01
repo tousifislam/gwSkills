@@ -1,0 +1,237 @@
+# gwSkills
+
+Machine-readable gravitational-wave domain knowledge, for agents and for people.
+
+The field's tacit knowledge has never been written down in one place. Which
+eccentricity definition a paper means (there are three, and none is gauge
+invariant), why your mismatch disagrees with someone
+else's by a factor of 23, that Maggiore and LALSuite define the polarization angle
+with opposite sign. It transmits through group meetings and advisors. This is an
+attempt to encode it, with citations and with executable checks.
+
+Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
+(arXiv:2605.11269), which measures whether an LLM can do GW physics, and gwAgent
+(arXiv:2605.11280), which shows an agentic workflow doing it.
+
+Every source used, and where each one landed, is listed in
+[`REFERENCES.md`](REFERENCES.md).
+
+## Knowledge
+
+Skills are composed from an atomic, source-anchored knowledge base. One file, one
+result, with its assumptions, validity range and failure modes attached.
+
+| Layer | Source | Files | Checks |
+|---|---|---|---|
+| [`01_fundamentals`](knowledge/01_fundamentals) | Flanagan & Hughes (2005), arXiv:gr-qc/0501041v3; Anderson et al., arXiv:gr-qc/0008066 | 23 | 100 |
+| [`02_binary_dynamics`](knowledge/02_binary_dynamics) | Blanchet, *Living Reviews*, arXiv:1310.1528 | 24 | 111 |
+| [`03_waveform_modelling`](knowledge/03_waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300v3; Buonanno & Damour, arXiv:gr-qc/9811091; Tiglio & Villanueva, arXiv:2101.11608 | 8 | 32 |
+| [`04_black_holes`](knowledge/04_black_holes) | Berti, Cardoso & Starinets, arXiv:0905.2975; Cardoso, Biswas & Sarkar, arXiv:2511.14841; Ezquiaga & van de Meent (2026) | 19 | 102 |
+| [`05_environmental_effects`](knowledge/05_environmental_effects) | Cardoso, Biswas & Sarkar, arXiv:2511.14841 | 4 | 22 |
+| [`06_propagation_and_cosmology`](knowledge/06_propagation_and_cosmology) | Ezquiaga & van de Meent (2026) | 3 | 13 |
+| [`07_detection_and_inference`](knowledge/07_detection_and_inference) | Ezquiaga & van de Meent (2026); Veitch et al., arXiv:1409.7215; Roulet et al., arXiv:2207.03508; Sathyaprakash & Schutz, arXiv:0903.0338; IAS, GstLAL and AresGW pipelines; NANOGrav pulsar_timing_school; SKAO PTA | 12 | 60 |
+| [`09_tests_of_general_relativity`](knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259 | 3 | 14 |
+| [`08_black_hole_astrophysics`](knowledge/08_black_hole_astrophysics) | Celoria, Oliveri, Sesana & Mapelli, arXiv:1807.11489; Ezquiaga & van de Meent (2026) | 14 | 74 |
+
+**The layer numbers are reserved slots, not a sequence.** They follow the plan the
+repository was designed around, so a gap means "not written yet", never "missing by
+accident":
+
+| Slot | Topic | Status |
+|---|---|---|
+| 01 | fundamentals | written |
+| 02 | binary dynamics | written |
+| 03 | waveform modelling | written |
+| 04 | black holes and ringdown | written |
+| 05 | environmental effects | written |
+| 06 | propagation, lensing and cosmology | written |
+| 07 | detection, inference and populations | written |
+| 08 | black hole astrophysics | written |
+| 09 | tests of general relativity | written |
+| 10 | scientific workflows | reserved |
+| 11 | multimessenger and counterparts | reserved |
+
+Each layer is anchored on **one open primary source** and stops where that source
+stops. Layer 02 derives its results from layer 01 and cross-checks them against
+Blanchet, so no equation in either layer is transcribed.
+
+**528 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+structural checks on the software maps below.
+
+```
+python run_checks.py
+```
+
+## Software
+
+Physics tells you what a number means. It does not tell you which function returns it.
+[`software/`](software) maps twenty-nine gravitational wave codes, one directory each, so an
+agent can reach for the right entry point without reading the repository first.
+
+| Group | Maps |
+|---|---|
+| Waveform models | `lalsuite`, `pyseobnr`, `teobresums`, `gwsurrogate`, `BHPTNRSurrogate`, `gwModels`, `WaSABI` |
+| Building surrogates | `pySurrogate`, `surrogate_modeling` |
+| Waveform handling and analysis | `gwtools`, `gwModeller`, `BHPTutils`, `gwMiner`, `pycbc`, `cogwheel` |
+| Numerical relativity data | `sxs`, `scri`, `mayawaves` |
+| Remnants and ringdown | `gw_remnant`, `BHPTNR_Remnant`, `qnmfits`, `gwtails` |
+| Populations and dynamics | `gwGenealogy`, `Rapster`, `cBHBd`, `fastcluster_open`, `precession` |
+| LLMs and GW physics | `gwBenchmarks`, `gwAgent` |
+
+Each map is a `SKILL.md` (what the package is for, links, entry points, and the
+conventions that bite) beside a `CODEMAP.md` (structure and module guide). Three rules
+hold across the tree, each enforced by a check:
+
+**Every path is relative to the software, never to a machine.** No home directory, no
+environment name, no `sys.path` from anyone's laptop.
+
+**Every map names where the code lives.** A forge URL (GitHub, GitLab, Bitbucket, LIGO
+GitLab) and an explicit answer to whether the package is on PyPI, either the project URL
+or the words *not on PyPI*. A reader who cannot find the source cannot check the map.
+
+**Every map is a snapshot, and the code is the authority.** Each skill declares the
+version and date it was `mapped_against`, and ends by telling the reader to stop trusting
+the map and go look, with the commands for doing so. The shared protocol is
+[`software/EXPLORATION.md`](software/EXPLORATION.md). A map lists what was found; it
+never proves what is absent, and "not in the code map" is not "the package cannot do it".
+
+## What a skill is, and is not
+
+A skill is **procedural knowledge and gotchas**: conventions, sign choices, units,
+validity ranges, and the specific ways a correct-looking calculation goes wrong. It
+is not an API reference, and it is not a compressed textbook. An agent already has
+fuzzy textbook knowledge; what it lacks is precision.
+
+The two layers differ in granularity, not in kind. A **skill** answers "what do I
+need loaded before I compute a mismatch". A **knowledge file** answers "what
+exactly is the quadrupole formula and when does it lie". Every knowledge file
+carries the same eight sections, and two of them do the work: `Failure modes`, and
+`Boundary of this source`, which names what its source does not settle and points
+at the layer that does. That second section is what stops an agent extrapolating
+past a paper's validity range on that paper's authority.
+
+Every factual claim carries a citation to a specific numbered equation, or is
+marked **[verified]** and reproduced by a check that runs. Claims about how software
+behaves were established by running the software, not by reading its documentation.
+That discipline has already paid: the `ln(4v)` absorption at 3PN in
+`pn-inspiral-phasing` section 5, and the discrete time-grid floor in
+`matched-filtering-and-mismatch` section 3, were both found by experiment and are
+not stated in any of the source texts.
+
+## Findings worth the click
+
+**The published quadrupole formula in Flanagan & Hughes is wrong.** The journal
+version and arXiv v1 and v2 print Eq. (4.23) with the transverse projection only,
+omitting the `-(1/2) P_kl P_ij` trace removal, so the result is not a TT metric
+perturbation. arXiv v3 corrects it. **The error is invisible in the paper's own
+worked example**, because Sec. 4.4 evaluates on the orbital axis, where the omitted
+term vanishes identically; off axis the spurious trace reaches exactly the
+magnitude of the waveform. The DOI resolves to the uncorrected version, so any
+agent retrieving the citation gets the wrong equation.
+[`knowledge/01_fundamentals/tt_projection_operator.md`]
+
+**Maggiore and LALSuite define the polarization angle with opposite sign.**
+`psi_LAL = -psi_Maggiore`, verified to `4.4e-16` over 1000 sky-and-angle samples.
+The error is silent, because the observed strain is correct in either convention as
+long as you do not mix them. It surfaces as a polarization posterior mirrored about
+zero. [`gw-conventions-crosswalk` axis 5]
+
+**Mismatch below about `1e-3` may be measuring your time grid.** `pycbc.filter.match`
+aligns waveforms only on the discrete sample grid by default, leaving a floor of
+`1.7e-3` at half-sample offset. Sub-sample interpolation reduces it by a factor of
+75. Any accuracy claim at the `1e-4` level needs that flag on.
+[`matched-filtering-and-mismatch` section 3]
+
+**Quasinormal modes are not a complete set, so an N-overtone ringdown fit is not a
+projection.** A mode decaying in time necessarily blows up in space, making QNMs
+non-normalisable: "it is in general impossible to represent regular initial data on
+the spacetime as a sum of QNMs." Adding overtones improves a fit generically, which
+is not the same as detecting them. [`knowledge/04_black_holes`]
+
+**LISA's massive-black-hole accuracy requirement is below what a standard match
+calculation can measure.** The `1e-7` mismatch target implied by `1/(N_s SNR^2)` is
+17,000 times below the default `pycbc.filter.match` floor, and still 227 times
+below the floor sub-sample interpolation reaches. Neither the LISA waveform white
+paper nor the matched-filtering literature states this; it follows from putting the
+two side by side, and it means a default `match` call cannot verify the
+requirement it is being used to check.
+[`knowledge/03_waveform_modelling`]
+
+**The Hulse-Taylor orbital decay falls out with no free parameters.** Feeding the
+measured masses, period and eccentricity of PSR B1913+16 into the leading-order
+quadrupole result gives `<dP/dt> = -2.40e-12`, the observed value. The chain runs
+from the Isaacson stress tensor through the quadrupole formula to an orbit average,
+entirely inside this repository, and every link is checked. Drop the eccentricity
+enhancement factor `f(0.6171) = 11.9` and the prediction is an order of magnitude
+out. [`knowledge/02_binary_dynamics/peters_mathews_enhancement.md`]
+
+**The paper LALSuite cites for its detector response has a 1000 km error.**
+Anderson, Brady, Creighton & Flanagan (2001) Eq. (B13) prints the WGS-84 local
+radius with `cos(phi)` where it needs `cos^2(phi)`. The two forms agree exactly at
+the equator and at the poles and diverge in between. The squared form reproduces
+`lal`'s stored detector locations to a centimetre; the printed form does not.
+[`gw-detector-response` section 2]
+
+**Einstein Telescope's sky-averaged response is `3/20`, not `1/5`.** Its arms open
+at 60 degrees, and `<F+^2> = sin^2(zeta)/5`. Using the familiar `1/5` overestimates
+by 33 percent. [`gw-detector-response` section 5]
+
+## Using them
+
+Skills are authored as `SKILL.md` with YAML frontmatter, the Anthropic Agent Skills
+format. Each directory is self-contained:
+
+```
+knowledge/<NN>_<topic>/
+├── README.md                the layer index
+├── <result>.md              one file per physical result
+├── scripts/check_*.py       executable validation
+└── references/sources.md    full citations, and what the source does not settle
+
+software/<package>/
+├── SKILL.md                 what it is for, links, entry points, traps
+└── CODEMAP.md               structure and module guide, repository-relative
+```
+
+The format is an authoring discipline, not a lock-in. The content is prose and
+equations, readable directly and exportable to other agent frameworks or to plain
+retrieval context.
+
+## Maturity tags
+
+- **validated**, every claim cited or verified, checks pass in CI
+- **provisional**, claims sourced but some unverified against software
+- **contributed-unreviewed**, submitted, not yet reviewed
+
+Never trust a skill above its tag.
+
+## Reproducibility
+
+If agents do science, the skill set is part of the methods section. Pin the skill
+versions your agent had, so a paper can state exactly what it knew. Skill versions
+are semantic and per-skill, and the intent is that a manifest hash over the set is
+citable.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: original prose only, a citation
+with an equation number for every factual claim, a runnable check for every
+behavioural claim, and nothing that teaches a gwBenchmarks task.
+
+## Sources
+
+Knowledge layers are built from **open sources only**, each layer anchored on one
+primary reference and stopping where that reference stops. Layer 01 is Flanagan &
+Hughes (2005). Later layers are anchored on Blanchet's *Living Reviews*, Peters &
+Mathews, Anderson, Brady, Creighton & Flanagan (2001), and Teukolsky; the full map
+is in each layer's README.
+
+Commercial textbooks are **private cross-checking references only**. Maggiore,
+Poisson & Will, and Creighton & Anderson are consulted to confirm that a result is
+standard, and are never the source from which content is constructed. The one
+exception is `gw-conventions-crosswalk`, whose subject *is* what the textbooks
+disagree about: citing a source in order to document its convention is not the same
+as building content from it.
+
+No source text is redistributed here. Everything is original prose with precise
+citations, in the manner of a review article.

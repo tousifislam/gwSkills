@@ -1,0 +1,130 @@
+# References
+
+Every source you supplied during the build of this repository, in the order you gave
+them, with where each one ended up.
+
+**All twenty-three are open access.** No closed textbook anchors any knowledge file; the
+three that were used only as private cross-checks are noted at the end.
+
+## Sources you supplied
+
+| # | Reference | Identifier | Layer | Files |
+|---|---|---|---|---|
+| 1 | Flanagan, É. É. and Hughes, S. A. (2005). "The basics of gravitational wave theory." *New J. Phys.* **7**, 204 | [gr-qc/0501041v3](https://arxiv.org/abs/gr-qc/0501041) | `01_fundamentals` | 22 |
+| 2 | Blanchet, L. (2014). "Gravitational radiation from post-Newtonian sources and inspiralling compact binaries." *Living Rev. Rel.* **17**, 2 | [1310.1528](https://arxiv.org/abs/1310.1528) | `02_binary_dynamics` | 23 |
+| 3 | LISA Consortium Waveform Working Group (2023). "Waveform modelling for the Laser Interferometer Space Antenna." | [2311.01300v3](https://arxiv.org/abs/2311.01300) | `03_waveform_modelling` | 4 |
+| 4 | Buonanno, A. and Damour, T. (1999). "Effective one-body approach to general relativistic two-body dynamics." *Phys. Rev. D* **59**, 084006 | [gr-qc/9811091](https://arxiv.org/abs/gr-qc/9811091) | `03_waveform_modelling` | 1 |
+| 5 | Damour, T. and Nagar, A. (2023). *EOB review* | [2303.18046](https://arxiv.org/abs/2303.18046) | `03_waveform_modelling` | 1 |
+| 6 | Ossokine, S. *et al.* (2021). *SEOBNRv4PHM* | [2104.07533](https://arxiv.org/abs/2104.07533) | `03_waveform_modelling` | 1 |
+| 7 | Celoria, M., Oliveri, R., Sesana, A. and Mapelli, M. (2018). "Lecture notes on black hole binary astrophysics." | [1807.11489](https://arxiv.org/abs/1807.11489) | `08_black_hole_astrophysics` | 12 |
+| 8 | Cardoso, V., Biswas, S. and Sarkar, S. (2025). "The Physics of Black Holes and Their Environments." ICTS-TIFR lecture notes | [2511.14841](https://arxiv.org/abs/2511.14841) | `04_black_holes`, `05_environmental_effects` | 10 |
+| 9 | Ezquiaga, J. M. and van de Meent, M. (2026). "Black Holes and Gravitational Waves." NBI lecture notes | *no arXiv ID* | `01`, `04`, `06`, `07`, `08` | 12 |
+| 10 | Veitch, J. *et al.* (2015). "Robust parameter estimation ... LALInference." *Phys. Rev. D* **91**, 042003 | [1409.7215v2](https://arxiv.org/abs/1409.7215) | `07_detection_and_inference` | 1 |
+| 11 | Ashton, G. *et al.* (2019). "Bilby: A user-friendly Bayesian inference library." *ApJS* **241**, 27 | [1811.02042v1](https://arxiv.org/abs/1811.02042) | `07_detection_and_inference` | 1 |
+| 12 | Roulet, J., Olsen, S., Mushkin, J., Islam, T. *et al.* (2022). "Removing degeneracy and multimodality." *Phys. Rev. D* **106**, 123015 | [2207.03508v2](https://arxiv.org/abs/2207.03508) | `07_detection_and_inference` | 1 |
+| 13 | Sathyaprakash, B. S. and Schutz, B. F. (2009). "Physics, Astrophysics and Cosmology with Gravitational Waves." *Living Rev. Rel.* **12**, 2 | [0903.0338](https://arxiv.org/abs/0903.0338) | `07_detection_and_inference` | 2 |
+| 14 | Venumadhav, T., Zackay, B., Roulet, J., Dai, L. and Zaldarriaga, M. (2019). "A New Search Pipeline for Compact Binary Mergers." *Phys. Rev. D* **100**, 023011 | [1902.10341v2](https://arxiv.org/abs/1902.10341) | `07_detection_and_inference` | 1 |
+| 15 | Wadekar, D. *et al.* (2024). "New search pipeline ... mode-by-mode filtering." *Phys. Rev. D* **110**, 044063 | [2405.17400v2](https://arxiv.org/abs/2405.17400) | `07_detection_and_inference` | 1 |
+| 16 | Wadekar, D. *et al.* (2024). "New approach to template banks ... higher harmonics." *Phys. Rev. D* **110**, 084035 | [2310.15233v2](https://arxiv.org/abs/2310.15233) | `07_detection_and_inference` | 1 |
+| 17 | Koloniari, A. E. *et al.* (2025). "New Gravitational Wave Discoveries Enabled by Machine Learning." | [2407.07820v1](https://arxiv.org/abs/2407.07820) | `07_detection_and_inference` | 1 |
+| 18 | Cannon, K. *et al.* (2021). "GstLAL: A software framework for gravitational wave discovery." *SoftwareX* **14**, 100680 | [2010.05082v1](https://arxiv.org/abs/2010.05082) | `07_detection_and_inference` | 1 |
+| 19 | Yunes, N., Siemens, X. and Yagi, K. (2024). "Gravitational-Wave Tests of General Relativity." | [2408.05240v1](https://arxiv.org/abs/2408.05240) | `09_tests_of_general_relativity` | 3 |
+| 20 | Dhanpal, S., Ghosh, A., Mehta, A. K., Ajith, P. and Sathyaprakash, B. S. (2019). "A 'no-hair' test for binary black holes." *Phys. Rev. D* **99**, 104056 | [1804.03297v1](https://arxiv.org/abs/1804.03297) | `09_tests_of_general_relativity` | 1 |
+| 21 | Islam, T., Mehta, A. K., Ghosh, A., Varma, V., Ajith, P. and Sathyaprakash, B. S. (2020). "Testing the 'no-hair' nature of binary black holes." *Phys. Rev. D* **101**, 024032 | [1910.14259v1](https://arxiv.org/abs/1910.14259) | `09_tests_of_general_relativity` | 1 |
+| 22 | NANOGrav, `pulsar_timing_school` — teaching notebooks on pulsar timing data analysis | [github.com/nanograv/pulsar_timing_school](https://github.com/nanograv/pulsar_timing_school) | `07_detection_and_inference` | 2 |
+| 23 | Shannon, R. M. *et al.* (2026). "The SKAO Pulsar Timing Array." *Advancing Astrophysics with the SKA II* | [2607.03059v1](https://arxiv.org/abs/2607.03059) | `07_detection_and_inference` | 2 |
+
+You supplied items 1, 7, 8, 9 and 19 as PDF or publisher links rather than arXiv
+abstract pages; the arXiv identifiers above were resolved afterwards and are recorded
+so the citations survive a dead link.
+
+**Item 22 is a code repository, not a paper.** It has no version identifier or DOI.
+The material used from it is stable textbook content (the Hellings-Downs function, the
+timing likelihood, the power-law spectral density), and every result taken from it is
+re-derived in a check script rather than transcribed.
+
+## The one paper source that is not version-stable
+
+**Item 9**, the Ezquiaga & van de Meent NBI lecture notes, has **no arXiv identifier
+and no DOI**, and its own Prelude states it is "very much under construction" and
+"will be updated regularly". Every other source above is pinned to a published version
+or a specific arXiv version.
+
+The copy used is dated **3 March 2026**, retrieved 2026-09-01, from
+`https://the-center-of-gravity.com/documents/522/`, with
+
+```
+sha256 = 01e36a5dbdf70479a93f6c14ed674a2b75b9316f7a763a7eeace8ec8fa7ca5a9
+```
+
+**Equation numbers from it will drift.** They are recorded for traceability only:
+every result taken from it is re-derived in a check script, so the checks survive
+renumbering. The five layers that use it each carry this caveat.
+
+Item 8, the Cardoso ICTS-TIFR notes, was also supplied as a Center of Gravity PDF
+link, but **does** have an arXiv identifier (2511.14841) and is pinned to it.
+
+## Sources added without being asked
+
+Five sources were introduced to fill gaps rather than supplied by you, and are listed
+here for completeness:
+
+| Reference | Identifier | Layer |
+|---|---|---|
+| Berti, E., Cardoso, V. and Starinets, A. O. (2009). "Quasinormal modes of black holes and black branes." | [0905.2975](https://arxiv.org/abs/0905.2975) | `04_black_holes` |
+| Anderson, W. G., Brady, P. R., Creighton, J. D. E. and Flanagan, É. É. (2001). "An excess power statistic..." | [gr-qc/0008066](https://arxiv.org/abs/gr-qc/0008066) | `01_fundamentals` |
+| Berti, E. and Klein, A. (2014). "Mixing of spherical and spheroidal modes." | [1408.1860](https://arxiv.org/abs/1408.1860) | `04_black_holes` |
+| Jiménez-Forteza, X. *et al.* (2017). *Final mass and spin fits* | [1611.00332](https://arxiv.org/abs/1611.00332) | `04_black_holes` |
+| Berti, E. and Cardoso, V. (2006). *Quasinormal ringing excitation factors* | [gr-qc/0605118](https://arxiv.org/abs/gr-qc/0605118) | `04_black_holes` |
+
+All five are open access.
+
+## Sources deliberately not used
+
+**Maggiore, *Gravitational Waves* Vols. 1 and 2**, **Poisson & Will, *Gravity***, and
+**Creighton & Anderson, *Gravitational-Wave Physics and Astronomy*** are copyrighted
+textbooks. Per your instruction at the start of the project, `maggiore_skills/` was
+deleted and these were demoted to **private cross-checking references only**. No
+knowledge file is anchored on them, and no result is transcribed from them.
+
+Where a standard result would otherwise have needed a textbook citation, it is
+established by derivation or numerical experiment instead and marked **[verified]**.
+Two examples: the sky-and-polarization average `<F+^2> = sin^2(zeta)/5` in
+`knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md`, and every
+practical result in
+`knowledge/07_detection_and_inference/mismatch_in_practice.md`.
+
+## Errata and slips found in the sources
+
+Reading these closely surfaced **nine discrepancies in the published text**, plus two
+cases judged to be PDF-extraction artefacts rather than errors in the papers. Each is
+recorded in the relevant layer's `references/sources.md` and asserted in a check
+script. The consequential ones:
+
+| Source | Issue |
+|---|---|
+| Flanagan & Hughes Eq. (4.23) | quadrupole formula printed with transverse projection only, omitting `-(1/2) P_kl P_ij`; the forms agree exactly on the orbital axis, which is why it survived refereeing |
+| Anderson *et al.* Eq. (B13) | WGS-84 local radius missing its squares; wrong by about 1000 km at mid-latitudes |
+| Cardoso *et al.* Eq. (5.54) | `epsilon = 0.42` quoted for `a = 0.998`; that is the extremal `a = 1` value, the correct one being 0.321 |
+| Cardoso *et al.* Eq. (3.3.27) | cavity damping printed as `8M/a^3`, dimensionally impossible; the correct power is `M^2` |
+| Celoria *et al.* Eq. (4.11) | Jeans-mass prefactor an order of magnitude below the paper's own worked example |
+| Flanagan & Hughes Eqs. (4.41), (4.42) | two entries of the quadrupole tensor; as printed the tensor has non-zero trace, contradicting the paper's own Eq. (4.19) |
+| Cardoso *et al.* Fig. 3.11 caption | late-time tail written `t^(-2l+3)`; the body text has the correct `t^(-2l-3)` |
+| Cardoso *et al.* Sec. 4.8.1 | Eqs. (4.8.50), (4.8.53) and (4.8.55) cannot all hold; they differ by one sign |
+| Cardoso *et al.* Eq. (4.8.68) | light-ring prefactor `M U'` does not reproduce the expansion printed above it; `M_BH U'` does |
+
+**No erratum is known to us for any of these**, and none is a fatal error: in every
+case the surrounding argument survives. They are recorded so a reader following a
+citation is not misled, and each is asserted in a check so it cannot be silently
+reintroduced.
+
+Two further discrepancies are recorded as **probable extraction artefacts** rather
+than errors: a core-collapse exponent in Celoria *et al.* Sec. 4.2.4, and the
+sign convention question in Cardoso *et al.* Sec. 4.8.1 above, both of which could
+not be distinguished from PDF text-layer damage. Where that was the case, the
+affected quantity was derived from first principles and the printed value not relied
+on.
+
+**Deriving rather than transcribing is what surfaced all of them.** The repository's
+checks build results from definitions, so a transcription error fails a test instead
+of propagating.
