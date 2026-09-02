@@ -126,7 +126,7 @@ three that were used only as private cross-checks are noted at the end.
 | 112 | Mahesh, S., McWilliams, S. T. and Etienne, Z. (2025). "Spinning Effective-to-Backwards One Body (SEBOB)" | [2508.20418](https://arxiv.org/abs/2508.20418) | `03_waveform_modelling` | 1 |
 | 113 | Kankani, A. *et al.* (2025). "BOB the (Waveform) Builder: Optimizing Analytical Black-Hole Binary Merger Waveforms" (gwBOB) | [2510.25012](https://arxiv.org/abs/2510.25012) | `03_waveform_modelling` | 1 |
 | 114 | Kankani, A. *et al.* (2026). "Direct Waves in Black-Hole Binary Mergers: Insights from the Backwards One Body Model" | [2603.15474](https://arxiv.org/abs/2603.15474) | `03_waveform_modelling` | 1 |
-| 115 | Metzger, B. D. (2020). "Kilonovae." *Living Rev. Relativ.* **23**, 1 | [1910.01617](https://arxiv.org/abs/1910.01617) | `11_multimessenger` | 1 |
+| 115 | Metzger, B. D. (2020). "Kilonovae." *Living Rev. Relativ.* **23**, 1 | [1910.01617](https://arxiv.org/abs/1910.01617) | `11_multimessenger` | 2 |
 | 116 | Kyutoku, K., Shibata, M. and Taniguchi, K. (2021). "Coalescence of black hole-neutron star binaries." *Living Rev. Relativ.* **24**, 5 | [2110.06218](https://arxiv.org/abs/2110.06218) | `11_multimessenger` | 1 |
 | 117 | Mandel, I. and Broekgaarden, F. S. (2022). "Rates of compact object coalescences." *Living Rev. Relativ.* **25**, 1 | [2107.14239](https://arxiv.org/abs/2107.14239) | `08_black_hole_astrophysics` | 1 |
 | 118 | Freire, P. C. C. and Wex, N. (2024). "Gravity experiments with radio pulsars." *Living Rev. Relativ.* **27**, 5 | [2407.16540](https://arxiv.org/abs/2407.16540) | `09_tests_of_general_relativity` | 1 |

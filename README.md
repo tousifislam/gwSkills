@@ -33,7 +33,7 @@ result, with its assumptions, validity range and failure modes attached.
 | [`08_black_hole_astrophysics`](knowledge/08_black_hole_astrophysics) | Celoria, Oliveri, Sesana & Mapelli, arXiv:1807.11489; Ezquiaga & van de Meent (2026); Mandel & Broekgaarden, arXiv:2107.14239 | 15 | 80 |
 | [`09_tests_of_general_relativity`](knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259; Freire & Wex, arXiv:2407.16540 | 4 | 19 |
 | [`10_numerical_relativity`](knowledge/10_numerical_relativity) | Sperhake, arXiv:1411.3997; Centrella et al., arXiv:1010.5260; Winicour, arXiv:0810.1903; Cook, arXiv:gr-qc/0007085; Lehner & Pretorius, arXiv:1405.4840; Baumgarte & Shapiro, arXiv:gr-qc/0211028; Cardoso et al., arXiv:1409.0014; SXS, RIT and MAYA catalogues | 8 | 34 |
-| [`11_multimessenger`](knowledge/11_multimessenger) | Corsi et al., *Front. Astron. Space Sci.* **11**, 1386748; Nicholl & Andreoni, arXiv:2410.18274; Powell & Lasky, arXiv:2410.12105; Singhal et al., arXiv:2204.05648; Metzger, arXiv:1910.01617; Kyutoku et al., arXiv:2110.06218 | 7 | 34 |
+| [`11_multimessenger`](knowledge/11_multimessenger) | Corsi et al., *Front. Astron. Space Sci.* **11**, 1386748; Nicholl & Andreoni, arXiv:2410.18274; Powell & Lasky, arXiv:2410.12105; Singhal et al., arXiv:2204.05648; Metzger, arXiv:1910.01617; Kyutoku et al., arXiv:2110.06218 | 8 | 43 |
 | [`12_machine_learning`](knowledge/12_machine_learning) | Cuoco, Cavaglia, Heng, Keitel & Messenger, arXiv:2412.15046; the DINGO lineage (10 papers, see layer sources) | 12 | 41 |
 
 **The layer numbers began as reserved slots rather than a sequence**, so that a gap
@@ -62,7 +62,7 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**746 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+**755 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
 structural checks on the software maps below.
 
 ```
@@ -126,6 +126,16 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**A kilonova is a poor scale for weighing ejecta, and the exponent says why.** Arnett's
+law plus the `t^-1.3` r-process decay gives `L_peak ~ M^0.35 v^0.65 kappa^-0.65`, and all
+three exponents follow from composing the peak timescale with the decay index rather than
+from any fit. The mass dependence is weak because two effects nearly cancel: more ejecta
+is more radioactive material, but it also peaks later, by which time the heating has
+faded. Inverting, `M ~ L^2.86`, so **a factor of two in an observed peak luminosity is a
+factor of seven in the inferred ejecta mass** and a factor of three is twenty-three. That
+is the number to carry into any kilonova paper.
+[`knowledge/11_multimessenger/r_process_heating_and_the_kilonova_luminosity.md`]
 
 **The Hulse-Taylor gravitational-wave test stopped improving in the 1990s, and the
 limit is astrometry.** The observed orbital decay carries a Galactic-acceleration term

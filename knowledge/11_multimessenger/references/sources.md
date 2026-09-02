@@ -182,18 +182,40 @@ tables and the AT2017gfo observations are not.
 | **adiabatic expansion removes `2.5e-9` before transparency** | `check_kilonova.py` |
 | **ten hours is `54 %` of the blue rise and `7 %` of the red** | `check_kilonova.py` |
 
+## What the second Metzger file added
+
+`kilonova_timescales_and_the_opacity_split.md` uses Metzger Sec. 3;
+`r_process_heating_and_the_kilonova_luminosity.md` uses Sec. 4 and Eqs. (21) to (25).
+Metzger Sec. 4 also covers free-neutron decay, fall-back accretion and a magnetar central
+engine as alternative heating sources, each with a distinct light curve; **only r-process
+heating is used**, and the others remain available.
+
+| Result derived here | Where |
+|---|---|
+| **Eq. (23) is the asymptotic limit of Eq. (22), and `2e10` is a rounded `1.96e10`** | `check_rprocess.py` |
+| **the three exponents in Eq. (24) are composed from `t_peak` and `t^-1.3`** | `check_rprocess.py` |
+| the normalisation `1.14e41` against the quoted `1e41` | `check_rprocess.py` |
+| **`M ~ L^2.86`, so a factor of two in brightness is seven in ejecta mass** | `check_rprocess.py` |
+| the light curve falls by `63` in its first week, from two declines at once | `check_rprocess.py` |
+| the blue estimate lands within `0.8` magnitudes of AT2017gfo | `check_rprocess.py` |
+| **the r-process budget closes to a factor of a few, using layer 08's conversion** | `check_rprocess.py` |
+| GW170817 needed the disk outflow, on both mass and velocity | `check_rprocess.py` |
+
 ## Still needed
 
 - **The Hubble-constant estimator.** Layer 06 records it as still needed and this layer
   supplies only the distance-inclination degeneracy that dominates its error budget.
   Bright against dark sirens, galaxy-catalogue weighting and selection effects are not
   covered by any of these four.
-- ~~**Kilonova modelling.**~~ **Partly written**:
-  `kilonova_timescales_and_the_opacity_split.md` supplies the peak timescale and the
-  opacity split from Metzger (2020), arXiv:1910.01617. What remains is the **luminosity**:
-  the radioactive heating rate `Qdot(t)`, thermalization efficiency, and the luminosity
-  function, which `NA` state is not observationally constrained. A timescale tells a
-  search when to look; it does not say how deep.
+- ~~**Kilonova modelling.**~~ **Written**, in two files:
+  `kilonova_timescales_and_the_opacity_split.md` for the peak time and the opacity split,
+  and `r_process_heating_and_the_kilonova_luminosity.md` for the heating rate,
+  thermalization and the peak luminosity. What remains is narrower than the original
+  entry: the **luminosity function** across the population, which `NA` state is not
+  observationally constrained and which one event cannot supply; the wavelength-dependent
+  opacities that turn a bolometric luminosity into colours; and the ejecta `Y_e`
+  distribution that sets `kappa` in the first place, which is neutrino transport and sits
+  in `knowledge/10_numerical_relativity/`.
 - **Jet structure.** The GW170817 afterglow constrained a structured jet, which is the
   main result of the radio-to-X-ray campaign, and none of the arithmetic here touches it.
 - **r-process yields.** `Corsi` Sec. 2.1 makes this the leading science question and
