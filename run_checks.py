@@ -122,7 +122,7 @@ def known_ids():
     three are checked now.
     """
     found = set()
-    for tree in ("knowledge", "ideas", "pitfalls"):
+    for tree in ("knowledge", "ideas", "pitfalls", "scientific_practice"):
         directory = SKILLS / tree
         if not directory.is_dir():
             continue
@@ -240,6 +240,8 @@ def validate_cross_references(directory, identifiers):
     for path in sorted(directory.rglob("*.md")):
         if any(part.startswith(".") for part in path.parts):
             continue        # editor and notebook checkpoint copies are not content
+        if path.name == "SCHEMA.md":
+            continue        # a schema shows illustrative frontmatter, not real ids
         text = path.read_text()
         for reference in set(PATH_REFERENCE.findall(text)):
             if not (ROOT / reference).is_file():
@@ -320,6 +322,8 @@ def main():
         elif tree == "pitfalls":
             problems = (validate_pitfalls(directory, identifiers, packages)
                         + validate_cross_references(directory, identifiers))
+        elif tree == "practice":
+            problems = validate_cross_references(directory, identifiers)
         else:
             problems = []       # software maps and the graph carry their own
         if not has_scripts and not problems:

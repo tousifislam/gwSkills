@@ -116,9 +116,16 @@ different kinds of sentence and only one can be cited. Three of the thirty-three
 ## Scientific practice
 
 [`skills/scientific_practice/`](skills/scientific_practice) holds source-grounded views on
-**how science should be done**, from four scientists who wrote about their own practice:
+**how science should be done**, from eight scientists who wrote about their own practice:
 Feynman on avoiding self-deception, Poincaré on telling a convention from a fact, Einstein
-on where physical concepts come from, and Platt on designing the experiment that excludes.
+on where physical concepts come from, Platt on designing the experiment that excludes,
+Medawar on whether a write-up shows its reasoning, Wigner on why borrowed mathematics fits,
+Anderson on what cannot be derived from the level below, and Dirac on whether beauty should
+decide.
+
+**They disagree, and the tree keeps the disagreement.** Dirac's strong form discounts
+experimental disagreement as an artefact to be resolved; Einstein's makes experience the
+sole arbiter. Both entries say so and name each other.
 
 **It is deliberately not `personas/`.** A historical scientist cannot consent to an AI
 persona, so nothing here impersonates: every file cites a **work**, records its author as a

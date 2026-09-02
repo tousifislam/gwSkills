@@ -3,7 +3,7 @@
 **Source-grounded views on how science should be done**, from scientists who wrote about
 their own practice.
 
-Five entries, four practitioners. Every one names a place in **this** repository where the
+Nine entries, eight practitioners. Every one names a place in **this** repository where the
 practice was followed or violated, and the check refuses an entry that cannot.
 
 ## Why this is not `personas/`
@@ -28,7 +28,7 @@ carry a derived number, so:
 `observed_in` is validated. **An entry that cannot point at a concrete episode is a book
 note, and the check rejects it.**
 
-## The four
+## The eight
 
 | Practitioner | Source | Asks |
 |---|---|---|
@@ -36,11 +36,27 @@ note, and the check rejects it.**
 | [`poincare/`](poincare) | *Science and Hypothesis*, 1902 | Which of these is a convention? |
 | [`einstein/`](einstein) | *On the Method of Theoretical Physics*, 1933 | Where do concepts come from? |
 | [`platt/`](platt) | *Strong Inference*, 1964 | Which experiment excludes something? |
+| [`medawar/`](medawar) | *Is the Scientific Paper a Fraud?*, 1963 | Does the write-up show the reasoning? |
+| [`wigner/`](wigner) | *Unreasonable Effectiveness*, 1960 | Why does borrowed mathematics fit? |
+| [`anderson/`](anderson) | *More Is Different*, 1972 | Can I derive the level above? |
+| [`dirac/`](dirac) | *Mathematics and Physics*, 1939 | Should beauty decide? |
 
-They were chosen as the four with the strongest anchors in this work and the cleanest
-source status. The tree is designed to grow: Medawar on how discovery actually proceeds,
-Chandrasekhar on beauty as motivation, Wigner on why mathematics fits, and Pólya on problem
-solving are the natural next four.
+## They disagree, and the tree says so
+
+This is not a consensus. **Dirac's strong form discounts experimental disagreement as an
+artefact to be resolved later; Einstein's insists experience is the sole arbiter.** Those
+are incompatible, both entries say so, and each names the other.
+
+**Wigner's observation licenses pursuing a mapping and does not license believing one**,
+which is why his entry points at `pitfalls/` for the cases where an elegant construction
+fits anything.
+
+**Platt would rank the open problems and this repository declines to**, deliberately, and
+his entry records that divergence rather than smoothing it.
+
+**Medawar's charge lands partly on this repository**, since the knowledge files present
+clean derivations with no trace of what was tried first. His entry says which parts of the
+work answer him and which do not.
 
 ## The copyright rule, inherited and enforced
 

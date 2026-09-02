@@ -63,6 +63,9 @@ LAYER_LABEL = {
     "waveform_modeling": "pitfalls: waveforms",
     "surrogate_modeling": "pitfalls: surrogates",
     "parameter_estimation": "pitfalls: PE",
+    "feynman": "Feynman", "poincare": "Poincare", "einstein": "Einstein",
+    "platt": "Platt", "medawar": "Medawar", "wigner": "Wigner",
+    "anderson": "Anderson", "dirac": "Dirac",
 }
 
 
@@ -105,7 +108,7 @@ class Graph:
         if software.is_dir():
             self.packages = {p.name for p in software.iterdir()
                              if p.is_dir() and not p.name.startswith("_")}
-        for tree in ("knowledge", "ideas", "pitfalls"):
+        for tree in ("knowledge", "ideas", "pitfalls", "scientific_practice"):
             directory = SKILLS / tree
             if not directory.is_dir():
                 continue
@@ -296,6 +299,7 @@ def render(graph):
     total_edges = sum(len(v) for v in edges.values())
     knowledge = [n for n in nodes if nodes[n]["tree"] == "knowledge"]
     ideas = [n for n in nodes if nodes[n]["tree"] == "ideas"]
+    by_tree = collections.Counter(nodes[n]["tree"] for n in nodes)
     unmirrored = graph.unmirrored_used_by()
     cycles = graph.cycles()
 
@@ -316,9 +320,11 @@ Nodes are knowledge and idea files. Edges are declared dependencies: `requires:`
 exist. Software maps are not nodes, because a package is not a claim; they appear as
 attachments instead.""")
 
-    parts.append("## Scale\n\n" + _table([
-        ["Knowledge files", len(knowledge)],
-        ["Idea files", len(ideas)],
+    tree_rows = [[f"{tree.replace('_', ' ').capitalize()} files", by_tree[tree]]
+                 for tree in ("knowledge", "ideas", "pitfalls", "scientific_practice")
+                 if by_tree[tree]]
+    assert sum(by_tree.values()) == len(nodes)
+    parts.append("## Scale\n\n" + _table(tree_rows + [
         ["**Nodes**", f"**{len(nodes)}**"],
         ["`requires` edges declared", sum(len(v) for v in graph.requires.values())],
         ["`used_by` edges declared", sum(len(v) for v in graph.used_by.values())],
