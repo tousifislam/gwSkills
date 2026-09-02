@@ -146,6 +146,10 @@ match is not a fitting factor, which is a maximization over a whole bank.
 8. **Claiming indistinguishability at `mismatch < 1/(2 rho^2)` for high `rho`** while
    sitting on the default time-grid floor. At `rho = 25` the criterion is `8e-4` and
    the floor is `1.7e-3`.
+9. **Measuring against a numerical-relativity waveform at default settings.** SXS
+   quotes a truncation mismatch of `~1e-4`, **17 times below this floor**, so the
+   default settings cannot resolve the reference's own error. See
+   `knowledge/10_numerical_relativity/catalogue_error_budgets.md`.
 
 ## Boundary of this source
 

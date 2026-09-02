@@ -132,8 +132,9 @@ grows with it, **[verified]**.
    with its own errors.
 5. **The four error sources are not independent** in practice; boundary error can
    contaminate a convergence study.
-6. **This file gives structure, not numbers.** Actual error magnitudes are
-   code-, resolution- and configuration-dependent, and the catalogue papers are the
+6. **This file gives structure, not numbers.** Actual magnitudes are code-,
+   resolution- and configuration-dependent; `catalogue_error_budgets.md` quotes what
+   the SXS, RIT and MAYA collaborations report, and the catalogue papers remain the
    authority.
 
 ## Failure modes

@@ -42,6 +42,26 @@ binary initial data are **not** used.
 | W 1, C IV | extraction, CCE, the error budget | `waveform_extraction_and_the_error_budget.md` |
 | Cook 2 | the constraints, junk radiation | first and third files |
 
+## `Boyle`, `Healy`, `Ferguson`
+
+Boyle, M. *et al.* (SXS Collaboration) (2019). *Class. Quantum Grav.* **36**, 195006.
+arXiv:1904.04831v2. **Open access.**
+
+Healy, J. and Lousto, C. O. (2022). *Phys. Rev. D* **105**, 124010. arXiv:2202.00018.
+**Open access.**
+
+Ferguson, D. *et al.* (2023). arXiv:2309.00262. **Open access.**
+
+The three public binary-black-hole catalogue papers, used in
+`catalogue_error_budgets.md` for the uncertainties each collaboration reports.
+**Only the error summaries are taken**: the simulation tables, parameter coverage,
+convergence studies in the cited appendices, remnant fitting formulae and applications
+are not.
+
+**These are the collaborations' own statements, not independent verification.** The
+checks assert internal consistency and the consequences for measurement, not that any
+quoted number is correct.
+
 ## Results derived here rather than taken from these
 
 - **The obstacles are conjunctive.** `S` lists them; that solving three of four is
@@ -110,8 +130,10 @@ now in use.**
 - **Quasiequilibrium and thin-sandwich initial data**, the constructions that reduce
   junk radiation by abandoning conformal flatness. `initial_data_and_junk_radiation.md`
   names the problem; `Cook` Secs. 2.3 onward are the answer and are not used.
-- **Quantitative error budgets** for the SXS, RIT and MAYA catalogues, which is what a
-  user comparing against them actually needs.
+- **Per-simulation error metadata.** `catalogue_error_budgets.md` carries the typical
+  and percentile figures each collaboration quotes; an actual comparison needs the
+  per-simulation numbers, which live in the catalogues themselves.
+- **Neutron-star catalogues.** The three covered are binary black hole only.
 - **The characteristic formalism**, `W` proper, if Cauchy-characteristic extraction is
   ever used rather than described.
 - **Horizon finding and diagnostics**, apparent horizons and quasi-local quantities.

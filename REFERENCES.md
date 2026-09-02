@@ -3,7 +3,7 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All thirty-five are open access.** No closed textbook anchors any knowledge file; the
+**All thirty-eight are open access.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -45,6 +45,9 @@ three that were used only as private cross-checks are noted at the end.
 | 33 | Lehner, L. and Pretorius, F. (2014). "Numerical Relativity and Astrophysics." *ARA&A* **52**, 661 | [1405.4840](https://arxiv.org/abs/1405.4840) | `10_numerical_relativity` | 1 |
 | 34 | Baumgarte, T. W. and Shapiro, S. L. (2003). "Numerical Relativity and Compact Binaries." *Phys. Rept.* **376**, 41 | [gr-qc/0211028](https://arxiv.org/abs/gr-qc/0211028) | `10_numerical_relativity` | 1 |
 | 35 | Cardoso, V., Gualtieri, L., Herdeiro, C. and Sperhake, U. (2015). "Exploring New Physics Frontiers Through Numerical Relativity." *Living Rev. Rel.* **18**, 1 | [1409.0014](https://arxiv.org/abs/1409.0014) | `10_numerical_relativity` | 1 |
+| 36 | Boyle, M. *et al.* (SXS Collaboration) (2019). "The SXS Collaboration catalog of binary black hole simulations." *Class. Quantum Grav.* **36**, 195006 | [1904.04831v2](https://arxiv.org/abs/1904.04831) | `10_numerical_relativity` | 1 |
+| 37 | Healy, J. and Lousto, C. O. (2022). "Fourth RIT binary black hole simulations catalog." *Phys. Rev. D* **105**, 124010 | [2202.00018](https://arxiv.org/abs/2202.00018) | `10_numerical_relativity` | 1 |
+| 38 | Ferguson, D. *et al.* (2023). "Second MAYA Catalog of Binary Black Hole Numerical Relativity Waveforms" | [2309.00262](https://arxiv.org/abs/2309.00262) | `10_numerical_relativity` | 1 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded

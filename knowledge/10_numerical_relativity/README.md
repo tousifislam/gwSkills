@@ -1,6 +1,6 @@
 # Layer 10: Numerical relativity
 
-Seven knowledge files, 26 checks, all passing. Anchored on Sperhake (2015),
+Eight knowledge files, 34 checks, all passing. Anchored on Sperhake (2015),
 arXiv:1411.3997, with Centrella, Baker, Kelly & van Meter (2010), arXiv:1010.5260,
 Winicour (2012), arXiv:0810.1903, Cook (2000), arXiv:gr-qc/0007085, and
 Lehner & Pretorius (2014), arXiv:1405.4840, Baumgarte & Shapiro (2003),
@@ -26,6 +26,7 @@ against it without stating its own error.
 | `matter_and_the_astrophysical_reach.md` | LP 2, 5 | Expecting a neutron-star waveform to reach BBH accuracy by refining |
 | `choosing_coordinates.md` | BS 2.1, 5 | Choosing `alpha = 1` because it is simplest |
 | `numerical_relativity_beyond_waveforms.md` | Cardoso 2, 3, 5, 6 | Reading "numerical relativity" as "BBH waveforms" |
+| `catalogue_error_budgets.md` | Boyle; Healy & Lousto; Ferguson | Quoting "numerical relativity error" as one number |
 
 ## Why the equations would not run
 
@@ -104,12 +105,32 @@ slicing does so by imposing `K = 0`, which turns the lapse into the solution of 
 **elliptic** equation — accurate, expensive, and the reason the hyperbolic `1 + log`
 driver of the 2005 methods matters.
 
+## What the catalogues actually report
+
+| | SXS | RIT | MAYA |
+|---|---|---|---|
+| method | **spectral** | finite differencing | finite differencing |
+| convergence | exponential | ~4th order | **measured 2.12-2.94** |
+| truncation mismatch | `~1e-4` | | |
+| remnant mass, spin | 0.03%, 0.1% | 4th-order convergent | |
+| radiative quantities | | **5%** | |
+| measurement systematic | | | tapering, `~1e-3` |
+
+**Two convergence classes, so "numerical relativity error" is not one quantity.**
+
+**And the sharpest consequence is a trap.** SXS's truncation mismatch of `1e-4` sits
+**17 times below** the default `pycbc.filter.match` time-grid floor of `1.7e-3`
+**[verified]**. A mismatch computed against SXS at default settings is measuring the
+time grid, not the waveform. Above `rho ~ 71` the catalogue becomes the error floor
+rather than the model being tested **[verified]**.
+
 ## Checks
 
 ```
 python scripts/check_numerical_relativity.py
 python scripts/check_initial_data.py
 python scripts/check_gauge_conditions.py
+python scripts/check_catalogues.py
 ```
 
 
