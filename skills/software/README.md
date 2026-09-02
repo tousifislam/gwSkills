@@ -1,13 +1,18 @@
 # Software maps
 
-Eighty-six gravitational wave codes, each mapped once so an agent does not have to read the
+Ninety-four gravitational wave codes, each mapped once so an agent does not have to read the
 repository before it can use it.
 
-One of the eighty-six, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
+One of the ninety-four, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
 the Black Hole Perturbation Toolkit is an umbrella of twenty-four packages, of which
 five (`qnm`, `KerrGeoPy`, `FastEMRIWaveforms`, `BHPTNRSurrogate`, `WaSABI`) are mapped
 in source here and the rest are listed with language, status and purpose so they can be found. It says so explicitly,
 because an index that reads like a map is worse than no index.
+
+**For "which code should I even be looking at", start at
+[`_ecosystems/`](_ecosystems/README.md)**, which groups the maps by research domain and
+draws the path data takes through them. A crosswalk there may only point at maps, never
+assert anything of its own, and a check enforces that.
 
 This tree answers a different question from [`../knowledge/`](../knowledge). That tree
 carry physics: what a quantity means, which convention a paper uses, how a correct-looking

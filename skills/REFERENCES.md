@@ -3,8 +3,8 @@
 Every source consulted during the build of this repository, in the order it was added,
 with where each one ended up.
 
-**All one hundred and forty-seven rows are open access; two are the same paper supplied
-twice, so one hundred and forty-six distinct works. Three are recorded as assessed and
+**All one hundred and fifty rows are open access; two are the same paper supplied
+twice, so one hundred and forty-nine distinct works. Three are recorded as assessed and
 not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
 policy on textbooks is at the end.
 
@@ -159,6 +159,9 @@ policy on textbooks is at the end.
 | 145 | Ristic, M. *et al.* (2023). "Interpolated kilonova spectra models: examining the effects of a phenomenological, blue component in the fitting of AT2017gfo spectra." *Phys. Rev. Research* **5**, 043106 | [doi:10.1103/PhysRevResearch.5.043106](https://doi.org/10.1103/PhysRevResearch.5.043106) | `11_multimessenger`, `software/surrogate_kne` | 6 |
 | 146 | Lukosiute, K. *et al.* (2022). "KilonovaNet: Surrogate Models of Kilonova Spectra with Conditional Variational Autoencoders." *MNRAS* **516**, 1137 | [2204.00285v1](https://arxiv.org/abs/2204.00285) | `11_multimessenger`, `software/kilonovanet` | 6 |
 | 147 | Wadekar, D., Pimpalkar, A., Cheung, M. H.-Y., Wandelt, B., Berti, E. *et al.* (2025). "Improving gravitational wave search sensitivity with TIER: Trigger Inference using Extended strain Representation" | [2507.08318](https://arxiv.org/abs/2507.08318) | `software/TIER_GW` | 0 |
+| 148 | Pitkin, M. *et al.* (2022). "CWInPy: A Python package for inference with continuous gravitational-wave signals from pulsars." *JOSS* | [doi:10.21105/joss.04568](https://doi.org/10.21105/joss.04568) | `software/cwinpy` | 0 |
+| 149 | Bayley, J. *et al.* (2019). "SOAP: A generalised application of the Viterbi algorithm to searches for continuous gravitational waves." *Phys. Rev. D* **100**, 023006 | [doi:10.1103/PhysRevD.100.023006](https://doi.org/10.1103/PhysRevD.100.023006) | `software/soapcw` | 0 |
+| 150 | Renzini, A. I. *et al.*, `pygwb`, the LVK isotropic stochastic-background pipeline | [git.ligo.org/pygwb/pygwb](https://git.ligo.org/pygwb/pygwb) | `software/pygwb` | 0 |
 
 Items 1, 7, 8, 9, 19 and 24 entered as PDF or publisher links rather than arXiv abstract
 pages. The arXiv identifiers above were resolved afterwards and are recorded so the
