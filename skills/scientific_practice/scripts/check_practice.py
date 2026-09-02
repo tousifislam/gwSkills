@@ -42,9 +42,19 @@ def frontmatter(path):
 
 
 def entries():
+    """Every entry file in the tree.
+
+    Editor and notebook checkpoint directories are skipped, as they are in every other
+    walker in this repository.  A first draft did not skip them, and a stray
+    .ipynb_checkpoints copy made the tree appear to hold seven entries rather than
+    five.  The files are gitignored, so the failure appeared only in a working tree
+    and not in a clean checkout, which is the worst way for it to appear.
+    """
     found = []
     for path in sorted(TREE.rglob("*.md")):
         if path.name in ("README.md", "SCHEMA.md", "sources.md"):
+            continue
+        if any(part.startswith(".") for part in path.parts):
             continue
         fields, head = frontmatter(path)
         if fields is not None:
