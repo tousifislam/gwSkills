@@ -149,6 +149,33 @@ integration-by-parts reduction, iteration subtraction and the explicit potential
 outside. Likewise `KMOC`'s electrodynamic worked examples and `SAGEX`'s classical
 double copy for exact solutions.
 
+## `SJ`
+
+Schäfer, G. and Jaranowski, P. (2024). "Hamiltonian formulation of general relativity and
+post-Newtonian dynamics of compact binaries." *Living Rev. Relativ.* **27**, 2.
+arXiv:1805.07240v5. **Open access.**
+
+**This is the second lineage.** The layer is anchored on Blanchet's harmonic-coordinate
+route; the Arnowitt-Deser-Misner Hamiltonian computes the same dynamics canonically, and
+`the_adm_hamiltonian_lineage.md` records what the comparison showed. Only the account of
+the 4PN infrared ambiguity and the 5PN and 6PN status is used; the Hamiltonians
+themselves, the tetrad spin formulation, the tidal Hamiltonians and the radiation-reaction
+dynamics are all available as further cross-checks and are not used.
+
+| Result derived here | Where |
+|---|---|
+| **`C = -1681/1536` is a small rational, so analytic and not fitted** | `check_adm.py` |
+| `1536 = 2^9 x 3` and `1681 = 41^2` | `check_adm.py` |
+| one unresolved coefficient at 4PN, three rationals at 5PN, four unknown at 6PN | `check_adm.py` |
+| only gauge invariants are comparable between the lineages | `check_adm.py` |
+
+**The structural point**, which `SJ` supply and this repository did not have: at 4PN the
+near-zone post-Newtonian expansion could not determine one coefficient by itself. It was
+fixed using the nonlocal tail, the first law of binary black-hole mechanics, and a
+first-order self-force redshift computation that matched the near zone to the far zone.
+`first_law_and_self_force_comparison.md` already carried the last two as a validation;
+they were an **input**.
+
 ## Still needed
 
 - **The harmonic decomposition of eccentric emission.** Peters & Mathews give the

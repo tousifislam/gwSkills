@@ -1,6 +1,6 @@
 # Layer 02: Binary dynamics
 
-Twenty-six knowledge files, 120 checks, all passing. This layer takes the waveform and
+Twenty-seven knowledge files, 125 checks, all passing. This layer takes the waveform and
 the wave energy from layer 01 and produces the inspiral: how fast a binary loses
 energy, how its orbit shrinks, how eccentricity decays, and what an observer at an
 arbitrary inclination sees.

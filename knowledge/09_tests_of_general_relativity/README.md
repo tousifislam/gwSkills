@@ -1,6 +1,6 @@
 # Layer 09: Tests of general relativity
 
-Three knowledge files, 14 checks, all passing. Anchored on Yunes, Siemens & Yagi
+Four knowledge files, 19 checks, all passing. Anchored on Yunes, Siemens & Yagi
 (2024), arXiv:2408.05240, an update to *Living Reviews in Relativity* **16**, 9, with
 Dhanpal et al. (2019), arXiv:1804.03297, and Islam et al. (2020), arXiv:1910.14259,
 for the multipolar no-hair test.
@@ -20,6 +20,7 @@ physics" would look like.**
 | `testing_strategy_and_theory_requirements.md` | YSY 1, 2.1, 4.1 | Reading a generic constraint as a bound on a named theory |
 | `parametrized_post_einsteinian_framework.md` | YSY 4.3, (281), (282), Table 4 | Claiming `Gdot` or extra dimensions without bounding accretion |
 | `multipolar_no_hair_test.md` | DGM (0.2); IMG (2.4), (2.5), V | Reading a non-zero deviation as new physics when spins were omitted |
+| `binary_pulsar_tests.md` | FW 3.5.1, 4.1, 4.2, (44) | Expecting more timing to improve the Hulse-Taylor test |
 
 ## One exponent orders the whole subject
 

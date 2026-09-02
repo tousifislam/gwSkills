@@ -3,8 +3,9 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All one hundred and fourteen rows are open access; two are the same paper supplied
-twice, so one hundred and thirteen distinct works.** No closed textbook anchors any knowledge file; the
+**All one hundred and twenty-four rows are open access; two are the same paper supplied
+twice, so one hundred and twenty-three distinct works. Five are recorded as assessed and
+not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -125,6 +126,16 @@ three that were used only as private cross-checks are noted at the end.
 | 112 | Mahesh, S., McWilliams, S. T. and Etienne, Z. (2025). "Spinning Effective-to-Backwards One Body (SEBOB)" | [2508.20418](https://arxiv.org/abs/2508.20418) | `03_waveform_modelling` | 1 |
 | 113 | Kankani, A. *et al.* (2025). "BOB the (Waveform) Builder: Optimizing Analytical Black-Hole Binary Merger Waveforms" (gwBOB) | [2510.25012](https://arxiv.org/abs/2510.25012) | `03_waveform_modelling` | 1 |
 | 114 | Kankani, A. *et al.* (2026). "Direct Waves in Black-Hole Binary Mergers: Insights from the Backwards One Body Model" | [2603.15474](https://arxiv.org/abs/2603.15474) | `03_waveform_modelling` | 1 |
+| 115 | Metzger, B. D. (2020). "Kilonovae." *Living Rev. Relativ.* **23**, 1 | [1910.01617](https://arxiv.org/abs/1910.01617) | `11_multimessenger` | 1 |
+| 116 | Kyutoku, K., Shibata, M. and Taniguchi, K. (2021). "Coalescence of black hole-neutron star binaries." *Living Rev. Relativ.* **24**, 5 | [2110.06218](https://arxiv.org/abs/2110.06218) | `11_multimessenger` | 1 |
+| 117 | Mandel, I. and Broekgaarden, F. S. (2022). "Rates of compact object coalescences." *Living Rev. Relativ.* **25**, 1 | [2107.14239](https://arxiv.org/abs/2107.14239) | `08_black_hole_astrophysics` | 1 |
+| 118 | Freire, P. C. C. and Wex, N. (2024). "Gravity experiments with radio pulsars." *Living Rev. Relativ.* **27**, 5 | [2407.16540](https://arxiv.org/abs/2407.16540) | `09_tests_of_general_relativity` | 1 |
+| 119 | Schäfer, G. and Jaranowski, P. (2024). "Hamiltonian formulation of GR and post-Newtonian dynamics of compact binaries." *Living Rev. Relativ.* **27**, 2 **arXiv ID located by search** | [1805.07240](https://arxiv.org/abs/1805.07240) | `02_binary_dynamics` | 1 |
+| 120 | Cardoso, V. and Pani, P. (2019). "Testing the nature of dark compact objects: a status report" **assessed, not used: superseded here by arXiv:2511.14841** | [1904.05363](https://arxiv.org/abs/1904.05363) | `not used` | 0 |
+| 121 | Liebling, S. L. and Palenzuela, C. "Dynamical Boson Stars" **assessed, not used: one ECO model, subsumed by the above** **arXiv ID located by search** | [1202.5809](https://arxiv.org/abs/1202.5809) | `not used` | 0 |
+| 122 | Amaro-Seoane, P. *et al.* "Astrophysics with the Laser Interferometer Space Antenna" **assessed, not used: a source-class catalogue** | [2203.06016](https://arxiv.org/abs/2203.06016) | `not used` | 0 |
+| 123 | "Cosmology with the Laser Interferometer Space Antenna" **assessed, not used: LISA-specific** | [2204.05434](https://arxiv.org/abs/2204.05434) | `not used` | 0 |
+| 124 | "Primordial black holes and their gravitational-wave signatures" **assessed, not used: no existing hook** | [2310.19857](https://arxiv.org/abs/2310.19857) | `not used` | 0 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded

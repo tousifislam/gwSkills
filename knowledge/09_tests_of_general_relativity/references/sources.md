@@ -71,6 +71,22 @@ Compton wavelength and the rest move with every observing run, and a bound recor
 here would be stale before it was useful. The layer records **structure**, which does
 not move.
 
+## `FW`
+
+Freire, P. C. C. and Wex, N. (2024). "Gravity experiments with radio pulsars."
+*Living Rev. Relativ.* **27**, 5. arXiv:2407.16540. **Open access.** A `41000`-word
+review; Secs. 3.5.1, 4.1, 4.2 and Eqs. (35), (44) are used in `binary_pulsar_tests.md`,
+which fills the "pulsar-timing tests" entry below. Its theory-by-theory constraints, the
+strong-field equivalence-principle tests, the timing formalism and the pulsar-white dwarf
+systems are not used.
+
+| Result derived here | Where |
+|---|---|
+| **the 1PN periastron advance reproduces `4.2` and `16.9` to three figures** | `check_pulsars.py` |
+| the Double Pulsar's factor of `4.0` decomposes into `6.80`, `0.94` and `1/1.60` | `check_pulsars.py` |
+| **`0.3 %` to `0.0063 %` is a factor of `48`, and it is the distance** | `check_pulsars.py` |
+| the extrinsic corrections are linear in distance, so the floor is astrometric | `check_pulsars.py` |
+
 ## Still needed
 
 - **`YSY` Sec. 4.4's wider survey of no-hair tests.** `multipolar_no_hair_test.md`
@@ -85,8 +101,10 @@ not move.
   modified-propagation distance measure that
   `knowledge/06_propagation_and_cosmology/cosmological_propagation_and_standard_sirens.md`
   records as still needed.
-- **Pulsar-timing tests**, `YSY` Sec. 5, including the NANOGrav 15-year analyses, and
-  the polarization content of a stochastic background.
+- ~~**Pulsar-timing tests**~~ **partly written**: `binary_pulsar_tests.md` covers the
+  binary-pulsar gravitational-wave and periastron tests from `FW`. The NANOGrav
+  15-year analyses and the polarization content of a stochastic background are not
+  covered, and are pulsar-timing-array rather than binary-pulsar work.
 - **IMR consistency tests**, which are the other main generic test and are not in the
   sections used here.
 - **The derivations behind Table 4.** Each entry is the endpoint of a calculation in

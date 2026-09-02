@@ -1,6 +1,6 @@
 # Layer 08: Black hole astrophysics
 
-Fourteen knowledge files, 74 checks, all passing. Anchored on Celoria, Oliveri, Sesana
+Fifteen knowledge files, 80 checks, all passing. Anchored on Celoria, Oliveri, Sesana
 & Mapelli, "Lecture notes on black hole binary astrophysics", arXiv:1807.11489,
 open access.
 

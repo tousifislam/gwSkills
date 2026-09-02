@@ -24,16 +24,16 @@ result, with its assumptions, validity range and failure modes attached.
 | Layer | Source | Files | Checks |
 |---|---|---|---|
 | [`01_fundamentals`](knowledge/01_fundamentals) | Flanagan & Hughes (2005), arXiv:gr-qc/0501041v3; Anderson et al., arXiv:gr-qc/0008066 | 23 | 100 |
-| [`02_binary_dynamics`](knowledge/02_binary_dynamics) | Blanchet, *Living Reviews*, arXiv:1310.1528; Bern et al., arXiv:1908.01493; Kosower et al., arXiv:1811.10950 | 26 | 120 |
+| [`02_binary_dynamics`](knowledge/02_binary_dynamics) | Blanchet, *Living Reviews*, arXiv:1310.1528; Bern et al., arXiv:1908.01493; Kosower et al., arXiv:1811.10950; Schäfer & Jaranowski, arXiv:1805.07240 | 27 | 125 |
 | [`03_waveform_modelling`](knowledge/03_waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300v3; Tiglio & Villanueva, arXiv:2101.11608; the modern EOB, Phenom, surrogate and BOB literatures (60 papers, see layer sources) | 31 | 114 |
 | [`04_black_holes`](knowledge/04_black_holes) | Berti, Cardoso & Starinets, arXiv:0905.2975; Cardoso, Biswas & Sarkar, arXiv:2511.14841; Ezquiaga & van de Meent (2026) | 19 | 102 |
 | [`05_environmental_effects`](knowledge/05_environmental_effects) | Cardoso, Biswas & Sarkar, arXiv:2511.14841 | 4 | 22 |
 | [`06_propagation_and_cosmology`](knowledge/06_propagation_and_cosmology) | Ezquiaga & van de Meent (2026) | 3 | 13 |
 | [`07_detection_and_inference`](knowledge/07_detection_and_inference) | Ezquiaga & van de Meent (2026); Veitch et al., arXiv:1409.7215; Roulet et al., arXiv:2207.03508; Sathyaprakash & Schutz, arXiv:0903.0338; IAS, GstLAL and AresGW pipelines; NANOGrav pulsar_timing_school; SKAO PTA | 12 | 60 |
-| [`08_black_hole_astrophysics`](knowledge/08_black_hole_astrophysics) | Celoria, Oliveri, Sesana & Mapelli, arXiv:1807.11489; Ezquiaga & van de Meent (2026) | 14 | 74 |
-| [`09_tests_of_general_relativity`](knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259 | 3 | 14 |
+| [`08_black_hole_astrophysics`](knowledge/08_black_hole_astrophysics) | Celoria, Oliveri, Sesana & Mapelli, arXiv:1807.11489; Ezquiaga & van de Meent (2026); Mandel & Broekgaarden, arXiv:2107.14239 | 15 | 80 |
+| [`09_tests_of_general_relativity`](knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259; Freire & Wex, arXiv:2407.16540 | 4 | 19 |
 | [`10_numerical_relativity`](knowledge/10_numerical_relativity) | Sperhake, arXiv:1411.3997; Centrella et al., arXiv:1010.5260; Winicour, arXiv:0810.1903; Cook, arXiv:gr-qc/0007085; Lehner & Pretorius, arXiv:1405.4840; Baumgarte & Shapiro, arXiv:gr-qc/0211028; Cardoso et al., arXiv:1409.0014; SXS, RIT and MAYA catalogues | 8 | 34 |
-| [`11_multimessenger`](knowledge/11_multimessenger) | Corsi et al., *Front. Astron. Space Sci.* **11**, 1386748; Nicholl & Andreoni, arXiv:2410.18274; Powell & Lasky, arXiv:2410.12105; Singhal et al., arXiv:2204.05648 | 6 | 28 |
+| [`11_multimessenger`](knowledge/11_multimessenger) | Corsi et al., *Front. Astron. Space Sci.* **11**, 1386748; Nicholl & Andreoni, arXiv:2410.18274; Powell & Lasky, arXiv:2410.12105; Singhal et al., arXiv:2204.05648; Metzger, arXiv:1910.01617; Kyutoku et al., arXiv:2110.06218 | 7 | 34 |
 | [`12_machine_learning`](knowledge/12_machine_learning) | Cuoco, Cavaglia, Heng, Keitel & Messenger, arXiv:2412.15046; the DINGO lineage (10 papers, see layer sources) | 12 | 41 |
 
 **The layer numbers began as reserved slots rather than a sequence**, so that a gap
@@ -62,7 +62,7 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**722 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+**746 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
 structural checks on the software maps below.
 
 ```
@@ -126,6 +126,26 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**The Hulse-Taylor gravitational-wave test stopped improving in the 1990s, and the
+limit is astrometry.** The observed orbital decay carries a Galactic-acceleration term
+and a kinematic Shklovskii term, **both proportional to distance**, so more timing
+improves the measurement and nothing about the subtraction. The test has sat at `0.3 %`
+for decades. The Double Pulsar is ten times closer, a parallax gives `735 +/- 60 pc`, and
+its test reaches `Pbdot_int/Pbdot_GR = 0.999963(63)`: **`0.0063 %`, a factor of `48`, and
+the entire difference is knowing where the pulsar is.** Both systems' periastron advances
+come out of the 1PN formula to three figures, `4.227` against `4.2` and `16.903` against
+`16.9`.
+[`knowledge/09_tests_of_general_relativity/binary_pulsar_tests.md`]
+
+**Blue and red kilonovae are one formula evaluated at two opacities.** The peak time is
+`sqrt(3 M kappa / 4 pi beta v c)`, so a factor of `60` in opacity, lanthanide-free
+against lanthanide-rich, is `7.75` in timescale, turning `0.77` days into `5.95`. **Every
+dependence is a square root**, so the ejecta mass and velocity barely matter and the
+opacity decides everything. Adiabatic expansion removes `2.5e-9` of the initial thermal
+energy before transparency, so radioactive heating is not optional. And GW170817's
+ten-hour delay was **`54 %`** of the blue component's rise and only `7 %` of the red's.
+[`knowledge/11_multimessenger/kilonova_timescales_and_the_opacity_split.md`]
 
 **Run the light-ring congruence backwards and the merger falls out with nothing fitted.**
 Quasinormal modes are the light ring, and the amplitude peak is the perturber crossing it;

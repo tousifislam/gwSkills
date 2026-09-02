@@ -167,16 +167,33 @@ numbers sat a factor of four below, which is not a necessary-versus-sufficient g
 The correction is asserted in `scripts/check_followup.py`, which now checks the
 three-halves scaling explicitly, so the old value cannot be reintroduced silently.
 
+## `Metzger`
+
+Metzger, B. D. (2020). "Kilonovae." *Living Rev. Relativ.* **23**, 1. arXiv:1910.01617.
+**Open access.** A `47000`-word review; Secs. 3, 3.1, 3.2 and Eqs. (6) to (8) are used in
+`kilonova_timescales_and_the_opacity_split.md`. Its r-process heating rates, opacity
+tables and the AT2017gfo observations are not.
+
+| Result derived here | Where |
+|---|---|
+| the closed form gives `1.54 d` against the quoted `1.6` | `check_kilonova.py` |
+| **`60` in opacity is `7.75` in timescale, a day against a week** | `check_kilonova.py` |
+| every dependence in `t_peak` is a square root | `check_kilonova.py` |
+| **adiabatic expansion removes `2.5e-9` before transparency** | `check_kilonova.py` |
+| **ten hours is `54 %` of the blue rise and `7 %` of the red** | `check_kilonova.py` |
+
 ## Still needed
 
 - **The Hubble-constant estimator.** Layer 06 records it as still needed and this layer
   supplies only the distance-inclination degeneracy that dominates its error budget.
   Bright against dark sirens, galaxy-catalogue weighting and selection effects are not
   covered by any of these four.
-- **Kilonova modelling.** Ejecta masses, opacities, the blue and red components, and the
-  luminosity function that would tell a search how deep it needs to go. `NA` state the
-  luminosity function is not observationally constrained, so this is a gap in the field
-  and not only here.
+- ~~**Kilonova modelling.**~~ **Partly written**:
+  `kilonova_timescales_and_the_opacity_split.md` supplies the peak timescale and the
+  opacity split from Metzger (2020), arXiv:1910.01617. What remains is the **luminosity**:
+  the radioactive heating rate `Qdot(t)`, thermalization efficiency, and the luminosity
+  function, which `NA` state is not observationally constrained. A timescale tells a
+  search when to look; it does not say how deep.
 - **Jet structure.** The GW170817 afterglow constrained a structured jet, which is the
   main result of the radio-to-X-ray campaign, and none of the arithmetic here touches it.
 - **r-process yields.** `Corsi` Sec. 2.1 makes this the leading science question and

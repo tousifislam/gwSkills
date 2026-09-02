@@ -137,6 +137,21 @@ equation of state at those densities is unknown. **We record them as measurement
 not calculations**, and the checks assert only their ratio and their relation to the
 Chandrasekhar mass.
 
+## `MB`
+
+Mandel, I. and Broekgaarden, F. S. (2022). "Rates of compact object coalescences."
+*Living Rev. Relativ.* **25**, 1. arXiv:2107.14239. **Open access.** A compilation of
+published rate estimates, maintained on Zenodo. `merger_rate_densities.md` takes its
+framing, its unit conversions and one banded number, and **deliberately takes no rate
+value**, because the tables are versioned data this repository would only make stale.
+
+| Result derived here | Where |
+|---|---|
+| **a factor of two in chirp mass is `5.66` in accessible volume** | `check_rates.py` |
+| per MWEG per Myr converts by `11.7`, and the time unit by a further `1e6` | `check_rates.py` |
+| sensitivity enters a detection forecast cubed and rate linearly | `check_rates.py` |
+| a banded rate removes the mass weighting a total rate carries | `check_rates.py` |
+
 ## Still needed
 
 - **The donor's structural response to mass loss**, and with it the distinction
@@ -155,5 +170,8 @@ Chandrasekhar mass.
   energetic argument that one should exist and
   `massive_black_hole_mass_measurements.md` uses it as a calibrator, but neither
   derives its slope. `COSM` quotes it without derivation.
-- **Merger rates and population synthesis.** Not attempted here, and the 2018
-  numbers should not be used.
+- ~~**Merger rates and population synthesis.**~~ **Partly written**:
+  `merger_rate_densities.md` covers why a total rate is model dependent and how the
+  units convert, from `MB`. It deliberately quotes no rate value, so the 2018
+  numbers elsewhere in this layer should still not be used; `MB`'s Zenodo tables
+  are the source for a number.

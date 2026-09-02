@@ -1,6 +1,6 @@
 # Layer 11: Multimessenger astronomy and counterparts
 
-Six knowledge files, 28 checks, all passing. Anchored on four open reviews: Corsi et al.
+Seven knowledge files, 34 checks, all passing. Anchored on four open reviews: Corsi et al.
 (2024) for the science case, Nicholl & Andreoni (2024) for follow-up practice, Powell &
 Lasky (2025) for burst sources, and Singhal et al. (2022) for the counterpart landscape.
 
@@ -22,7 +22,8 @@ the low-latency case motivating machine learning most strongly was never benchma
 | `the_distance_inclination_degeneracy_and_alert_vetting.md` | NA 4(a), Fig. 9, Table 2 | Scaling the false-alert cut by `1/rho` |
 | `counterpart_searches_and_the_galaxy_count.md` | NA 2, 5; SPBWKB 4.1.1; Corsi 4 | Comparing sky areas between events without the distances |
 | `burst_sources_and_the_energy_distance_wall.md` | PL 2, 3, 11 | Quoting a burst sensitivity without its frequency |
-| `what_emits_light_and_what_does_not.md` | Corsi 2.1, 2.4; NA (i), (v) | Following up a neutron-star black-hole candidate that cannot produce light |
+| `what_emits_light_and_what_does_not.md` | KST (14); Corsi 2.1, 2.4 | Setting the tidal-radius coefficient to one |
+| `kilonova_timescales_and_the_opacity_split.md` | Metzger 3, (6)-(8) | Treating blue and red kilonovae as separate mechanisms |
 
 ## Four numbers, each derived here
 
