@@ -3,7 +3,7 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All twenty-eight are open access.** No closed textbook anchors any knowledge file; the
+**All thirty-two are open access.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -38,6 +38,10 @@ three that were used only as private cross-checks are noted at the end.
 | 26 | Bern, Z., Cheung, C., Roiban, R., Shen, C.-H., Solon, M. P. and Zeng, M. (2019). "Black Hole Binary Dynamics from the Double Copy and Effective Theory." *JHEP* **10**, 206 | [1908.01493v2](https://arxiv.org/abs/1908.01493) | `02_binary_dynamics` | 2 |
 | 27 | Kosower, D. A., Monteiro, R. and O'Connell, D. (2022). "The SAGEX Review on Scattering Amplitudes, Chapter 14: Classical Gravity from Scattering Amplitudes" | [2203.13025v2](https://arxiv.org/abs/2203.13025) | `02_binary_dynamics` | 1 |
 | 28 | Buonanno, A., Mogull, G., Patil, R. and Pompili, L. (2024). "Post-Minkowskian Theory Meets the Spinning Effective-One-Body Approach for Bound-Orbit Waveforms" | [2405.19181v2](https://arxiv.org/abs/2405.19181) | `02_binary_dynamics`, `03_waveform_modelling` | 2 |
+| 29 | Sperhake, U. (2015). "The numerical relativity breakthrough for binary black holes." *Class. Quantum Grav.* **32**, 124011 | [1411.3997](https://arxiv.org/abs/1411.3997) | `10_numerical_relativity` | 2 |
+| 30 | Centrella, J., Baker, J. G., Kelly, B. J. and van Meter, J. R. (2010). "Black-hole binaries, gravitational waves, and numerical relativity." *Rev. Mod. Phys.* **82**, 3069 | [1010.5260v2](https://arxiv.org/abs/1010.5260) | `10_numerical_relativity` | 2 |
+| 31 | Winicour, J. (2012). "Characteristic Evolution and Matching." *Living Rev. Rel.* **15**, 2 | [0810.1903](https://arxiv.org/abs/0810.1903) | `10_numerical_relativity` | 1 |
+| 32 | Cook, G. B. (2000). "Initial Data for Numerical Relativity." *Living Rev. Rel.* **3**, 5 | [gr-qc/0007085](https://arxiv.org/abs/gr-qc/0007085) | `10_numerical_relativity` | 2 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded
@@ -68,6 +72,16 @@ renumbering. The five layers that use it each carry this caveat.
 
 Item 8, the Cardoso ICTS-TIFR notes, was also supplied as a Center of Gravity PDF
 link, but **does** have an arXiv identifier (2511.14841) and is pinned to it.
+
+## Offered but not used
+
+Four numerical-relativity reviews were supplied and deliberately not taken, to keep
+layer 10 to the gap it was written for. They are recorded in
+`knowledge/10_numerical_relativity/references/sources.md` with what each would suit:
+**Lehner & Pretorius (2014)**, [1405.4840](https://arxiv.org/abs/1405.4840);
+**Baumgarte & Shapiro (2003)**, [gr-qc/0211028](https://arxiv.org/abs/gr-qc/0211028);
+**Cardoso et al. (2015)**, [1409.0014](https://arxiv.org/abs/1409.0014); and Cook's
+conformal decompositions.
 
 ## Sources added without being asked
 

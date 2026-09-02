@@ -126,6 +126,16 @@ that is a prerequisite for the claim, not a refinement of it.
 4. `N_s` is the typical number of sources contributing to a population inference,
    not the total catalogue size.
 
+## What the target is measured against
+
+Accuracy requirements here are stated against numerical relativity, whose own error
+budget is in
+`knowledge/10_numerical_relativity/waveform_extraction_and_the_error_budget.md`.
+**Only one of its four error sources is a convergence error**, so a numerical-relativity
+uncertainty quoted from a resolution study alone is understated, and a model whose
+mismatch against it approaches that floor is limited by the reference rather than by
+itself.
+
 ## Failure modes
 
 1. **Quoting one accuracy number for all LISA sources.** The spread between SOBHB
