@@ -51,10 +51,15 @@ the wave equation and the definitions, so the checks survive renumbering.
   amplification factor and gives only its stationary-phase limit.
 - **Modified-gravity propagation.** A friction term makes the gravitational-wave
   luminosity distance differ from the electromagnetic one. `EvdM` does not
-  parametrize it, and it is the main use of sirens as a test of gravity.
-- **`H_0` estimators.** Bright versus dark sirens, host galaxy catalogues, selection
-  effects, and the distance-inclination degeneracy that dominates real error budgets.
-  `EvdM` Sec. 6.4 is conceptual and carries no equations.
+  parametrize it, and it is the main use of sirens as a test of gravity. The *speed*
+  half of this is now settled observationally:
+  `knowledge/11_multimessenger/gw170817_and_the_speed_of_gravity.md` derives the
+  `4e-16` bound from the GW170817 arrival-time difference.
+- **`H_0` estimators.** Bright versus dark sirens, host galaxy catalogues and
+  selection effects. `EvdM` Sec. 6.4 is conceptual and carries no equations. **The
+  distance-inclination degeneracy that dominates real error budgets is now written**:
+  `knowledge/11_multimessenger/the_distance_inclination_degeneracy_and_alert_vetting.md`
+  shows `sigma_D/D` saturates at `0.41` independently of signal-to-noise.
 - **Times and distances in cosmology**, `EvdM` Sec. 6.2.1, which this layer uses only
   through `d_L = (1+z) a(t_0) r`.
 - **Microlensing and the lens mass function**, and detectability forecasts for lensed

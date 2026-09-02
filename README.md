@@ -34,6 +34,7 @@ result, with its assumptions, validity range and failure modes attached.
 | [`09_tests_of_general_relativity`](knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259 | 3 | 14 |
 | [`08_black_hole_astrophysics`](knowledge/08_black_hole_astrophysics) | Celoria, Oliveri, Sesana & Mapelli, arXiv:1807.11489; Ezquiaga & van de Meent (2026) | 14 | 74 |
 | [`13_machine_learning`](knowledge/13_machine_learning) | Cuoco, Cavaglia, Heng, Keitel & Messenger, arXiv:2412.15046 | 6 | 28 |
+| [`11_multimessenger`](knowledge/11_multimessenger) | Corsi et al., *Front. Astron. Space Sci.* **11**, 1386748; Nicholl & Andreoni, arXiv:2410.18274; Powell & Lasky, arXiv:2410.12105; Singhal et al., arXiv:2204.05648 | 6 | 28 |
 
 **The layer numbers are reserved slots, not a sequence.** They follow the plan the
 repository was designed around, so a gap means "not written yet", never "missing by
@@ -51,7 +52,7 @@ accident":
 | 08 | black hole astrophysics | written |
 | 09 | tests of general relativity | written |
 | 10 | numerical relativity | written |
-| 11 | multimessenger and counterparts | reserved |
+| 11 | multimessenger and counterparts | written |
 | 12 | scientific workflows | reserved |
 | 13 | machine learning and data-driven methods | written |
 
@@ -59,7 +60,7 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**606 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+**634 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
 structural checks on the software maps below.
 
 ```
@@ -123,6 +124,25 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**Virgo did not detect GW170817, and that is why it was localized.** Computing the
+antenna response from `lal`'s stored geometry at the actual sky position and time gives
+`|F| = 0.304` for Virgo against `0.889` for Hanford: the source sat in a Virgo null, and
+only `10 %` of the sky is that bad for it. The map shrank from `190` to `31 deg^2`, a
+factor of `6.1`, **from a null result**. Because `F+^2 + Fx^2` is polarization
+independent the inference needs no assumption about source orientation. That factor of
+`6` took the candidate host list from eight galaxies to one.
+[`knowledge/11_multimessenger/sky_localization_and_the_informative_non_detection.md`]
+
+**A non-spinning black hole cannot disrupt a neutron star at any mass ratio.** Requiring
+tidal disruption outside the innermost stable circular orbit gives
+`q < (1/(C r_ISCO))^(3/2)`, which for a `1.4 Msun`, `12 km` neutron star is `q < 0.95` at
+zero spin. The black hole is the heavier object by definition, so **emission from a
+neutron-star black-hole merger requires black-hole spin**, and at `chi = 0.9` still only
+up to `q < 4`. Both confident events sat at `q ~ 5` to `6` and both were dark. The
+threshold straddles the allowed range of neutron-star radii, so the bright fraction is a
+nuclear-physics measurement.
+[`knowledge/11_multimessenger/what_emits_light_and_what_does_not.md`]
 
 **A neural network trained as a classifier is a matched filter, exactly.** Binary
 cross entropy is minimized by the class posterior, which is a strictly monotone

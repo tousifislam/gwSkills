@@ -138,7 +138,8 @@ definitions or by requiring the review's own figures to be self-consistent:
   machine-learning searches and no public measurement addresses it.
 - **Binaries containing neutron stars.** The challenge was binary black hole only, and
   the low-latency case that motivates machine learning most strongly is precisely the
-  one not measured.
+  one not measured. What that latency is *for* is now in
+  `knowledge/11_multimessenger/counterpart_searches_and_the_galaxy_count.md`.
 - **Training cost.** Every speed figure here excludes it, and `CCHKM` Sec. 11 names it
   as an open problem without quantifying it.
 - **Coverage tests over the prior.** The divergences here are per-event. A

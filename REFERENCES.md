@@ -3,7 +3,7 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All thirty-nine are open access.** No closed textbook anchors any knowledge file; the
+**All forty-three are open access.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -49,6 +49,10 @@ three that were used only as private cross-checks are noted at the end.
 | 37 | Healy, J. and Lousto, C. O. (2022). "Fourth RIT binary black hole simulations catalog." *Phys. Rev. D* **105**, 124010 | [2202.00018](https://arxiv.org/abs/2202.00018) | `10_numerical_relativity` | 1 |
 | 38 | Ferguson, D. *et al.* (2023). "Second MAYA Catalog of Binary Black Hole Numerical Relativity Waveforms" | [2309.00262](https://arxiv.org/abs/2309.00262) | `10_numerical_relativity` | 1 |
 | 39 | Cuoco, E., Cavaglia, M., Heng, I. S., Keitel, D. and Messenger, C. (2024). "Applications of machine learning in gravitational wave research with current interferometric detectors." LIGO-P2400077 | [2412.15046](https://arxiv.org/abs/2412.15046) | `13_machine_learning` | 6 |
+| 40 | Corsi, A. *et al.* (2024). "Multi-messenger astrophysics of black holes and neutron stars as probed by ground-based gravitational wave detectors: from present to future." *Front. Astron. Space Sci.* **11**, 1386748 | [10.3389/fspas.2024.1386748](https://doi.org/10.3389/fspas.2024.1386748) | `11_multimessenger` | 3 |
+| 41 | Powell, J. and Lasky, P. D. (2025). "The DAWES review: Gravitational-wave burst astrophysics." *PASA* | [2410.12105v2](https://arxiv.org/abs/2410.12105) | `11_multimessenger` | 1 |
+| 42 | Nicholl, M. and Andreoni, I. (2024). "Electromagnetic follow-up of gravitational waves: review and lessons learned." *Phil. Trans. R. Soc. A* | [2410.18274v1](https://arxiv.org/abs/2410.18274) | `11_multimessenger` | 5 |
+| 43 | Singhal, A., Palit, S., Bala, S., Waratkar, G., Kumar, H. and Bhalerao, V. (2022). "Gravitational Waves and Electromagnetic Transients" | [2204.05648v2](https://arxiv.org/abs/2204.05648) | `11_multimessenger` | 1 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded

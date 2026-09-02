@@ -133,7 +133,10 @@ now in use.**
 - **Per-simulation error metadata.** `catalogue_error_budgets.md` carries the typical
   and percentile figures each collaboration quotes; an actual comparison needs the
   per-simulation numbers, which live in the catalogues themselves.
-- **Neutron-star catalogues.** The three covered are binary black hole only.
+- **Neutron-star catalogues.** The three covered are binary black hole only. The
+  observational stakes are in
+  `knowledge/11_multimessenger/what_emits_light_and_what_does_not.md`, where whether a
+  merger produces light turns on the neutron-star radius.
 - **The characteristic formalism**, `W` proper, if Cauchy-characteristic extraction is
   ever used rather than described.
 - **Horizon finding and diagnostics**, apparent horizons and quasi-local quantities.
