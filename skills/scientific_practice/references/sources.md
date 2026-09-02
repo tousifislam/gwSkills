@@ -12,6 +12,8 @@ inherits is enforced per entry rather than assumed.
 | Anderson, *More Is Different* | 1972 | copyrighted-readable | *Science* **177**(4047), 393 |
 | Dirac, *The Relation between Mathematics and Physics* | 1939 | copyrighted-readable | *Proc. Roy. Soc. Edinburgh* **59**, 122 |
 | Chandrasekhar, Nobel Lecture | 1983 | **open-access** | `nobelprize.org` |
+| Popper, *Ein Kriterium des empirischen Charakters theoretischer Systeme* | 1932 | copyrighted-readable | *Erkenntnis* **3**, 426; DOI 10.1007/bf01886434 |
+| Kuhn, *Historical Structure of Scientific Discovery* | 1962 | copyrighted-readable | *Science* **136**(3518), 760; DOI 10.1126/science.136.3518.760 |
 | Einstein, *On the Method of Theoretical Physics* | 1933 | copyrighted-readable | OUP; *Philosophy of Science* **1**(2), 163 |
 | Platt, *Strong Inference* | 1964 | copyrighted-readable | *Science* **146**(3642), 347 |
 | Feynman, *Cargo Cult Science* | 1974 | copyrighted-readable | `calteches.library.caltech.edu` |
@@ -58,11 +60,32 @@ not make it the only statement. Re-anchoring cost two searches and improved both
 which is the same outcome as when a polarization convention was moved from a textbook onto
 `ABCF`.
 
+## Two more canonical works, re-anchored the same way
+
+**Popper, *The Logic of Scientific Discovery*** (Routledge) and **Kuhn, *The Structure of
+Scientific Revolutions*** (University of Chicago Press) are commercial books and were
+refused for the same reason as Chandrasekhar's and Pólya's.
+
+**Popper** is anchored on his **1932 note in *Erkenntnis***, two pages, which states the
+demarcation criterion two years before *Logik der Forschung*. It is the earlier and more
+citable statement of the same idea.
+
+**Kuhn** is anchored on his **1962 paper in *Science***, published the same year as the
+book and narrower: it argues only that discovery is a process rather than an event, which
+is exactly the claim its entry needs, and it leaves the paradigm framework aside.
+
+**Four re-anchorings now, four improvements.** In every case the journal source was
+narrower, more citable and a better fit than the famous book. That is enough of a pattern
+to treat the commercial-source rule as a feature: it forces a search that has so far always
+found something better.
+
+**A source erratum, recorded per this repository's practice.** The Crossref metadata for
+the Popper note renders its title with long-s OCR artefacts, as *"Ein Kriterium des
+empirifchen Charakters theoretifcher Syfteme"*. The correct reading is *empirischen* and
+*theoretischer Systeme*. A metadata error propagates into every citation that copies it.
+
 ## Still needed
 
-- **Popper** and **Kuhn**, both philosophers rather than practising physicists, which is
-  why they are second priority in a tree whose other entries are scientists writing about
-  their own work.
 - **Weinberg** on how theoretical physics develops, for which an open lecture or essay is
   needed rather than a trade book.
 - **Heisenberg**, *Physics and Philosophy*, and **Schrödinger**, *Science and Humanism*.

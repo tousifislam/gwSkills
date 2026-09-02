@@ -73,20 +73,20 @@ def observed_paths(head):
 
 
 def check_the_tree_parses():
-    """Eleven entries across ten practitioners, each with the required fields.
+    """Thirteen entries across twelve practitioners, each with the required fields.
 
     The field presence is verified before anything indexes a field.  A first draft did
     the reverse and a missing key ended the run in a traceback with the remaining
     checks unreported, which is the same defect that was fixed in the software-map
     checker and is worth not repeating.
     """
-    assert len(ENTRIES) == 11, len(ENTRIES)
+    assert len(ENTRIES) == 13, len(ENTRIES)
     for path, fields, _ in ENTRIES:
         for field in REQUIRED:
             assert field in fields, f"{path.name}: missing '{field}'"
     for path, fields, _ in ENTRIES:
         assert fields["practitioner"] == path.parent.name, path.name
-    assert len({f["practitioner"] for _, f, _ in ENTRIES}) == 10
+    assert len({f["practitioner"] for _, f, _ in ENTRIES}) == 12
 
 
 def check_every_entry_names_a_place_in_this_repository():
@@ -168,7 +168,7 @@ def check_the_practitioners_are_not_quoted_at_length():
 
 
 CHECKS = [
-    ("structural  eleven entries, ten practitioners, fields complete",
+    ("structural  thirteen entries, twelve practitioners, fields complete",
      check_the_tree_parses),
     ("THE RULE    every entry names a place in this repository, and it exists",
      check_every_entry_names_a_place_in_this_repository),

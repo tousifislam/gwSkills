@@ -116,13 +116,15 @@ different kinds of sentence and only one can be cited. Three of the thirty-three
 ## Scientific practice
 
 [`skills/scientific_practice/`](skills/scientific_practice) holds source-grounded views on
-**how science should be done**, from ten scientists who wrote about their own practice:
+**how science should be done**, from twelve thinkers, ten of them scientists writing about their own practice:
 Feynman on avoiding self-deception, Poincaré on telling a convention from a fact, Einstein
 on where physical concepts come from, Platt on designing the experiment that excludes,
 Medawar on whether a write-up shows its reasoning, Wigner on why borrowed mathematics fits,
 Anderson on what cannot be derived from the level below, Dirac on whether beauty should
-decide, Chandrasekhar on whether simplicity tracks truth, and Pólya on what a passing check
-is actually worth.
+decide, Chandrasekhar on whether simplicity tracks truth, Pólya on what a passing check
+is actually worth, and, labelled as philosophers rather than practitioners, Popper on what
+would refute a claim and Kuhn on why asking when something was discovered usually has no
+answer.
 
 **They disagree, and the tree keeps the disagreement.** Dirac's strong form discounts
 experimental disagreement as an artefact to be resolved; Einstein's makes experience the
@@ -144,8 +146,9 @@ Philosophy cannot carry a derived number, so the tree has a rule that keeps it h
 tree. An entry that cannot point at a concrete episode is a book note, and the check
 rejects it. **The copyright rule is enforced too**: `source_status: commercial-excluded` fails the
 build. Chandrasekhar's *Truth and Beauty* and Pólya's *How to Solve It* are commercial
-books, so both were **re-anchored on open primary sources by the same authors**, and in
-both cases the open source proved the better fit.
+books, and so are Popper's and Kuhn's canonical works. **All four were re-anchored on
+journal-published primary sources by the same authors**, verified before writing, and in
+every case the narrower source proved the better fit.
 
 ## Pitfalls
 
