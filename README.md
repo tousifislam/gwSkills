@@ -21,6 +21,7 @@ skills/
   ideas/         thirty-three open problems, each with the size of its gap derived
   software/      sixty code maps
   pitfalls/      ten traps, each sprung by its own check rather than described
+  scientific_practice/  how to think about science, anchored in this repository's own record
   negative_results/  a registry of nulls: what is ruled out, and what that does not imply
   GRAPH.md       the graph the three trees form, generated and checked
   REFERENCES.md  every source, and where it landed
@@ -77,8 +78,9 @@ stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
 **788 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
-`ideas/`, 21 in `pitfalls/`, 9 on the skill graph, 8 on the negative-result registry, and
-481 structural checks on the software maps below. **1461 in total.**
+`ideas/`, 21 in `pitfalls/`, 9 on the skill graph, 9 on scientific practice, 8 on the
+negative-result registry, and 481 structural checks on the software maps below.
+**1470 in total.**
 
 ```
 python run_checks.py
@@ -110,6 +112,31 @@ Group identifies X as an outstanding challenge" and "combining A and B might sol
 different kinds of sentence and only one can be cited. Three of the thirty-three are
 `agent-generated-hypothesis` outright; nine carry at least one claim labelled that way.
 **One file has been corrected by a source since it was written**, and says so at the top.
+
+## Scientific practice
+
+[`skills/scientific_practice/`](skills/scientific_practice) holds source-grounded views on
+**how science should be done**, from four scientists who wrote about their own practice:
+Feynman on avoiding self-deception, Poincaré on telling a convention from a fact, Einstein
+on where physical concepts come from, and Platt on designing the experiment that excludes.
+
+**It is deliberately not `personas/`.** A historical scientist cannot consent to an AI
+persona, so nothing here impersonates: every file cites a **work**, records its author as a
+`source_author` rather than as a voice, and is written in this repository's own prose. A
+`personas/` tree, if it is ever built, is for living scientists who approved their own
+profile, and merging the two would launder the absence of consent. The check refuses any
+entry that declares a persona.
+
+Philosophy cannot carry a derived number, so the tree has a rule that keeps it honest:
+
+> **Every entry must name a place in this repository where the practice was followed or
+> violated, and that place must exist.**
+
+`observed_in` is validated, and at least two of the cited places must lie outside this
+tree. An entry that cannot point at a concrete episode is a book note, and the check
+rejects it. **The copyright rule is enforced too**: `source_status:
+commercial-excluded` fails the build, which is why Chandrasekhar's *Truth and Beauty* and
+Pólya's *How to Solve It* are named as absent rather than quietly included.
 
 ## Pitfalls
 
@@ -224,6 +251,22 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**This repository is its own evidence for Feynman's rule, and the record is not
+flattering.** *Cargo Cult Science* asks for more than honesty: the obligation is to supply
+what would let a reader conclude you are wrong. Four episodes here are recorded that way
+rather than quietly edited. A file concluded that a non-spinning black hole can **never**
+tidally disrupt a neutron star, from setting a coefficient to `1`, and asserted in its own
+Assumptions section that a calibrated value would not change the sign; both halves were
+false, the real threshold is `3.58` rather than `0.95`, and the file now opens with the
+correction at v0.2.0. Another asserted a search formalism was "not established" when it had
+been, and quantified at `4` to `7`. A third claimed a pulsar three times faster beats one
+ten times closer, which is `9` against `10`; the check caught it and **the prose was
+corrected rather than the assertion loosened**. A fourth was drafted at `30` and committed
+at `18.6` because the committed check disagreed with a scratch run. And `REFERENCES.md`
+records **twelve discrepancies found in published text**, which is the same obligation
+pointed outward.
+[`skills/scientific_practice/feynman/report_evidence_against_your_own_hypothesis.md`]
 
 **A mismatch is not a property of a waveform pair.** Take one physical error, `0.5`
 radians tapered over the last two gravitational-wave cycles before peak, hold it fixed,

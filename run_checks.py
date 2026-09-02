@@ -1,6 +1,6 @@
 """Run every validation script in the repository and summarise.
 
-Six sets of checks, all under skills/:
+Seven sets of checks, all under skills/:
 
   skills/knowledge/<layer>/scripts/check_*.py   atomic, source-anchored knowledge
   skills/ideas/<domain>/scripts/check_*.py      open problems, and the size of each gap
@@ -8,6 +8,7 @@ Six sets of checks, all under skills/:
   skills/_graph/scripts/check_graph.py          the graph the other three form
   skills/negative_results/scripts/check_*.py    the registry of nulls, and its pointers
   skills/pitfalls/<domain>/scripts/check_*.py   traps, each one sprung rather than stated
+  skills/scientific_practice/scripts/check_*.py  how science is done, anchored in this work
 
 A file whose checks fail should not be trusted until the discrepancy is resolved:
 either the text is wrong, or the software it describes has changed.
@@ -71,6 +72,9 @@ def collections():
     negatives = SKILLS / "negative_results"
     if negatives.is_dir():
         found.append(("negatives", negatives))
+    practice = SKILLS / "scientific_practice"
+    if practice.is_dir():
+        found.append(("practice", practice))
     pitfalls = SKILLS / "pitfalls"
     if pitfalls.is_dir():
         found.extend(("pitfalls", path) for path in sorted(pitfalls.iterdir())
