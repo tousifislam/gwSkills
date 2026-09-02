@@ -33,6 +33,7 @@ result, with its assumptions, validity range and failure modes attached.
 | [`10_numerical_relativity`](knowledge/10_numerical_relativity) | Sperhake, arXiv:1411.3997; Centrella et al., arXiv:1010.5260; Winicour, arXiv:0810.1903; Cook, arXiv:gr-qc/0007085; Lehner & Pretorius, arXiv:1405.4840; Baumgarte & Shapiro, arXiv:gr-qc/0211028; Cardoso et al., arXiv:1409.0014; SXS, RIT and MAYA catalogues | 8 | 34 |
 | [`09_tests_of_general_relativity`](knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259 | 3 | 14 |
 | [`08_black_hole_astrophysics`](knowledge/08_black_hole_astrophysics) | Celoria, Oliveri, Sesana & Mapelli, arXiv:1807.11489; Ezquiaga & van de Meent (2026) | 14 | 74 |
+| [`13_machine_learning`](knowledge/13_machine_learning) | Cuoco, Cavaglia, Heng, Keitel & Messenger, arXiv:2412.15046 | 6 | 28 |
 
 **The layer numbers are reserved slots, not a sequence.** They follow the plan the
 repository was designed around, so a gap means "not written yet", never "missing by
@@ -50,14 +51,15 @@ accident":
 | 08 | black hole astrophysics | written |
 | 09 | tests of general relativity | written |
 | 10 | numerical relativity | written |
-| 12 | scientific workflows | reserved |
 | 11 | multimessenger and counterparts | reserved |
+| 12 | scientific workflows | reserved |
+| 13 | machine learning and data-driven methods | written |
 
 Each layer is anchored on **one open primary source** and stops where that source
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**578 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+**606 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
 structural checks on the software maps below.
 
 ```
@@ -121,6 +123,25 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**A neural network trained as a classifier is a matched filter, exactly.** Binary
+cross entropy is minimized by the class posterior, which is a strictly monotone
+function of the likelihood ratio, so a converged network and a matched filter have
+**identical** receiver operating characteristics: verified to `0.0` difference in both
+false alarm rate and efficiency over `4e5` realizations. So "matching matched
+filtering" is the ceiling, not an achievement, and a network's only room to win is
+where the Gaussian-noise assumption fails. **The first mock data challenge found the
+opposite**: parity on Gaussian noise, and a factor of `1.4` in distance behind PyCBC on
+real O3 noise, which is `64 %` of the detectable volume.
+[`knowledge/13_machine_learning/learned_classifiers_and_the_likelihood_ratio.md`]
+
+**A one-second analysis window keeps 64 % of a ten-second chirp, not 9 %.** The
+concentration of signal-to-noise near merger means the duration fraction and the
+information fraction differ by sevenfold, and over half the concentration comes from
+the detector's rising low-frequency noise rather than from the waveform: with a flat
+spectrum the same window keeps `30 %`. The window objection to machine-learning
+searches is real and secondary, and cannot account for the benchmark gap.
+[`knowledge/13_machine_learning/signal_duration_and_the_analysis_window.md`]
 
 **The published quadrupole formula in Flanagan & Hughes is wrong.** The journal
 version and arXiv v1 and v2 print Eq. (4.23) with the transverse projection only,

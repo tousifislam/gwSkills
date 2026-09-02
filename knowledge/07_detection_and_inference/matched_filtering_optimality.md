@@ -133,6 +133,12 @@ noise to fluctuate up, hence a higher threshold for the same false-alarm rate.
 7. **Assuming higher `rho` means a better-measured parameter.** It means better
    measured *overall*; see `bayesian_parameter_estimation_and_the_fisher_matrix.md`
    for which parameters actually benefit.
+8. **Expecting a machine-learning search to beat this.** Under the same assumptions it
+   cannot. A classifier trained on binary cross entropy converges to a strictly
+   monotone function of the likelihood ratio, so its receiver operating characteristic
+   is identical to the matched filter's, not merely comparable;
+   `knowledge/13_machine_learning/learned_classifiers_and_the_likelihood_ratio.md`
+   derives that and locates where the room to win actually is.
 
 ## Boundary of this source
 

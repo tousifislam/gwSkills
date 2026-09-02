@@ -8,6 +8,11 @@ arXiv:0903.0338, for detection statistics, and five pipeline papers
 (arXiv:1902.10341, 2010.05082, 2407.07820, 2310.15233, 2405.17400) for how searches
 are actually built.
 
+Machine-learning alternatives to everything in this layer are treated in
+`knowledge/13_machine_learning`, which is anchored on a separate review and derives why
+a learned detection statistic cannot beat the matched filter where the matched filter
+is optimal.
+
 This layer supplies the statistical foundations that
 `knowledge/07_detection_and_inference/mismatch_in_practice.md` assumes. **That skill is practical**:
 inner products, match, PyCBC, power-spectral-density traps. **This layer is why**:

@@ -148,6 +148,15 @@ and are not comparable across pipelines without them. Thresholds are computed at
 fixed 1 kHz sampling rate and one-year observation, as in
 `detection_thresholds_and_coincidence.md`.
 
+## What the machine-learning alternatives measure against
+
+The first mock data challenge put learned searches beside `PyCBC` on the same data.
+**On Gaussian noise they reached `95 %` of its sensitive distance; on real O3 noise
+`PyCBC` led by a factor of `1.4`, which is a factor of `2.7` in detectable volume.**
+The gap is not the ranking statistic, which a converged classifier reproduces exactly,
+but everything in this file that surrounds it. See
+`knowledge/13_machine_learning/the_mlgwsc_benchmark.md`.
+
 ## Failure modes
 
 1. **Treating one pipeline's event list as the event list.** Independent pipelines

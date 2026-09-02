@@ -3,7 +3,7 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All thirty-eight are open access.** No closed textbook anchors any knowledge file; the
+**All thirty-nine are open access.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -31,7 +31,7 @@ three that were used only as private cross-checks are noted at the end.
 | 19 | Yunes, N., Siemens, X. and Yagi, K. (2024). "Gravitational-Wave Tests of General Relativity." | [2408.05240v1](https://arxiv.org/abs/2408.05240) | `09_tests_of_general_relativity` | 3 |
 | 20 | Dhanpal, S., Ghosh, A., Mehta, A. K., Ajith, P. and Sathyaprakash, B. S. (2019). "A 'no-hair' test for binary black holes." *Phys. Rev. D* **99**, 104056 | [1804.03297v1](https://arxiv.org/abs/1804.03297) | `09_tests_of_general_relativity` | 1 |
 | 21 | Islam, T., Mehta, A. K., Ghosh, A., Varma, V., Ajith, P. and Sathyaprakash, B. S. (2020). "Testing the 'no-hair' nature of binary black holes." *Phys. Rev. D* **101**, 024032 | [1910.14259v1](https://arxiv.org/abs/1910.14259) | `09_tests_of_general_relativity` | 1 |
-| 22 | NANOGrav, `pulsar_timing_school` — teaching notebooks on pulsar timing data analysis | [github.com/nanograv/pulsar_timing_school](https://github.com/nanograv/pulsar_timing_school) | `07_detection_and_inference` | 2 |
+| 22 | NANOGrav, `pulsar_timing_school`, teaching notebooks on pulsar timing data analysis | [github.com/nanograv/pulsar_timing_school](https://github.com/nanograv/pulsar_timing_school) | `07_detection_and_inference` | 2 |
 | 23 | Shannon, R. M. *et al.* (2026). "The SKAO Pulsar Timing Array." *Advancing Astrophysics with the SKA II* | [2607.03059v1](https://arxiv.org/abs/2607.03059) | `07_detection_and_inference` | 2 |
 | 24 | Tiglio, M. and Villanueva, A. (2021). "Reduced Order and Surrogate Models for Gravitational Waves." *Living Rev. Rel.* **25**, 2 | [2101.11608v1](https://arxiv.org/abs/2101.11608) | `03_waveform_modelling` | 2 |
 | 25 | Kosower, D. A., Maybee, B. and O'Connell, D. (2019). "Amplitudes, Observables, and Classical Scattering." *JHEP* **02**, 137 | [1811.10950v1](https://arxiv.org/abs/1811.10950) | `02_binary_dynamics` | 1 |
@@ -48,6 +48,7 @@ three that were used only as private cross-checks are noted at the end.
 | 36 | Boyle, M. *et al.* (SXS Collaboration) (2019). "The SXS Collaboration catalog of binary black hole simulations." *Class. Quantum Grav.* **36**, 195006 | [1904.04831v2](https://arxiv.org/abs/1904.04831) | `10_numerical_relativity` | 1 |
 | 37 | Healy, J. and Lousto, C. O. (2022). "Fourth RIT binary black hole simulations catalog." *Phys. Rev. D* **105**, 124010 | [2202.00018](https://arxiv.org/abs/2202.00018) | `10_numerical_relativity` | 1 |
 | 38 | Ferguson, D. *et al.* (2023). "Second MAYA Catalog of Binary Black Hole Numerical Relativity Waveforms" | [2309.00262](https://arxiv.org/abs/2309.00262) | `10_numerical_relativity` | 1 |
+| 39 | Cuoco, E., Cavaglia, M., Heng, I. S., Keitel, D. and Messenger, C. (2024). "Applications of machine learning in gravitational wave research with current interferometric detectors." LIGO-P2400077 | [2412.15046](https://arxiv.org/abs/2412.15046) | `13_machine_learning` | 6 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded
@@ -111,7 +112,7 @@ practical result in
 
 ## Errata and slips found in the sources
 
-Reading these closely surfaced **nine discrepancies in the published text**, plus two
+Reading these closely surfaced **twelve discrepancies in the published text**, plus two
 cases judged to be PDF-extraction artefacts rather than errors in the papers. Each is
 recorded in the relevant layer's `references/sources.md` and asserted in a check
 script. The consequential ones:
@@ -127,6 +128,9 @@ script. The consequential ones:
 | Cardoso *et al.* Fig. 3.11 caption | late-time tail written `t^(-2l+3)`; the body text has the correct `t^(-2l-3)` |
 | Cardoso *et al.* Sec. 4.8.1 | Eqs. (4.8.50), (4.8.53) and (4.8.55) cannot all hold; they differ by one sign |
 | Cardoso *et al.* Eq. (4.8.68) | light-ring prefactor `M U'` does not reproduce the expansion printed above it; `M_BH U'` does |
+| Cuoco *et al.* Eq. (1) | binary cross entropy printed with `log yhat` twice and no minus sign; as printed it simplifies to `log yhat`, so **the loss cannot see the label** |
+| Cuoco *et al.* Eq. (3) | Kullback-Leibler printed as a ratio of logarithms, with `q` where the mixture `m` belongs; gives `JS(p,p) = 1` against the same paper's `0` on the next line |
+| Cuoco *et al.* Sec. 8.5 | a Jensen-Shannon divergence of `O(few)` nats is quoted; the statistic is bounded by `log 2 = 0.693`, stated in the same paper at Eq. (2) |
 
 **No erratum is known to us for any of these**, and none is a fatal error: in every
 case the surrounding argument survives. They are recorded so a reader following a
