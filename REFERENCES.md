@@ -3,7 +3,8 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All one hundred and eight are open access.** No closed textbook anchors any knowledge file; the
+**All one hundred and fourteen rows are open access; two are the same paper supplied
+twice, so one hundred and thirteen distinct works.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -66,7 +67,7 @@ three that were used only as private cross-checks are noted at the end.
 | 54 | Albanesi, S. (2025). "Real modes and null memory contributions in effective-one-body models." | [2411.04024](https://arxiv.org/abs/2411.04024) | `03_waveform_modelling` | 1 |
 | 55 | Julié, F.-L., Pompili, L. and Buonanno, A. (2024). "Inspiral-merger-ringdown waveforms in Einstein-scalar-Gauss-Bonnet gravity within EOB." | [2406.13654](https://arxiv.org/abs/2406.13654) | `03_waveform_modelling` | 1 |
 | 56 | Estellés, H. *et al.* (2026). "Adding equatorial-asymmetric effects for spin-precessing binaries into SEOBNRv5PHM." | [2506.19911](https://arxiv.org/abs/2506.19911) | `03_waveform_modelling` | 1 |
-| 57 | Mahesh, S., McWilliams, S. T. and Etienne, Z. (2025). "Spinning Effective-to-Backwards One Body (SEBOB)" **recorded, not used** | [2508.20418](https://arxiv.org/abs/2508.20418) | `03_waveform_modelling` | 0 |
+| 57 | Mahesh, S., McWilliams, S. T. and Etienne, Z. (2025). "Spinning Effective-to-Backwards One Body (SEBOB)" **supplied twice; see entry 112, where it is written up** | [2508.20418](https://arxiv.org/abs/2508.20418) | `03_waveform_modelling` | 0 |
 | 58 | Pratten, G. *et al.* (2020). "Setting the cornerstone for the IMRPhenomX family" (IMRPhenomXAS) | [2001.11412](https://arxiv.org/abs/2001.11412) | `03_waveform_modelling` | 1 |
 | 59 | García-Quirós, C. *et al.* (2020). "IMRPhenomXHM: A multi-mode frequency-domain model" | [2001.10914](https://arxiv.org/abs/2001.10914) | `03_waveform_modelling` | 2 |
 | 60 | García-Quirós, C., Husa, S., Mateu-Lucena, M. and Borchers, A. (2020). "Accelerating the evaluation of IMR waveforms with adapted grids" | [2001.10897](https://arxiv.org/abs/2001.10897) | `03_waveform_modelling` | 1 |
@@ -118,6 +119,12 @@ three that were used only as private cross-checks are noted at the end.
 | 106 | Dax, M. *et al.* (2025). "Real-time gravitational-wave inference for binary neutron stars using machine learning" (DINGO-BNS), *Nature* | [2407.09602](https://arxiv.org/abs/2407.09602) | `12_machine_learning` | 1 |
 | 107 | Kofler, A. *et al.* (2026). "Flexible Gravitational-Wave Parameter Estimation with Transformers" (DINGO-T1) **located by search** | [2512.02968](https://arxiv.org/abs/2512.02968) | `12_machine_learning` | 1 |
 | 108 | Leyde, K., Green, S. R., Dax, M., Mould, M., Fabbri, C. M. and Gair, J. (2026). "End-to-End Population Inference from GW Strain using Transformers" (DINGO-Pop) **located by search** | [2605.11274](https://arxiv.org/abs/2605.11274) | `12_machine_learning` | 1 |
+| 109 | McWilliams, S. T. (2019). "Analytical Black-Hole Binary Merger Waveforms" (BOB), *PRL* **122**, 191102 | [1810.00040](https://arxiv.org/abs/1810.00040) | `03_waveform_modelling` | 1 |
+| 110 | Ma, S. *et al.* (2021). "Universal features of gravitational waves emitted by superkick binary black hole systems" | [2107.04890](https://arxiv.org/abs/2107.04890) | `03_waveform_modelling` | 1 |
+| 111 | Buskirk, D. and Babiuc-Hamilton, M. (2022). "Merging Black Holes: Assessing the Performance of Two Analytic Gravitational Waves Models" | [2205.14742](https://arxiv.org/abs/2205.14742) | `03_waveform_modelling` | 1 |
+| 112 | Mahesh, S., McWilliams, S. T. and Etienne, Z. (2025). "Spinning Effective-to-Backwards One Body (SEBOB)" | [2508.20418](https://arxiv.org/abs/2508.20418) | `03_waveform_modelling` | 1 |
+| 113 | Kankani, A. *et al.* (2025). "BOB the (Waveform) Builder: Optimizing Analytical Black-Hole Binary Merger Waveforms" (gwBOB) | [2510.25012](https://arxiv.org/abs/2510.25012) | `03_waveform_modelling` | 1 |
+| 114 | Kankani, A. *et al.* (2026). "Direct Waves in Black-Hole Binary Mergers: Insights from the Backwards One Body Model" | [2603.15474](https://arxiv.org/abs/2603.15474) | `03_waveform_modelling` | 1 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded

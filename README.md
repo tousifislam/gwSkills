@@ -25,7 +25,7 @@ result, with its assumptions, validity range and failure modes attached.
 |---|---|---|---|
 | [`01_fundamentals`](knowledge/01_fundamentals) | Flanagan & Hughes (2005), arXiv:gr-qc/0501041v3; Anderson et al., arXiv:gr-qc/0008066 | 23 | 100 |
 | [`02_binary_dynamics`](knowledge/02_binary_dynamics) | Blanchet, *Living Reviews*, arXiv:1310.1528; Bern et al., arXiv:1908.01493; Kosower et al., arXiv:1811.10950 | 26 | 120 |
-| [`03_waveform_modelling`](knowledge/03_waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300v3; Tiglio & Villanueva, arXiv:2101.11608; the modern EOB, Phenom and surrogate literatures (55 papers, see layer sources) | 28 | 106 |
+| [`03_waveform_modelling`](knowledge/03_waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300v3; Tiglio & Villanueva, arXiv:2101.11608; the modern EOB, Phenom, surrogate and BOB literatures (60 papers, see layer sources) | 31 | 114 |
 | [`04_black_holes`](knowledge/04_black_holes) | Berti, Cardoso & Starinets, arXiv:0905.2975; Cardoso, Biswas & Sarkar, arXiv:2511.14841; Ezquiaga & van de Meent (2026) | 19 | 102 |
 | [`05_environmental_effects`](knowledge/05_environmental_effects) | Cardoso, Biswas & Sarkar, arXiv:2511.14841 | 4 | 22 |
 | [`06_propagation_and_cosmology`](knowledge/06_propagation_and_cosmology) | Ezquiaga & van de Meent (2026) | 3 | 13 |
@@ -62,7 +62,7 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**714 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+**722 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
 structural checks on the software maps below.
 
 ```
@@ -126,6 +126,29 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**Run the light-ring congruence backwards and the merger falls out with nothing fitted.**
+Quasinormal modes are the light ring, and the amplitude peak is the perturber crossing it;
+BOB's answer to how both can be true is that they are one null congruence at different
+times. Following it back to where it converges gives `A = A_p sech[gamma(t - t_p)]`, with
+`gamma` and the asymptotic frequency from the remnant and everything else from continuity.
+**No parameter is fitted to numerical relativity**, against `442` simulations for
+`SEOBNRv5HM` and `1528` for `NRSur7dq4`. **Two factors of two hide in it**: the
+empty-space transport law would give `sech^(1/2)`, a `20.8 M` ringdown instead of
+`10.4 M`, and `gamma` is the damping rate, which is half the Lyapunov exponent
+(`omega_I/(lambda/2)` converges to `0.999` by `l = 20`). Getting one right and the other
+wrong is a factor of two.
+[`knowledge/03_waveform_modelling/backwards_one_body.md`]
+
+**A sum of quasinormal modes is not the whole merger, and the leftover is what BOB was
+describing.** The modes are not a complete set, so a residual must exist. Rational
+filtering shows BOB captures exactly that residual, the **direct wave**, which is why it
+beats a mode sum near the peak and agrees with it late. The direct wave's frequency is
+**uncorrelated with the remnant's horizon frequency** and instead tracks the news
+frequency at peak amplitude: it remembers the source, not the remnant. Which sharpens what
+"adding overtones improves the fit" means, since part of what they improve is a component
+that is not a mode.
+[`knowledge/03_waveform_modelling/the_direct_wave_and_what_bob_explains.md`]
 
 **Ten percent sample efficiency is a proposal off by one and a half posterior widths.**
 `DINGO-IS` reports a median efficiency of `10 %` over `42` events, two orders of

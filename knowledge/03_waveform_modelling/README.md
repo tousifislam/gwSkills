@@ -1,19 +1,21 @@
 # Layer 03: Waveform modelling
 
-Twenty-eight knowledge files, 106 checks, all passing. Anchored on the LISA Consortium
+Thirty-one knowledge files, 114 checks, all passing. Anchored on the LISA Consortium
 Waveform Working Group white paper, arXiv:2311.01300v3, with the modern
-effective-one-body, phenomenological and surrogate literatures carrying the rest.
+effective-one-body, phenomenological, surrogate and Backwards One Body literatures
+carrying the rest.
 
-**All three modelling approaches are now covered.** Six files on the effective-one-body
-side, seven on the phenomenological side, six on surrogates, and
-`modelling_approach_domains.md` above all three. They fail differently, which is the
-practical reason to run more than one:
+**Four modelling approaches are now covered.** Six files on the effective-one-body side,
+seven on the phenomenological side, six on surrogates, three on Backwards One Body, and
+`modelling_approach_domains.md` above them. They fail differently, which is the practical
+reason to run more than one:
 
 | | inside the calibration set | outside it |
 |---|---|---|
 | **surrogate** | best available, at the simulation error floor | undefined, and the failure is not graceful |
 | **EOB** | very good | degrades towards an exact limit |
 | **Phenom** | very good | an ansatz with no physical content |
+| **BOB** | comparable, with nothing fitted | **no calibration region to leave** |
 
 This layer answers a different kind of question from layers 01 and 02. Those
 derive physics. This one carries the **engineering judgement that connects a
@@ -53,6 +55,9 @@ treated as a scaled-up ground-based problem.
 | `perturbation_theory_calibrated_to_numerical_relativity.md` | IFH, RFK | Mixing `m1` and `M` durations |
 | `remnant_surrogates.md` | VGS, DMS | Using a remnant prediction without its uncertainty |
 | `eccentric_surrogates_and_the_radial_phase.md` | NRF, IVL | Comparing eccentricities without their reference times |
+| `backwards_one_body.md` | McW (4), (6), (7) | Using `sech^(1/2)` with BOB's `gamma` |
+| `bob_validation_and_the_superkick_disagreement.md` | KBM, MZS, MME | Quoting a BOB result without its flavour |
+| `the_direct_wave_and_what_bob_explains.md` | KBM 2026 | Treating the post-merger signal as a mode sum plus noise |
 
 ## Four results from the modern EOB literature
 
@@ -131,6 +136,45 @@ correction at the band edge and **`0.92` radians accumulated** from `20` to `100
 binary it has broken down before the signal enters it.** At `Mc = 60 M_sun` and `100 Hz`
 there is half a cycle left to coalescence. That is the quantitative case for the
 time-domain family, and it is derived rather than quoted.
+
+## Two results from the Backwards One Body literature
+
+**Run the light-ring congruence backwards and the merger falls out with nothing fitted.**
+Layer 04 gives the quasinormal modes as the light ring; the effective-one-body picture
+puts the amplitude peak at the perturber crossing it. BOB's answer to how both can be
+true is that they are the same null congruence at different times, and following it back
+to where it converges gives
+
+```
+A = A_p sech[gamma (t - t_p)]
+```
+
+with `gamma`, `Omega_QNM` from the remnant and everything else from continuity with the
+inspiral. **No parameter is fitted to numerical relativity**, against `442` simulations
+for `SEOBNRv5HM` and `1528` for `NRSur7dq4`. **Two factors of two hide in it.** The
+standard empty-space transport law would give `sech^(1/2)`, which at the same `gamma` is
+a ringdown of `20.8 M` instead of `10.4 M` **[verified]**. And `gamma` is the quasinormal
+damping rate, which is **half** layer 04's Lyapunov exponent: `omega_I/(lambda/2)`
+converges to `0.999` by `l = 20` **[verified]**. Getting one right and the other wrong is
+a factor of two in the ringdown.
+
+**The exponent on `Omega` records which quantity carries the `sech`.** Assigning it to
+`psi_4` integrates to `Omega^4 = C + k tanh`, and assigning it to the news gives
+`Omega^2` **[verified]** symbolically. Those are different models, not two descriptions of
+one, which matters because the 2025 validation finds the news is where the ansatz works
+best.
+
+**And a sum of quasinormal modes is not the whole merger.** Layer 04 records that the
+modes are not a complete set, so a residual must exist. Rational filtering shows BOB
+captures exactly that residual, the **direct wave**, which is why it beats a mode sum near
+the peak and agrees with it late. The direct wave's frequency is **uncorrelated with the
+remnant's horizon frequency** and tracks the news frequency at peak news amplitude:
+it remembers the source, not the remnant.
+
+**One disagreement is recorded and not adjudicated.** Ma et al. (2021) find BOB fails for
+the current quadrupole of superkick systems; Kankani et al. (2025) find it does not, and
+say the earlier study "was not actually implementing BOB as it has been defined". This
+repository has not checked either.
 
 ## Three results from the surrogate literature
 

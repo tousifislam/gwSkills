@@ -156,12 +156,15 @@ each file's `Source` section.
 | `JPB` | Julié, Pompili & Buonanno (2024), arXiv:2406.13654v1, Einstein-scalar-Gauss-Bonnet | `eob_beyond_general_relativity.md` |
 | `BMPP` | Buonanno *et al.* (2024), arXiv:2405.19181, `SEOBNR-PM` | `post_minkowskian_eob_waveforms.md` |
 
-**Two of the fifteen supplied papers are not used as sources.** `SEOBNRv5PHM` itself
-(Ramos-Buades *et al.*) was already the anchor of `eob_waveform_models.md`, and
-arXiv:2508.20418 (`SEBOB`, Mahesh, McWilliams & Etienne) reports accuracies comparable
-to `SEOBNRv5HM` by a different merger-ringdown construction; it is a real result but
-produced no statement this repository could derive rather than restate, and is recorded
-here rather than written up.
+**One of the fifteen supplied papers is not used as a source here.** `SEOBNRv5PHM`
+itself (Ramos-Buades *et al.*) was already the anchor of `eob_waveform_models.md`.
+
+**arXiv:2508.20418 (`SEBOB`) has since been written up.** It was originally recorded here
+as producing no derivable statement. That judgement was made without the Backwards One
+Body literature it builds on; with that literature in hand, `SEBOB` is covered by
+`bob_validation_and_the_superkick_disagreement.md`, and the `C^2` continuity it achieves
+by construction is a concrete gain against the `C^1` matching of
+`phenomenological_construction.md`.
 
 ## Derived here, not taken from the modern EOB sources
 
@@ -327,6 +330,44 @@ account for it. The identification is not claimed to be exact: the sources suppl
 coefficients, and the statement here is that the curve they plot alongside is the unit
 conversion.
 
+## The Backwards One Body literature
+
+Six papers, all open access. BOB is the fourth modelling approach in this layer and the
+only one that fits no parameter to numerical relativity for the merger-ringdown.
+
+| Tag | Reference | Knowledge file |
+|---|---|---|
+| `McW` | McWilliams (2019), *PRL* **122**, 191102, arXiv:1810.00040v2, the founding paper | `backwards_one_body.md` |
+| `MZS` | Ma, S. *et al.* (2021), arXiv:2107.04890, superkick systems | `bob_validation_and_the_superkick_disagreement.md` |
+| `BB` | Buskirk & Babiuc-Hamilton (2022), arXiv:2205.14742, BOB against IRS | `bob_validation_and_the_superkick_disagreement.md` |
+| `MME` | Mahesh, McWilliams & Etienne (2025), arXiv:2508.20418v2, `SEBOB` | `bob_validation_and_the_superkick_disagreement.md` |
+| `KBM` | Kankani, A. *et al.* (2025), arXiv:2510.25012, systematic validation, `gwBOB` | `bob_validation_and_the_superkick_disagreement.md` |
+| `KBM` | Kankani, A. *et al.* (2026), arXiv:2603.15474, the direct wave | `the_direct_wave_and_what_bob_explains.md` |
+
+## Derived here, not taken from the BOB sources
+
+| Result | Where |
+|---|---|
+| **`psi_4 ~ sech` integrates to `Omega^4 = C + k tanh`**, which is `McW` Eq. (7) | `check_bob.py` |
+| **assigning the `sech` to the news gives `Omega^2` instead** | `check_bob.py` |
+| the two transport laws differ by exactly two in decay rate | `check_bob.py` |
+| **`omega_I` converges to `lambda/2`, so BOB's `gamma` is the damping rate** | `check_bob.py` |
+| the wrong exponent gives a `20.8 M` ringdown instead of `10.4 M` | `check_bob.py` |
+| the `sech` approaches the fundamental mode at late times | `check_bob.py` |
+
+## A disagreement recorded and not adjudicated
+
+`MZS` (2021) conclude that BOB "in its present form" fails for the current quadrupole of
+superkick binaries. `KBM` (2025) conclude the opposite and state that the earlier study
+"was not actually implementing BOB as it has been defined."
+
+**This repository has not checked either claim.** What it can contribute is where two
+implementations can differ while both being called BOB: the transport exponent, worth a
+factor of two in damping time **[verified]**, and which waveform quantity carries the
+`sech`, which changes the frequency formula's exponent **[verified]**. Those are candidate
+explanations offered by `backwards_one_body.md`, not `KBM`'s argument, which is in their
+Sec. VI and should be read directly.
+
 ## Still needed
 
 - **Per-source accuracy requirements.** `LWG` deliberately does not set them,
@@ -395,3 +436,16 @@ conversion.
   to `q = 2.5`. The unit change accounts for the shared parameter; the per-mode amplitude
   factors are interpreted but not derived.
 - **Ringdown surrogates.** `NRSur3dq8_RD` is recorded and not written up.
+
+- **The superkick disagreement, resolved.** Two papers contradict each other about
+  whether BOB models the current quadrupole, and settling it requires running both
+  implementations, which this repository has not done.
+- **BOB for precessing and eccentric systems.** Every BOB paper here is quasi-circular
+  and, except for the superkick slice, non-precessing.
+- **How a remnant-property error propagates into a BOB waveform.** BOB takes the remnant
+  mass and spin as inputs and supplies neither, so it inherits the errors of
+  `knowledge/04_black_holes/final_mass_and_spin.md` or `remnant_surrogates.md`, and no
+  source quantifies that propagation.
+- **The direct wave's contribution to ringdown-test systematics.** It is a non-modal
+  component whose frequency tracks a source property, and
+  `knowledge/09_tests_of_general_relativity/` depends on separating source from remnant.
