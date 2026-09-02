@@ -73,19 +73,26 @@ found and why nothing since has been.**
 
 ## Two results that decide whether to spend telescope time
 
-**A non-spinning black hole cannot disrupt a neutron star at any mass ratio.** Requiring
-tidal disruption outside the innermost stable orbit gives
-`q < (1 / (C r_ISCO))^(3/2)`, and for a `1.4 Msun`, `12 km` neutron star:
+**A non-spinning black hole disrupts a neutron star up to `q ~ 3.6`.** Requiring tidal
+disruption outside the innermost stable orbit gives
+`q < (C_t / (C r_ISCO))^(3/2)`, and for a `1.4 Msun`, `12 km` neutron star with the
+fluid Roche coefficient `C_t = 2.42`:
 
 | `chi_BH` | `0.0` | `0.5` | `0.9` | `0.99` |
 |---|---|---|---|---|
-| max `q` | **`0.95`** | `1.61` | `3.96` | `7.97` |
+| max `q` | **`3.58`** | `6.05` | `14.9` | `30.0` |
 
-Since the black hole is the heavier object, `q_max < 1` means no emission ever. The two
-confident neutron-star black-hole events sat at `q ~ 6` and `q ~ 5`; both were predicted
-dark and both were dark. **And the threshold straddles the range of neutron-star radii
-the equation of state allows** (`0.95` at `12 km`, `1.14` at `13.5 km`), so the fraction
-of these mergers that produce light is a nuclear-physics measurement.
+**This corrects version 0.1.0 of that file**, which set `C_t = 1`, obtained
+`q_max(0) = 0.95`, and concluded that a non-spinning black hole never disrupts. The
+coefficient enters to the three-halves power, so that was wrong by `3.77`. The corrected
+values sit `15` to `20 %` below the independent mass-shedding condition of `KST` Eq. (14),
+which is the right side to be on since mass shedding is necessary and not sufficient.
+
+The two confident neutron-star black-hole events, at `q ~ 6` and `q ~ 4.7`, are still
+predicted dark for a non-spinning primary, but **only just**: `chi > 0.49` and
+`chi > 0.29` would have sufficed. And `q_max` scales as `R_NS^(3/2)`, running `3.14` to
+`4.27` over `11` to `13.5 km`, so the fraction of these mergers that produce light
+remains a nuclear-physics measurement.
 
 **A burst search advertised at `70 Hz` is `112` times less sensitive where supernovae
 emit.** From the Isaacson flux, `E = (pi^2 c^3 / G) D^2 f^2 h_rss^2`, and the `f^2`

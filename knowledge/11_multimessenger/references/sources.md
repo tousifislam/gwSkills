@@ -99,7 +99,8 @@ review's own quoted numbers to be self-consistent:
 | a neutrino-driven supernova reaches `3 kpc`, not the `8 kpc` to the centre | `check_bursts.py` |
 | **GW170817's volume held one galaxy, a typical O3 candidate's `1506`** | `check_followup.py` |
 | the advantage was `1363` in volume | `check_followup.py` |
-| **a non-spinning black hole never disrupts a neutron star** | `check_followup.py` |
+| ~~a non-spinning black hole never disrupts a neutron star~~ **withdrawn, see below** | `check_followup.py` |
+| **a non-spinning black hole disrupts up to `q ~ 3.6`** | `check_followup.py` |
 | the disruption threshold measures the neutron-star radius | `check_followup.py` |
 
 ## A correction to `NA`
@@ -118,6 +119,53 @@ loudness, follows from the correct mechanism and not from theirs: on their reaso
 threshold would have to be rescaled event by event. **This is not an error in their
 result, which is empirical and stands, but in the explanation offered for it**, and it is
 asserted in `check_localization.py`.
+
+## `KST`
+
+Kyutoku, K., Shibata, M. and Taniguchi, K. (2021). "Coalescence of black hole-neutron
+star binaries." *Living Rev. Relativ.* **24**, 5. arXiv:2110.06218. **Open access.**
+
+A `90000`-word review. Only Eq. (14), the mass-shedding condition, and the qualitative
+disruption statement in its Sec. 3 are used, in
+`what_emits_light_and_what_does_not.md`. Its numerical-relativity fitting formulae for
+remnant disk and ejecta masses, which are what a counterpart brightness prediction needs,
+are not.
+
+## An error this repository published, and how it was caught
+
+**Version 0.1.0 of `what_emits_light_and_what_does_not.md` concluded that a non-spinning
+black hole can never tidally disrupt a neutron star, at any mass ratio.** That was wrong.
+
+The condition is `q < (C_t / (C r_ISCO))^(3/2)`, where `C_t` is the coefficient in the
+tidal radius `r_tidal = C_t R_NS (M_BH/M_NS)^(1/3)`. Version 0.1.0 set `C_t = 1`,
+obtaining `q_max(0) = 0.95`, and its "Assumptions" section asserted that a calibrated
+coefficient "would shift `q_max` by tens of percent and not change the sign of the
+`chi = 0` conclusion".
+
+**Both halves of that assertion were false.** The coefficient enters to the three-halves
+power, so the fluid Roche value `C_t = 2.42` moves `q_max` by `2.42^(3/2) = 3.77`, to
+`q_max(0) = 3.58`. That is not tens of percent, and it does change the sign: a
+non-spinning black hole disrupts up to `q ~ 3.6`.
+
+**Three things about how it was found are worth recording.**
+
+The error survived eight passing checks, because every check was internally consistent
+with the same wrong coefficient. **A check suite validates arithmetic, not premises**,
+and this file's premise was in a sentence rather than in a formula.
+
+It was caught by ingesting a source that states the answer qualitatively. `KST` write
+that prograde spin "is required for tidal disruption by massive black holes with
+`M_BH >~ 5 M_sun` or `Q >~ 4`", which is incompatible with `q_max(0) = 0.95` and
+consistent with `3.58`. **That is what an independent source is for**, and it is the
+reason this repository's layers are anchored on sources rather than on derivation alone.
+
+The corrected numbers also now sit `15` to `20 %` below `KST`'s independent
+mass-shedding condition at every spin **[verified]**, which is the right side to be on
+because mass shedding is necessary and not sufficient for disruption. Version 0.1.0's
+numbers sat a factor of four below, which is not a necessary-versus-sufficient gap.
+
+The correction is asserted in `scripts/check_followup.py`, which now checks the
+three-halves scaling explicitly, so the old value cannot be reintroduced silently.
 
 ## Still needed
 
@@ -139,3 +187,6 @@ asserted in `check_localization.py`.
 - **The targeted-search sensitivity gain.** Knowing the time and sky position from an
   external trigger lowers the burst threshold, and the size of that gain is asserted as
   "a factor of a few" without a calculation.
+- **Ejecta and disk masses.** `KST` supply numerical-relativity fitting formulae for
+  both; without them the disruption condition says whether light is possible and not how
+  bright it would be.

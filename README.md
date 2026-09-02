@@ -235,14 +235,16 @@ independent the inference needs no assumption about source orientation. That fac
 `6` took the candidate host list from eight galaxies to one.
 [`knowledge/11_multimessenger/sky_localization_and_the_informative_non_detection.md`]
 
-**A non-spinning black hole cannot disrupt a neutron star at any mass ratio.** Requiring
-tidal disruption outside the innermost stable circular orbit gives
-`q < (1/(C r_ISCO))^(3/2)`, which for a `1.4 Msun`, `12 km` neutron star is `q < 0.95` at
-zero spin. The black hole is the heavier object by definition, so **emission from a
-neutron-star black-hole merger requires black-hole spin**, and at `chi = 0.9` still only
-up to `q < 4`. Both confident events sat at `q ~ 5` to `6` and both were dark. The
-threshold straddles the allowed range of neutron-star radii, so the bright fraction is a
-nuclear-physics measurement.
+**A coefficient set to one, entering to the three-halves power, reversed a conclusion.**
+Whether a neutron-star black-hole merger produces light turns on tidal disruption
+outside the innermost stable circular orbit, `q < (C_t/(C r_ISCO))^(3/2)`. Version 0.1.0
+of that file set the tidal-radius coefficient `C_t` to one, obtained `q_max(0) = 0.95`,
+and concluded that **a non-spinning black hole never disrupts a neutron star**. With the
+fluid Roche value `C_t = 2.42` the threshold is `q_max(0) = 3.58`: a factor of `3.77`,
+and the opposite conclusion. The corrected numbers sit `15` to `20 %` below an
+independent mass-shedding condition, which is the right side to be on. **The error was
+caught by ingesting a review that states the qualitative answer**, and the file now
+leads with the correction.
 [`knowledge/11_multimessenger/what_emits_light_and_what_does_not.md`]
 
 **A neural network trained as a classifier is a matched filter, exactly.** Binary

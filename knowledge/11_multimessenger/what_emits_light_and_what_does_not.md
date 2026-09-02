@@ -1,11 +1,11 @@
 ---
 id: what-emits-light-and-what-does-not
-title: A non-spinning black hole cannot disrupt a neutron star, so most neutron-star black-hole mergers are dark
+title: The tidal radius coefficient enters to the three-halves power, and setting it to one moves the threshold by four
 layer: 11_multimessenger
-version: 0.1.0
+version: 0.2.0
 maturity: provisional
-primary_source: Corsi et al. (2024), Front. Astron. Space Sci. 11, 1386748; Nicholl & Andreoni (2024), arXiv:2410.18274
-source_equations: []
+primary_source: Kyutoku, Shibata & Taniguchi (2021), arXiv:2110.06218; Corsi et al. (2024), Front. Astron. Space Sci. 11, 1386748
+source_equations: ["14"]
 requires:
   - tov-equation-and-maximum-masses
 used_by:
@@ -17,156 +17,197 @@ checks:
 ## Purpose
 
 Follow-up costs telescope time, and the first decision is whether a counterpart can
-exist at all. `NA` state the conclusion as lesson (v): "most NSBH sources will likely be
-EM-faint." **That is a statement with a sharp derivation behind it, and the derivation
-turns out to be a probe of the neutron-star equation of state.** This file gives it, and
-sets out what each source class can and cannot produce.
+exist at all. **This file was published at version 0.1.0 with a wrong headline**, and
+the correction is instructive enough to lead with. The condition for a neutron star to
+be torn apart outside the black hole's innermost stable circular orbit depends on a
+coefficient in the tidal radius that **enters to the three-halves power**, and version
+0.1.0 set that coefficient to one and asserted the resulting error was worth "tens of
+percent". It is worth a factor of `3.77`, and it reversed the conclusion.
 
 ## The condition
 
-A neutron-star black-hole merger produces light only if the neutron star is torn apart
-**outside** the black hole's innermost stable circular orbit. Inside it, the star is
-swallowed whole and there is no ejecta, no disk, and no emission. Tidal disruption
-occurs near
+Emission requires disruption **outside** the innermost stable circular orbit. Inside it
+the star is swallowed whole and there is no ejecta, no disk, no light. The tidal radius
+is
 
 ```
-r_tidal  ~  R_NS ( M_BH / M_NS )^(1/3)
+r_tidal  =  C_t  R_NS ( M_BH / M_NS )^(1/3)
 ```
 
-and in units of `G M_BH / c^2` this is
+and in units of `G M_BH / c^2`,
 
 ```
-r_tidal / (G M_BH / c^2)  =  (1 / C)  q^(-2/3)
+r_tidal / (G M_BH / c^2)  =  ( C_t / C )  q^(-2/3)
 ```
 
-where `C = G M_NS / (R_NS c^2)` is the neutron-star compactness and `q = M_BH / M_NS`.
-Disruption requires this to exceed `r_ISCO(chi)`, giving
+with `C = G M_NS / (R_NS c^2)` the neutron-star compactness and `q = M_BH / M_NS`.
+Requiring this to exceed `r_ISCO(chi)` gives
 
 ```
-q  <  ( 1 / ( C  r_ISCO(chi) ) )^(3/2)
+q  <  q_max  =  ( C_t / ( C  r_ISCO(chi) ) )^(3/2)
 ```
 
-## The result
+**`C_t` enters to the three-halves power.** The fluid Roche value is `C_t = 2.42`, and
+`2.42^(3/2) = 3.765`, so the naive `C_t = 1` understates `q_max` by `3.77`
+**[verified]**. That is the whole content of the correction below.
 
-For a `1.4 Msun` neutron star of radius `12 km`, `C = 0.172`, with the Kerr prograde
-innermost stable orbit **[verified]**:
+## The corrected result
 
-| `chi_BH` | `r_ISCO` | maximum `q` for disruption |
+For a `1.4 M_sun` neutron star of radius `12 km`, `C = 0.172`, with the fluid Roche
+coefficient and the Kerr prograde innermost stable orbit **[verified]**:
+
+| `chi_BH` | `r_ISCO` | `q_max` |
 |---|---|---|
-| **`0.0`** | `6.00` | **`0.95`** |
-| `0.5` | `4.23` | `1.61` |
-| `0.7` | `3.39` | `2.24` |
-| `0.9` | `2.32` | `3.96` |
-| `0.99` | `1.45` | `7.97` |
+| `0.0` | `6.00` | **`3.58`** |
+| `0.5` | `4.23` | `6.05` |
+| `0.7` | `3.39` | `8.42` |
+| `0.9` | `2.32` | `14.89` |
+| `0.99` | `1.45` | `30.0` |
 
-**A non-spinning black hole gives `q_max = 0.95`, which is less than one.** Since the
-black hole is by definition the heavier object, **a non-spinning black hole never
-disrupts a neutron star**, at any mass ratio. Emission from a neutron-star black-hole
-merger requires black-hole spin, and even at `chi = 0.9` it requires `q < 4`, so a
-black hole heavier than about `5.5 Msun` produces nothing.
+**A non-spinning black hole can disrupt a neutron star, up to `q ~ 3.6`.** Version 0.1.0
+of this file said it never could, at any mass ratio, and that was an artefact of
+`C_t = 1`.
 
-The two confident neutron-star black-hole detections, GW200105 and GW200115, had mass
-ratios near `6` and `5`. **Both were predicted dark and both were dark.**
+## Checked against the review that caught it
 
-## Why this is a nuclear-physics measurement
+`KST` Eq. (14) gives the **mass-shedding** condition from an independent semi-analytic
+treatment:
 
-The condition depends on the compactness, which depends on the radius, which is the
-quantity the equation of state controls **[verified]**:
+```
+M_BH  <~  C_M(chi) M_sun  ( M_NS / 1.4 M_sun )^(-1/2)  ( R_NS / 10 km )^(3/2)
+```
 
-| `R_NS` | `C` | `q_max` at `chi = 0` | `q_max` at `chi = 0.9` |
+with `C_M(0) ~ 4.6`, `C_M(0.5) ~ 7.8`, `C_M(0.9) ~ 19`, `C_M(1) ~ 68`. At `12 km`
+**[verified]**:
+
+| `chi` | `KST` mass-shedding `q_max` | this file's disruption `q_max` |
+|---|---|---|
+| `0.0` | `4.32` | `3.58` |
+| `0.5` | `7.32` | `6.05` |
+| `0.9` | `17.8` | `14.9` |
+
+**The two track each other and the ordering is right.** `KST` stress repeatedly that
+"mass shedding is merely a necessary condition for tidal disruption", so the disruption
+threshold must sit **below** the mass-shedding line, and it does, by `15` to `20 %` at
+every spin **[verified]**. Version 0.1.0's numbers sat a factor of `4` below instead,
+which is not a necessary-versus-sufficient gap but an error.
+
+`KST` also state the qualitative result directly: prograde spin "is required for tidal
+disruption by massive black holes with `M_BH >~ 5 M_sun` or `Q >~ 4`". **That is the
+corrected `q_max(0) = 3.6`, not the old `0.95`.**
+
+## What survives the correction, and what does not
+
+| Claim | Status |
+|---|---|
+| a non-spinning black hole never disrupts, at any `q` | **withdrawn, it was wrong** |
+| most neutron-star black-hole mergers are dark | **stands** |
+| the threshold is a probe of the neutron-star radius | **stands**, with different numbers |
+| black-hole spin extends the reach substantially | **stands** |
+
+**The observed events are still predicted dark, but for a weaker reason.** GW200105 at
+`q ~ 6` and GW200115 at `q ~ 4.7` both exceed `q_max(0) = 3.58`, so a non-spinning
+primary gives nothing. But they now sit close enough that **modest spin would have been
+enough**: `chi > 0.49` for GW200105 and `chi > 0.29` for GW200115 **[verified]**. Under
+version 0.1.0's numbers they were far outside any plausible reach; they are not.
+
+## It remains a nuclear-physics measurement
+
+`q_max` scales as `R_NS^(3/2)` **[verified]**, so at `chi = 0` **[verified]**:
+
+| `R_NS` | `C` | `q_max(0)` | `q_max(0.9)` |
 |---|---|---|---|
-| `11.0 km` | `0.188` | `0.84` | `3.47` |
-| `12.0 km` | `0.172` | `0.95` | `3.96` |
-| `13.5 km` | `0.153` | `1.14` | `4.72` |
+| `11.0 km` | `0.188` | `3.14` | `13.1` |
+| `12.0 km` | `0.172` | `3.58` | `14.9` |
+| `13.5 km` | `0.153` | `4.27` | `17.8` |
 
-**At `13.5 km` a non-spinning black hole can just disrupt; at `12 km` it cannot.** The
-threshold sits inside the range of radii the equation of state permits, which
-`knowledge/08_black_hole_astrophysics/tov_equation_and_maximum_masses.md` bounds. So the
-*fraction of neutron-star black-hole mergers that produce counterparts* is a measurement
-of the neutron-star radius, and a population of dark ones is data, not a null result.
+`(13.5/11)^(3/2) = 1.360` reproduces the ratio exactly **[verified]**. The threshold no
+longer straddles `q = 1` as version 0.1.0 claimed, but it does straddle the observed
+population's mass ratios, which is the measurement that matters:
+**whether a given event produces light depends on the radius at the tens-of-percent
+level**, and `knowledge/08_black_hole_astrophysics/tov_equation_and_maximum_masses.md`
+bounds that radius.
 
 ## The zoo, and what each class buys
 
-| Source | Prompt gamma rays | Kilonova | Afterglow | Notes |
-|---|---|---|---|---|
-| binary neutron star | if on axis | **yes, isotropic** | yes | the GW170817 case |
-| neutron star, black hole | only if disrupted | only if disrupted | only if disrupted | see above |
-| binary black hole | no | no | no | barring exotic environments |
+| Source | Prompt gamma rays | Kilonova | Afterglow |
+|---|---|---|---|
+| binary neutron star | if on axis | **yes, isotropic** | yes |
+| neutron star, black hole | only if disrupted | only if disrupted | only if disrupted |
+| binary black hole | no | no | no |
 
 **Two asymmetries decide follow-up strategy.** The kilonova is quasi-isotropic and the
-gamma-ray burst is beamed, so `NA` lesson (i) follows: most mergers are viewed off axis
-and **the kilonova, not the burst, is the counterpart to plan for**. And the kilonova is
-faint, so it is only findable nearby, which is the constraint quantified in
+gamma-ray burst beamed, so most mergers are viewed off axis and **the kilonova is the
+counterpart to plan for**, which is `NA` lesson (i). And the kilonova is faint, so it is
+findable only nearby, which is the constraint quantified in
 `counterpart_searches_and_the_galaxy_count.md`.
 
-GRB 170817A makes the beaming concrete. Viewed `20` to `30 deg` off axis at `40 Mpc`,
-its flux was so low that **it would have been undetectable at the typical short
-gamma-ray burst redshift `z ~ 0.5`**. Taking `2.9 Gpc` for that redshift, the ratio of
-squared distances is `5.3e3` **[verified]**, so its isotropic-equivalent output was
-thousands of times below an ordinary short burst. The event was detectable in gamma rays
-only because it was `70` times closer than the population it belongs to.
+GRB 170817A makes the beaming concrete. Viewed `20` to `30 deg` off axis at `40 Mpc`, it
+would have been undetectable at the typical short-burst redshift `z ~ 0.5`; the ratio of
+squared distances to `2.9 Gpc` is `5.3e3` **[verified]**, so its isotropic-equivalent
+output was thousands of times below an ordinary short burst.
 
 ## Inputs and output
 
 Input: component masses, the black-hole spin component aligned with the orbit, and a
-neutron-star radius or equation of state. Output: whether ejecta exist, and roughly how
-much. **The relevant spin is the aligned component**, because it is what sets the
-innermost stable orbit; an equally large misaligned spin does not help.
+neutron-star radius. Output: whether ejecta exist. **The relevant spin is the aligned
+component**, since it sets the innermost stable orbit; a misaligned spin of equal
+magnitude does not help.
 
 ## Assumptions and domain of validity
 
-`r_tidal` is the Newtonian order-of-magnitude estimate with the coefficient set to one;
-fitting formulae calibrated on numerical-relativity simulations shift `q_max` by tens of
-percent and do not change the sign of the `chi = 0` conclusion. `r_ISCO` is the test-mass
-Kerr value, which is the right limit at large `q` and degrades as `q` approaches one,
-exactly where the condition is marginal. **The result is therefore a sharp statement in
-the regime where mergers are actually observed, `q > 3`, and a rough one at `q ~ 1`.**
-The tabulated radii assume a `1.4 Msun` neutron star.
+`C_t = 2.42` is the fluid Roche value for an incompressible body. Real neutron stars are
+compressible and relativistic, and numerical-relativity-calibrated fitting formulae
+differ from this estimate; `KST` Sec. 3 is where those live and this file does not
+reproduce them. **The lesson of the correction is that this coefficient must be carried,
+not that `2.42` is exact.** `r_ISCO` is the test-mass Kerr value, right at large `q` and
+degrading as `q` approaches one. `KST` Eq. (14) is a mass-shedding condition from an
+incompressible-star analysis, so the agreement above is between two approximations, not
+a validation of either against simulations.
 
 ## Conventions
 
-`q = M_BH / M_NS >= 1`. `chi` is the dimensionless aligned spin of the black hole,
-prograde positive. `C` is compactness in geometric units. `NA` denotes Nicholl &
-Andreoni, `Corsi` the Frontiers review.
+`q = M_BH / M_NS >= 1`. `chi` is the dimensionless aligned black-hole spin, prograde
+positive. `C_t` is the tidal-radius coefficient, `C` the neutron-star compactness. `KST`
+denotes Kyutoku, Shibata & Taniguchi; `NA` Nicholl & Andreoni; `Corsi` the Frontiers
+review.
 
 ## Failure modes
 
-1. **Following up a neutron-star black-hole candidate without checking the mass ratio
-   and spin.** At `q > 4` there is nothing to find unless the black hole is spinning
-   near extremal.
-2. **Reading `HasNS` as `HasCounterpart`.** They are different questions, and `NA`
-   lesson (v) says the second is the one that matters. `HasRemnant` is closer but is
-   computed from the same low-latency data with its own assumptions.
-3. **Using the total spin instead of the aligned component.** A misaligned spin does not
-   shrink the innermost stable orbit in the way that matters here.
-4. **Expecting a gamma-ray burst.** Most systems are viewed off axis; the kilonova is the
-   isotropic channel. Planning a search around the burst is planning for the rare case.
-5. **Concluding a dark neutron-star black-hole merger means no neutron star.** It may
-   mean the neutron star was swallowed whole, which is the expected outcome.
-6. **Treating a non-detection of a kilonova as an equation-of-state constraint without
-   the search depth.** The constraint requires knowing the search would have found it;
-   see `counterpart_searches_and_the_galaxy_count.md` failure mode 3.
-7. **Assuming a binary black hole cannot produce light.** It cannot in vacuum. In a gas
-   disk it might, and `knowledge/05_environmental_effects/environmental_dephasing.md`
-   is where the environmental case lives. The candidate association with GW190521 was
-   never confirmed, and the localization was hundreds of square degrees.
+1. **Setting the tidal-radius coefficient to one.** It enters to the three-halves
+   power: a factor of `3.77` in `q_max`, and it reversed this file's conclusion at
+   version 0.1.0.
+2. **Quoting `q_max` without the assumed neutron-star radius.** It scales as `R^(3/2)`.
+3. **Confusing mass shedding with tidal disruption.** `KST` are emphatic that the first
+   is necessary and not sufficient; the disruption threshold sits `15` to `20 %` below.
+4. **Following up a neutron-star black-hole candidate without the mass ratio and spin.**
+   At `q > 4` a non-spinning primary gives nothing, and at `q > 15` even `chi = 0.9`
+   gives nothing.
+5. **Reading `HasNS` as `HasCounterpart`.** Different questions; `NA` lesson (v) says the
+   second is the one that matters.
+6. **Using the total spin instead of the aligned component.**
+7. **Expecting a gamma-ray burst.** Most systems are off axis; the kilonova is the
+   isotropic channel.
+8. **Concluding a dark neutron-star black-hole merger means no neutron star.** It may
+   mean the star was swallowed whole, which is the expected outcome above `q_max`.
 
 ## Boundary of this source
 
-`Corsi` and `NA` review the counterpart phenomenology and state which classes are
-expected to be bright. **Neither writes down the disruption condition, neither notes
-that a non-spinning black hole fails it at every mass ratio, and neither connects the
-threshold to the neutron-star radius.** Those are derived here from the Kerr innermost
-stable orbit and the tidal radius. The reviews do not cover ejecta masses, kilonova
-radiative transfer, r-process yields, or the jet structure that the GW170817 afterglow
-constrained, all of which are their own literatures.
+`KST` is a `90000`-word review of black-hole-neutron-star coalescence, and this file uses
+its Eq. (14) and its qualitative disruption statement only. **Its numerical-relativity
+fitting formulae for the remnant disk mass and the ejecta mass, which are what an actual
+counterpart brightness prediction needs, are not used here.** `Corsi` and `NA` review the
+counterpart phenomenology and state which classes are expected to be bright; neither
+writes down the disruption condition. Ejecta masses, kilonova radiative transfer,
+r-process yields and jet structure are all outside this file.
 
 ## Source
 
-Corsi, A. *et al.* (2024). "Multi-messenger astrophysics of black holes and neutron
-stars as probed by ground-based gravitational wave detectors: from present to future."
-*Front. Astron. Space Sci.* **11**, 1386748. Secs. 2.1, 2.2, 2.4. **Open access.**
+Kyutoku, K., Shibata, M. and Taniguchi, K. (2021). "Coalescence of black hole-neutron
+star binaries." *Living Rev. Relativ.* **24**, 5. arXiv:2110.06218. Eq. (14), Secs. 2.3,
+3. **Open access.**
 
+Corsi, A. *et al.* (2024). *Front. Astron. Space Sci.* **11**, 1386748. Secs. 2.1, 2.4.
 Nicholl, M. and Andreoni, I. (2024). arXiv:2410.18274v1. Sec. 3, conclusions (i), (v).
-**Open access.** The Kerr innermost stable orbit is the standard Bardeen, Press &
+**Both open access.** The Kerr innermost stable orbit is the standard Bardeen, Press &
 Teukolsky result. See `references/sources.md`.

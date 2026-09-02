@@ -10,6 +10,7 @@ References:
   NA     Nicholl & Andreoni (2024), arXiv:2410.18274
   Corsi  Corsi et al. (2024), Front. Astron. Space Sci. 11, 1386748
   SPBWKB Singhal et al. (2022), arXiv:2204.05648
+  KST    Kyutoku, Shibata & Taniguchi (2021), arXiv:2110.06218, Eq. (14)
 
 Run: python check_followup.py
 Requires: numpy
@@ -86,10 +87,20 @@ def kerr_isco(spin):
     return 3 + second - np.sign(spin) * np.sqrt((3 - first) * (3 + first + 2 * second))
 
 
-def max_mass_ratio(spin, mass_ns=1.4, radius_km=12.0):
-    """q below which the neutron star disrupts outside the ISCO."""
+FLUID_ROCHE_COEFFICIENT = 2.42          # incompressible-body tidal radius
+
+
+def max_mass_ratio(spin, mass_ns=1.4, radius_km=12.0,
+                   coefficient=FLUID_ROCHE_COEFFICIENT):
+    """q below which the neutron star disrupts outside the ISCO.
+
+    q_max goes as C_t^(3/2), where C_t is the coefficient in
+    r_tidal = C_t R_NS (M_BH/M_NS)^(1/3).  Version 0.1.0 of
+    what_emits_light_and_what_does_not.md set C_t = 1 and concluded that a non-spinning
+    black hole never disrupts; that was wrong by a factor of 3.77.
+    """
     compactness = mass_ns * SOLAR_GM_KM / radius_km
-    return (1.0 / (compactness * kerr_isco(spin))) ** 1.5
+    return (coefficient / (compactness * kerr_isco(spin))) ** 1.5
 
 
 def check_the_kerr_isco_is_reproduced():
@@ -101,36 +112,66 @@ def check_the_kerr_isco_is_reproduced():
         assert kerr_isco(spin) < kerr_isco(spin - 0.1)
 
 
-def check_a_non_spinning_black_hole_never_disrupts():
-    """q_max falls below one, and the black hole is the heavier object by definition."""
+def check_the_tidal_coefficient_enters_as_the_three_halves_power():
+    """The correction: setting C_t = 1 moves q_max by 3.77, not by tens of percent."""
+    naive = max_mass_ratio(0.0, coefficient=1.0)
+    correct = max_mass_ratio(0.0)
+    assert abs(naive - 0.95) < 0.02, naive
+    assert abs(correct - 3.58) < 0.02, correct
+    # q_max = (C_t / (C r_ISCO))^(3/2), so the coefficient enters to the 3/2 power
+    assert abs(correct / naive - FLUID_ROCHE_COEFFICIENT ** 1.5) < 1e-9
+    assert abs(FLUID_ROCHE_COEFFICIENT ** 1.5 - 3.765) < 0.001
+    # and it is emphatically not "tens of percent"
+    assert correct / naive > 3.0
+    # the withdrawn claim was that q_max(0) sits below one.  It does not.
+    assert correct > 1.0
+
+
+def check_a_non_spinning_black_hole_disrupts_up_to_about_four():
+    """The corrected threshold, and what spin buys above it."""
     limit = max_mass_ratio(0.0)
-    assert abs(limit - 0.95) < 0.02, limit
-    assert limit < 1.0
-    # spin is what makes emission possible at all
-    assert max_mass_ratio(0.9) > 3.5
-    assert abs(max_mass_ratio(0.9) - 3.96) < 0.05
-    # and even then a heavy black hole produces nothing
-    assert max_mass_ratio(0.9) * 1.4 < 6.0
+    assert abs(limit - 3.58) < 0.02, limit
+    assert 3.0 < limit < 4.0
+    assert abs(max_mass_ratio(0.9) - 14.89) < 0.05
+    assert max_mass_ratio(0.9) / limit > 4.0
 
 
-def check_the_observed_nsbh_events_were_predicted_dark():
-    """GW200105 and GW200115 sat at mass ratios well past the limit."""
-    for mass_ratio in (6.0, 4.7):
-        assert mass_ratio > max_mass_ratio(0.5)
+def check_the_observed_nsbh_events_are_dark_but_only_just():
+    """Both exceed q_max(0), but modest spin would have sufficed."""
+    thresholds = {}
+    for name, mass_ratio in (("GW200105", 6.0), ("GW200115", 4.7)):
         assert mass_ratio > max_mass_ratio(0.0)
-    # only a near-extremal spin would have helped
-    assert max_mass_ratio(0.99) > 4.7
+        thresholds[name] = min(spin for spin in np.arange(0.0, 1.0, 0.001)
+                               if max_mass_ratio(spin) >= mass_ratio)
+    assert abs(thresholds["GW200105"] - 0.49) < 0.01, thresholds
+    assert abs(thresholds["GW200115"] - 0.29) < 0.01, thresholds
+    assert all(value < 0.6 for value in thresholds.values())
 
 
 def check_the_threshold_measures_the_neutron_star_radius():
-    """The condition straddles the range of radii the equation of state allows."""
-    assert max_mass_ratio(0.0, radius_km=12.0) < 1.0
-    assert max_mass_ratio(0.0, radius_km=13.5) > 1.0
-    # and the ordering is monotone, so it is a clean measurement in principle
-    limits = [max_mass_ratio(0.9, radius_km=r) for r in (11.0, 12.0, 13.5)]
-    assert all(b > a for a, b in zip(limits, limits[1:]))
-    assert abs(limits[0] - 3.47) < 0.05
-    assert abs(limits[2] - 4.72) < 0.05
+    """q_max scales as R^(3/2), across the range the equation of state allows."""
+    limits = {radius: max_mass_ratio(0.0, radius_km=radius)
+              for radius in (11.0, 12.0, 13.5)}
+    assert abs(limits[11.0] - 3.14) < 0.02, limits
+    assert abs(limits[12.0] - 3.58) < 0.02, limits
+    assert abs(limits[13.5] - 4.27) < 0.02, limits
+    ordered = [limits[r] for r in (11.0, 12.0, 13.5)]
+    assert all(b > a for a, b in zip(ordered, ordered[1:]))
+    assert abs(limits[13.5] / limits[11.0] - (13.5 / 11.0) ** 1.5) < 1e-6
+    assert abs((13.5 / 11.0) ** 1.5 - 1.360) < 0.001
+    assert 3.0 < limits[12.0] < 6.0
+
+
+def check_against_the_independent_mass_shedding_condition():
+    """KST Eq. (14): disruption must sit below mass shedding, and does, by 15 to 20 percent."""
+    for spin, coefficient in ((0.0, 4.6), (0.5, 7.8), (0.9, 19.0)):
+        shedding = coefficient * (12.0 / 10.0) ** 1.5 / 1.4
+        disruption = max_mass_ratio(spin)
+        assert disruption < shedding, (spin, disruption, shedding)
+        assert 0.78 < disruption / shedding < 0.87, (spin, disruption / shedding)
+    # the naive coefficient would have sat a factor of four below instead
+    naive = max_mass_ratio(0.0, coefficient=1.0)
+    assert naive / (4.6 * (12.0 / 10.0) ** 1.5 / 1.4) < 0.25
 
 
 def check_grb_170817a_was_thousands_of_times_underluminous():
@@ -154,12 +195,16 @@ CHECKS = [
      check_the_ten_square_degree_target_is_one_rubin_pointing),
     ("derived     the Kerr prograde ISCO, 6 to 1.45",
      check_the_kerr_isco_is_reproduced),
-    ("derived     a non-spinning black hole never disrupts a neutron star",
-     check_a_non_spinning_black_hole_never_disrupts),
-    ("derived     GW200105 and GW200115 were predicted dark",
-     check_the_observed_nsbh_events_were_predicted_dark),
-    ("derived     the disruption threshold measures the neutron star radius",
+    ("CORRECTION  the tidal coefficient enters as C_t^(3/2): a factor of 3.77",
+     check_the_tidal_coefficient_enters_as_the_three_halves_power),
+    ("derived     a non-spinning black hole disrupts up to q ~ 3.6",
+     check_a_non_spinning_black_hole_disrupts_up_to_about_four),
+    ("derived     GW200105 and GW200115 dark, but only just",
+     check_the_observed_nsbh_events_are_dark_but_only_just),
+    ("derived     q_max scales as R^(3/2), a nuclear-physics probe",
      check_the_threshold_measures_the_neutron_star_radius),
+    ("KST (14)    disruption sits 15 to 20 percent below mass shedding",
+     check_against_the_independent_mass_shedding_condition),
     ("NA 3(a)     GRB 170817A was 5000 times underluminous",
      check_grb_170817a_was_thousands_of_times_underluminous),
 ]
