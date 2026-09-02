@@ -1,14 +1,14 @@
 # References
 
-Every source you supplied during the build of this repository, in the order you gave
-them, with where each one ended up.
+Every source consulted during the build of this repository, in the order it was added,
+with where each one ended up.
 
 **All one hundred and twenty-five rows are open access; two are the same paper supplied
 twice, so one hundred and twenty-four distinct works. Five are recorded as assessed and
 not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
-three that were used only as private cross-checks are noted at the end.
+policy on textbooks is at the end.
 
-## Sources you supplied
+## Sources used
 
 | # | Reference | Identifier | Layer | Files |
 |---|---|---|---|---|
@@ -185,11 +185,9 @@ All five are open access.
 
 ## Sources deliberately not used
 
-**Maggiore, *Gravitational Waves* Vols. 1 and 2**, **Poisson & Will, *Gravity***, and
-**Creighton & Anderson, *Gravitational-Wave Physics and Astronomy*** are copyrighted
-textbooks. Per your instruction at the start of the project, `maggiore_skills/` was
-deleted and these were demoted to **private cross-checking references only**. No
-knowledge file is anchored on them, and no result is transcribed from them.
+The standard graduate texts in the field are copyrighted, and are **private
+cross-checking references only**. No knowledge file is anchored on one, and no result is
+transcribed from one.
 
 Where a standard result would otherwise have needed a textbook citation, it is
 established by derivation or numerical experiment instead and marked **[verified]**.

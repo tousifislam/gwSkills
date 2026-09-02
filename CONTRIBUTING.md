@@ -11,8 +11,7 @@ What is fine, and is how every existing skill was written:
 - **The equations themselves.** Mathematical facts are not copyrightable.
 - **Original prose you wrote**, explaining what the equation means and how it goes
   wrong.
-- **Precise citations**: "Maggiore Vol. 1, Eq. (3.332)", "Creighton & Anderson
-  Eq. (7.28a)".
+- **Precise citations**: a numbered equation in a named section, not "see chapter 3".
 
 This is exactly how a review article is built. Prefer open-licensed sources where
 they exist; Blanchet's *Living Reviews* article on post-Newtonian theory is open
