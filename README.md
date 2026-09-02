@@ -25,7 +25,7 @@ result, with its assumptions, validity range and failure modes attached.
 |---|---|---|---|
 | [`01_fundamentals`](knowledge/01_fundamentals) | Flanagan & Hughes (2005), arXiv:gr-qc/0501041v3; Anderson et al., arXiv:gr-qc/0008066 | 23 | 100 |
 | [`02_binary_dynamics`](knowledge/02_binary_dynamics) | Blanchet, *Living Reviews*, arXiv:1310.1528; Bern et al., arXiv:1908.01493; Kosower et al., arXiv:1811.10950 | 26 | 120 |
-| [`03_waveform_modelling`](knowledge/03_waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300v3; Buonanno & Damour, arXiv:gr-qc/9811091; Tiglio & Villanueva, arXiv:2101.11608; the modern EOB and Phenom literatures (34 papers, see layer sources) | 22 | 92 |
+| [`03_waveform_modelling`](knowledge/03_waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300v3; Tiglio & Villanueva, arXiv:2101.11608; the modern EOB, Phenom and surrogate literatures (55 papers, see layer sources) | 28 | 106 |
 | [`04_black_holes`](knowledge/04_black_holes) | Berti, Cardoso & Starinets, arXiv:0905.2975; Cardoso, Biswas & Sarkar, arXiv:2511.14841; Ezquiaga & van de Meent (2026) | 19 | 102 |
 | [`05_environmental_effects`](knowledge/05_environmental_effects) | Cardoso, Biswas & Sarkar, arXiv:2511.14841 | 4 | 22 |
 | [`06_propagation_and_cosmology`](knowledge/06_propagation_and_cosmology) | Ezquiaga & van de Meent (2026) | 3 | 13 |
@@ -62,7 +62,7 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**687 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+**701 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
 structural checks on the software maps below.
 
 ```
@@ -126,6 +126,24 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**Below fifty solar masses, most of a numerical-relativity surrogate is not numerical
+relativity.** Simulations are about twenty orbits long, and twenty orbits covers the
+`20 Hz` band only above `51 M_sun`. At `NRHybSur3dq8`'s stated lower limit of
+`2.25 M_sun` the signal has `3637` orbits, so **numerical relativity supplies `0.55 %` of
+the waveform** and the rest is hybridized post-Newtonian and effective-one-body. The
+quoted mismatch is against the model's own hybrids, so the hybridization error sits
+outside it, and it dominates exactly where the NR fraction is smallest.
+[`knowledge/03_waveform_modelling/hybridisation_and_the_length_of_a_simulation.md`]
+
+**The best surrogates are now more accurate than a default `match` call can measure.**
+Every surrogate paper claims errors comparable to the simulations', which is a saturation
+claim rather than an accuracy one. Against layer 10's SXS truncation mismatch of `1e-4`,
+the newest eccentric surrogate has a median of `2e-5` and a maximum of `5e-4`: it
+straddles the floor. And `2e-5` is **`85` times below** the default `pycbc.filter.match`
+floor of `1.7e-3` from layer 07, and below the sub-sample floor of `2.3e-5` as well.
+Three layers meet on one number.
+[`knowledge/03_waveform_modelling/surrogates_and_the_numerical_relativity_error_floor.md`]
 
 **A rotation cannot change `ell`, so a quadrupole-only precessing model can never
 produce an inertial `ell = 3`.** The Wigner matrices that twist a co-precessing waveform

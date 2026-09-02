@@ -3,7 +3,7 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All seventy-seven are open access.** No closed textbook anchors any knowledge file; the
+**All ninety-eight are open access.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -87,6 +87,27 @@ three that were used only as private cross-checks are noted at the end.
 | 75 | Abac, A. *et al.* (2025). "Leveraging NRTidalv3 to develop GW models with higher-order modes for BNS systems" | [2507.15426](https://arxiv.org/abs/2507.15426) | `03_waveform_modelling` | 1 |
 | 76 | London, L. *et al.* (2018). "First higher-multipole model of gravitational waves from spinning and coalescing BBHs" (PhenomHM) | [1708.00404](https://arxiv.org/abs/1708.00404) | `03_waveform_modelling` | 1 |
 | 77 | Khan, S., Chatziioannou, K., Hannam, M. and Ohme, F. (2018). "Phenomenological model for the GW signal from precessing BBHs with two-spin effects" (IMRPhenomPv3) | [1809.10113](https://arxiv.org/abs/1809.10113) | `03_waveform_modelling` | 1 |
+| 78 | Field, S. E., Galley, C. R., Hesthaven, J. S., Kaye, J. and Tiglio, M. (2014). "Fast prediction and evaluation of gravitational waveforms using surrogate models." *Phys. Rev. X* **4**, 031006 **recorded, method already covered** | [1308.3565](https://arxiv.org/abs/1308.3565) | `03_waveform_modelling` | 0 |
+| 79 | Blackman, J. *et al.* (2015). "Fast and accurate prediction of NR waveforms using surrogate models." *PRL* **115**, 121102 | [1502.07758](https://arxiv.org/abs/1502.07758) | `03_waveform_modelling` | 1 |
+| 80 | Blackman, J. *et al.* (2017). "A Surrogate Model of GWs from NR Simulations of Precessing BBH Mergers" (NRSur4d2s) | [1701.00550](https://arxiv.org/abs/1701.00550) | `03_waveform_modelling` | 1 |
+| 81 | Blackman, J. *et al.* (2018). "A NR Waveform Surrogate Model for Generically Precessing BBH Mergers" (NRSur7dq2) | [1705.07089](https://arxiv.org/abs/1705.07089) | `03_waveform_modelling` | 1 |
+| 82 | Varma, V., Gerosa, D., Stein, L. C., Hébert, F. and Zhang, H. (2019). "High-accuracy mass, spin, and recoil predictions of generic BH merger remnants" (surfinBH) | [1809.09125](https://arxiv.org/abs/1809.09125) | `03_waveform_modelling` | 1 |
+| 83 | Varma, V. *et al.* (2019). "Surrogate model of hybridized NR binary black hole waveforms" (NRHybSur3dq8) | [1812.07865](https://arxiv.org/abs/1812.07865) | `03_waveform_modelling` | 1 |
+| 84 | Varma, V. *et al.* (2019). "Surrogate models for precessing BBH simulations with unequal masses" (NRSur7dq4) | [1905.09300](https://arxiv.org/abs/1905.09300) | `03_waveform_modelling` | 2 |
+| 85 | Rifat, N. E. M., Field, S. E., Khanna, G. and Varma, V. (2020). "A Surrogate Model for GW Signals from Comparable- to Large-Mass-Ratio BBHs" (EMRISur1dq1e4) | [1910.10473](https://arxiv.org/abs/1910.10473) | `03_waveform_modelling` | 1 |
+| 86 | Islam, T. *et al.* (2021). "Eccentric BBH surrogate models for the waveform and remnant properties" (NRSur2dq1Ecc) | [2101.11798](https://arxiv.org/abs/2101.11798) | `03_waveform_modelling` | 1 |
+| 87 | Gadre, B., Pürrer, M., Field, S. E., Ossokine, S. and Varma, V. (2024). "A fully precessing higher-mode surrogate model of EOB waveforms" | [2203.00381](https://arxiv.org/abs/2203.00381) | `03_waveform_modelling` | 1 |
+| 88 | Islam, T. *et al.* (2022). "Surrogate model built on BHPT waveforms calibrated to NR" (BHPTNRSur1dq1e4) | [2204.01972](https://arxiv.org/abs/2204.01972) | `03_waveform_modelling` | 1 |
+| 89 | Yoo, J. *et al.* (2023). "NR surrogate model with memory effects and post-Newtonian hybridization" (NRHybSur3dq8_CCE) | [2306.03148](https://arxiv.org/abs/2306.03148) | `03_waveform_modelling` | 1 |
+| 90 | Boschini, M., Gerosa, D., Varma, V. *et al.* (2023). "Extending black-hole remnant surrogate models to extreme mass ratios" | [2307.03435](https://arxiv.org/abs/2307.03435) | `03_waveform_modelling` | 1 |
+| 91 | Rink, K., Bachhar, R., Islam, T. *et al.* (2026). "GW surrogate model for spinning, intermediate mass ratio binaries" (BHPTNRSur2dq1e3) | [2407.18319](https://arxiv.org/abs/2407.18319) | `03_waveform_modelling` | 1 |
+| 92 | Magaña Zertuche, L., Stein, L. C., Mitman, K. *et al.* (2024). "High-Precision Ringdown Surrogate Model" (NRSur3dq8_RD) **recorded, not used** | [2408.05300](https://arxiv.org/abs/2408.05300) | `03_waveform_modelling` | 0 |
+| 93 | Thomas, L. M., Chatziioannou, K., Varma, V. and Field, S. E. (2025). "Optimizing Neural Network Surrogate Models: Application to BH Merger Remnants" | [2501.16462](https://arxiv.org/abs/2501.16462) | `03_waveform_modelling` | 2 |
+| 94 | Da Re, G., Mitman, K., Stein, L. C. *et al.* (2025). "Modeling the BMS transformation induced by a BBH merger" | [2503.09569](https://arxiv.org/abs/2503.09569) | `03_waveform_modelling` | 1 |
+| 95 | Field, S. E., Varma, V., Blackman, J. *et al.* (2025). "GWSurrogate: A Python package for GW surrogate models" **software map** | [2504.08839](https://arxiv.org/abs/2504.08839) | `03_waveform_modelling` | 0 |
+| 96 | Nee, P. J., Ravichandran, A., Field, S. E., Islam, T. *et al.* (2025). "Eccentric BBHs: A new framework for NR waveform surrogates" (NRSurE) | [2510.00106](https://arxiv.org/abs/2510.00106) | `03_waveform_modelling` | 1 |
+| 97 | Islam, T., Ravichandran, A., Nee, P. J. *et al.* (2026). "Including higher-order modes in a quadrupolar eccentric NR surrogate" | [2604.17868](https://arxiv.org/abs/2604.17868) | `03_waveform_modelling` | 1 |
+| 98 | Ravichandran, A., Nee, P. J., Mitman, K. *et al.* (2026). "Merger remnant and eccentricity dynamics surrogates for eccentric nonspinning BBHs" | [2605.00124](https://arxiv.org/abs/2605.00124) | `03_waveform_modelling` | 1 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded

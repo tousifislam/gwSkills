@@ -52,7 +52,7 @@ i P T  -  i T^dagger P  +  T^dagger P T
 
 which is **not** the commutator form. **Unitarity supplies the rest**: `S^dagger S = 1`
 implies `i T^dagger = i T + T^dagger T`, and substituting that turns the expansion into
-the two commutators exactly. **[verified]** both halves — that the naive expansion does
+the two commutators exactly. **[verified]** both halves, that the naive expansion does
 not match, and that the unitarity substitution makes it match.
 
 **So the optical theorem is part of the construction, not a side remark.**

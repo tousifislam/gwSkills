@@ -121,7 +121,7 @@ black holes. Evaluating the criterion: **[verified]**
 Read Spitzer's failure mode again next to
 [[dynamical-hardening-and-gw-crossover]]. The consequence of violating the
 criterion is, verbatim, that the black holes **bind into binaries and eject each
-other by three-body encounters** — which is precisely the hardening mechanism that
+other by three-body encounters**, which is precisely the hardening mechanism that
 file describes.
 
 **So the dynamical channel is not an accident of dense environments; it is the

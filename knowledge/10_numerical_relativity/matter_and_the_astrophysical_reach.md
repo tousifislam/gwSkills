@@ -30,7 +30,7 @@ physical.
 
 **Vacuum Einstein evolution is linearly degenerate**: it does not develop shocks from
 smooth initial data. So solutions stay smooth away from singularities, and **high-order
-finite differencing or spectral methods** are appropriate — accuracy limited by
+finite differencing or spectral methods** are appropriate, accuracy limited by
 resolution, converging at the scheme's order.
 
 **Hydrodynamics is not.** Fluid equations form shocks from smooth data, so those
@@ -50,8 +50,8 @@ the equations are.
 
 `LP` records the practical strategy: the Einstein constraints are a nonlinear coupled
 elliptic set and are **difficult to enforce directly during evolution**. Instead, the
-equations of motion are modified by adding multiples of the constraints —
-**constraint damping** — so that violations decay rather than grow.
+equations of motion are modified by adding multiples of the constraints , 
+**constraint damping**, so that violations decay rather than grow.
 
 **The modified system is identical to the original wherever the constraints hold**,
 and differs only off the constraint surface. **[verified]** as the defining property:
@@ -66,7 +66,7 @@ no-monopole constraint of magnetohydrodynamics is controlled the same way.
 `LP` Sec. 5 lays out the progression, and it is a lesson in how the field advances:
 
 1. **Early binary-neutron-star work used an ideal fluid with a polytropic equation of
-   state** — deliberately simple, aimed at the qualitative dynamics of the emission.
+   state**, deliberately simple, aimed at the qualitative dynamics of the emission.
 2. **That gave a robust qualitative understanding**, which was the foundation for
    adding realism.
 3. **Then realistic equations of state, magnetic fields and plasmas, and simplistic
@@ -80,8 +80,8 @@ hole are the other two non-vacuum problems, each with its own literature.
 
 ## Why this is where simulation is irreplaceable
 
-For vacuum binaries there are alternatives — post-Newtonian, post-Minkowskian,
-effective-one-body, perturbation theory — and
+For vacuum binaries there are alternatives, post-Newtonian, post-Minkowskian,
+effective-one-body, perturbation theory, and
 `knowledge/03_waveform_modelling/modelling_approach_domains.md` maps where each
 applies. **With matter there is no such map.** The equation of state is unknown, the
 dynamics is non-perturbative, and shocks, magnetic fields and neutrinos all couple.

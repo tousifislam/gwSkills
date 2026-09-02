@@ -31,7 +31,7 @@ scalars. `Centrella` notes it is built from components of the Weyl tensor, which
 carries the curvature that survives in vacuum where the Ricci tensor vanishes.
 
 **`Psi_4` is the second time derivative of the strain**, so recovering `h` requires
-integrating twice — and **[verified]** that double integration of a signal with any
+integrating twice, and **[verified]** that double integration of a signal with any
 constant offset produces a term growing as `t^2`, which is the origin of the
 well-known drift that must be fixed by careful integration constants.
 
@@ -56,7 +56,7 @@ must sit inside the boundary's past-directed causal influence region while being
 enough that the `1/r` expansion is accurate.
 
 `Winicour` adds that the finite worldtube introduces **gauge effects** as well as
-asymptotic-approximation error — two distinct contributions, neither of which shrinks
+asymptotic-approximation error, two distinct contributions, neither of which shrinks
 with grid resolution.
 
 ## Two ways out, and what each costs
@@ -109,7 +109,7 @@ heading for.**
 Binary initial data are not the data of a true inspiral: they are constructed by
 solving the constraints under simplifying assumptions, commonly conformal flatness,
 which a real binary does not satisfy. **The difference radiates away** as an initial
-burst — **junk radiation** — before the simulation settles.
+burst, **junk radiation**, before the simulation settles.
 
 **Consequences that follow directly:** the first part of every waveform is discarded,
 the discarded length is a judgement call, and the binary's parameters **after** the

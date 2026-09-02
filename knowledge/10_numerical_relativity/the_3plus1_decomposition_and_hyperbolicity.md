@@ -83,7 +83,7 @@ whose solution depends continuously on the data; without it, small errors need n
 small, and a simulation can fail from round-off alone.
 
 `Sperhake` is careful that these results "do not constitute a rigorous proof of the
-unsuitability of the ADM equations" — but they explain the empirical fact, and they
+unsuitability of the ADM equations", but they explain the empirical fact, and they
 explain why the fix was a **reformulation** rather than a better integrator.
 
 **The equations were never wrong. They were written in a form that cannot be

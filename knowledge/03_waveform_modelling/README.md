@@ -1,12 +1,19 @@
 # Layer 03: Waveform modelling
 
-Twenty-two knowledge files, 92 checks, all passing. Anchored on the LISA Consortium
+Twenty-eight knowledge files, 106 checks, all passing. Anchored on the LISA Consortium
 Waveform Working Group white paper, arXiv:2311.01300v3, with the modern
-effective-one-body and phenomenological literatures carrying the rest.
+effective-one-body, phenomenological and surrogate literatures carrying the rest.
 
-**The two production families are now covered symmetrically.** Six files on the
-effective-one-body side, seven on the phenomenological side, and
-`modelling_approach_domains.md` above both.
+**All three modelling approaches are now covered.** Six files on the effective-one-body
+side, seven on the phenomenological side, six on surrogates, and
+`modelling_approach_domains.md` above all three. They fail differently, which is the
+practical reason to run more than one:
+
+| | inside the calibration set | outside it |
+|---|---|---|
+| **surrogate** | best available, at the simulation error floor | undefined, and the failure is not graceful |
+| **EOB** | very good | degrades towards an exact limit |
+| **Phenom** | very good | an ansatz with no physical content |
 
 This layer answers a different kind of question from layers 01 and 02. Those
 derive physics. This one carries the **engineering judgement that connects a
@@ -40,6 +47,12 @@ treated as a scaled-up ground-based problem.
 | `twisting_up_and_its_limits.md` | PGC, HCT, THL | Reading a large inertial (2,1) as intrinsic |
 | `tidal_phase_and_the_love_number.md` | ADB, CRJ, ARC | Dismissing the tidal term because it is 5PN |
 | `eccentric_phenom_models.md` | PRG, PRB | Quoting an eccentricity without its reference frequency |
+| `surrogates_and_the_numerical_relativity_error_floor.md` | BFG, VFS | Validating a surrogate with a default `match` call |
+| `the_dimensionality_wall_in_surrogate_training.md` | VFS, BFS | Assuming a bigger catalogue fixes the coverage |
+| `hybridisation_and_the_length_of_a_simulation.md` | VFS, YMV | Reading a hybrid surrogate's mismatch as an NR comparison |
+| `perturbation_theory_calibrated_to_numerical_relativity.md` | IFH, RFK | Mixing `m1` and `M` durations |
+| `remnant_surrogates.md` | VGS, DMS | Using a remnant prediction without its uncertainty |
+| `eccentric_surrogates_and_the_radial_phase.md` | NRF, IVL | Comparing eccentricities without their reference times |
 
 ## Four results from the modern EOB literature
 
@@ -118,6 +131,55 @@ correction at the band edge and **`0.92` radians accumulated** from `20` to `100
 binary it has broken down before the signal enters it.** At `Mc = 60 M_sun` and `100 Hz`
 there is half a cycle left to coalescence. That is the quantitative case for the
 time-domain family, and it is derived rather than quoted.
+
+## Three results from the surrogate literature
+
+**A surrogate at the simulation error floor cannot be improved by modelling.** Every
+surrogate paper claims errors "comparable to the numerical error of the NR code", and
+that is a saturation statement, not an accuracy one. Against layer 10's SXS truncation
+mismatch of `1e-4`, the newest eccentric surrogate has a **median of `2e-5` and a maximum
+of `5e-4`**: it straddles the floor. The consequence spans three layers: `2e-5` is
+**`85` times below** the default `pycbc.filter.match` floor of `1.7e-3`, and below the
+sub-sample floor of `2.3e-5` too, so **the best surrogates' quoted accuracy cannot be
+reproduced with a default `match` call at all**.
+
+**Fifteen hundred simulations in seven dimensions is `2.85` points per dimension.**
+
+| | simulations | dimensions | points/dim |
+|---|---|---|---|
+| `NRHybSur3dq8` | `104` | `3` | **`4.70`** |
+| `NRSur7dq4` | `1528` | `7` | **`2.85`** |
+
+Reaching the 3-dimensional density in seven would take **`50864` simulations**, `33`
+times the largest catalogue ever built. So the box was shrunk instead: the
+3-dimensional aligned-spin model reaches `q <= 8` on a quarter of the simulations that
+the 7-dimensional one spends to reach `q <= 4`. **The dimension, not the physics, sets
+the reach**, and it is why no surrogate is both eccentric and precessing.
+
+**Below `51 M_sun` most of an NR surrogate is not numerical relativity.** Twenty orbits
+of simulation covers the `20 Hz` band only above `51 M_sun` **[verified]**. At
+`NRHybSur3dq8`'s stated lower limit of `2.25 M_sun` the signal has `3637` orbits, so
+numerical relativity supplies **`0.55 %` of the waveform** and the rest is hybridized
+post-Newtonian and effective-one-body. The quoted mismatch is against the model's own
+hybrids, so the hybridization error is not inside it.
+
+## Two more worth the click
+
+**The BHPT-to-NR calibration is a change of mass unit.** Point-particle perturbation
+theory reproduces numerical relativity down to `q = 2.5` after one amplitude factor per
+mode and one shared time rescaling `beta`. The sources plot `beta` against
+`1/(1 + 1/q)`, which is `m1/M` and spans `0.750` to `0.909` over `q = 3` to `10`
+**[verified]**, exactly the fitted range. Perturbation theory works in units of the
+primary; the dynamics is governed by the total mass. **At `q = 2.5` the symmetric mass
+ratio is `82 %` of its maximum**, so nothing is converging there and the unit change is
+doing the work.
+
+**Changing what you parameterise by bought a factor of `50`.** Eccentric waveforms do not
+compress in time, because eccentric dephasing destroys the smoothness reduced-basis
+methods need. Parameterising the inspiral in the **radial phase** instead took the median
+mismatch from `1e-3` to `2e-5` with no new simulations. Reduced-basis compression is a
+statement about smoothness in the chosen coordinates, and the choice is usually made
+implicitly.
 
 ## The criteria, in one place
 

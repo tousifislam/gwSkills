@@ -71,7 +71,7 @@ the slice.
 singularity treatment, different gauge, different codes, different groups.
 
 **And they agree.** That is the strongest available evidence that the results are
-physics rather than artefacts of one implementation — the same argument this
+physics rather than artefacts of one implementation, the same argument this
 repository makes for independent search pipelines in
 `knowledge/07_detection_and_inference/search_pipeline_architecture.md` and for
 independent samplers in `posterior_sampling_and_calibration.md`, arriving here at the

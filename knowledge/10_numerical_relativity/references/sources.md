@@ -69,8 +69,8 @@ quoted number is correct.
   here.
 - **Only one of four error sources is a convergence error.** Assembled from `W`'s
   extraction tension, `C`'s multiple-radius practice and `Cook`'s initial data. None
-  of the three states the budget as a whole, and the consequence — that a convergence
-  plot bounds a quarter of it — is the most useful thing in the layer.
+  of the three states the budget as a whole, and the consequence, that a convergence
+  plot bounds a quarter of it, is the most useful thing in the layer.
 - **Refinement reaches a floor.** Demonstrated with a fourth-order scheme and a fixed
   systematic: the coarse regime returns order `4`, the fine regime under `2`, and the
   total never falls below the systematic.

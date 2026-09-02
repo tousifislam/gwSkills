@@ -131,7 +131,7 @@ hardening "can take more than a Hubble time". Gas is the leading way round:
 ## The growth clock
 
 `t_Edd = sigma_T c / (4 pi G m_p) = 0.45 Gyr`, **[verified]**, and **the mass
-cancels** — growth is exponential with a mass-independent e-folding time, which is
+cancels**, growth is exponential with a mass-independent e-folding time, which is
 what lets a seed become supermassive. But the efficiency enters **inversely**: a
 rapidly spinning hole radiates more per unit mass swallowed and therefore grows
 more slowly, by roughly an order of magnitude between `epsilon = 0.057` and `0.42`.

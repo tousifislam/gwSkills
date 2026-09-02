@@ -104,7 +104,7 @@ which is exactly why aligned-spin results look deceptively complete.
 
 `B` adds that Eq. (614), plus the non-spin terms and the SS terms, "constitutes the
 main theoretical input needed for the construction of templates for spinning
-compact binaries" — input, not the templates.
+compact binaries", input, not the templates.
 
 ## Assumptions and domain of validity
 

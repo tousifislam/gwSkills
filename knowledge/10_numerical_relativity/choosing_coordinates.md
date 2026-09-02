@@ -22,7 +22,7 @@ are where much of the difficulty of numerical relativity actually lives"**. It t
 moves on.
 
 This file makes that concrete. **The obvious gauge choice fails, and it fails in a way
-you can solve exactly** — which is the clearest demonstration in the subject that
+you can solve exactly**, which is the clearest demonstration in the subject that
 coordinate choice is physics-adjacent rather than cosmetic.
 
 ## The extrinsic curvature, geometrically
@@ -59,7 +59,7 @@ before it breaks down.
 **Coordinate singularities, in a spacetime that becomes flat.** `BS` gives the picture:
 put a small gravitational wave packet at the origin. Observers are attracted by its
 mass-energy and start moving inward. **The packet disperses and the spacetime becomes
-flat — but the observers keep coasting**, and after a finite time they **intersect**.
+flat, but the observers keep coasting**, and after a finite time they **intersect**.
 The coordinates break down although nothing physical has.
 
 **And it is exactly solvable.** For geodesic slicing in vacuum, `BS` Eq. (5.3) reduces
@@ -93,7 +93,7 @@ singularity-avoiding: where the geometry would drive collapse, the equation retu
 small lapse and coordinate time slows there.
 
 `BS` records the geometric meaning: **maximal slicing extremizes the volume of the
-spatial slices** — the name is literal.
+spatial slices**, the name is literal.
 
 **The cost is an elliptic solve at every timestep**, which is expensive and globally
 coupled. **That cost is precisely why the `1 + log` slicing of

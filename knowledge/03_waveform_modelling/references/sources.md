@@ -256,6 +256,77 @@ families differ in physics content and not only in domain.
 **[verified]**. Two spheroidal contributions means two Lorentzians, so two regions of
 high phase curvature, which a single-mode adapted grid does not anticipate.
 
+## The surrogate literature
+
+Twenty-one papers, all open access. Attribution is per claim in each file's `Source`
+section. Several are by the repository's author; they are read and cited on the same
+terms as everything else here, and the derived-results table below applies to them
+identically.
+
+| Tag | Reference | Knowledge file |
+|---|---|---|
+| `FGH` | Field, Galley, Hesthaven, Kaye & Tiglio (2014), arXiv:1308.3565v2, the method | method files, below |
+| `BFG` | Blackman, Field, Galley *et al.* (2015), arXiv:1502.07758, first NR surrogate | `surrogates_and_the_numerical_relativity_error_floor.md` |
+| `BFS` | Blackman, Field, Scheel *et al.* (2017), arXiv:1701.00550v2, `NRSur4d2s` | `the_dimensionality_wall_in_surrogate_training.md` |
+| `BFS` | Blackman, Field, Scheel *et al.* (2018), arXiv:1705.07089v3, `NRSur7dq2` | `the_dimensionality_wall_in_surrogate_training.md` |
+| `VGS` | Varma, Gerosa, Stein, Hébert & Zhang (2019), arXiv:1809.09125v2, `surfinBH` | `remnant_surrogates.md` |
+| `VFS` | Varma, Field, Scheel *et al.* (2019), arXiv:1812.07865v3, `NRHybSur3dq8` | `hybridisation_and_the_length_of_a_simulation.md` |
+| `VFS` | Varma, Field, Scheel *et al.* (2019), arXiv:1905.09300v3, `NRSur7dq4` | `surrogates_and_the_numerical_relativity_error_floor.md`, `the_dimensionality_wall_in_surrogate_training.md` |
+| `RFK` | Rifat, Field, Khanna & Varma (2020), arXiv:1910.10473v2, `EMRISur1dq1e4` | `perturbation_theory_calibrated_to_numerical_relativity.md` |
+| `IVL` | Islam, Varma, Lodman *et al.* (2021), arXiv:2101.11798v2, `NRSur2dq1Ecc` | `eccentric_surrogates_and_the_radial_phase.md` |
+| `GPF` | Gadre, Pürrer, Field, Ossokine & Varma (2024), arXiv:2203.00381v2, EOB surrogate | `surrogates_and_the_numerical_relativity_error_floor.md` |
+| `IFH` | Islam, Field, Hughes *et al.* (2022), arXiv:2204.01972, `BHPTNRSur1dq1e4` | `perturbation_theory_calibrated_to_numerical_relativity.md` |
+| `YMV` | Yoo, Mitman, Varma *et al.* (2023), arXiv:2306.03148v2, `NRHybSur3dq8_CCE` | `hybridisation_and_the_length_of_a_simulation.md` |
+| `BGV` | Boschini, Gerosa, Varma *et al.* (2023), arXiv:2307.03435v2, EMRI remnant | `remnant_surrogates.md` |
+| `RBI` | Rink, Bachhar, Islam *et al.* (2026), arXiv:2407.18319v2, `BHPTNRSur2dq1e3` | `perturbation_theory_calibrated_to_numerical_relativity.md` |
+| `MZS` | Magaña Zertuche, Stein, Mitman *et al.* (2024), arXiv:2408.05300v1, `NRSur3dq8_RD` | recorded, not used |
+| `TCV` | Thomas, Chatziioannou, Varma & Field (2025), arXiv:2501.16462v2, NN remnant | `the_dimensionality_wall_in_surrogate_training.md`, `remnant_surrogates.md` |
+| `DMS` | Da Re, Mitman, Stein *et al.* (2025), arXiv:2503.09569v1, BMS transformation | `remnant_surrogates.md` |
+| `FVB` | Field, Varma, Blackman *et al.* (2025), arXiv:2504.08839, `gwsurrogate` | software map, below |
+| `NRF` | Nee, Ravichandran, Field, Islam *et al.* (2025), arXiv:2510.00106v2, `NRSurE` | `eccentric_surrogates_and_the_radial_phase.md` |
+| `IRN` | Islam, Ravichandran, Nee *et al.* (2026), arXiv:2604.17868v1, eccentric higher modes | `eccentric_surrogates_and_the_radial_phase.md` |
+| `RNM` | Ravichandran, Nee, Mitman *et al.* (2026), arXiv:2605.00124v2, eccentric remnant | `eccentric_surrogates_and_the_radial_phase.md` |
+
+**Three of the twenty-one are recorded rather than written up.** `FGH` is the founding
+methodology paper and its content is already covered by
+`reduced_basis_and_the_greedy_algorithm.md` and
+`empirical_interpolation_and_reduced_order_quadrature.md` from Tiglio & Villanueva.
+`FVB` is the `gwsurrogate` software paper, and the package has a code map in
+`software/gwsurrogate`. `MZS`'s ringdown surrogate `NRSur3dq8_RD` is a real result that
+produced no statement this repository could derive rather than restate; the ringdown
+physics it models is in `knowledge/04_black_holes/`.
+
+## Derived here, not taken from the surrogate sources
+
+**None of the following appears in any of them**, and each is computed from the sources'
+own stated training-set sizes, parameter ranges and accuracies, or from a comparison
+across layers:
+
+| Result | Where |
+|---|---|
+| **the best surrogates straddle layer 10's simulation truncation error** | `check_surrogates.py` |
+| **their quoted accuracy is below layer 07's default `match` floor by `85` times** | `check_surrogates.py` |
+| `1528` simulations in seven dimensions is `2.85` points per dimension | `check_surrogates.py` |
+| **matching the 3-dimensional density in seven would take `50864` simulations** | `check_surrogates.py` |
+| greedy selection turns `2^7` into `2.05` along one extended dimension | `check_surrogates.py` |
+| **twenty orbits reaches the `20 Hz` band only above `51 M_sun`** | `check_surrogates.py` |
+| **at `2.25 M_sun`, numerical relativity supplies `0.55 %` of the orbits** | `check_surrogates.py` |
+| the eccentric reparameterisation bought `50` times, with no new simulations | `check_surrogates.py` |
+| the remnant gain is the gap layer 10 records between simulations and fits | `check_surrogates.py` |
+| **the fitted `beta` is `m1/M`, a change of mass unit** | `check_bhpt_scaling.py` |
+| at `q = 2.5` the symmetric mass ratio is `82 %` of its maximum | `check_bhpt_scaling.py` |
+
+## On the `beta` identification
+
+`IFH` Fig. 6 plots the fitted `beta` against a comparison curve labelled `1/(1 + 1/q)`,
+so the comparison is theirs. **What is derived here is that this curve is `m1/M`, and
+therefore that the dominant part of the calibration is a change of unit from the primary
+mass that point-particle perturbation theory works in to the total mass that governs the
+dynamics.** The sources describe the resulting agreement as "surprising" and do not
+account for it. The identification is not claimed to be exact: the sources supply fitted
+coefficients, and the statement here is that the curve they plot alongside is the unit
+conversion.
+
 ## Still needed
 
 - **Per-source accuracy requirements.** `LWG` deliberately does not set them,
@@ -311,3 +382,16 @@ high phase curvature, which a single-mode adapted grid does not anticipate.
 - **The systematic-error budget of bolt-on extensions.** Tidal, eccentric and precessing
   sectors are each attached to an aligned-spin quasi-circular core, and no source
   quantifies the error of the composition rather than of the parts.
+
+- **The hybridisation error, quantified separately.** No source separates it from the
+  surrogate's interpolation error, and at low mass it is the dominant term because the
+  numerical-relativity fraction is under a percent.
+- **A surrogate that is both eccentric and precessing.** Nine dimensions against a
+  demonstrated wall at seven.
+- **Whether the radial-phase parameterisation helps the analytic families.** It bought a
+  factor of fifty on the surrogate side, and the eccentric effective-one-body and
+  phenomenological models hit their wall for a reason that may be partly the same.
+- **A derivation of why a two-parameter rescaling suffices** to carry perturbation theory
+  to `q = 2.5`. The unit change accounts for the shared parameter; the per-mode amplitude
+  factors are interpreted but not derived.
+- **Ringdown surrogates.** `NRSur3dq8_RD` is recorded and not written up.

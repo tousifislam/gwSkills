@@ -27,7 +27,7 @@ how the four constraints are actually solved.
 ## The constraints must be solved before anything moves
 
 The four constraints are conditions on a single slice. **They are elliptic, not
-hyperbolic** — solved globally over the whole slice, not marched forward — which makes
+hyperbolic**, solved globally over the whole slice, not marched forward, which makes
 initial-data construction a different computational problem from evolution, with
 different codes.
 
@@ -39,7 +39,7 @@ conditions."**
 
 **[verified]** as a counting statement: 12 initial quantities `(gamma_ij, K_ij)` minus
 4 constraints leaves 8, of which 4 are gauge, so **the physical content is 4 free
-functions** — two gravitational-wave polarizations and their time derivatives.
+functions**, two gravitational-wave polarizations and their time derivatives.
 
 ## The York-Lichnerowicz decomposition
 
@@ -51,7 +51,7 @@ gamma_ij  =  psi^4  gammatilde_ij ,        gammatilde_ij = gamma^(-1/3) gamma_ij
 ```
 
 so `det(gammatilde) = 1` and **`gammatilde_ij` carries five degrees of freedom**
-**[verified]** — six components minus one determinant condition. The Hamiltonian
+**[verified]**, six components minus one determinant condition. The Hamiltonian
 constraint then becomes an elliptic equation for the single function `psi`, with
 `gammatilde_ij` freely specified.
 
@@ -70,7 +70,7 @@ all. **But it is not innocent.**
 
 **So conformally flat data for a single spinning black hole cannot be Kerr.** And since
 Kerr is **stationary**, `Cook` draws the inescapable conclusion: such data must contain
-a **non-vanishing dynamical component**. Evolved, it radiates and settles to Kerr — but
+a **non-vanishing dynamical component**. Evolved, it radiates and settles to Kerr, but
 it was never Kerr to begin with.
 
 **That radiation is spurious by construction.** `Cook` adds that it "is unlikely that
@@ -84,7 +84,7 @@ not shrink with extraction radius, and cannot be removed by a better code. It is
 consequence of the initial data not being the spacetime you wanted.
 
 **And it must vanish at zero spin.** Schwarzschild *is* conformally flat on a constant-`t`
-slice — isotropic coordinates give `gamma_ij = psi^4 delta_ij` — so the theorem's
+slice, isotropic coordinates give `gamma_ij = psi^4 delta_ij`, so the theorem's
 obstruction disappears at `a = 0`. **[verified]** that the isotropic Schwarzschild
 3-metric is exactly conformally flat, with `psi = 1 + M/(2r)`.
 
@@ -99,7 +99,7 @@ more junk and need longer initial transients discarded.
    values slightly different from the initial-data parameters, so catalogue metadata
    must say which is quoted.
 3. **Better initial data is a physics problem, not a numerics one.** Reducing junk
-   means abandoning conformal flatness — quasiequilibrium and thin-sandwich
+   means abandoning conformal flatness, quasiequilibrium and thin-sandwich
    constructions exist for exactly this reason.
 
 ## Assumptions and domain of validity

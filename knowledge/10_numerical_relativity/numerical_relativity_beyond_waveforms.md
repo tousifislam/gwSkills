@@ -36,7 +36,7 @@ almost no vocabulary:
 | **high-energy physics** | trans-Planckian collisions, higher dimensions, AdS/CFT |
 
 **The same 3+1 machinery serves all three**, and the obstacles of
-`the_2005_breakthrough.md` — formulation, singularities, gauge, boundary — are the
+`the_2005_breakthrough.md`, formulation, singularities, gauge, boundary, are the
 same obstacles in each. **[verified]** as a structural point: the four requirements are
 properties of the Einstein equations, not of the astrophysical application.
 
@@ -92,7 +92,7 @@ This repository already carries three of those: post-Newtonian in
 `knowledge/02_binary_dynamics/`, perturbation theory in
 `knowledge/04_black_holes/teukolsky_equation.md`, and post-Minkowskian in
 `post_minkowskian_expansion.md`. **Each has a regime where it is cheap and reliable,
-and the overlap with simulation is what certifies both** — the same argument
+and the overlap with simulation is what certifies both**, the same argument
 `post_minkowskian_expansion.md` makes for PM against PN, one level up.
 
 **Shock-wave collisions** are the analytic handle on the ultra-relativistic limit,

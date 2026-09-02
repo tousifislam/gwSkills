@@ -28,7 +28,7 @@ da/dt|_3b = -(G H rho / sigma) a^2                            [COSM Eq. (4.115)]
 
 with `H ~ 15` to `20` a dimensionless hardening rate. `COSM` notes `H` rises only
 modestly from about 15 for circular binaries to 20 for very eccentric ones, so
-**three-body hardening is largely insensitive to eccentricity** — unlike
+**three-body hardening is largely insensitive to eccentricity**, unlike
 gravitational radiation.
 
 Gravitational-wave emission shrinks it at `da/dt|_gw ~ a^-3`. Together:
@@ -60,7 +60,7 @@ a*_gw = [ 64 G^2 sigma M_1 M_2 M F(e) / (5 c^5 H rho) ]^(1/5)  [COSM Eq. (4.118)
 round `0.15 AU` `COSM` quotes as a normalisation.
 
 `COSM`'s key sentence: **"binaries spend most of their time at the transition
-separation."** Verified directly — the ratio of the two rates runs
+separation."** Verified directly, the ratio of the two rates runs
 
 | `a` | `\|da/dt\|_3b / \|da/dt\|_gw` |
 |---|---|

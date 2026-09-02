@@ -57,7 +57,7 @@ spins to 0.998:
 the usual ordering: the remnant spin is harder to measure from a horizon than the mass.
 
 `Boyle` notes the remnant figures are **about an order of magnitude better than
-analytical models** for remnant properties — which is the quantitative justification
+analytical models** for remnant properties, which is the quantitative justification
 for `knowledge/04_black_holes/final_mass_and_spin.md` fitting numerical relativity
 rather than the reverse.
 
@@ -79,7 +79,7 @@ settings. **[verified]**: that floor is **17 times larger** than the SXS truncat
 error it would be used to measure.
 
 **So a mismatch computed against SXS at default settings cannot see the catalogue's
-own numerical error at all** — it is measuring the time grid. Sub-sample interpolation
+own numerical error at all**, it is measuring the time grid. Sub-sample interpolation
 lowers the floor to `~2.3e-5`, which is below `1e-4` and can resolve it.
 
 **[verified]** further: the indistinguishability criterion `mismatch < 1/(2 rho^2)`
@@ -95,7 +95,7 @@ From `Healy & Lousto`, 1881 simulations including 446 precessing, mass ratios to
 | Quantity | Uncertainty |
 |---|---|
 | horizon quantities (remnant mass, spin) | fourth-order convergent |
-| **radiatively computed quantities** — recoil velocity, peak luminosity | **typical error 5%** |
+| **radiatively computed quantities** (recoil velocity, peak luminosity) | **typical error 5%** |
 
 **That gap is the point.** Horizon-evaluated quantities are local and clean; quantities
 obtained from the radiation must survive extraction, and their error is two orders of
@@ -117,7 +117,7 @@ From `Ferguson`, filling gaps deliberately: 55 high mass ratio (`q >= 4`), 48
 precessing, 92 eccentric, seven both.
 
 **Measured convergence order: 2.12 to 2.94.** Not assumed, measured, and **it is not
-the formal order of the scheme** — which is the honest way to report a
+the formal order of the scheme**, which is the honest way to report a
 finite-differencing code.
 
 And a systematic that is easy to miss: `Ferguson` finds that **windowing and tapering
@@ -128,7 +128,7 @@ compute a mismatch dominates the numerical error of the waveform being compared.
 `mismatch_in_practice.md` makes the same point for `f_low` and the power spectral
 density; here it appears as the tapering window.
 
-MAYA quotes mismatches at `M_total = 100 M_sun` from `30 Hz` — **stated, as they must
+MAYA quotes mismatches at `M_total = 100 M_sun` from `30 Hz`, **stated, as they must
 be**, since a mismatch without its band is not a number.
 
 ## How to use this

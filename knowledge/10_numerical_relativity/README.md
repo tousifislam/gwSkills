@@ -41,7 +41,7 @@ and the ADM equations are only weakly hyperbolic.** The equations were never wro
 they were written in a form that cannot be evolved, which is why the fix was a
 reformulation rather than a better integrator.
 
-Three further obstacles had to be solved at the same time — the singularities inside
+Three further obstacles had to be solved at the same time, the singularities inside
 the domain, the four undetermined gauge functions, and the artificial outer boundary.
 **[verified]** as a conjunction: solving three of the four is worth nothing, which is
 why progress looked slow and then sudden.
@@ -74,7 +74,7 @@ conformally flat, and smooth as `a -> 0`.** So conformally flat data for a spinn
 black hole cannot be Kerr, and since Kerr is stationary, the data must carry a
 dynamical component that is spurious by construction.
 
-**It follows that junk vanishes at zero spin and grows with it** — Schwarzschild *is*
+**It follows that junk vanishes at zero spin and grows with it**, Schwarzschild *is*
 conformally flat in isotropic coordinates, **[verified]** exactly. That is a prediction
 of the theorem, not an observation about codes.
 
@@ -102,7 +102,7 @@ K( t )  =  3 K_0 / ( 3 - K_0 t )        singular at   t = 3 / K_0
 **[verified]** in closed form and by integration, **and the blow-up time is
 resolution independent**. No refinement postpones it; the gauge must change. Maximal
 slicing does so by imposing `K = 0`, which turns the lapse into the solution of an
-**elliptic** equation — accurate, expensive, and the reason the hyperbolic `1 + log`
+**elliptic** equation, accurate, expensive, and the reason the hyperbolic `1 + log`
 driver of the 2005 methods matters.
 
 ## What the catalogues actually report
