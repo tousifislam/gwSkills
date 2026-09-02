@@ -18,13 +18,13 @@ attachments instead.
 
 |  | count |
 |---|---|
-| Knowledge files | 168 |
+| Knowledge files | 169 |
 | Idea files | 33 |
-| **Nodes** | **201** |
-| `requires` edges declared | 450 |
+| **Nodes** | **202** |
+| `requires` edges declared | 455 |
 | `used_by` edges declared | 116 |
-| **Dependency edges, union** | **487** |
-| `[[wiki-link]]` references in prose | 421 |
+| **Dependency edges, union** | **492** |
+| `[[wiki-link]]` references in prose | 423 |
 | Software attachments | 112 |
 | Packages mapped | 37 |
 
@@ -48,7 +48,7 @@ Longest dependency chain: **25** steps from a foundation to a leaf.
 | 1 | 12 | `bayesian-parameter-estimation-and-the-fisher-matrix`, `binary-pulsar-tests`, `chandrasekhar-limit-and-degenerate-stars`, ... |
 | 2 | 10 | `gauge-transformations-and-lorenz-gauge`, `higher-mode-searches`, `kerr-qnm-spectrum`, ... |
 | 3 | 20 | `backwards-one-body`, `black-hole-response-and-late-time-tails`, `degeneracy-removing-coordinates-and-folding`, ... |
-| 4 | 18 | `amortized-inference-and-the-training-prior`, `bob-validation-and-the-superkick-disagreement`, `catalogue-error-budgets`, ... |
+| 4 | 19 | `amortized-inference-and-the-training-prior`, `bob-validation-and-the-superkick-disagreement`, `catalogue-error-budgets`, ... |
 | 5 | 11 | `conditioning-on-the-noise-and-the-analysis-settings`, `curved-background-perturbations`, `exact-black-holes-in-matter`, ... |
 | 6 | 4 | `geometric-optics-regime`, `importance-sampling-and-the-sample-efficiency`, `quadrupole-formula`, ... |
 | 7 | 5 | `effective-stress-energy-tensor`, `geodesic-deviation-and-detector-response`, `multipole-moments-and-radiation`, ... |
@@ -119,6 +119,7 @@ graph LR
   gdataanalysis -->|4| g12machinelearning
   g03waveformmodelling -->|3| g02binarydynamics
   g07detectionandinference -->|3| g02binarydynamics
+  g07detectionandinference -->|3| g04blackholes
   g11multimessenger -->|3| g08blackholeastrophysics
   gfundamentalphysics -->|3| g02binarydynamics
   gfundamentalphysics -->|3| gwaveformmodelling
@@ -137,7 +138,7 @@ Row depends on column. Knowledge layers are numbered; idea domains are `WM` wave
 | **04 black holes** |  | 2 |  | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **05 environments** |  | 2 |  | 5 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |
 | **06 propagation** | 1 | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |
-| **07 inference** | 1 | 3 |  |  |  | 1 | 17 |  |  |  |  |  |  |  |  |  |  |
+| **07 inference** | 1 | 3 |  | 3 |  | 1 | 19 |  |  |  |  |  |  |  |  |  |  |
 | **08 BH astrophysics** |  | 5 |  | 2 |  |  |  | 16 |  |  |  |  |  |  |  |  |  |
 | **09 tests of GR** |  | 1 |  | 1 | 1 |  | 1 |  | 3 |  |  |  |  |  |  |  |  |
 | **10 numerical relativity** |  |  |  |  |  |  |  |  |  | 14 |  |  |  |  |  |  |  |
@@ -156,15 +157,15 @@ The twenty most depended-upon, by number of files built on them.
 | dependents | id | group | title |
 |---|---|---|---|
 | 15 | `pn-order-counting` | 02 binary dynamics | What nPN means, and where each effect first enters |
-| 10 | `matched-filtering-optimality` | 07 inference | Why the optimal filter is the signal itself, and why that makes  |
+| 11 | `matched-filtering-optimality` | 07 inference | Why the optimal filter is the signal itself, and why that makes  |
+| 10 | `bayesian-parameter-estimation-and-the-fisher-matrix` | 07 inference | Errors fall as one over SNR, and correlations always make them w |
+| 10 | `kerr-qnm-spectrum` | 04 black holes | The Kerr spectrum, Zeeman splitting, and the mirror-mode trap |
 | 10 | `waveform-accuracy-requirements` | 03 waveform modelling | How accurate a waveform model has to be |
-| 9 | `bayesian-parameter-estimation-and-the-fisher-matrix` | 07 inference | Errors fall as one over SNR, and correlations always make them w |
 | 9 | `circular-orbital-decay` | 02 binary dynamics | Orbital decay, the chirp, and the coalescence time |
-| 9 | `kerr-qnm-spectrum` | 04 black holes | The Kerr spectrum, Zeeman splitting, and the mirror-mode trap |
 | 9 | `light-ring-and-the-eikonal-correspondence` | 04 black holes | The light ring, and why a ringdown frequency is an orbital frequ |
+| 8 | `quasinormal-mode-definition` | 04 black holes | What a quasinormal mode is, and what it is not |
 | 7 | `formation-channels` | 08 BH astrophysics | The two formation channels, and what distinguishes them |
 | 7 | `gw-frequency-bands` | 01 fundamentals | Frequency bands, and why each edge is where it is |
-| 7 | `quasinormal-mode-definition` | 04 black holes | What a quasinormal mode is, and what it is not |
 | 7 | `stochastic-background-detection` | 07 inference | A search whose sensitivity grows as the fourth root of time |
 | 6 | `chirp-mass` | 02 binary dynamics | The chirp mass, and which frame it is in |
 | 6 | `circular-binary-flux` | 02 binary dynamics | Power radiated by a circular binary |
@@ -182,7 +183,7 @@ The twenty most depended-upon, by number of files built on them.
 are where the set bottoms out, and each should be anchored directly on a primary
 source rather than on another file.
 
-**39 leaves**, which nothing yet builds on: 20 in
+**40 leaves**, which nothing yet builds on: 21 in
 `knowledge/` and 19 in `ideas/`. A leaf is not a defect. It is either
 the current edge of the set or a result nothing has needed yet.
 
@@ -234,7 +235,7 @@ the established set a research problem actually needs.
 | fundamental physics | 6 | 21 | 6 |
 | waveform modelling | 9 | 30 | 7 |
 
-**85 of 168 knowledge files** are pulled
+**85 of 169 knowledge files** are pulled
 in by at least one open problem. The remainder are not unused; they are used by other
 knowledge files, and the difference is a rough measure of how much of the set is
 foundational rather than close to the research frontier.
@@ -279,7 +280,7 @@ this set currently routes through it.
 ## A known asymmetry
 
 `requires` is maintained and `used_by` is not. There are
-**450** declared `requires` edges against
+**455** declared `requires` edges against
 **116** declared `used_by`, and
 **37** of the latter are not confirmed by a `requires` on the other
 side. Those are not false statements. "A is used by B" can be true while B's own
@@ -298,7 +299,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `amortized-inference-and-the-training-prior` | `conditioning-on-the-noise-and-the-analysis-settings`, `importance-sampling-and-the-sample-efficiency`, `neural-posterior-estimation-in-practice`, `rapid-inference` |
 | `antenna-patterns-and-network-geometry` | `equivariance-and-the-pose-of-the-data`, `sky-localization-and-the-informative-non-detection` |
 | `backwards-one-body` | `bob-validation-and-the-superkick-disagreement`, `the-direct-wave-and-what-bob-explains` |
-| `bayesian-parameter-estimation-and-the-fisher-matrix` | `amortized-inference-and-the-training-prior`, `degeneracy-removing-coordinates-and-folding`, `global-fit-problem`, `hierarchical-population-inference`, `high-snr-parameter-estimation`, `posterior-sampling-and-calibration`, `the-distance-inclination-degeneracy-and-alert-vetting`, `waveform-error-marginalization`, `waveform-systematics-at-high-snr` |
+| `bayesian-parameter-estimation-and-the-fisher-matrix` | `amortized-inference-and-the-training-prior`, `degeneracy-removing-coordinates-and-folding`, `global-fit-problem`, `hierarchical-population-inference`, `high-snr-parameter-estimation`, `inverse-problems-and-non-uniqueness`, `posterior-sampling-and-calibration`, `the-distance-inclination-degeneracy-and-alert-vetting`, `waveform-error-marginalization`, `waveform-systematics-at-high-snr` |
 | `beyond-adiabatic-emri-dynamics` | `generic-emri-waveforms` |
 | `binary-pulsar-tests` | `modified-gravity-waveforms` |
 | `black-hole-response-and-late-time-tails` | `horizon-tests`, `spectral-instability-and-echoes` |
@@ -344,7 +345,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `eob-beyond-general-relativity` | `modified-gravity-waveforms` |
 | `eob-waveform-models` | `post-minkowskian-eob-waveforms`, `seobnrv5-construction` |
 | `equatorial-asymmetry-and-the-recoil` | `hierarchical-black-hole-growth`, `twisting-up-and-its-limits` |
-| `excitation-factors` | `black-hole-spectroscopy`, `black-hole-spectroscopy-programme`, `spherical-spheroidal-mode-mixing` |
+| `excitation-factors` | `black-hole-spectroscopy`, `black-hole-spectroscopy-programme`, `inverse-problems-and-non-uniqueness`, `spherical-spheroidal-mode-mixing` |
 | `faster-high-accuracy-waveforms` | `global-fit-problem`, `rapid-inference` |
 | `final-mass-and-spin` | `black-hole-spectroscopy`, `black-hole-spectroscopy-programme`, `hierarchical-black-hole-growth`, `massive-black-hole-growth`, `strong-field-consistency-tests`, `ultralight-fields` |
 | `first-law-and-self-force-comparison` | `second-order-self-force-waveforms`, `the-adm-hamiltonian-lineage` |
@@ -370,7 +371,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `innermost-circular-orbit` | `beyond-adiabatic-emri-dynamics`, `effective-one-body-foundations`, `intermediate-mass-black-holes`, `massive-black-hole-growth`, `orbital-stability-criterion` |
 | `irreducible-mass-and-energy-extraction` | `final-mass-and-spin`, `spectral-instability-and-echoes`, `superradiance`, `teukolsky-asymptotics-and-boundary-conditions` |
 | `kerr-geodesics-and-the-carter-constant` | `beyond-adiabatic-emri-dynamics`, `generic-emri-waveforms`, `photon-orbits-and-the-black-hole-shadow`, `second-order-self-force-waveforms` |
-| `kerr-qnm-spectrum` | `black-hole-spectroscopy`, `black-hole-spectroscopy-programme`, `excitation-factors`, `final-mass-and-spin`, `seeds-and-the-high-redshift-growth-problem`, `spherical-spheroidal-mode-mixing`, `superradiance`, `teukolsky-equation`, `ultralight-fields` |
+| `kerr-qnm-spectrum` | `black-hole-spectroscopy`, `black-hole-spectroscopy-programme`, `excitation-factors`, `final-mass-and-spin`, `inverse-problems-and-non-uniqueness`, `seeds-and-the-high-redshift-growth-problem`, `spherical-spheroidal-mode-mixing`, `superradiance`, `teukolsky-equation`, `ultralight-fields` |
 | `kilonova-timescales-and-the-opacity-split` | `r-process-heating-and-the-kilonova-luminosity` |
 | `learned-classifiers-and-the-likelihood-ratio` | `the-mlgwsc-benchmark` |
 | `light-ring-and-the-eikonal-correspondence` | `backwards-one-body`, `black-hole-response-and-late-time-tails`, `black-hole-spectroscopy`, `dynamical-friction-and-accretion`, `exact-black-holes-in-matter`, `photon-orbits-and-the-black-hole-shadow`, `spectral-instability-and-echoes`, `the-direct-wave-and-what-bob-explains`, `tidally-perturbed-black-holes` |
@@ -381,7 +382,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `massive-black-hole-binaries` | `massive-black-hole-environments`, `massive-black-hole-seeds` |
 | `massive-black-hole-growth` | `bondi-accretion-and-nuclear-length-scales`, `massive-black-hole-binaries`, `massive-black-hole-environments`, `massive-black-hole-seeds`, `seeds-and-the-high-redshift-growth-problem` |
 | `massive-black-hole-mass-measurements` | `intermediate-mass-black-holes`, `ultralight-fields` |
-| `matched-filtering-optimality` | `bayesian-parameter-estimation-and-the-fisher-matrix`, `detection-thresholds-and-coincidence`, `hellings-downs-correlation`, `high-snr-parameter-estimation`, `higher-mode-searches`, `learned-classifiers-and-the-likelihood-ratio`, `mismatch-in-practice`, `search-pipeline-architecture`, `stochastic-background-detection`, `unmodelled-discovery-space` |
+| `matched-filtering-optimality` | `bayesian-parameter-estimation-and-the-fisher-matrix`, `detection-thresholds-and-coincidence`, `hellings-downs-correlation`, `high-snr-parameter-estimation`, `higher-mode-searches`, `inverse-problems-and-non-uniqueness`, `learned-classifiers-and-the-likelihood-ratio`, `mismatch-in-practice`, `search-pipeline-architecture`, `stochastic-background-detection`, `unmodelled-discovery-space` |
 | `matter-and-the-astrophysical-reach` | `neutrino-transport-and-the-electron-fraction` |
 | `merger-rate-densities` | `dense-cluster-dynamics`, `early-universe-backgrounds`, `hierarchical-black-hole-growth`, `primordial-black-holes`, `r-process-heating-and-the-kilonova-luminosity` |
 | `metric-perturbation-and-linearization` | `curved-background-perturbations`, `gauge-transformations-and-lorenz-gauge`, `linearized-einstein-equations` |
@@ -409,7 +410,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `quadrupole-formula` | `circular-binary-strain`, `multipole-moments-and-radiation`, `quadrupole-luminosity`, `self-gravitating-sources`, `taylor-approximants` |
 | `quadrupole-luminosity` | `circular-binary-flux`, `eccentricity-evolution`, `peters-mathews-enhancement` |
 | `quasi-keplerian-eccentricities` | `eccentric-precessing-binaries` |
-| `quasinormal-mode-definition` | `black-hole-response-and-late-time-tails`, `black-hole-spectroscopy`, `excitation-factors`, `kerr-qnm-spectrum`, `light-ring-and-the-eikonal-correspondence`, `schwarzschild-qnm-spectrum`, `teukolsky-equation` |
+| `quasinormal-mode-definition` | `black-hole-response-and-late-time-tails`, `black-hole-spectroscopy`, `excitation-factors`, `inverse-problems-and-non-uniqueness`, `kerr-qnm-spectrum`, `light-ring-and-the-eikonal-correspondence`, `schwarzschild-qnm-spectrum`, `teukolsky-equation` |
 | `r-process-heating-and-the-kilonova-luminosity` | `opacity-composition-and-the-kilonova-colour` |
 | `real-time-inference-for-neutron-star-mergers` | `rapid-inference` |
 | `reduced-basis-and-the-greedy-algorithm` | `empirical-interpolation-and-reduced-order-quadrature`, `faster-high-accuracy-waveforms`, `surrogates-and-the-numerical-relativity-error-floor` |

@@ -20,6 +20,7 @@ skills/
   knowledge/     twelve layers of source-anchored physics
   ideas/         thirty-three open problems, each with the size of its gap derived
   software/      thirty-seven code maps
+  negative_results/  a registry of nulls: what is ruled out, and what that does not imply
   GRAPH.md       the graph the three trees form, generated and checked
   REFERENCES.md  every source, and where it landed
 run_checks.py    validates all three trees, and regenerates the graph
@@ -41,7 +42,7 @@ result, with its assumptions, validity range and failure modes attached.
 | [`04_black_holes`](skills/knowledge/04_black_holes) | Berti, Cardoso & Starinets, arXiv:0905.2975; Cardoso, Biswas & Sarkar, arXiv:2511.14841; Ezquiaga & van de Meent (2026) | 19 | 102 |
 | [`05_environmental_effects`](skills/knowledge/05_environmental_effects) | Cardoso, Biswas & Sarkar, arXiv:2511.14841 | 4 | 22 |
 | [`06_propagation_and_cosmology`](skills/knowledge/06_propagation_and_cosmology) | Ezquiaga & van de Meent (2026) | 3 | 13 |
-| [`07_detection_and_inference`](skills/knowledge/07_detection_and_inference) | Ezquiaga & van de Meent (2026); Veitch et al., arXiv:1409.7215; Roulet et al., arXiv:2207.03508; Sathyaprakash & Schutz, arXiv:0903.0338; IAS, GstLAL and AresGW pipelines; NANOGrav pulsar_timing_school; SKAO PTA | 12 | 60 |
+| [`07_detection_and_inference`](skills/knowledge/07_detection_and_inference) | Ezquiaga & van de Meent (2026); Veitch et al., arXiv:1409.7215; Roulet et al., arXiv:2207.03508; Sathyaprakash & Schutz, arXiv:0903.0338; IAS, GstLAL and AresGW pipelines; NANOGrav pulsar_timing_school; SKAO PTA | 13 | 67 |
 | [`08_black_hole_astrophysics`](skills/knowledge/08_black_hole_astrophysics) | Celoria, Oliveri, Sesana & Mapelli, arXiv:1807.11489; Ezquiaga & van de Meent (2026); Mandel & Broekgaarden, arXiv:2107.14239 | 15 | 80 |
 | [`09_tests_of_general_relativity`](skills/knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259; Freire & Wex, arXiv:2407.16540 | 4 | 19 |
 | [`10_numerical_relativity`](skills/knowledge/10_numerical_relativity) | Sperhake, arXiv:1411.3997; Centrella et al., arXiv:1010.5260; Winicour, arXiv:0810.1903; Cook, arXiv:gr-qc/0007085; Lehner & Pretorius, arXiv:1405.4840; Baumgarte & Shapiro, arXiv:gr-qc/0211028; Cardoso et al., arXiv:1409.0014; SXS, RIT and MAYA catalogues; Foucart, arXiv:2209.02538 | 9 | 42 |
@@ -74,9 +75,9 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**770 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
-`ideas/`, 9 on the skill graph, and 297 structural checks on the software maps below.
-**1230 in total.**
+**777 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
+`ideas/`, 9 on the skill graph, 8 on the negative-result registry, and 297 structural
+checks on the software maps below. **1245 in total.**
 
 ```
 python run_checks.py
@@ -108,6 +109,30 @@ Group identifies X as an outstanding challenge" and "combining A and B might sol
 different kinds of sentence and only one can be cited. Three of the thirty-three are
 `agent-generated-hypothesis` outright; nine carry at least one claim labelled that way.
 **One file has been corrected by a source since it was written**, and says so at the top.
+
+## Negative results
+
+[`skills/negative_results/`](skills/negative_results) is a **registry, not a fourth tree**.
+Checking a field-guide taxonomy of thirty negative results against the repository found
+**24 of them already written**, scattered across eight knowledge layers and three idea
+domains, so a directory restating them would create a second place for each to be wrong.
+
+What the registry adds is what none of those files carried:
+
+**`does_not_imply`**, for every entry. The failure mode of a null result is always the
+same move, reading a bounded absence as a proven absence, and an entry that does not say
+what it fails to rule out is refused by the check.
+
+**`strength`**, separating two things that look alike. "The tidal Love numbers of a black
+hole vanish" is a theorem under stated hypotheses; "no continuous-wave signal was
+detected" is a bound under a search and an observing run. **The distinction is asserted
+numerically**: an exact null is invariant under a change of observing time, an upper limit
+falls as `T^(-1/2)`, and the check computes both rather than describing them.
+
+It also records what is **absent**, and that has already paid. The registry opened with
+seven entries having no home; the one it flagged as most consequential was written
+immediately, and is below. Six remain, the largest being continuous waves, where the whole
+source class is missing rather than merely a null result about it.
 
 ## Software
 
@@ -166,6 +191,23 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**A fit that gets the frequency right to `0.08 %` gets the damping wrong by `34 %`, and
+the residual gives no hint.** Fit a genuine two-mode ringdown, the fundamental plus `0.7`
+of the first overtone, with a **single** damped sinusoid. The best such fit has a residual
+of `5.8e-2`, which is unremarkable at signal-to-noise ratio `17`, so nothing about the fit
+quality excludes it. The recovered frequency is within a part in a thousand of the true
+fundamental and **the recovered damping rate is wrong by a third**, which means a remnant
+mass read off that fit would be right and a remnant spin read off it would be badly wrong.
+The mechanism is conditioning: the overtone damps in `4.07 M` against the fundamental's
+`12.32 M`, so a two-mode fit starting at `t_0 = 20 M` is conditioned `21` times worse than
+one starting at the peak, **while a fit using the well-separated `(3,3,0)` harmonic instead
+does not degrade at all**, changing by `1.00` over the same range. And a two-mode fit to
+data containing **no** overtone returns an overtone amplitude of `0.3` times the noise, at
+every noise level, so an amplitude below that threshold is a fitting artefact quoted as a
+measurement. Adding a mode can never worsen a nested fit, so the improvement is guaranteed
+and carries no information.
+[`skills/knowledge/07_detection_and_inference/inverse_problems_and_non_uniqueness.md`]
 
 **The LISA waveform accuracy gap contains no physics.** The requirement is
 `1 - M < 1/(N_s rho^2)`, giving `1.6e-3` for a loud event today and `1e-7` for ten stacked

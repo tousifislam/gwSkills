@@ -248,3 +248,21 @@ says what its assumptions are.
   `EvdM` does not mention. Recorded as an assumption in the file.
 - **Detector hardware**, `EvdM` Sec. 7.1, including the interferometer response,
   noise budget and the detector network.
+
+## Added without a primary source
+
+`inverse_problems_and_non_uniqueness.md` is **derived rather than transcribed**, and has
+no anchoring paper. Its conditioning argument is standard numerical linear algebra, its
+mode frequencies were computed by running `qnm` 0.4.4 at `a = 0.69`, and the
+non-completeness result it complements is anchored in layer 04 on Berti, Cardoso &
+Starinets (2009), arXiv:0905.2975.
+
+It was written to close a gap identified by the internal gwSkills negative-result field
+guide, which listed inverse-problem non-uniqueness among the results this repository did
+not carry. **The gap was visible only because
+`skills/negative_results/REGISTRY.md` records what is absent as well as what is present.**
+
+What it does not settle: how to fix non-uniqueness. Bayesian model selection with an
+explicit parameter penalty, physically motivated amplitude priors and joint fits across
+events are all responses, and none is evaluated. The numbers are for one remnant spin and
+one window family; the scalings are general and the values are not.
