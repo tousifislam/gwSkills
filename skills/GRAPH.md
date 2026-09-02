@@ -28,7 +28,7 @@ attachments instead.
 | **Dependency edges, union** | **570** |
 | `[[wiki-link]]` references in prose | 451 |
 | Software attachments | 139 |
-| Packages mapped | 60 |
+| Packages mapped | 71 |
 
 ## Structure
 
@@ -316,7 +316,7 @@ foundational rather than close to the research frontier.
 | `jax-nrsur7dq4-nn` | 1 |
 | `phenomxpy` | 1 |
 
-**28 of 60 mapped packages** are
+**28 of 71 mapped packages** are
 named by a file. A package nobody names is not unused either, since the maps are
 reference material in their own right, but it does mean no result or open problem in
 this set currently routes through it.

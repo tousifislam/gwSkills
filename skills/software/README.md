@@ -1,9 +1,9 @@
 # Software maps
 
-Sixty gravitational wave codes, each mapped once so an agent does not have to read the
+Seventy-one gravitational wave codes, each mapped once so an agent does not have to read the
 repository before it can use it.
 
-One of the sixty, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
+One of the seventy-one, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
 the Black Hole Perturbation Toolkit is an umbrella of twenty-four packages, of which
 five (`qnm`, `KerrGeoPy`, `FastEMRIWaveforms`, `BHPTNRSurrogate`, `WaSABI`) are mapped
 in source here and the rest are listed with language, status and purpose so they can be found. It says so explicitly,
@@ -122,6 +122,7 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`gwtails`](gwtails) | [GitHub](https://github.com/tousifislam/gwtails) | [gwtails](https://pypi.org/project/gwtails/) | Late-time power-law tails after the ringdown |
 | [`surfinBH`](surfinBH) | [GitHub](https://github.com/vijayvarma392/surfinBH) | [surfinBH](https://pypi.org/project/surfinBH/) | Remnant mass, spin and kick surrogate fits, with error estimates |
 | [`ringdown`](ringdown) | [GitHub](https://github.com/maxisi/ringdown) | [ringdown](https://pypi.org/project/ringdown/) | Bayesian ringdown inference with the start time as a first-class choice |
+| [`jaxqualin`](jaxqualin) | [GitHub](https://github.com/mhycheung/jaxqualin) | [jaxqualin](https://pypi.org/project/jaxqualin/) | Agnostic ringdown fitting with free frequencies and stability selection |
 
 ### Populations and dynamics
 
@@ -141,6 +142,29 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`gwpopulation_pipe`](gwpopulation_pipe) | [LIGO GitLab](https://git.ligo.org/RatesAndPopulations/gwpopulation_pipe) | [gwpopulation-pipe](https://pypi.org/project/gwpopulation-pipe/) | The workflow layer: posterior collection and the selection function |
 | [`gravpop`](gravpop) | [GitHub](https://github.com/potatoasad/gravpop) | [gravpop](https://pypi.org/project/gravpop/) | Population features at the edges of a bounded domain |
 
+### Lensing
+
+| Map | Source | PyPI | What for |
+|---|---|---|---|
+| [`gw_lensing`](gw_lensing) | [GitHub](https://github.com/ezquiaga/gw_lensing) | not on PyPI | Optical depth, lensed-event rates, magnification bias |
+| [`lensinggw`](lensinggw) | [GitLab](https://gitlab.com/gpagano/lensinggw) | [lensinggw](https://pypi.org/project/lensinggw/) | Image finding, time delays and Morse phases in geometric optics |
+| [`glworia`](glworia) | [GitHub](https://github.com/mhycheung/glworia) | [glworia](https://pypi.org/project/glworia/) | The wave-optics amplification factor, where geometric optics fails |
+| [`modwaveforms`](modwaveforms) | [GitHub](https://github.com/ezquiaga/modwaveforms) | not on PyPI | Lensed waveforms for bilby: Morse phase, caustics, point lens |
+| [`lenstronomy`](lenstronomy) | [GitHub](https://github.com/lenstronomy/lenstronomy) | [lenstronomy](https://pypi.org/project/lenstronomy/) | The lens models and conventions the others are built on |
+
+**They answer different questions and the maps say which**: how often lensing happens, which
+images result, what if geometric optics fails, what the template looks like, and what the
+lens model is.
+
+### The differentiable JAX stack
+
+| Map | Source | PyPI | What for |
+|---|---|---|---|
+| [`ripple`](ripple) | [GitHub](https://github.com/kazewong/ripple) | not on PyPI | Differentiable frequency-domain waveforms |
+| [`JaxNRSur`](JaxNRSur) | [GitHub](https://github.com/kazewong/JaxNRSur) | not on PyPI | NR surrogates ported to JAX, accuracy inherited exactly |
+| [`flowMC`](flowMC) | [GitHub](https://github.com/kazewong/flowMC) | [flowMC](https://pypi.org/project/flowMC/) | The normalizing-flow sampler under `jim` |
+| [`jaxNR`](jaxNR) | [GitHub](https://github.com/kazewong/jaxNR) | not on PyPI | **Experimental** GPU numerical relativity in JAX |
+
 ### Searches, bursts and detector characterisation
 
 | Map | Source | PyPI | What for |
@@ -150,6 +174,7 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`bayeswave`](bayeswave) | [LIGO GitLab](https://git.ligo.org/lscsoft/bayeswave) | not on PyPI | Wavelet reconstruction separating signal, glitch and noise |
 | [`pyomicron`](pyomicron) | [GitHub](https://github.com/gwpy/pyomicron) | [pyomicron](https://pypi.org/project/pyomicron/) | Workflow around the Omicron trigger generator |
 | [`iDQ`](iDQ) | [LIGO GitLab](https://git.ligo.org/reed.essick/iDQ) | [idq](https://pypi.org/project/idq/) | Low-latency statistical data quality from auxiliary channels |
+| [`gwIAS-HM`](gwIAS-HM) | [GitHub](https://github.com/JayWadekar/gwIAS-HM) | not on PyPI | The IAS search with higher modes, by mode-by-mode filtering |
 
 ### LLMs and gravitational wave physics
 
@@ -168,8 +193,10 @@ distribution **`chimera-gw`**; the PyPI project literally named `CHIMERA` is an
 unrelated image-generation package that installs cleanly and then fails at import.
 And `jax-nrsur7dq4-nn`'s README gives a `pip install` line for a project that does not
 exist on PyPI under that name or any normalisation of it, so the repository is the only
-install route. And the GitHub mirror of `bilby_pipe` has a head commit from **August
-2021** while the LIGO GitLab repository is current and PyPI is at `1.9.2`, so that map was
+install route. **A fourth was a stale fork**: `gipagano/lenstronomy`, the fork the lensingGW
+work was developed against, was last pushed in **June 2020** while upstream was pushed in
+**August 2026**, so the map describes upstream and records the fork. And the GitHub mirror
+of `bilby_pipe` has a head commit from **August 2021** while the LIGO GitLab repository is current and PyPI is at `1.9.2`, so that map was
 rebuilt from GitLab after the mirror was found stale. This is the reason the PyPI and forge
 columns are required fields rather than a courtesy.
 

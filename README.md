@@ -19,7 +19,7 @@ Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
 skills/
   knowledge/     twelve layers of source-anchored physics
   ideas/         thirty-three open problems, each with the size of its gap derived
-  software/      sixty code maps
+  software/      seventy-one code maps
   pitfalls/      ten traps, each sprung by its own check rather than described
   scientific_practice/  how to think about science, anchored in this repository's own record
   negative_results/  a registry of nulls: what is ruled out, and what that does not imply
@@ -206,7 +206,7 @@ did not have at all.** Five narrower gaps remain.
 ## Software
 
 Physics tells you what a number means. It does not tell you which function returns it.
-[`skills/software/`](skills/software) maps sixty gravitational wave codes, one directory each, so an
+[`skills/software/`](skills/software) maps seventy-one gravitational wave codes, one directory each, so an
 agent can reach for the right entry point without reading the repository first.
 
 | Group | Maps |
@@ -214,8 +214,10 @@ agent can reach for the right entry point without reading the repository first.
 | Waveform models | `lalsuite`, `pyseobnr`, `teobresums`, `gwsurrogate`, `BHPTNRSurrogate`, `gwModels`, `WaSABI`, `phenomxpy`, `WF4Py`, `jax-nrsur7dq4-nn` |
 | Eccentricity and remnants | `gw_eccentricity`, `surfinBH`, `gw_remnant`, `BHPTNR_Remnant` |
 | Waveform handling and analysis | `gwtools`, `gwModeller`, `BHPTutils`, `gwMiner`, `pycbc`, `cogwheel`, `gwpy` |
-| Parameter estimation | `bilby`, `bilby_pipe`, `jim`, `dot-PE`, `RIFT`, `ringdown` |
-| Searches and detector characterisation | `gstlal`, `pycWB`, `bayeswave`, `pyomicron`, `iDQ` |
+| Parameter estimation | `bilby`, `bilby_pipe`, `jim`, `dot-PE`, `RIFT`, `ringdown`, `jaxqualin` |
+| Lensing | `gw_lensing`, `lensinggw`, `glworia`, `modwaveforms`, `lenstronomy` |
+| Differentiable JAX stack | `ripple`, `JaxNRSur`, `flowMC`, `jaxNR` |
+| Searches and detector characterisation | `gstlal`, `pycWB`, `bayeswave`, `pyomicron`, `iDQ`, `gwIAS-HM` |
 | Forecasting and cosmology | `gwfast`, `GWFish`, `gwbench`, `CHIMERA`, `gwpopulation`, `gwpopulation_pipe`, `gravpop` |
 | Numerical relativity data | `sxs`, `scri`, `mayawaves` |
 | Remnants and ringdown | `gw_remnant`, `BHPTNR_Remnant`, `qnmfits`, `gwtails`, `ringdown` |
