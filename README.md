@@ -25,7 +25,7 @@ result, with its assumptions, validity range and failure modes attached.
 |---|---|---|---|
 | [`01_fundamentals`](knowledge/01_fundamentals) | Flanagan & Hughes (2005), arXiv:gr-qc/0501041v3; Anderson et al., arXiv:gr-qc/0008066 | 23 | 100 |
 | [`02_binary_dynamics`](knowledge/02_binary_dynamics) | Blanchet, *Living Reviews*, arXiv:1310.1528; Bern et al., arXiv:1908.01493; Kosower et al., arXiv:1811.10950 | 26 | 120 |
-| [`03_waveform_modelling`](knowledge/03_waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300v3; Buonanno & Damour, arXiv:gr-qc/9811091; Tiglio & Villanueva, arXiv:2101.11608; Buonanno et al., arXiv:2405.19181 | 9 | 39 |
+| [`03_waveform_modelling`](knowledge/03_waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300v3; Buonanno & Damour, arXiv:gr-qc/9811091; Tiglio & Villanueva, arXiv:2101.11608; the modern EOB literature (14 papers, see layer sources) | 15 | 66 |
 | [`04_black_holes`](knowledge/04_black_holes) | Berti, Cardoso & Starinets, arXiv:0905.2975; Cardoso, Biswas & Sarkar, arXiv:2511.14841; Ezquiaga & van de Meent (2026) | 19 | 102 |
 | [`05_environmental_effects`](knowledge/05_environmental_effects) | Cardoso, Biswas & Sarkar, arXiv:2511.14841 | 4 | 22 |
 | [`06_propagation_and_cosmology`](knowledge/06_propagation_and_cosmology) | Ezquiaga & van de Meent (2026) | 3 | 13 |
@@ -62,7 +62,7 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**634 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+**661 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
 structural checks on the software maps below.
 
 ```
@@ -126,6 +126,26 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**Freezing a logarithm before you Pade it costs a factor of three in waveform
+accuracy.** EOB potentials are polynomials in `u = 1/r` whose coefficients are linear in
+`log u`. The standard procedure treats `log u` as a constant, builds the Pade, then
+substitutes it back, and the result is **rational in `log u`**, so re-expanding produces
+`log^2`, `log^3` and an infinite tail. Both procedures reproduce the input series
+exactly through the order they were built from and differ at the **first order beyond
+it**, which is the only regime a resummation exists to supply. Fixing it moved
+`TEOBResumS-Dali`'s median unfaithfulness from `1.06e-3` to `3.09e-4` with no new
+physics and no new calibration.
+[`knowledge/03_waveform_modelling/resummation_and_the_logarithm_trap.md`]
+
+**A waveform model that fills in negative-`m` modes by the symmetry relation predicts
+exactly zero out-of-plane recoil.** Not approximately: `P_z / E = 7.6e-17`, because
+`h_{l,-m} = (-1)^l conj(h_lm)` makes the radiated flux symmetric about the equator and
+the momentum integrand odd. No amount of calibration supplies a structurally absent
+degree of freedom, which is why `SEOBNRv5PHM` had a **`70 %` median recoil error** while
+being accurate to a percent in mismatch. Computing the asymmetric modes takes it to
+**`1 %`**.
+[`knowledge/03_waveform_modelling/equatorial_asymmetry_and_the_recoil.md`]
 
 **Virgo did not detect GW170817, and that is why it was localized.** Computing the
 antenna response from `lal`'s stored geometry at the actual sky position and time gives

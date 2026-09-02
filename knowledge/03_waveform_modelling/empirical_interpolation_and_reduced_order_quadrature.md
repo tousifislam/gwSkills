@@ -49,8 +49,8 @@ from "the best a basis could do" to "what interpolation on these nodes actually 
 
 | nodes | `Lambda_n` |
 |---|---|
-| **equally spaced** | `~ 2^(n+1) / (n log n)` — **exponential** |
-| **Chebyshev** | `~ log n` — logarithmic |
+| **equally spaced** | `~ 2^(n+1) / (n log n)`, **exponential** |
+| **Chebyshev** | `~ log n`, logarithmic |
 
 **[verified]**, and the gap is not academic:
 

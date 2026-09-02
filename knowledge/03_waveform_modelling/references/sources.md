@@ -133,6 +133,63 @@ sample size and is deliberately not asserted.**
 The explicit potential coefficients live in an ancillary Mathematica file and are not
 reproduced.
 
+## The modern effective-one-body literature
+
+Fourteen papers, all open access, covering the `SEOBNRv5` and `TEOBResumS-Dali`
+generations and the directions they are being extended in. Attribution is per claim in
+each file's `Source` section.
+
+| Tag | Reference | Knowledge file |
+|---|---|---|
+| `PBEK` | Pompili, Buonanno, Estellés, Khalil *et al.* (2026), arXiv:2303.18039v2, `SEOBNRv5HM` | `seobnrv5_construction.md` |
+| `KBE` | Khalil, Buonanno, Estellés *et al.* (2023), arXiv:2303.18143v2, precessing dynamics | `seobnrv5_construction.md` |
+| `vdM` | van de Meent, Buonanno *et al.* (2026), arXiv:2303.18026v2, 2GSF fluxes | `self_force_information_in_eob.md` |
+| `LBvdM` | Leather, Buonanno & van de Meent (2025), arXiv:2505.11242v2, `SEOBNR-GSF` | `self_force_information_in_eob.md` |
+| `AGNB` | Albertini, Gamba, Nagar & Bernuzzi (2024), arXiv:2310.13578v2, EMRI consistency | `self_force_information_in_eob.md` |
+| `ANML` | Albertini, Nagar, Mathews & Lukes-Gerakopoulos (2024), arXiv:2406.04108v1, spinning secondary | `self_force_information_in_eob.md` |
+| `NBFvdMK` | Nishimura, Buonanno, Faggioli, van de Meent & Khanna (2026), arXiv:2603.05601v1, `SEOB-TML` | `self_force_information_in_eob.md` |
+| `NCG` | Nagar, Chiaramello, Gamba *et al.* (2025), arXiv:2407.04762v2, log resummations | `resummation_and_the_logarithm_trap.md` |
+| `EBEFP` | Estellés, Buonanno, Enficiaud, Foo & Pompili (2026), arXiv:2506.19911v2, asymmetric modes | `equatorial_asymmetry_and_the_recoil.md` |
+| `A25` | Albanesi (2025), arXiv:2411.04024v2, real modes and null memory | `equatorial_asymmetry_and_the_recoil.md` |
+| `AGB` | Albanesi, Gamba, Bernuzzi *et al.* (2025), arXiv:2503.14580v1, `TEOBResumS-Dali` | `eccentric_eob_and_generic_orbits.md` |
+| `FvdMB` | Faggioli, van de Meent, Buonanno *et al.* (2025), arXiv:2405.19006v2, eccentric radiation reaction | `eccentric_eob_and_generic_orbits.md` |
+| `JPB` | Julié, Pompili & Buonanno (2024), arXiv:2406.13654v1, Einstein-scalar-Gauss-Bonnet | `eob_beyond_general_relativity.md` |
+| `BMPP` | Buonanno *et al.* (2024), arXiv:2405.19181, `SEOBNR-PM` | `post_minkowskian_eob_waveforms.md` |
+
+**Two of the fifteen supplied papers are not used as sources.** `SEOBNRv5PHM` itself
+(Ramos-Buades *et al.*) was already the anchor of `eob_waveform_models.md`, and
+arXiv:2508.20418 (`SEBOB`, Mahesh, McWilliams & Etienne) reports accuracies comparable
+to `SEOBNRv5HM` by a different merger-ringdown construction; it is a real result but
+produced no statement this repository could derive rather than restate, and is recorded
+here rather than written up.
+
+## Derived here, not taken from the modern EOB sources
+
+**None of the following appears in any of them.** Each is built from definitions, from
+symbolic algebra, or by requiring two of a paper's own numbers to be compared:
+
+| Result | Where |
+|---|---|
+| **the frozen-log Pade is rational in `log u` beyond the input order** | `check_resummation.py` |
+| both resummations agree exactly at the input order, so the error is invisible there | `check_resummation.py` |
+| the fix is worth `6.4` in usable volume | `check_resummation.py` |
+| **the mode-symmetry relation forces the out-of-plane recoil to vanish identically** | `check_modes.py` |
+| the flux is symmetric about the equator, which is the mechanism | `check_modes.py` |
+| the recoil responds linearly to the asymmetry, over three decades | `check_modes.py` |
+| **higher modes, not the quadrupole, set the strict-threshold performance** | `check_seobnrv5.py` |
+| `5 %` to `49 %` is `1.9` in failure rate, not `9.8` | `check_seobnrv5.py` |
+| a `5 %` eccentric flux error is `50` to `162` times the circular mismatch | `check_eccentric.py` |
+| **the ringdown is unit gain in the remnant mass and `0.56` in the spin** | `check_beyond_gr.py` |
+
+## A note on `NCG`'s result
+
+`NCG` identify the frozen-logarithm problem, implement the split resummation, and
+measure what it buys. **They do not exhibit the spurious powers**, which is done here on
+a toy series with the same structure as the 5PN potentials. The demonstration
+establishes the mechanism, not the size of the effect in `TEOBResumS`; the size is
+`NCG`'s measurement. The trap is general to any Pade, Chebyshev or continued-fraction
+resummation of a series containing logarithms, and is not an EOB-specific problem.
+
 ## Still needed
 
 - **Per-source accuracy requirements.** `LWG` deliberately does not set them,
@@ -161,3 +218,17 @@ reproduced.
 - **LISA source classes and their parameter ranges**, `LWG` Sec. 2.
 - **The LISA response and time-delay interferometry**, which `LWG` does not cover
   and which layer 06 will need.
+
+- **Spinning second-order self-force fluxes.** Every self-force result in this layer is
+  non-spinning, and that gap propagates into every model informed by them.
+- **Merger-ringdown attachment.** `SEBOB` (arXiv:2508.20418) and `SEOB-TML`
+  (arXiv:2603.05601) both replace the standard next-to-quasicircular plus ringdown
+  construction, and neither the standard one nor its alternatives is written up here.
+- **Numerical relativity in a beyond-GR theory.** `JPB` marginalize over merger
+  morphology with nuisance parameters precisely because no simulations exist to
+  calibrate against, and that is the limiting factor on every theory-specific bound.
+- **The eccentric parameter space.** Eccentricity plus anomaly adds two dimensions, and
+  `1395` simulations spread across black holes, neutron stars, eccentricity, precession
+  and scattering is thin per corner.
+- **Asymmetric modes beyond `l = m <= 4`.** `EBEFP` model the asymmetry only there, so
+  it remains structurally absent elsewhere.

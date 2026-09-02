@@ -56,8 +56,8 @@ that this is a well-posed matching: the angle is one function of two variables, 
 PM expansion supplies it as a series whose coefficients fix the potentials term by term.
 
 **EOB is what converts a scattering calculation into a bound-orbit one.** The
-resummation that `effective_one_body_foundations.md` records as EOB's central move —
-turning a divergent series into a finite function with an ISCO — is also what makes
+resummation that `effective_one_body_foundations.md` records as EOB's central move,
+turning a divergent series into a finite function with an ISCO, is also what makes
 the unbound-to-bound continuation usable. **Neither ingredient works alone.**
 
 ## The result

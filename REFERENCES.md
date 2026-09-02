@@ -3,7 +3,7 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All forty-three are open access.** No closed textbook anchors any knowledge file; the
+**All fifty-seven are open access.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -53,6 +53,20 @@ three that were used only as private cross-checks are noted at the end.
 | 41 | Powell, J. and Lasky, P. D. (2025). "The DAWES review: Gravitational-wave burst astrophysics." *PASA* | [2410.12105v2](https://arxiv.org/abs/2410.12105) | `11_multimessenger` | 1 |
 | 42 | Nicholl, M. and Andreoni, I. (2024). "Electromagnetic follow-up of gravitational waves: review and lessons learned." *Phil. Trans. R. Soc. A* | [2410.18274v1](https://arxiv.org/abs/2410.18274) | `11_multimessenger` | 5 |
 | 43 | Singhal, A., Palit, S., Bala, S., Waratkar, G., Kumar, H. and Bhalerao, V. (2022). "Gravitational Waves and Electromagnetic Transients" | [2204.05648v2](https://arxiv.org/abs/2204.05648) | `11_multimessenger` | 1 |
+| 44 | Pompili, L. *et al.* (2026). "Laying the foundation of the effective-one-body waveform models SEOBNRv5." | [2303.18039](https://arxiv.org/abs/2303.18039) | `03_waveform_modelling` | 1 |
+| 45 | van de Meent, M. *et al.* (2026). "Enhancing the SEOBNRv5 effective-one-body waveform model with second-order gravitational self-force fluxes." | [2303.18026](https://arxiv.org/abs/2303.18026) | `03_waveform_modelling` | 1 |
+| 46 | Khalil, M. *et al.* (2023). "Theoretical groundwork supporting the precessing-spin two-body dynamics of SEOBNRv5." | [2303.18143](https://arxiv.org/abs/2303.18143) | `03_waveform_modelling` | 1 |
+| 47 | Albertini, A., Gamba, R., Nagar, A. and Bernuzzi, S. (2024). "EOB waveforms for extreme-mass-ratio binaries." | [2310.13578](https://arxiv.org/abs/2310.13578) | `03_waveform_modelling` | 1 |
+| 48 | Albertini, A., Nagar, A., Mathews, J. and Lukes-Gerakopoulos, G. (2024). "Comparing 2GSF and EOB waveforms with a spinning secondary." | [2406.04108](https://arxiv.org/abs/2406.04108) | `03_waveform_modelling` | 1 |
+| 49 | Leather, B., Buonanno, A. and van de Meent, M. (2025). "Inspiral-merger-ringdown waveforms with GSF results within EOB." | [2505.11242](https://arxiv.org/abs/2505.11242) | `03_waveform_modelling` | 1 |
+| 50 | Nishimura, N. *et al.* (2026). "Advancing the Effective-One-Body Framework in the Test-Mass Limit" (SEOB-TML) | [2603.05601](https://arxiv.org/abs/2603.05601) | `03_waveform_modelling` | 1 |
+| 51 | Faggioli, G. *et al.* (2025). "Testing eccentric corrections to the radiation-reaction force in the test-mass limit of EOB models." | [2405.19006](https://arxiv.org/abs/2405.19006) | `03_waveform_modelling` | 1 |
+| 52 | Albanesi, S. *et al.* (2025). "Effective-one-body modeling for generic compact binaries with arbitrary orbits" (TEOBResumS-Dali) | [2503.14580](https://arxiv.org/abs/2503.14580) | `03_waveform_modelling` | 1 |
+| 53 | Nagar, A. *et al.* (2025). "EOB waveform model for noncircularized, planar, coalescing BBHs II: improved logarithmic resummations." | [2407.04762](https://arxiv.org/abs/2407.04762) | `03_waveform_modelling` | 2 |
+| 54 | Albanesi, S. (2025). "Real modes and null memory contributions in effective-one-body models." | [2411.04024](https://arxiv.org/abs/2411.04024) | `03_waveform_modelling` | 1 |
+| 55 | Julié, F.-L., Pompili, L. and Buonanno, A. (2024). "Inspiral-merger-ringdown waveforms in Einstein-scalar-Gauss-Bonnet gravity within EOB." | [2406.13654](https://arxiv.org/abs/2406.13654) | `03_waveform_modelling` | 1 |
+| 56 | Estellés, H. *et al.* (2026). "Adding equatorial-asymmetric effects for spin-precessing binaries into SEOBNRv5PHM." | [2506.19911](https://arxiv.org/abs/2506.19911) | `03_waveform_modelling` | 1 |
+| 57 | Mahesh, S., McWilliams, S. T. and Etienne, Z. (2025). "Spinning Effective-to-Backwards One Body (SEBOB)" **recorded, not used** | [2508.20418](https://arxiv.org/abs/2508.20418) | `03_waveform_modelling` | 0 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded

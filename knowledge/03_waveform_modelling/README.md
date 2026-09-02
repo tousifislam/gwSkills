@@ -1,7 +1,8 @@
 # Layer 03: Waveform modelling
 
-Nine knowledge files, 39 checks, all passing. Anchored on the LISA Consortium
-Waveform Working Group white paper, arXiv:2311.01300v3.
+Fifteen knowledge files, 66 checks, all passing. Anchored on the LISA Consortium
+Waveform Working Group white paper, arXiv:2311.01300v3, with the modern
+effective-one-body literature carrying the second half.
 
 This layer answers a different kind of question from layers 01 and 02. Those
 derive physics. This one carries the **engineering judgement that connects a
@@ -19,6 +20,47 @@ treated as a scaled-up ground-based problem.
 | `lisa_analysis_regime.md` | LWG 3.1, Eq. (5) | Scaling ground-based analysis practice to LISA |
 | `effective_one_body_foundations.md` | BD IV, V, (4.22)-(5.6) | Assuming EOB adds physics rather than resumming it |
 | `eob_waveform_models.md` | RB, RIE | Trusting `GetApproximantFromString` without round-tripping |
+| `post_minkowskian_eob_waveforms.md` | BMPP | Assuming scattering data cannot calibrate a bound-orbit model |
+| `seobnrv5_construction.md` | PBEK, KBE | Quoting the `(2,2)` accuracy for a higher-mode analysis |
+| `self_force_information_in_eob.md` | vdM, LBvdM, AGNB | Treating mass ratio as a partition between formalisms |
+| `resummation_and_the_logarithm_trap.md` | NCG (6), (7) | Padeing a series with its logarithms frozen |
+| `equatorial_asymmetry_and_the_recoil.md` | EBEFP, A25 | Quoting a recoil from a model that imposes the mode-symmetry relation |
+| `eccentric_eob_and_generic_orbits.md` | AGB, FvdMB | Carrying a quasi-circular accuracy figure into an eccentric analysis |
+| `eob_beyond_general_relativity.md` | JPB | Modifying the QNM spectrum while keeping the GR remnant fit |
+| `reduced_basis_and_the_greedy_algorithm.md` | TV | Assuming a basis that fits also interpolates |
+| `empirical_interpolation_and_reduced_order_quadrature.md` | TV | Putting interpolation nodes anywhere but the EIM ones |
+
+## Four results from the modern EOB literature
+
+**Freezing a logarithm before you Pade it costs a factor of three.** EOB potentials are
+polynomials in `u = 1/r` whose coefficients are linear in `log u`. The standard
+procedure treats `log u` as a constant, builds the Pade, and substitutes it back. The
+result is **rational in `log u`**, so re-expanding it produces `log^2`, `log^3` and an
+infinite tail. Both procedures reproduce the input series exactly through the order they
+were built from, and differ at the **first order beyond it**, which is the only regime a
+resummation exists to supply. Fixing it moved `TEOBResumS-Dali`'s median unfaithfulness
+from `1.06e-3` to `3.09e-4` with no new physics, no new calibration parameters and no
+new simulations.
+
+**A model that imposes `h_{l,-m} = (-1)^l conj(h_lm)` predicts exactly zero out-of-plane
+recoil.** Not approximately: `P_z / E = 7.6e-17` by direct summation of spin-weighted
+harmonics, because the relation makes the flux symmetric about the equator and the
+integrand odd. The response to breaking it is **linear**, so the recoil is the most
+sensitive probe of the one thing such models cannot produce. Computing the asymmetric
+modes honestly took `SEOBNRv5PHM`'s median recoil error from **`70 %` to `1 %`** while
+the unfaithfulness improved by at most a factor of two.
+
+**Higher modes, not the quadrupole, limit `SEOBNRv5HM`.** Below `1e-3` unfaithfulness:
+`90 %` of cases for `(2,2)` alone, `49 %` with all modes to `l = 5`. As failure rates
+that is `10 %` against `51 %`, a factor of `5.1`. And the generational gain from
+`v4HM` at that threshold is `1.9` in failure rate, not the `9.8` the raw percentages
+suggest.
+
+**The remnant moves the ringdown ten to a hundred times more than a modified spectrum
+does.** A Kerr quasi-normal frequency is `f(chi)/M_f`, so the remnant mass enters with
+**unit gain** by dimensions, against `0.56` for the spin. A beyond-GR ringdown test that
+modifies the spectrum but keeps general relativity's remnant fit misses the dominant
+channel entirely.
 
 ## The criteria, in one place
 
