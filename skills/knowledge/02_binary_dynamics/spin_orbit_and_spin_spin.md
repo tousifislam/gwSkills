@@ -134,7 +134,7 @@ compact binaries", input, not the templates.
    canonical spins.
 6. **Setting `kappa = 1` for a neutron star.** That is the black hole value.
 7. **Quoting spin coefficients without the reference frequency** that defines the
-   in-plane components. See `gw-conventions-crosswalk` axis 12.
+   in-plane components.
 
 ## Boundary of this source
 

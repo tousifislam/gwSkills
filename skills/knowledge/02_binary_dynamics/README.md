@@ -10,7 +10,7 @@ arbitrary inclination sees.
 Layer 01 stops at the waveform. It contains no luminosity, no chirp mass, no
 orbital decay and no inclination dependence, and says so explicitly in each file's
 `Boundary of this source` section. This layer supplies exactly those, and closes
-two items that `gw-conventions-crosswalk` had left open:
+two items left open elsewhere in this repository:
 
 - **The chirp mass frame.** `M_c^detector = (1+z) M_c^source`, and the degeneracy
   is exact at leading order. See `chirp_mass.md`.

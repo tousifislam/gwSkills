@@ -52,7 +52,7 @@ The constant `b_0` is likewise conventional and under the coordinate change is
 replaced by `r`, so the expression acquires a logarithmic dependence on `r` as
 `r -> infinity`. **A tail coefficient quoted without its coordinate system is
 ambiguous at the `1/2` level**, and that ambiguity propagates into any phase
-comparison. Compare `pn-inspiral-phasing` section 5, where a `ln(4v)` absorption
+comparison. Compare [[taylor-approximants]] section 5, where a `ln(4v)` absorption
 at 3PN is exactly this kind of convention-dependent logarithm.
 
 ## Why the integral converges

@@ -69,7 +69,7 @@ norm**". [`B` Sec. 3.6.1]
 conserves its four-dimensional magnitude `s`; the template variable conserves a
 Euclidean norm. Mixing the two produces a spin whose magnitude drifts, or an
 evolution equation with the wrong precession rate. This is the practical face of
-the SSC ambiguity, and it is why `gw-conventions-crosswalk` axis 12 insists a spin
+the SSC ambiguity, and it is why this repository insists a spin
 is meaningless without the frame and reference frequency that define it.
 
 ## Where spin enters
@@ -102,7 +102,7 @@ circular equatorial orbits around a Kerr black hole.
    `kappa_a`, not 5PN.
 4. **Setting `kappa = 1` for a neutron star.** That is the black hole value.
 5. **Quoting a spin without a reference frequency.** In-plane components precess;
-   see `gw-conventions-crosswalk` axis 12.
+   the convention must be stated.
 6. **Assuming the spin magnitude is automatically conserved** in whatever variables
    a code uses. Which magnitude is conserved depends on the variable.
 7. **Using the linear-order parallel transport of Eq. (579) at quadratic order in

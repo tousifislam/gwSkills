@@ -69,7 +69,6 @@ layer is constructed from them, and they are not redistributed.
 
 - Misner, Thorne & Wheeler (1973), *Gravitation*, Ch. 35, for the second-order
   Einstein tensor and the Isaacson construction. `FH` cites Eq. (35.58b).
-- Maggiore (2007), *Gravitational Waves Vol. 1*.
 - Wald (1984), *General Relativity*, Sec. 7.5.
 
 ## Primary references for results `FH` cites but does not derive

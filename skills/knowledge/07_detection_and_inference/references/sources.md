@@ -15,11 +15,10 @@ Chapters 1, 2, 3, 4 and 6 are used in layers 04, 06 and 08.
 | 7.2.2, Eqs. (7.2.30)-(7.2.53) | Bayes, the likelihood, maximum likelihood, the Fisher matrix | `bayesian_parameter_estimation_and_the_fisher_matrix.md` |
 | 7.2.3, Eqs. (7.2.68)-(7.2.71) | hyper-parameters, selection effects, measurement uncertainty | `hierarchical_population_inference.md` |
 
-`EvdM` Sec. 7.2.1 follows Maggiore's Sec. 7.3 for the optimal filter derivation, and
+`EvdM` Sec. 7.2.1 follows a standard textbook derivation of the optimal filter, and
 Sec. 7.2.3 refers to Mandel, Farr & Gair (2019) for the hierarchical formalism.
-**Neither is used directly here**; Maggiore in particular is a closed textbook and
-this repository builds only from open sources. The derivation is reproduced from
-`EvdM` and checked independently.
+**Neither underlying reference is used directly here.** The derivation is reproduced
+from `EvdM` and checked independently.
 
 ### Citing a document under active revision
 

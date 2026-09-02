@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: flanagan-hughes-2005-v3
 source_equations: ["2.22", "2.23"]
 requires: [transverse-traceless-gauge]
-used_by: [geodesic-deviation-and-detector-response, gw-polarizations-and-modes]
+used_by: [geodesic-deviation-and-detector-response, spherical-harmonic-modes]
 checks: scripts/check_linearized_theory.py
 ---
 
@@ -69,14 +69,18 @@ depends on `2 psi` rather than `psi`.
 
 Rotating those axes by an angle `psi` mixes `h+` and `hx` through `2 psi`. `FH`
 never introduces a polarization angle and never fixes the transverse basis, so
-**this paper does not settle the sign or origin of `psi`**. That is a real
-conflict between sources: Maggiore and LALSuite define it with opposite sign. See
-`gw-conventions-crosswalk` axis 5 before passing a `psi` between codes, and axis 4
-for the polarization tensors.
+**this paper does not settle the sign or origin of `psi`**, and treatments in the
+literature differ by a sign. `ABCF` does settle it, and LALSuite follows `ABCF`
+exactly: `psi_LAL = +psi_ABCF`, **[verified]** to float precision over 500 random sky
+positions and angles, with the sign-flipped alternative failing by more than `0.1`.
+`skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md` carries that check.
+**Settle the convention before passing a `psi` between codes**: the observed strain is
+correct in either sign as long as they are not mixed, so the error is silent and
+surfaces only as a polarization posterior mirrored about zero.
 
 The combination `h+ - i hx` and its expansion in spin-weighted spherical harmonics
 is the representation waveform models actually use, and is not in this paper. See
-`gw-polarizations-and-modes`.
+[[spherical-harmonic-modes]].
 
 ## Failure modes
 
@@ -90,7 +94,7 @@ is the representation waveform models actually use, and is not in this paper. Se
 5. **Reading `t - z` as anything other than retarded time in units `c = 1`.**
 6. **Treating `h+` and `hx` as independent observables of a single detector.** One
    detector measures one weighted combination. See
-   [[geodesic-deviation-and-detector-response]] and `gw-detector-response`.
+   [[geodesic-deviation-and-detector-response]] and `skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md`.
 
 ## Boundary of this source
 

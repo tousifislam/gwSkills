@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: flanagan-hughes-2005-v3
 source_equations: ["4.20-4.22"]
 requires: [transverse-traceless-gauge]
-used_by: [quadrupole-formula, gw-polarizations-and-modes]
+used_by: [quadrupole-formula, spherical-harmonic-modes]
 checks: scripts/check_tt_projector.py
 ---
 
@@ -125,7 +125,7 @@ equation.
 
 `n` is the direction of **propagation**, from source to observer, not the sky
 direction of the source. These differ by a sign and the confusion is a documented
-failure mode. See `gw-conventions-crosswalk` axis 6.
+failure mode.
 
 ## Failure modes
 
@@ -145,7 +145,7 @@ failure mode. See `gw-conventions-crosswalk` axis 6.
 `FH` uses `Lambda` only in flat space at leading order in `1/r`. The projection
 onto spin-weighted spherical harmonic modes, which is how waveform models
 actually represent the same information, is not in this paper. See
-`gw-polarizations-and-modes`.
+[[spherical-harmonic-modes]].
 
 ## Source
 

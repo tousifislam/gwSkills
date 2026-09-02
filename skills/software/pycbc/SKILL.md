@@ -14,7 +14,7 @@ repository: https://github.com/gwastro/pycbc
 repository_access: public
 pypi: https://pypi.org/project/PyCBC/
 documentation: https://pycbc.org/pycbc/latest/html/
-related: [lalsuite, cogwheel, matched-filtering-and-mismatch, gw-detector-response]
+related: [lalsuite, cogwheel]
 ---
 
 # PyCBC
@@ -68,7 +68,7 @@ m, idx = match(hp, hp, psd=psd, low_frequency_cutoff=20.0)
   around `1.7e-3` at half-sample offset. Any accuracy claim below about `1e-3` is
   measuring the time grid unless sub-sample interpolation is enabled, which lowers the
   floor by a factor of roughly 75. This is the single most consequential trap in the
-  package, and it is covered with numbers in `matched-filtering-and-mismatch`.
+  package, and it is covered with numbers in `skills/knowledge/07_detection_and_inference/mismatch_in_practice.md`.
 - Masses are in solar masses and distances in megaparsecs, unlike raw LALSimulation. Both
   interfaces are reachable from the same script.
 - `low_frequency_cutoff` changes the answer. A match without a stated `f_low` and PSD is

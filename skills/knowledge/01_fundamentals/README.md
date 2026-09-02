@@ -37,7 +37,7 @@ Two sections are load-bearing and easy to skip when authoring:
   than aspirational; without it an agent will extrapolate past the paper's validity
   range using the paper's authority.
 
-`## Conventions` cross-links to `gw-conventions-crosswalk` by axis number rather
+`## Conventions` states the convention in force rather
 than restating, so the two copies cannot drift.
 
 ## Files, in dependency order
@@ -162,5 +162,5 @@ angle. `references/sources.md` names where each of those comes from.
 | 07 parameter estimation | Thrane & Talbot 2019; LALInference and bilby papers |
 | 08 populations | Mandel, Farr & Gair; Vitale et al. |
 
-Maggiore, Poisson & Will, and Creighton & Anderson are private cross-checking
-references only. No content in this layer is constructed from them.
+The standard graduate texts are private cross-checking references only. No content in
+this layer is constructed from them.

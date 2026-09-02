@@ -67,7 +67,7 @@ These are two different conversions of the same mass and are not interchangeable
 The length form `G M / c^2` is half the Schwarzschild radius. The time form
 `G M / c^3` is what appears in every frequency-domain waveform expression, and is
 `lal.MTSUN_SI` in LALSuite. **[verified]** to agree with `FH` to the digits `FH`
-quotes. See `pn-inspiral-phasing` section 1, which uses exactly this constant.
+quotes. See [[taylor-approximants]] section 1, which uses exactly this constant.
 
 ## Failure modes
 
@@ -90,7 +90,7 @@ quotes. See `pn-inspiral-phasing` section 1, which uses exactly this constant.
 
 `FH` does not fix a Fourier transform sign convention beyond the plane-wave form
 in Eq. (2.17), does not define a polarization angle, and does not adopt a
-`(l, m)` mode convention. Those axes are settled in `gw-conventions-crosswalk`,
+`(l, m)` mode convention. Each is settled in the file that uses it,
 which is the single place convention conflicts are adjudicated in this repository.
 
 ## Source

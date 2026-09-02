@@ -1,4 +1,4 @@
-"""Verify the claims in gw-detector-response/SKILL.md.
+"""Verify antenna_patterns_and_network_geometry.md.
 
 All checks need LALSuite, since the subject is what LAL's detector structures
 actually contain and how its response functions actually behave.
@@ -328,8 +328,8 @@ def check_lal_uses_the_abcf_polarization_angle():
     """psi_LAL = +psi_ABCF, with no sign flip.
 
     LAL cites ABCF for its response algorithm; this confirms it follows ABCF's
-    polarization convention exactly.  Contrast gw-conventions-crosswalk axis 5,
-    where psi_LAL = -psi_Maggiore.
+    polarization convention exactly.  Treatments using the opposite sign exist in the
+    literature, and the sign-flipped reconstruction is checked to fail here.
     """
     detector = lal.CachedDetectors[lal.LALDetectorIndexLHODIFF]
     response = np.array(detector.response, dtype=np.float64)

@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: flanagan-hughes-2005-v3
 source_equations: ["3.7-3.13"]
 requires: [test-mass-motion-and-proper-distance, poisson-vs-wave-equations]
-used_by: [gw-detector-response]
+used_by: [antenna-patterns-and-network-geometry]
 checks: scripts/check_detector_kinematics.py
 ---
 
@@ -122,7 +122,7 @@ techniques are required.** [`FH` Sec. 3]
 3. **Forgetting that Eq. (3.13) gives sensitivity to `h+` only** for that specific
    arm orientation. A real detector sees a weighted combination of `h+` and `hx`
    set by the source's sky position and orientation, which is the antenna pattern.
-   `FH` defers this to Thorne (1987), Eqs. (104a,b). See `gw-detector-response`.
+   `FH` defers this to Thorne (1987), Eqs. (104a,b). See `antenna-patterns-and-network-geometry`.
 4. **Using `R_itjt` from Eq. (2.21) rather than Eq. (2.70) when near-zone fields
    matter.**
 5. **Dropping the factor of `1/2` in Eq. (3.12).**
@@ -133,7 +133,7 @@ techniques are required.** [`FH` Sec. 3]
 
 No antenna patterns, no polarization angle, no detector network, no noise curves,
 no time-delay interferometry. `FH` states the physics of a single small detector
-and points elsewhere for the rest. Layer 06, and `gw-detector-response` in this
+and points elsewhere for the rest. Layer 06, and `antenna-patterns-and-network-geometry` in this
 repository, which is anchored on Anderson, Brady, Creighton & Flanagan (2001).
 
 ## Source

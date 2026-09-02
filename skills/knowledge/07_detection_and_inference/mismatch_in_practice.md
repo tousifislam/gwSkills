@@ -165,6 +165,5 @@ Numerical experiment against **PyCBC** and **LALSuite 7.26**, reproduced in
 `scripts/check_mismatch_practice.py`. The theory this rests on is derived from open
 sources in `matched_filtering_optimality.md`.
 
-Textbook treatments of matched filtering exist in Creighton & Anderson and in
-Maggiore. **They are closed sources and are not used here**; every claim above is
-established numerically rather than cited.
+Textbook treatments of matched filtering exist. **They are closed sources and are
+not used here**; every claim above is established numerically rather than cited.

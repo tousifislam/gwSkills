@@ -42,7 +42,7 @@ SNR = sqrt( <h|h> )                                           [LWG Eq. (1)]
 ```
 
 Note the `4 Re` prefactor with a **one-sided** `S_n(f)`. Pairing it with a
-two-sided PSD is a factor-of-2 error; see `gw-conventions-crosswalk` axis 10.
+two-sided PSD is a factor-of-2 error.
 
 The mismatch `1 - M`, with `M` the match maximized over coalescence time and
 phase, must satisfy
@@ -97,7 +97,7 @@ as the requirement is as wrong as quoting `1e-3`.
 
 **The MBHB target is below what a standard match calculation can measure.**
 Combining the criterion above with the discrete time-grid floor established in
-`matched-filtering-and-mismatch` section 3:
+`skills/knowledge/07_detection_and_inference/mismatch_in_practice.md` section 3:
 
 ```
 pycbc.filter.match, default settings   floor ~ 1.7e-3

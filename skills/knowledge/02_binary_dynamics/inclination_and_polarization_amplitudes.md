@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: derived
 source_equations: []
 requires: [circular-binary-strain, tt-projection-operator, chirp-mass]
-used_by: [gw-detector-response, matched-filtering-and-mismatch]
+used_by: [antenna-patterns-and-network-geometry, mismatch-in-practice]
 checks: scripts/check_inclination.py
 ---
 
@@ -81,7 +81,7 @@ sky.
    `(l, m) = (2, +-2)` modes and the inclination dependence is exactly the two
    factors above. Higher modes, which enter at relative order `v/c` and are
    strongest for unequal masses and edge-on viewing, break this. See
-   `gw-polarizations-and-modes`.
+   [[spherical-harmonic-modes]].
 3. The transverse basis is `(e_theta, e_phi)` for the propagation direction. Any
    other choice rotates `h+` and `hx` into one another through `2 psi`.
 
@@ -95,9 +95,10 @@ h+' =  h+ cos(2 psi) + hx sin(2 psi)
 hx' = -h+ sin(2 psi) + hx cos(2 psi)
 ```
 
-Before combining these with an antenna pattern, settle the `psi` convention. See
-`gw-conventions-crosswalk` axis 5 and `gw-detector-response` section 4, where
-`psi_ABCF = psi_LAL = -psi_Maggiore`.
+Before combining these with an antenna pattern, settle the `psi` convention.
+`skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md`
+verifies that `psi_ABCF = psi_LAL`; treatments using the opposite sign exist, and the
+error is silent until two of them are mixed.
 
 `iota` is measured from the orbital angular momentum, so `iota` and `180 - iota`
 give the same `h+` but opposite-sign `hx`. **[verified]** A waveform model that

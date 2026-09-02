@@ -15,7 +15,7 @@ checks: scripts/check_pn_structure.py
 
 Settle what "the eccentricity" means beyond Newtonian order. It means three
 different numbers, none of which is gauge invariant, and the ambiguity is a named
-open item in `gw-conventions-crosswalk`.
+open item across the literature.
 
 ## The quasi-Keplerian parametrization
 

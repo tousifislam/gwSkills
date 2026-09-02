@@ -15,7 +15,7 @@ repository: https://git.ligo.org/lscsoft/lalsuite
 repository_access: public
 pypi: https://pypi.org/project/lalsuite/
 documentation: https://lscsoft.docs.ligo.org/lalsuite/
-related: [pycbc, pyseobnr, gwsurrogate, cogwheel, gw-conventions-crosswalk, gw-detector-response]
+related: [pycbc, pyseobnr, gwsurrogate, cogwheel]
 ---
 
 # LALSuite
@@ -83,9 +83,10 @@ hp, hc = ls.SimInspiralChooseTDWaveform(
   mapped version only.
 - `f_ref` is not `f_min`. Spins are defined at `f_ref`, so a spin quoted without its
   reference frequency is incomplete, and changing `f_ref` changes the physical system.
-- The polarization angle sign convention differs from Maggiore's; `psi_LAL =
-  -psi_Maggiore`. This is silent, because the observed strain is correct in either
-  convention until you mix them. See `gw-conventions-crosswalk`.
+- The polarization angle follows `ABCF` exactly, `psi_LAL = +psi_ABCF`, verified in
+  `skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md`.
+  Other treatments in the literature use the opposite sign. Mixing them is silent,
+  because the observed strain is correct in either convention until you do.
 - `SimInspiralChooseTDWaveform` returns `REAL8TimeSeries` objects whose epoch carries the
   time offset. Reconstructing the time array from `deltaT` alone loses it.
 

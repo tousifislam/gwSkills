@@ -10,7 +10,7 @@ Requires: numpy
 import numpy as np
 
 # The discrete time-grid floor established in
-# skills/matched-filtering-and-mismatch section 3.
+# skills/knowledge/07_detection_and_inference/mismatch_in_practice.md section 3.
 PYCBC_DEFAULT_FLOOR = 1.7e-3
 SUBSAMPLE_IMPROVEMENT = 75.0
 
@@ -114,7 +114,7 @@ def check_mbhb_requirement_is_below_the_measurable_floor():
     """The MBHB target sits far below what a default match call can resolve.
 
     Combines LWG Sec. 3.2.2 with the discrete time-grid floor from
-    skills/matched-filtering-and-mismatch section 3.
+    skills/knowledge/07_detection_and_inference/mismatch_in_practice.md section 3.
     """
     target = population_threshold(1000.0, 10.0)
     subsample_floor = PYCBC_DEFAULT_FLOOR / SUBSAMPLE_IMPROVEMENT
@@ -138,7 +138,7 @@ def check_one_sided_prefactor():
     """LWG Eq. (2) uses 4 Re with a one-sided PSD.
 
     Pairing the same prefactor with a two-sided PSD doubles the inner product and
-    so halves the apparent mismatch threshold.  gw-conventions-crosswalk axis 10.
+    so halves the apparent mismatch threshold.
     """
     one_sided = 4.0
     two_sided_equivalent = 2.0

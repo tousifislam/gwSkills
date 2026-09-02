@@ -109,7 +109,7 @@ as an approximation**, so requirements derived from it inherit its limits.
 `LWG` describes the regime and the prototype approaches. It does not specify the
 global-fit algorithm, the noise model, or the LISA response and time-delay
 interferometry, which are separate documents. Detector response for a
-space-based instrument is layer 06; `gw-detector-response` in this repository is
+space-based instrument is layer 06; `skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md` in this repository is
 explicitly the long-wavelength, ground-based case.
 
 ## Source

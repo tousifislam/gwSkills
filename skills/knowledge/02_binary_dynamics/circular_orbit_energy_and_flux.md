@@ -7,14 +7,14 @@ maturity: provisional
 primary_source: blanchet-lrr
 source_equations: ["377", "483"]
 requires: [circular-binary-flux, pn-order-counting, tails-and-hereditary-integrals]
-used_by: [taylor-approximants, pn-inspiral-phasing]
+used_by: [taylor-approximants, taylor-approximants]
 checks: scripts/check_energy_and_flux.py
 ---
 
 ## Purpose
 
 The two series that generate everything else. Every Taylor approximant of
-[[taylor-approximants]], and the TaylorF2 phase of `pn-inspiral-phasing`, is
+[[taylor-approximants]], and the TaylorF2 phase of [[taylor-approximants]], is
 produced by combining these two through energy balance.
 
 ## The energy

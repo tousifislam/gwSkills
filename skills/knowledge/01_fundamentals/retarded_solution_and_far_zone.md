@@ -66,7 +66,7 @@ expansion**, not the expansion itself.
 
 `G = c = 1`, signature `(-,+,+,+)`. Spatial index position is immaterial, which is
 used freely when raising indices on `T^ij` in Eq. (4.7). See
-[[conventions-and-units]] and `gw-conventions-crosswalk` axes 1 and 3.
+[[conventions-and-units]].
 
 ## Failure modes
 

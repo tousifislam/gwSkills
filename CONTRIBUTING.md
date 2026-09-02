@@ -19,11 +19,10 @@ access and is the canonical reference for PN phasing.
 
 Public sources only. Nothing from collaboration-internal wikis or unreleased data.
 
-**Citing a source is not the same as constructing content from it.** A skill may
-cite a commercial textbook in order to *document that textbook's convention*, which
-is what `gw-conventions-crosswalk` does across four of them, because the
-disagreement between sources is the subject. What a skill may not do is take a
-textbook as the reference from which its physics is assembled. Knowledge layers are
+**Citing a source is not the same as constructing content from it.** A skill may cite
+a commercial textbook in order to *document that textbook's convention*, where the
+disagreement between sources is the subject. What a skill may not do is take a textbook
+as the reference from which its physics is assembled. Knowledge layers are
 built from open sources only, one primary anchor per layer.
 
 **Check the version you are citing.** Published versions and arXiv versions
@@ -127,7 +126,8 @@ Write checks that would catch the error the skill warns about. The strongest che
 in this repository assert a *difference* rather than an agreement, because the
 difference is the whole point:
 
-- `gw-detector-response` asserts a sky average differs from the naive `1/5`.
+- `antenna_patterns_and_network_geometry.md` asserts a sky average differs from the
+  naive `1/5`.
 - `check_quadrupole_erratum.py` asserts that the published and corrected forms of
   Flanagan & Hughes Eq. (4.23) differ off axis and **agree on axis**, which is
   precisely why the error survived refereeing.

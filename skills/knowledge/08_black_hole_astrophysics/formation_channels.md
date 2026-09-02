@@ -60,7 +60,7 @@ So the two handles are **spin alignment** and **eccentricity**:
 
 **Both handles are the subject of other layers, and both are hard to measure.**
 Spin conventions and the reference frequency that defines in-plane components are
-`gw-conventions-crosswalk` axis 12. Eccentricity is gauge dependent beyond
+Eccentricity is gauge dependent beyond
 Newtonian order and comes in at least three varieties, per
 `skills/knowledge/02_binary_dynamics/quasi_keplerian_eccentricities.md`. A formation-channel
 claim rests on two of the least well-defined quantities in the field.

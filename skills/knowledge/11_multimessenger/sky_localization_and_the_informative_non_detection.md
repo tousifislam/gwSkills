@@ -106,8 +106,8 @@ and must be settled separately.
 
 ## Conventions
 
-`F+` and `Fx` follow `ABCF` and layer 01, so the sign convention differs from
-Maggiore's; only `F+^2 + Fx^2` is used here, and it is convention-independent.
+`F+` and `Fx` follow `ABCF` and layer 01. Only `F+^2 + Fx^2` is used here, and it is
+convention-independent, so no polarization-angle sign enters.
 Sky areas are `90 %` credible regions. `NA` denotes Nicholl & Andreoni.
 
 ## Failure modes

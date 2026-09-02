@@ -131,7 +131,7 @@ marked **[verified]** and reproduced by a check that runs. Claims about how soft
 behaves were established by running the software, not by reading its documentation.
 That discipline has already paid: the `ln(4v)` absorption at 3PN in
 `pn-inspiral-phasing` section 5, and the discrete time-grid floor in
-`matched-filtering-and-mismatch` section 3, were both found by experiment and are
+`skills/knowledge/07_detection_and_inference/mismatch_in_practice.md` section 3, were both found by experiment and are
 not stated in any of the source texts.
 
 ## Findings worth the click
@@ -343,7 +343,7 @@ agent retrieving the citation gets the wrong equation.
 aligns waveforms only on the discrete sample grid by default, leaving a floor of
 `1.7e-3` at half-sample offset. Sub-sample interpolation reduces it by a factor of
 75. Any accuracy claim at the `1e-4` level needs that flag on.
-[`matched-filtering-and-mismatch` section 3]
+[`skills/knowledge/07_detection_and_inference/mismatch_in_practice.md`]
 
 **Quasinormal modes are not a complete set, so an N-overtone ringdown fit is not a
 projection.** A mode decaying in time necessarily blows up in space, making QNMs
@@ -373,11 +373,11 @@ Anderson, Brady, Creighton & Flanagan (2001) Eq. (B13) prints the WGS-84 local
 radius with `cos(phi)` where it needs `cos^2(phi)`. The two forms agree exactly at
 the equator and at the poles and diverge in between. The squared form reproduces
 `lal`'s stored detector locations to a centimetre; the printed form does not.
-[`gw-detector-response` section 2]
+[`skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md`]
 
 **Einstein Telescope's sky-averaged response is `3/20`, not `1/5`.** Its arms open
 at 60 degrees, and `<F+^2> = sin^2(zeta)/5`. Using the familiar `1/5` overestimates
-by 33 percent. [`gw-detector-response` section 5]
+by 33 percent. [`skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md`]
 
 ## Using them
 

@@ -1,4 +1,4 @@
-"""Verify the claims in matched-filtering-and-mismatch/SKILL.md.
+"""Verify mismatch_in_practice.md/SKILL.md.
 
 All checks need PyCBC, since the subject is how production filtering code actually
 behaves, including where its numerical floors are.

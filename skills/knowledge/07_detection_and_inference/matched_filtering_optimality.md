@@ -142,8 +142,8 @@ noise to fluctuate up, hence a higher threshold for the same false-alarm rate.
 
 ## Boundary of this source
 
-`EvdM` follows Maggiore's derivation and stops at the optimal filter and the
-likelihood. It does not treat non-Gaussian noise, glitch mitigation, chi-squared
+`EvdM` follows the standard textbook derivation and stops at the optimal filter and
+the likelihood. It does not treat non-Gaussian noise, glitch mitigation, chi-squared
 signal-consistency tests, coincidence between detectors, template bank placement,
 the trials factor that sets the threshold, or unmodelled burst searches.
 

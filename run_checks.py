@@ -53,21 +53,56 @@ def frontmatter(path):
     return fields
 
 
-def validate_cross_references(directory):
-    """Every repository path named in a knowledge layer's prose must exist.
+PATH_REFERENCE = re.compile(r"`(skills/(?:knowledge|software)/[A-Za-z0-9_./-]+?\.md)`")
+ID_REFERENCE = re.compile(r"\[\[([a-z0-9-]+)\]\]")
+ID_LIST = re.compile(r"(?m)^(?:requires|used_by):\s*(?:\[(.*?)\]|\n((?:\s+-\s+\S+\n)+))")
+
+
+def known_ids():
+    """Every `id:` declared by a knowledge file.
+
+    Skill identifiers are referenced three ways: as [[wiki-links]], in `requires:`
+    and `used_by:`, and as repository paths.  Only the third was checked until a
+    rename left two deleted skills referenced by name in thirty places, so all
+    three are checked now.
+    """
+    found = set()
+    knowledge = SKILLS / "knowledge"
+    if not knowledge.is_dir():
+        return found
+    for path in knowledge.rglob("*.md"):
+        if any(part.startswith(".") for part in path.parts):
+            continue
+        fields = frontmatter(path)
+        if fields and "id" in fields:
+            found.add(fields["id"])
+    return found
+
+
+def validate_cross_references(directory, identifiers):
+    """Every path and every skill identifier named in a layer's prose must exist.
 
     Cross-layer pointers rot silently: a "still needed" entry naming a file that
-    has since been written, or a forward pointer to a file that was renamed, both
-    make the repository misdescribe itself.  This catches either.
+    has since been written, a forward pointer to a file that was renamed, or a
+    reference to a skill that was deleted.  This catches all three.
     """
     problems = []
-    pattern = re.compile(r"`(skills/knowledge/[A-Za-z0-9_./-]+?\.md)`")
     for path in sorted(directory.rglob("*.md")):
         if any(part.startswith(".") for part in path.parts):
             continue        # editor and notebook checkpoint copies are not content
-        for reference in set(pattern.findall(path.read_text())):
+        text = path.read_text()
+        for reference in set(PATH_REFERENCE.findall(text)):
             if not (ROOT / reference).is_file():
-                problems.append(f"{path.name}: dangling reference '{reference}'")
+                problems.append(f"{path.name}: dangling path '{reference}'")
+        for reference in set(ID_REFERENCE.findall(text)):
+            if reference not in identifiers:
+                problems.append(f"{path.name}: dangling link '[[{reference}]]'")
+        for inline, block in ID_LIST.findall(text):
+            listed = ([x.strip() for x in inline.split(",")] if inline
+                      else [x.strip(" -\n") for x in block.splitlines()])
+            for reference in listed:
+                if reference and reference != "[]" and reference not in identifiers:
+                    problems.append(f"{path.name}: dangling id '{reference}'")
     return problems
 
 
@@ -120,11 +155,13 @@ def main():
     failed_scripts = []
     frontmatter_problems = []
     directories = 0
+    identifiers = known_ids()
 
     for tree, directory in collections():
         scripts_dir = directory / "scripts"
         has_scripts = scripts_dir.is_dir() and any(scripts_dir.glob("check_*.py"))
-        problems = (validate_knowledge(directory) + validate_cross_references(directory)
+        problems = (validate_knowledge(directory)
+                    + validate_cross_references(directory, identifiers)
                     if tree == "knowledge" else [])
         if not has_scripts and not problems:
             continue

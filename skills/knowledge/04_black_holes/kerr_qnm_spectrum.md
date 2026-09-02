@@ -73,7 +73,7 @@ part of the spectrum", since the symmetries supply the rest.
 **So a `m = -2` frequency from one source and a `m = +2` frequency from another may
 differ by a conjugation and a sign, and both are correct.** Before combining
 frequencies from two codes, check which branch each returns. This is the layer 04
-analogue of the polarization-angle problem in `gw-conventions-crosswalk`.
+analogue of the polarization-angle problem in layer 01.
 
 ## Independent codes agree
 

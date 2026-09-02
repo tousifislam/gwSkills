@@ -15,7 +15,7 @@ repository: https://bitbucket.org/chadgalley/gwtools
 repository_access: public
 pypi: https://pypi.org/project/gwtools/
 documentation: repository README
-related: [gwsurrogate, gwModels, gwModeller, gw_remnant, BHPTutils, matched-filtering-and-mismatch]
+related: [gwsurrogate, gwModels, gwModeller, gw_remnant, BHPTutils]
 ---
 
 # gwtools

@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: flanagan-hughes-2005-v3
 source_equations: ["4.10-4.19", "4.23"]
 requires: [retarded-solution-and-far-zone, tt-projection-operator]
-used_by: [circular-binary-strain, pn-inspiral-phasing]
+used_by: [circular-binary-strain, taylor-approximants]
 checks: scripts/check_quadrupole_erratum.py
 ---
 

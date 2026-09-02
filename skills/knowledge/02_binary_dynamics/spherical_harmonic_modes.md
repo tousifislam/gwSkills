@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: blanchet-lrr
 source_equations: ["183", "184", "185", "186", "187", "188", "489", "490"]
 requires: [inclination-and-polarization-amplitudes, gw-polarizations]
-used_by: [gw-polarizations-and-modes]
+used_by: [spherical-harmonic-modes]
 checks: scripts/check_spherical_modes.py
 ---
 
@@ -53,7 +53,7 @@ h^lm = INT dOmega ( h+ - i hx ) conj(Y^lm_-2)                [B Eq. (186)]
 
 **It is `h+ - i hx`, with weight `-2` harmonics.** The opposite pairing,
 `h+ + i hx` with weight `+2`, is also in use and **conjugates every mode**. See
-`gw-conventions-crosswalk` axis 9.
+This is a real ambiguity between sources.
 
 **4. Relation to the radiative moments:**
 
@@ -143,7 +143,7 @@ and gets this wrong doubles its error rather than cancelling it.
 ## Failure modes
 
 1. **Mixing the `h+ - i hx` and `h+ + i hx` conventions**, equivalently weight
-   `-2` and `+2`. Every mode is conjugated. `gw-conventions-crosswalk` axis 9.
+   `-2` and `+2`. Every mode is conjugated.
 2. **Applying the `l + m` parity rule to a precessing binary.** It requires planar
    motion.
 3. **Assuming the parity rule fails for eccentric orbits.** It does not; only
@@ -165,7 +165,7 @@ and gets this wrong doubles its error rather than cancelling it.
 `B` Sec. 3.4.5 gives `H^22` to 4PN and the other modes to lower order. This file
 carries the conventions and the structural rules, not the series. The numerical
 relativity mode conventions, which differ between catalogues, and the mapping
-between them, remain open; see `gw-conventions-crosswalk`, which lists NR catalog
+between them, remain open; the NR catalog
 conventions as unsettled.
 
 ## Source

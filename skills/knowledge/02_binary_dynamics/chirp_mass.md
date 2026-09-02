@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: blanchet-lrr
 source_equations: ["12"]
 requires: [circular-binary-flux, circular-binary-strain]
-used_by: [circular-orbital-decay, pn-inspiral-phasing]
+used_by: [circular-orbital-decay, taylor-approximants]
 checks: scripts/check_orbital_decay.py
 ---
 
@@ -52,7 +52,7 @@ equal masses and the extreme limit.
 
 ## Which frame
 
-**This is the axis that `gw-conventions-crosswalk` leaves open, and it is settled
+**This is the axis the literature leaves ambiguous, and it is settled
 here.** A source at redshift `z` has all its timescales dilated, so every frequency
 in the observed waveform is redshifted. Because the leading-order waveform depends
 on mass and frequency only through the dimensionless combination `G M_c f / c^3`,
@@ -94,8 +94,9 @@ wanted. Output: `M_c` in the same unit.
 ## Conventions
 
 - Some literature writes `M_chirp`, `Mc`, or the script `M`. `nu = mu/M` is the
-  symmetric mass ratio, `q = m2/m1 <= 1` is the mass ratio; `gw-conventions-crosswalk`
-  axis 11 covers the `q` versus `1/q` conflict and the component ordering.
+  symmetric mass ratio, `q = m2/m1 <= 1` is the mass ratio. **The `q` against `1/q`
+  conflict and the component ordering are a live ambiguity**, and this file settles it
+  for the repository.
 - `M_c` in geometric units of seconds is `M_c/M_sun * 4.92549e-6 s`. See
   [[conventions-and-units]].
 
@@ -117,7 +118,7 @@ wanted. Output: `M_c` in the same unit.
 ## Boundary of this source
 
 The mass-ratio and spin information that breaks the leading-order degeneracy lives
-in the PN phasing series, which is `pn-inspiral-phasing` and layer 03. Cosmological
+in the PN phasing series, which is [[taylor-approximants]] and layer 03. Cosmological
 inference of `z` from a gravitational-wave luminosity distance is layer 08.
 
 ## Source

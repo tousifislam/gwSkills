@@ -15,7 +15,7 @@ calculation goes wrong. This one carries **where the code is**: what a package i
 which module does which job, what the entry point looks like, and which of its
 conventions will bite you.
 
-Both are needed and neither substitutes for the other. `matched-filtering-and-mismatch`
+Both are needed and neither substitutes for the other. `skills/knowledge/07_detection_and_inference/mismatch_in_practice.md`
 tells you that `pycbc.filter.match` has a discrete-grid floor around `1.7e-3`; the
 `pycbc` map here tells you that `pycbc.filter` is where `match` lives and what else is in
 there. A map without the physics skill leads you to call the function; the physics skill

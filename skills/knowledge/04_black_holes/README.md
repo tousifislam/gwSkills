@@ -64,8 +64,7 @@ convention.** `BCS` says the spheroidal symmetries "are usually a source of some
 confusion" and gives a worked example at `a = 0.6M`. **[verified]**: the `qnm`
 package always returns the positive-real-part branch, whereas `BCS` Eq. (95) labels
 the negative one. Two correct sources can therefore disagree by a conjugation and a
-sign. This is the layer 04 analogue of the polarization-angle problem in
-`gw-conventions-crosswalk`.
+sign. This is the layer 04 analogue of the polarization-angle problem in layer 01.
 
 **The loudest mergers are the worst ones for spectroscopy.** A no-hair test needs a
 second mode, usually `l = m = 3`, and `BCS` requires `q >~ 1.5` for it. The reason

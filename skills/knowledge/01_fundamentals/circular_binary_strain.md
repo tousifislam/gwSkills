@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: flanagan-hughes-2005-v3
 source_equations: ["4.39-4.45"]
 requires: [quadrupole-formula, multipole-moments-and-radiation]
-used_by: [pn-inspiral-phasing, matched-filtering-and-mismatch]
+used_by: [taylor-approximants, mismatch-in-practice]
 checks: scripts/check_circular_binary.py
 ---
 
@@ -63,7 +63,7 @@ with `P = 2 pi / Omega` the **orbital** period.
 **1. The GW frequency is twice the orbital frequency.** `Ibar_ij` is quadratic in
 the coordinates, so its second derivative oscillates at `2 Omega`, visible
 directly in Eq. (4.42). Therefore `f_GW = 2 f_orb`. **[verified]** This is the
-factor of 2 that `gw-conventions-crosswalk` axis 8 exists to guard, and it is the
+factor of 2 that catches readers moving between sources, and it is the
 single most common source of a factor of 4 in a PN expansion parameter.
 
 **2. Equation (4.43) already contains the chirp mass.** With

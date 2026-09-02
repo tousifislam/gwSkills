@@ -294,5 +294,5 @@ should be read as a LISA requirement.**
 
 No quasi-normal modes or post-merger physics (LWG 4.4, layer 04). No LISA response
 or time-delay interferometry, which `LWG` does not cover and which layer 06 will
-need. `gw-detector-response` in this repository is explicitly the long-wavelength
+need. `skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md` in this repository is explicitly the long-wavelength
 ground-based case and does not apply to LISA.

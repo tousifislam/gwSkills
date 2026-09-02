@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: blanchet-lrr
 source_equations: ["11a", "12"]
 requires: [circular-binary-flux, chirp-mass]
-used_by: [pn-inspiral-phasing, matched-filtering-and-mismatch]
+used_by: [taylor-approximants, mismatch-in-practice]
 checks: scripts/check_orbital_decay.py
 ---
 
@@ -113,7 +113,7 @@ Input: `m1`, `m2`, and either `a` or `f`. Output: `da/dt`, `df/dt`, `t_c`.
 3. **Using the Newtonian `df/dt` for a template.** It is missing every PN
    correction and dephases catastrophically over a long waveform. This expression
    is for intuition and order-of-magnitude work; templates come from
-   `pn-inspiral-phasing`.
+   [[taylor-approximants]].
 4. **Trusting `t_c` through merger.** The formula integrates to zero separation
    with a Newtonian orbit.
 5. **Assuming the `a^4` law makes wide binaries merge "eventually".** For most
@@ -125,7 +125,7 @@ Input: `m1`, `m2`, and either `a` or `f`. Output: `da/dt`, `df/dt`, `t_c`.
 ## Boundary of this source
 
 Newtonian, leading order, circular, non-spinning. The PN phasing that a real
-template uses is `pn-inspiral-phasing` in this repository, and `B` Sec. 9 for the
+template uses is [[taylor-approximants]] in this repository, and `B` Sec. 9 for the
 full series. Radiation reaction beyond the adiabatic approximation, and the
 transition to plunge, are layer 03.
 
