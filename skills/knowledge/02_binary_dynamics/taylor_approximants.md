@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: buonanno-iyer-ochsner-pan-sathyaprakash-2009
 source_equations: ["3.3", "3.4", "3.5", "3.6", "3.8", "3.10", "3.13", "3.18"]
 requires: [pn-order-counting, circular-orbital-decay, chirp-mass]
-used_by: [taylor-approximants]
+used_by: [environmental-dephasing]
 checks: scripts/check_taylor_approximants.py
 ---
 

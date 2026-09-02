@@ -10,7 +10,7 @@ statement_strength: community-consensus
 question: Can a model be made a thousand times more accurate and remain fast enough to evaluate millions of times, when the standard accelerations trade one against the other?
 requires: [empirical-interpolation-and-reduced-order-quadrature, reduced-basis-and-the-greedy-algorithm, multibanding-and-the-phase-curvature, lisa-waveform-accuracy-gap, lisa-analysis-regime]
 possible_routes: [reduced order quadrature, GPU evaluation, multibanding, surrogate compression, likelihood-free inference that removes the waveform from the inner loop]
-software: [gwsurrogate, pyseobnr, lalsuite, cogwheel, FastEMRIWaveforms]
+software: [gwsurrogate, pyseobnr, lalsuite, cogwheel, FastEMRIWaveforms, jax-nrsur7dq4-nn]
 sources: [arXiv:2311.01300]
 checks: scripts/check_speed_budget.py
 ---

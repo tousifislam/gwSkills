@@ -12,10 +12,16 @@ usable by an agent that was not there when it was written:
      the shared protocol
   5. every CODEMAP.md carries its provenance block
   6. nothing in the tree hard-codes a path or an environment from one machine
+  7. every knowledge file a map claims to pair with actually exists
 
 Check 6 is the one that would silently rot the tree for everyone else: a map
 that names someone's home directory or conda environment is not portable, and
 the failure is invisible to the person who wrote it.
+
+Check 7 was added after five maps were written declaring twenty knowledge pairings
+between them, none of which anything verified.  They all resolved, and that was luck:
+the same class of reference rotted in the knowledge tree once already, where four
+deleted skills stayed referenced by name in fifty places.
 
 Check 3 is a promise to the reader, not bookkeeping.  A map whose reader cannot
 find the source is a map they cannot check, and "is this on PyPI" has to be
@@ -58,7 +64,15 @@ MACHINE_SPECIFIC = (
 
 
 def frontmatter(path):
-    """The YAML frontmatter of a Markdown file, as a flat dict of raw strings."""
+    """The YAML frontmatter of a Markdown file, as a flat dict of raw strings.
+
+    Returns None for a file that does not exist.  Each check below loops over every
+    directory independently, so a missing SKILL.md would otherwise raise out of the
+    second check rather than being reported by the first, and the run would end in a
+    traceback with the remaining checks unreported.
+    """
+    if not path.is_file():
+        return None
     text = path.read_text()
     match = re.match(r"^---\n(.*?)\n---\n", text, re.DOTALL)
     if not match:
@@ -90,7 +104,8 @@ def check_pair_exists(directory):
 def check_frontmatter(directory):
     fields = frontmatter(directory / "SKILL.md")
     assert fields is not None, f"{directory.name}: SKILL.md has no frontmatter"
-    missing = [field for field in REQUIRED_FIELDS if field not in fields]
+    missing = [field for field in REQUIRED_FIELDS if field not in fields]  # noqa
+
     assert not missing, f"{directory.name}: missing {', '.join(missing)}"
     assert fields["name"] == directory.name, (
         f"{directory.name}: frontmatter name is '{fields['name']}'")
@@ -99,6 +114,7 @@ def check_frontmatter(directory):
 
 def check_repository(directory):
     fields = frontmatter(directory / "SKILL.md")
+    assert fields is not None, f"{directory.name}: no SKILL.md to read"
     repository = fields["repository"]
     assert repository.startswith(FORGES), (
         f"{directory.name}: repository is not a forge URL ('{repository}')")
@@ -115,6 +131,7 @@ def check_repository(directory):
 
 def check_pypi(directory):
     fields = frontmatter(directory / "SKILL.md")
+    assert fields is not None, f"{directory.name}: no SKILL.md to read"
     pypi = fields["pypi"]
     assert pypi == "none" or pypi.startswith("https://pypi.org/project/"), (
         f"{directory.name}: pypi is neither a PyPI URL nor 'none' ('{pypi}')")
@@ -131,6 +148,7 @@ def check_pypi(directory):
 
 
 def check_sections(directory):
+    assert (directory / "SKILL.md").is_file(), f"{directory.name}: no SKILL.md"
     text = (directory / "SKILL.md").read_text()
     for section in REQUIRED_SECTIONS:
         assert section in text, f"{directory.name}: SKILL.md has no '{section}'"
@@ -139,10 +157,33 @@ def check_sections(directory):
 
 
 def check_provenance(directory):
+    assert (directory / "CODEMAP.md").is_file(), f"{directory.name}: no CODEMAP.md"
     text = (directory / "CODEMAP.md").read_text()
     assert "**Provenance.**" in text, f"{directory.name}: CODEMAP.md has no provenance"
     assert "the code wins" in text, (
         f"{directory.name}: CODEMAP.md does not defer to the installed code")
+
+
+def check_knowledge_pairings(directory):
+    """Every path in the SKILL.md `knowledge:` list must exist.
+
+    These are relative to skills/, and they are the link that makes a map part of the
+    skill set rather than a standalone document.  Nothing else checks them.
+    """
+    path = directory / "SKILL.md"
+    if not path.is_file():
+        return
+    text = path.read_text()
+    match = re.search(r"(?m)^knowledge:\s*\n((?:\s+-\s+\S+\n)+)", text)
+    if not match:
+        return
+    skills_root = ROOT.parent
+    for line in match.group(1).splitlines():
+        target = line.strip(" -\n")
+        if not target:
+            continue
+        assert (skills_root / target).is_file(), (
+            f"{directory.name}: knowledge pairing '{target}' does not exist")
 
 
 def check_no_machine_paths(directory):
@@ -162,6 +203,7 @@ PER_DIRECTORY = [
     ("PyPI URL or an explicit 'not on PyPI'", check_pypi),
     ("Links and exploration-fallback sections present", check_sections),
     ("CODEMAP.md provenance block present", check_provenance),
+    ("every knowledge pairing resolves", check_knowledge_pairings),
     ("no machine-specific paths", check_no_machine_paths),
 ]
 

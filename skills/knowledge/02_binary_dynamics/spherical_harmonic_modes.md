@@ -7,7 +7,7 @@ maturity: provisional
 primary_source: blanchet-lrr
 source_equations: ["183", "184", "185", "186", "187", "188", "489", "490"]
 requires: [inclination-and-polarization-amplitudes, gw-polarizations]
-used_by: [spherical-harmonic-modes]
+used_by: [spherical-spheroidal-mode-mixing]
 checks: scripts/check_spherical_modes.py
 ---
 

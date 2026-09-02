@@ -8,7 +8,7 @@ maturity: established-open-problem
 origin_type: white-paper
 statement_strength: community-consensus
 question: Can a primordial background be separated from the astrophysical foreground that covers it in every band, and which discriminator does the separating?
-requires: [stochastic-background-detection, cmb-and-inflationary-background, hellings-downs-correlation, overlapping-lisa-sources, merger-rate-densities, phase-transitions]
+requires: [stochastic-background-detection, cmb-and-inflationary-background, hellings-downs-correlation, overlapping-lisa-sources, merger-rate-densities]
 possible_routes: [spectral shape separation, anisotropy, non-Gaussianity and the popcorn statistic, subtracting resolved sources, cross-correlation between detectors]
 software: [pycbc, bilby]
 sources: [arXiv:2204.05434]

@@ -1,10 +1,11 @@
 """Run every validation script in the repository and summarise.
 
-Three trees carry checks, all under skills/:
+Four sets of checks, all under skills/:
 
   skills/knowledge/<layer>/scripts/check_*.py   atomic, source-anchored knowledge
   skills/ideas/<domain>/scripts/check_*.py      open problems, and the size of each gap
   skills/software/_checks/scripts/check_*.py    structural checks on the code maps
+  skills/_graph/scripts/check_graph.py          the graph the other three form
 
 A file whose checks fail should not be trusted until the discrepancy is resolved:
 either the text is wrong, or the software it describes has changed.
@@ -56,6 +57,9 @@ def collections():
     if knowledge.is_dir():
         found.extend(("knowledge", path) for path in sorted(knowledge.iterdir())
                      if path.is_dir() and not path.name.startswith("."))
+    graph = SKILLS / "_graph"
+    if graph.is_dir():
+        found.append(("graph", graph))
     ideas = SKILLS / "ideas"
     if ideas.is_dir():
         found.extend(("ideas", path) for path in sorted(ideas.iterdir())
@@ -249,7 +253,7 @@ def main():
             problems = (validate_ideas(directory, packages)
                         + validate_cross_references(directory, identifiers))
         else:
-            problems = []
+            problems = []       # software maps and the graph carry their own
         if not has_scripts and not problems:
             continue
         directories += 1

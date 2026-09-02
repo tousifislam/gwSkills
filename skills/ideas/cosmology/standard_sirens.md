@@ -10,7 +10,7 @@ statement_strength: community-consensus
 question: How many standard sirens are needed to adjudicate the Hubble tension, and which systematic stops the count from being the answer?
 requires: [cosmological-propagation-and-standard-sirens, counterpart-searches-and-the-galaxy-count, the-distance-inclination-degeneracy-and-alert-vetting, hierarchical-population-inference, waveform-systematics-at-high-snr, sky-localization-and-the-informative-non-detection]
 possible_routes: [counterpart sirens, dark sirens with galaxy catalogues, spectral sirens from the mass function, cross-correlation with large-scale structure]
-software: [bilby, cogwheel, gwsurrogate]
+software: [CHIMERA, bilby, cogwheel, gwsurrogate]
 sources: [arXiv:2204.05434, arXiv:2306.13745]
 checks: scripts/check_sirens.py
 ---

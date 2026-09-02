@@ -10,7 +10,7 @@ statement_strength: community-identified-opportunity
 question: Can one waveform model carry both eccentricity and spin precession, when the parameter space is nine-dimensional and the largest catalogue ever built samples seven dimensions fewer than three points deep?
 requires: [the-dimensionality-wall-in-surrogate-training, eccentric-surrogates-and-the-radial-phase, twisting-up-and-its-limits, eccentric-eob-and-generic-orbits, eccentric-phenom-models, quasi-keplerian-eccentricities, orbital-precession-and-the-carrier-phase]
 possible_routes: [better parameterisation to reduce effective dimension, eccentric EOB with twisting, targeted simulations along the coupled directions, transfer between eccentric and precessing sectors]
-software: [gwsurrogate, pyseobnr, teobresums, lalsuite]
+software: [gwsurrogate, pyseobnr, teobresums, lalsuite, phenomxpy]
 sources: [arXiv:2311.01300]
 checks: scripts/check_eccentric_precessing.py
 ---

@@ -19,9 +19,10 @@ Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
 skills/
   knowledge/     twelve layers of source-anchored physics
   ideas/         thirty open problems, each with the size of its gap derived
-  software/      thirty-two code maps
+  software/      thirty-seven code maps
+  GRAPH.md       the graph the three trees form, generated and checked
   REFERENCES.md  every source, and where it landed
-run_checks.py    validates all three trees
+run_checks.py    validates all three trees, and regenerates the graph
 ```
 
 Everything a user loads is under [`skills/`](skills). Everything else at the top level is
@@ -74,7 +75,8 @@ stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
 **770 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 138 in
-`ideas/` and 225 structural checks on the software maps below. **1133 in total.**
+`ideas/`, 9 on the skill graph, and 297 structural checks on the software maps below.
+**1214 in total.**
 
 ```
 python run_checks.py
@@ -109,13 +111,14 @@ different kinds of sentence and only one can be cited. Three of the thirty are
 ## Software
 
 Physics tells you what a number means. It does not tell you which function returns it.
-[`skills/software/`](skills/software) maps thirty-two gravitational wave codes, one directory each, so an
+[`skills/software/`](skills/software) maps thirty-seven gravitational wave codes, one directory each, so an
 agent can reach for the right entry point without reading the repository first.
 
 | Group | Maps |
 |---|---|
-| Waveform models | `lalsuite`, `pyseobnr`, `teobresums`, `gwsurrogate`, `BHPTNRSurrogate`, `gwModels`, `WaSABI` |
+| Waveform models | `lalsuite`, `pyseobnr`, `teobresums`, `gwsurrogate`, `BHPTNRSurrogate`, `gwModels`, `WaSABI`, `phenomxpy`, `WF4Py`, `jax-nrsur7dq4-nn` |
 | Waveform handling and analysis | `gwtools`, `gwModeller`, `BHPTutils`, `gwMiner`, `pycbc`, `cogwheel` |
+| Forecasting and cosmology | `gwfast`, `CHIMERA` |
 | Numerical relativity data | `sxs`, `scri`, `mayawaves` |
 | Remnants and ringdown | `gw_remnant`, `BHPTNR_Remnant`, `qnmfits`, `gwtails` |
 | Populations and dynamics | `gwGenealogy`, `Rapster`, `cBHBd`, `fastcluster_open`, `precession` |

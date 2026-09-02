@@ -10,7 +10,7 @@ statement_strength: community-consensus
 question: At what signal-to-noise ratio does waveform model error stop being negligible and start dominating, and how does that threshold move when events are combined?
 requires: [bayesian-parameter-estimation-and-the-fisher-matrix, waveform-accuracy-requirements, hierarchical-population-inference, testing-strategy-and-theory-requirements]
 possible_routes: [reduce model error, marginalise over model error, restrict to sources where the error is known, cross-model consistency as a veto]
-software: [bilby, cogwheel, pycbc]
+software: [bilby, cogwheel, pycbc, gwfast]
 sources: [arXiv:2311.01300, arXiv:2306.13745]
 checks: scripts/check_systematics.py
 ---

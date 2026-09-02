@@ -1,9 +1,9 @@
 # Software maps
 
-Thirty-two gravitational wave codes, each mapped once so an agent does not have to read the
+Thirty-seven gravitational wave codes, each mapped once so an agent does not have to read the
 repository before it can use it.
 
-One of the thirty-two, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
+One of the thirty-seven, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
 the Black Hole Perturbation Toolkit is an umbrella of twenty-four packages, of which
 five (`qnm`, `KerrGeoPy`, `FastEMRIWaveforms`, `BHPTNRSurrogate`, `WaSABI`) are mapped
 in source here and the rest are listed with language, status and purpose so they can be found. It says so explicitly,
@@ -74,6 +74,9 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`BHPTNRSurrogate`](BHPTNRSurrogate) | [GitHub](https://github.com/tousifislam/BHPTNRSurrogate) | not on PyPI | BHPT-NR surrogates for large mass ratio |
 | [`gwModels`](gwModels) | [GitHub](https://github.com/tousifislam/gwModels) | [gwModels](https://pypi.org/project/gwModels/) | Eccentric higher-mode models, remnant fits, one interface over external models |
 | [`WaSABI`](WaSABI) | [GitHub](https://github.com/BlackHolePerturbationToolkit/WaSABI) | not on PyPI | Self-force EMRI waveforms, in Mathematica |
+| [`phenomxpy`](phenomxpy) | [GitLab](https://gitlab.com/imrphenom-dev/phenomxpy) | [phenomxpy](https://pypi.org/project/phenomxpy/) | The IMRPhenomT time-domain family in pure Python, a readable second lineage |
+| [`WF4Py`](WF4Py) | [GitHub](https://github.com/CosmoStatGW/WF4Py) | not on PyPI | Frequency-domain models in pure numpy, vectorised over a whole catalogue |
+| [`jax-nrsur7dq4-nn`](jax-nrsur7dq4-nn) | [GitHub](https://github.com/mpuerrer/jax-nrsur7dq4-nn) | not on PyPI | JAX neural emulator of NRSur7dq4, jit and vmap compatible |
 
 ### Building surrogates
 
@@ -90,6 +93,8 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`gwMiner`](gwMiner) | [GitHub, restricted](https://github.com/tousifislam/gwMiner) | not on PyPI | Harmonic decomposition of eccentric waveforms, three ways |
 | [`pycbc`](pycbc) | [GitHub](https://github.com/gwastro/pycbc) | [PyCBC](https://pypi.org/project/PyCBC/) | Matched filtering, PSDs, template banks, search and inference |
 | [`cogwheel`](cogwheel) | [GitHub](https://github.com/jroulet/cogwheel) | [cogwheel-pe](https://pypi.org/project/cogwheel-pe/) | Parameter estimation by relative binning and marginalization |
+| [`gwfast`](gwfast) | [GitHub](https://github.com/CosmoStatGW/gwfast) | [gwfast](https://pypi.org/project/gwfast/) | Fisher forecasts for detector networks, in JAX with automatic differentiation |
+| [`CHIMERA`](CHIMERA) | [GitHub](https://github.com/CosmoStatGW/CHIMERA) | [chimera-gw](https://pypi.org/project/chimera-gw/) | Hierarchical standard-siren cosmology, with or without a galaxy catalogue |
 
 ### Numerical relativity data
 
@@ -128,6 +133,15 @@ below and again in its own `SKILL.md`. A check enforces both.
 "Restricted" means the repository did not answer an anonymous request when the map
 was made. It is a note about access, not about existence: the map still describes
 the code, and the `SKILL.md` says so.
+
+**Two PyPI answers in that table were established by asking PyPI, not by reading a
+README, and both differ from what the README says.** `CHIMERA` installs from the
+distribution **`chimera-gw`**; the PyPI project literally named `CHIMERA` is an
+unrelated image-generation package that installs cleanly and then fails at import.
+And `jax-nrsur7dq4-nn`'s README gives a `pip install` line for a project that does not
+exist on PyPI under that name or any normalisation of it, so the repository is the only
+install route. This is the reason the PyPI column is a required field rather than a
+courtesy.
 
 ## Adding a map
 

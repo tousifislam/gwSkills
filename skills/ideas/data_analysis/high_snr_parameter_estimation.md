@@ -10,7 +10,7 @@ statement_strength: agent-generated-hypothesis
 question: What breaks in an inference pipeline at signal-to-noise ratio one thousand that does not break at twenty-five, setting aside the accuracy of the physics?
 requires: [bayesian-parameter-estimation-and-the-fisher-matrix, posterior-sampling-and-calibration, matched-filtering-optimality, waveform-systematics-at-high-snr, mismatch-in-practice, degeneracy-removing-coordinates-and-folding]
 possible_routes: [numerical reproducibility budgets for waveform generators, higher precision in the likelihood, reparameterisation along degeneracies, exact rather than interpolated model evaluation]
-software: [bilby, cogwheel, pycbc, lalsuite]
+software: [bilby, cogwheel, pycbc, lalsuite, gwfast]
 sources: [arXiv:2311.01300, arXiv:2306.13745]
 checks: scripts/check_high_snr.py
 ---
