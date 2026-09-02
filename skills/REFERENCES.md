@@ -140,9 +140,9 @@ policy on textbooks is at the end.
 | 126 | Arun, K. G. *et al.* (2022). "New Horizons for Fundamental Physics with LISA." *Living Rev. Rel.* **25**, 4 | [2205.01597](https://arxiv.org/abs/2205.01597) | `ideas/fundamental_physics` | 6 |
 | 127 | Evans, M. *et al.* (2023). "Cosmic Explorer: A Submission to the NSF MPSAC ngGW Subcommittee" | [2306.13745](https://arxiv.org/abs/2306.13745) | `ideas/cosmology`, `ideas/waveform_modelling`, `ideas/data_analysis` | 3 |
 
-You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
-abstract pages; the arXiv identifiers above were resolved afterwards and are recorded
-so the citations survive a dead link.
+Items 1, 7, 8, 9, 19 and 24 entered as PDF or publisher links rather than arXiv abstract
+pages. The arXiv identifiers above were resolved afterwards and are recorded so the
+citations survive a dead link.
 
 **Item 22 is a code repository, not a paper.** It has no version identifier or DOI.
 The material used from it is stable textbook content (the Hellings-Downs function, the
