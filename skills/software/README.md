@@ -1,9 +1,9 @@
 # Software maps
 
-Thirty-seven gravitational wave codes, each mapped once so an agent does not have to read the
+Forty gravitational wave codes, each mapped once so an agent does not have to read the
 repository before it can use it.
 
-One of the thirty-seven, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
+One of the forty, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
 the Black Hole Perturbation Toolkit is an umbrella of twenty-four packages, of which
 five (`qnm`, `KerrGeoPy`, `FastEMRIWaveforms`, `BHPTNRSurrogate`, `WaSABI`) are mapped
 in source here and the rest are listed with language, status and purpose so they can be found. It says so explicitly,
@@ -77,6 +77,7 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`phenomxpy`](phenomxpy) | [GitLab](https://gitlab.com/imrphenom-dev/phenomxpy) | [phenomxpy](https://pypi.org/project/phenomxpy/) | The IMRPhenomT time-domain family in pure Python, a readable second lineage |
 | [`WF4Py`](WF4Py) | [GitHub](https://github.com/CosmoStatGW/WF4Py) | not on PyPI | Frequency-domain models in pure numpy, vectorised over a whole catalogue |
 | [`jax-nrsur7dq4-nn`](jax-nrsur7dq4-nn) | [GitHub](https://github.com/mpuerrer/jax-nrsur7dq4-nn) | not on PyPI | JAX neural emulator of NRSur7dq4, jit and vmap compatible |
+| [`gw_eccentricity`](gw_eccentricity) | [GitHub](https://github.com/vijayvarma392/gw_eccentricity) | [gw-eccentricity](https://pypi.org/project/gw-eccentricity/) | Six eccentricity definitions, all valid, none agreeing |
 
 ### Building surrogates
 
@@ -112,6 +113,8 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`BHPTNR_Remnant`](BHPTNR_Remnant) | [GitHub](https://github.com/tousifislam/BHPTNR_Remnant) | [BHPTNRremnant](https://pypi.org/project/BHPTNRremnant/) | Remnant fits at large mass ratio |
 | [`qnmfits`](qnmfits) | [GitHub](https://github.com/sxs-collaboration/qnmfits) | [qnmfits](https://pypi.org/project/qnmfits/) | Quasinormal mode fitting to ringdowns |
 | [`gwtails`](gwtails) | [GitHub](https://github.com/tousifislam/gwtails) | [gwtails](https://pypi.org/project/gwtails/) | Late-time power-law tails after the ringdown |
+| [`surfinBH`](surfinBH) | [GitHub](https://github.com/vijayvarma392/surfinBH) | [surfinBH](https://pypi.org/project/surfinBH/) | Remnant mass, spin and kick surrogate fits, with error estimates |
+| [`ringdown`](ringdown) | [GitHub](https://github.com/maxisi/ringdown) | [ringdown](https://pypi.org/project/ringdown/) | Bayesian ringdown inference with the start time as a first-class choice |
 
 ### Populations and dynamics
 
