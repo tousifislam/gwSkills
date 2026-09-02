@@ -13,6 +13,7 @@ requires:
   - surrogates-and-the-numerical-relativity-error-floor
 used_by:
   - surrogates-for-exotic-compact-objects
+  - kilonova-surrogates-and-the-ejecta-tension
 checks:
   - scripts/check_parametric_fit.py
 ---

@@ -8,7 +8,8 @@ primary_source: Metzger (2020), Living Rev. Relativ. 23, 1, arXiv:1910.01617
 source_equations: ["6", "7", "8"]
 requires:
   - counterpart-searches-and-the-galaxy-count
-used_by: []
+used_by:
+  - kilonova-surrogates-and-the-ejecta-tension
 checks:
   - scripts/check_kilonova.py
 ---

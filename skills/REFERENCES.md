@@ -3,8 +3,8 @@
 Every source consulted during the build of this repository, in the order it was added,
 with where each one ended up.
 
-**All one hundred and forty rows are open access; two are the same paper supplied
-twice, so one hundred and thirty-nine distinct works. Three are recorded as assessed and
+**All one hundred and forty-six rows are open access; two are the same paper supplied
+twice, so one hundred and forty-five distinct works. Three are recorded as assessed and
 not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
 policy on textbooks is at the end.
 
@@ -152,6 +152,12 @@ policy on textbooks is at the end.
 | 138 | Tissino, J. *et al.* (2023). "Combining effective-one-body accuracy and reduced-order-quadrature speed for BNS parameter estimation with machine learning (`mlgw-bns`)." *Phys. Rev. D* **107**, 084037 | [2210.15684v2](https://arxiv.org/abs/2210.15684) | `software/JenpyROQ` | 0 |
 | 139 | Andrade, T. *et al.* (2021). "GRChombo: An adaptable numerical relativity code for fundamental physics." *J. Open Source Softw.* **6** | [doi:10.21105/joss.03703](https://doi.org/10.21105/joss.03703) | `software/GRChombo` | 0 |
 | 140 | Galley, C. R. *et al.*, `RomPy`, the reduced-order modelling toolkit implementing Field *et al.* (2014); see row 78 | [bitbucket.org/chadgalley/rompy](https://bitbucket.org/chadgalley/rompy) | `software/rompy` | 0 |
+| 141 | El-Badry, K. *et al.* (2024). "A generative model for Gaia astrometric orbit catalogs: selection functions for binary stars, giant planets, and compact object companions." *OJAp* | [2411.00088](https://arxiv.org/abs/2411.00088) | `software/gaiamock` | 0 |
+| 142 | Giacobbo, N., Mapelli, M. and Spera, M. (2018). "Merging black hole binaries: the effects of progenitor metallicity, mass-loss rate and Eddington factor." *MNRAS* **474**, 2959 | [1711.03556](https://arxiv.org/abs/1711.03556) | `software/mobse` | 0 |
+| 143 | Fragos, T. *et al.* (2023). "POSYDON: A General-Purpose Population Synthesis Code with Detailed Binary-Evolution Simulations." *ApJS* **264**, 45 | [2202.05892](https://arxiv.org/abs/2202.05892) | `software/POSYDON` | 0 |
+| 144 | Kedia, A. *et al.* (2023). "Surrogate light curve models for kilonovae with comprehensive wind ejecta outflows and parameter estimation for AT2017gfo." *Phys. Rev. Research* **5**, 013168 | [2211.04363v2](https://arxiv.org/abs/2211.04363) | `11_multimessenger`, `software/surrogate_kne` | 6 |
+| 145 | Ristic, M. *et al.* (2023). "Interpolated kilonova spectra models: examining the effects of a phenomenological, blue component in the fitting of AT2017gfo spectra." *Phys. Rev. Research* **5**, 043106 | [doi:10.1103/PhysRevResearch.5.043106](https://doi.org/10.1103/PhysRevResearch.5.043106) | `11_multimessenger`, `software/surrogate_kne` | 6 |
+| 146 | Lukosiute, K. *et al.* (2022). "KilonovaNet: Surrogate Models of Kilonova Spectra with Conditional Variational Autoencoders." *MNRAS* **516**, 1137 | [2204.00285v1](https://arxiv.org/abs/2204.00285) | `11_multimessenger`, `software/kilonovanet` | 6 |
 
 Items 1, 7, 8, 9, 19 and 24 entered as PDF or publisher links rather than arXiv abstract
 pages. The arXiv identifiers above were resolved afterwards and are recorded so the

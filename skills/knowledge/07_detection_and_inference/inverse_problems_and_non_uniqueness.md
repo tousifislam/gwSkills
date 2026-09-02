@@ -12,7 +12,8 @@ requires:
   - excitation-factors
   - bayesian-parameter-estimation-and-the-fisher-matrix
   - matched-filtering-optimality
-used_by: []
+used_by:
+  - kilonova-surrogates-and-the-ejecta-tension
 checks: scripts/check_non_uniqueness.py
 ---
 

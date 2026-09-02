@@ -9,7 +9,8 @@ source_equations: ["18"]
 requires:
   - r-process-heating-and-the-kilonova-luminosity
   - tov-equation-and-maximum-masses
-used_by: []
+used_by:
+  - kilonova-surrogates-and-the-ejecta-tension
 checks:
   - scripts/check_opacity.py
 ---

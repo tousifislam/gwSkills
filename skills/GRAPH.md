@@ -18,17 +18,17 @@ attachments instead.
 
 |  | count |
 |---|---|
-| Knowledge files | 175 |
+| Knowledge files | 176 |
 | Ideas files | 33 |
 | Pitfalls files | 11 |
 | Scientific practice files | 13 |
-| **Nodes** | **232** |
-| `requires` edges declared | 548 |
-| `used_by` edges declared | 126 |
-| **Dependency edges, union** | **585** |
+| **Nodes** | **233** |
+| `requires` edges declared | 552 |
+| `used_by` edges declared | 130 |
+| **Dependency edges, union** | **589** |
 | `[[wiki-link]]` references in prose | 454 |
 | Software attachments | 142 |
-| Packages mapped | 78 |
+| Packages mapped | 83 |
 
 ## Structure
 
@@ -64,7 +64,7 @@ Longest dependency chain: **25** steps from a foundation to a leaf.
 | 15 | 9 | `core-collapse-and-evaporation`, `final-mass-and-spin`, `global-fit-problem`, ... |
 | 16 | 10 | `black-hole-spectroscopy`, `effective-one-body-foundations`, `massive-black-hole-growth`, ... |
 | 17 | 13 | `alignment-window-dependence`, `bondi-accretion-and-nuclear-length-scales`, `early-universe-backgrounds`, ... |
-| 18 | 13 | `black-hole-spectroscopy-programme`, `cosmic-strings`, `eccentric-eob-and-generic-orbits`, ... |
+| 18 | 14 | `black-hole-spectroscopy-programme`, `cosmic-strings`, `eccentric-eob-and-generic-orbits`, ... |
 | 19 | 10 | `a-claim-that-cannot-fail-says-nothing`, `dense-cluster-dynamics`, `eccentric-phenom-models`, ... |
 | 20 | 5 | `eccentric-inspiral-matched-to-a-circular-merger`, `eccentric-precessing-binaries`, `second-order-self-force-waveforms`, ... |
 | 21 | 4 | `beyond-adiabatic-emri-dynamics`, `intermediate-mass-ratio-gap`, `strong-inference`, ... |
@@ -168,7 +168,7 @@ Row depends on column. Knowledge layers are numbered; idea domains are `WM` wave
 | **08 BH astrophysics** |  | 5 |  | 2 |  |  |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **09 tests of GR** |  | 1 |  | 1 | 1 |  | 1 |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **10 numerical relativity** |  |  |  |  |  |  |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **11 multimessenger** | 2 | 1 |  |  |  | 1 | 1 | 3 |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **11 multimessenger** | 2 | 1 | 1 |  |  | 1 | 2 | 3 |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **12 machine learning** | 1 |  |  |  |  |  | 5 |  |  |  | 1 | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **Anderson** |  | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **astrophysics** | 2 | 7 | 2 | 1 | 2 | 1 | 2 | 24 |  |  | 1 |  |  | 2 |  |  | 2 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 2 |  |
@@ -210,6 +210,7 @@ The twenty most depended-upon, by number of files built on them.
 | 8 | `gw-frequency-bands` | 01 fundamentals | Frequency bands, and why each edge is where it is |
 | 8 | `stochastic-background-detection` | 07 inference | A search whose sensitivity grows as the fourth root of time |
 | 7 | `formation-channels` | 08 BH astrophysics | The two formation channels, and what distinguishes them |
+| 7 | `inverse-problems-and-non-uniqueness` | 07 inference | A fit that is good is not a decomposition that is right, and the |
 | 7 | `modelling-approach-domains` | 03 waveform modelling | Which waveform formalism is valid where |
 | 7 | `phenomenological-construction` | 03 waveform modelling | Phenom solves no equation of motion, so calibration is not one i |
 | 7 | `posterior-sampling-and-calibration` | 07 inference | How to know a posterior is right, and the one factor that limits |
@@ -217,7 +218,6 @@ The twenty most depended-upon, by number of files built on them.
 | 6 | `circular-binary-flux` | 02 binary dynamics | Power radiated by a circular binary |
 | 6 | `circular-binary-strain` | 01 fundamentals | Strain from a circular binary |
 | 6 | `cosmological-propagation-and-standard-sirens` | 06 propagation | Two exponent identities that hide the redshift, and the siren th |
-| 6 | `detection-thresholds-and-coincidence` | 07 inference | Where 7.5 sigma comes from, and why a thousand templates cost al |
 
 ## Foundations and leaves
 
@@ -278,7 +278,7 @@ the established set a research problem actually needs.
 | fundamental physics | 6 | 21 | 6 |
 | waveform modelling | 9 | 30 | 7 |
 
-**85 of 175 knowledge files** are pulled
+**85 of 176 knowledge files** are pulled
 in by at least one open problem. The remainder are not unused; they are used by other
 knowledge files, and the difference is a rough measure of how much of the set is
 foundational rather than close to the research frontier.
@@ -317,7 +317,7 @@ foundational rather than close to the research frontier.
 | `phenomxpy` | 1 |
 | `pyEFPE` | 1 |
 
-**29 of 78 mapped packages** are
+**29 of 83 mapped packages** are
 named by a file. A package nobody names is not unused either, since the maps are
 reference material in their own right, but it does mean no result or open problem in
 this set currently routes through it.
@@ -325,8 +325,8 @@ this set currently routes through it.
 ## A known asymmetry
 
 `requires` is maintained and `used_by` is not. There are
-**548** declared `requires` edges against
-**126** declared `used_by`, and
+**552** declared `requires` edges against
+**130** declared `used_by`, and
 **37** of the latter are not confirmed by a `requires` on the other
 side. Those are not false statements. "A is used by B" can be true while B's own
 `requires` list is incomplete, and the incomplete side is the one that drifted.
@@ -420,11 +420,11 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `inclination-and-polarization-amplitudes` | `antenna-patterns-and-network-geometry`, `mismatch-in-practice`, `spherical-harmonic-modes`, `the-distance-inclination-degeneracy-and-alert-vetting` |
 | `initial-data-and-junk-radiation` | `catalogue-error-budgets`, `waveform-extraction-and-the-error-budget` |
 | `innermost-circular-orbit` | `beyond-adiabatic-emri-dynamics`, `effective-one-body-foundations`, `intermediate-mass-black-holes`, `massive-black-hole-growth`, `orbital-stability-criterion` |
-| `inverse-problems-and-non-uniqueness` | `a-claim-that-cannot-fail-says-nothing`, `good-qnm-fit-not-qnm-detection`, `overtone-start-time-dependence`, `report-evidence-against-your-own-hypothesis`, `the-first-principle-is-not-to-fool-yourself`, `verification-is-not-proof` |
+| `inverse-problems-and-non-uniqueness` | `a-claim-that-cannot-fail-says-nothing`, `good-qnm-fit-not-qnm-detection`, `kilonova-surrogates-and-the-ejecta-tension`, `overtone-start-time-dependence`, `report-evidence-against-your-own-hypothesis`, `the-first-principle-is-not-to-fool-yourself`, `verification-is-not-proof` |
 | `irreducible-mass-and-energy-extraction` | `final-mass-and-spin`, `spectral-instability-and-echoes`, `superradiance`, `teukolsky-asymptotics-and-boundary-conditions` |
 | `kerr-geodesics-and-the-carter-constant` | `beyond-adiabatic-emri-dynamics`, `generic-emri-waveforms`, `photon-orbits-and-the-black-hole-shadow`, `second-order-self-force-waveforms` |
 | `kerr-qnm-spectrum` | `black-hole-spectroscopy`, `black-hole-spectroscopy-programme`, `excitation-factors`, `final-mass-and-spin`, `inverse-problems-and-non-uniqueness`, `overtone-start-time-dependence`, `seeds-and-the-high-redshift-growth-problem`, `spherical-spheroidal-mode-mixing`, `spherical-vs-spheroidal-harmonics`, `superradiance`, `teukolsky-equation`, `ultralight-fields` |
-| `kilonova-timescales-and-the-opacity-split` | `r-process-heating-and-the-kilonova-luminosity` |
+| `kilonova-timescales-and-the-opacity-split` | `kilonova-surrogates-and-the-ejecta-tension`, `r-process-heating-and-the-kilonova-luminosity` |
 | `learned-classifiers-and-the-likelihood-ratio` | `the-mlgwsc-benchmark` |
 | `light-ring-and-the-eikonal-correspondence` | `backwards-one-body`, `black-hole-response-and-late-time-tails`, `black-hole-spectroscopy`, `dynamical-friction-and-accretion`, `exact-black-holes-in-matter`, `mathematics-developed-elsewhere-fits`, `photon-orbits-and-the-black-hole-shadow`, `spectral-instability-and-echoes`, `the-direct-wave-and-what-bob-explains`, `tidally-perturbed-black-holes` |
 | `linearized-einstein-equations` | `retarded-solution-and-far-zone`, `transverse-traceless-gauge` |
@@ -448,6 +448,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `multipole-moments-and-radiation` | `circular-binary-strain`, `continuous-waves-and-the-spindown-limit` |
 | `neural-posterior-estimation-and-js-divergence` | `amortized-inference-and-the-training-prior`, `neural-posterior-estimation-in-practice`, `rapid-inference` |
 | `neural-posterior-estimation-in-practice` | `end-to-end-population-inference`, `equivariance-and-the-pose-of-the-data`, `importance-sampling-and-the-sample-efficiency`, `real-time-inference-for-neutron-star-mergers` |
+| `opacity-composition-and-the-kilonova-colour` | `kilonova-surrogates-and-the-ejecta-tension` |
 | `orbital-precession-and-the-carrier-phase` | `beyond-adiabatic-emri-dynamics`, `eccentric-precessing-binaries` |
 | `orbital-stability-criterion` | `effective-one-body-foundations` |
 | `overlapping-lisa-sources` | `early-universe-backgrounds`, `galactic-ultracompact-binaries` |
@@ -505,7 +506,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `the-first-principle-is-not-to-fool-yourself` | `the-paper-misrepresents-the-reasoning` |
 | `the-mlgwsc-benchmark` | `signal-duration-and-the-analysis-window` |
 | `the-paper-misrepresents-the-reasoning` | `discovery-is-a-process-not-an-event` |
-| `the-parametric-fit-is-the-remaining-free-choice` | `eim-nodes-are-not-optimal-nodes`, `surrogates-for-exotic-compact-objects` |
+| `the-parametric-fit-is-the-remaining-free-choice` | `eim-nodes-are-not-optimal-nodes`, `kilonova-surrogates-and-the-ejecta-tension`, `surrogates-for-exotic-compact-objects` |
 | `tidal-phase-and-the-love-number` | `exotic-compact-objects` |
 | `tov-equation-and-maximum-masses` | `continuous-waves-and-the-spindown-limit`, `formation-channels`, `opacity-composition-and-the-kilonova-colour`, `primordial-black-holes`, `tidal-phase-and-the-love-number`, `what-emits-light-and-what-does-not` |
 | `transverse-traceless-gauge` | `curved-background-perturbations`, `gw-polarizations`, `local-definition-of-gws`, `test-mass-motion-and-proper-distance`, `tt-projection-operator` |

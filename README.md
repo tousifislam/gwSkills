@@ -19,7 +19,7 @@ Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
 skills/
   knowledge/     twelve layers of source-anchored physics
   ideas/         thirty-three open problems, each with the size of its gap derived
-  software/      seventy-eight code maps
+  software/      eighty-three code maps
   pitfalls/      eleven traps, each sprung by its own check rather than described
   scientific_practice/  how to think about science, anchored in this repository's own record
   negative_results/  a registry of nulls: what is ruled out, and what that does not imply
@@ -77,10 +77,10 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**818 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
+**824 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
 `ideas/`, 24 in `pitfalls/`, 9 on the skill graph, 9 on scientific practice, 8 on the
-negative-result registry, and 625 structural checks on the software maps below.
-**1647 in total.**
+negative-result registry, and 665 structural checks on the software maps below.
+**1693 in total.**
 
 ```
 python run_checks.py
@@ -206,7 +206,7 @@ did not have at all.** Five narrower gaps remain.
 ## Software
 
 Physics tells you what a number means. It does not tell you which function returns it.
-[`skills/software/`](skills/software) maps seventy-eight gravitational wave codes, one directory each, so an
+[`skills/software/`](skills/software) maps eighty-three gravitational wave codes, one directory each, so an
 agent can reach for the right entry point without reading the repository first.
 
 | Group | Maps |
