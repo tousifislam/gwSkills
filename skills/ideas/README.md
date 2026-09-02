@@ -8,15 +8,15 @@ open problems, missing calculations, unexplored regimes, accuracy bottlenecks an
 observational opportunities, **one research problem per file**, with the same discipline
 applied to a different object.
 
-Thirty problems, five domains, 138 checks.
+Thirty-three problems, five domains, 154 checks.
 
 | Domain | Files | The gap that organises it |
 |---|---|---|
 | [`waveform_modelling/`](waveform_modelling) | 9 | A factor of `1000` in mismatch, **none of which is physics** |
 | [`fundamental_physics/`](fundamental_physics) | 6 | Four of six are limited by general relativity's own waveform |
-| [`astrophysics/`](astrophysics) | 5 | Three of five are blocked on one unmeasured delay distribution |
+| [`astrophysics/`](astrophysics) | 7 | Three are blocked on one unmeasured delay distribution |
+| [`data_analysis/`](data_analysis) | 6 | `2.4e5` parameters whose count is itself unknown |
 | [`cosmology/`](cosmology) | 5 | Four of five are foreground-limited, not sensitivity-limited |
-| [`data_analysis/`](data_analysis) | 5 | `2.4e5` parameters whose count is itself unknown |
 
 [`SCHEMA.md`](SCHEMA.md) is the contract every file satisfies, and `../../run_checks.py`
 enforces it.
@@ -44,10 +44,23 @@ Three sentences that must never be collapsed:
 | `community-consensus` | "The LISA Waveform Working Group states X is required." |
 | `agent-generated-hypothesis` | **"Combining A and B might solve X."** |
 
-**Three of the thirty files are `agent-generated-hypothesis` outright, and nine carry at
-least one claim labelled that way in their `Epistemic status` section.** They are the ones
+**Three of the thirty-three files are `agent-generated-hypothesis` outright, and nine
+carry at least one claim labelled that way in their `Epistemic status` section.** They are the ones
 with no source to cite, and they are labelled so they cannot be mistaken for ones that
 have.
+
+## What happens when a file is wrong
+
+`multiband_binary_evolution.md` v0.1.0 listed the archival triggered search as missing
+and said the formalism "is not established". **It is established**, by Cutler *et al.*
+(2019), who also quantify the gain at a factor of `4` to `7` in the multiband sample.
+The file now leads with the correction and is at v0.2.0.
+
+This is the failure mode the tree is built to have rather than to avoid: **an open
+problem can be closed by a paper the file's author did not read.** The `Epistemic status`
+section of every file exists so that "not established" is visibly this repository's
+judgement and not a source's, and the version number exists so a correction is a bump and
+a note rather than a silent edit.
 
 ## Three results that came out of writing it
 

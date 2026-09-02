@@ -2,7 +2,7 @@
 id: massive-black-hole-seeds
 title: A hundred solar mass seed reaching a billion by redshift seven needs a ninety-five percent duty cycle since the Big Bang
 domain: astrophysics
-version: 0.1.0
+version: 0.2.0
 status: open
 maturity: established-open-problem
 origin_type: white-paper
@@ -11,7 +11,7 @@ question: Which seeds grew into the billion-solar-mass quasars observed at redsh
 requires: [seeds-and-the-high-redshift-growth-problem, massive-black-hole-growth, bondi-accretion-and-nuclear-length-scales, massive-black-hole-binaries, core-collapse-and-evaporation, cosmological-propagation-and-standard-sirens]
 possible_routes: [mass function of merging massive black holes at high redshift, the occupation fraction in low-mass galaxies, the merger rate as a function of seed mass, direct detection of seed-mass mergers]
 software: [cBHBd, Rapster, fastcluster_open]
-sources: [arXiv:2203.06016]
+sources: [arXiv:2203.06016, arXiv:1904.09326, arXiv:1903.06867]
 checks: scripts/check_seed_growth.py
 ---
 
@@ -64,7 +64,9 @@ at the other end**, on the seeds themselves.
 1. **The occupation fraction of low-mass galaxies.** Light seeds predict black holes in
    nearly every galaxy; heavy seeds predict them in few. **This is the cleanest
    discriminator and it is an electromagnetic measurement**, hard because the black holes
-   are small and the galaxies are faint.
+   are small and the galaxies are faint. Natarajan *et al.* (2019) place it alongside two
+   others that survive the erasure below: **local scaling relations at low black hole
+   mass**, and **high-redshift luminosity functions of accreting black holes**.
 2. **The merger rate at seed masses.** LISA can detect `1e3` to `1e5` solar mass mergers
    to high redshift. **The rate is the observable and it differs between scenarios by
    orders of magnitude**, but see item 3.
@@ -77,6 +79,14 @@ at the other end**, on the seeds themselves.
 Item 3 is the reason a rate alone will not settle it, and it is why the mass function
 matters more than the rate: **the delay distribution changes when mergers happen, and the
 seed model changes what merges.**
+
+Natarajan *et al.* frame the same difficulty more generally and more sharply: **accretion
+and mergers over cosmic time erase the initial conditions**, so the question is not which
+observable is most precise but which retains any memory of the seed at all. On that test
+the high-redshift merger rate wins, because it is measured before most of the erasing has
+happened. `intermediate_mass_black_holes.md` is the other side of the same argument: the
+seeds are intermediate-mass black holes, so finding them directly is the alternative to
+inferring them backwards through the erasure.
 
 ## Possible routes
 
@@ -110,3 +120,11 @@ proportionally.
 
 Amaro-Seoane, P. *et al.* (2023). *Astrophysics with the Laser Interferometer Space
 Antenna*. Living Reviews in Relativity **26**, 2. arXiv:2203.06016. **Open access.**
+
+Natarajan, P., Ricarte, A., Baldassare, V., Bellovary, J., Bender, P. *et al.* (2019).
+*Disentangling nature from nurture: tracing the origin of seed black holes*.
+arXiv:1904.09326. **Open access.**
+
+Colpi, M., Holley-Bockelmann, K., Bogdanovic, T., Natarajan, P., Bellovary, J. *et al.*
+(2019). *The gravitational wave view of massive black holes*. arXiv:1903.06867.
+**Open access.**

@@ -1,8 +1,8 @@
 # Data analysis: what is missing
 
-Five open problems in how the data becomes an answer, anchored on the LISA waveform white
-paper's data-analysis requirements (arXiv:2311.01300, Sec. 3) and the machine-learning
-review (arXiv:2412.15046).
+Six open problems in how the data becomes an answer, anchored on the LISA waveform white
+paper's data-analysis requirements (arXiv:2311.01300, Sec. 3), the machine-learning
+review (arXiv:2412.15046), and the Astro2020 discovery-potential white paper.
 
 ## Files
 
@@ -13,6 +13,19 @@ review (arXiv:2412.15046).
 | `high_snr_parameter_estimation.md` | The waveform must be numerically reproducible to `5e-7` |
 | `waveform_error_marginalization.md` | Marginalising a `40 sigma` bias returns you to `rho = 25` |
 | `rapid_inference.md` | Amortisation pays from the second event, and moves the risk into the prior |
+| `unmodelled_discovery_space.md` | No template costs `33` in SNR and `3.8e4` in volume |
+
+## The assumption the other five share
+
+**Every other file here, and every file in the other four domains, assumes a waveform
+model exists.** `unmodelled_discovery_space.md` is the one that does not, and it puts a
+number on what that assumption is worth: without a template the threshold rises as the
+fourth root of the number of time-frequency cells searched, which for a four-year
+millihertz observation is `33` in signal-to-noise ratio and `3.8e4` in volume.
+
+It also inverts the usual order of work. In a noise-dominated instrument an unmodelled
+search is the simplest analysis. Here it is **downstream of the hardest one**, because a
+discovery is a feature in the global fit's residual.
 
 ## Two results worth carrying out of this directory
 

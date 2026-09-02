@@ -18,7 +18,7 @@ Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
 ```
 skills/
   knowledge/     twelve layers of source-anchored physics
-  ideas/         thirty open problems, each with the size of its gap derived
+  ideas/         thirty-three open problems, each with the size of its gap derived
   software/      thirty-seven code maps
   GRAPH.md       the graph the three trees form, generated and checked
   REFERENCES.md  every source, and where it landed
@@ -74,9 +74,9 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**770 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 138 in
+**770 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
 `ideas/`, 9 on the skill graph, and 297 structural checks on the software maps below.
-**1214 in total.**
+**1230 in total.**
 
 ```
 python run_checks.py
@@ -85,16 +85,16 @@ python run_checks.py
 ## Ideas
 
 `knowledge/` records what is settled. [`skills/ideas/`](skills/ideas) records what is not:
-thirty research problems drawn from the community white papers, one per file, in the same
-format and with the same discipline applied to a different object.
+thirty-three research problems drawn from the community white papers, one per file, in the
+same format and with the same discipline applied to a different object.
 
 | Domain | Source | Files | Checks |
 |---|---|---|---|
 | [`waveform_modelling`](skills/ideas/waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300 | 9 | 38 |
+| [`astrophysics`](skills/ideas/astrophysics) | Amaro-Seoane et al., arXiv:2203.06016; Astro2020 decadal white papers | 7 | 36 |
 | [`fundamental_physics`](skills/ideas/fundamental_physics) | Arun et al., arXiv:2205.01597 | 6 | 22 |
-| [`astrophysics`](skills/ideas/astrophysics) | Amaro-Seoane et al., arXiv:2203.06016 | 5 | 25 |
+| [`data_analysis`](skills/ideas/data_analysis) | arXiv:2311.01300 Sec. 3; Cuoco et al., arXiv:2412.15046; Cornish et al., arXiv:1904.01438 | 6 | 32 |
 | [`cosmology`](skills/ideas/cosmology) | Auclair et al., arXiv:2204.05434; Evans et al., arXiv:2306.13745 | 5 | 26 |
-| [`data_analysis`](skills/ideas/data_analysis) | arXiv:2311.01300 Sec. 3; Cuoco et al., arXiv:2412.15046 | 5 | 27 |
 
 **These are not white-paper summaries.** The rule that governs `knowledge/`, derive rather
 than transcribe, applies here to the stake: **an open problem without a number attached is
@@ -105,8 +105,9 @@ merely both admired.
 
 Every file carries a validated `statement_strength`, because "the LISA Waveform Working
 Group identifies X as an outstanding challenge" and "combining A and B might solve X" are
-different kinds of sentence and only one can be cited. Three of the thirty are
+different kinds of sentence and only one can be cited. Three of the thirty-three are
 `agent-generated-hypothesis` outright; nine carry at least one claim labelled that way.
+**One file has been corrected by a source since it was written**, and says so at the top.
 
 ## Software
 
