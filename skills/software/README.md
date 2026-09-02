@@ -1,9 +1,9 @@
 # Software maps
 
-Fifty-two gravitational wave codes, each mapped once so an agent does not have to read the
+Sixty gravitational wave codes, each mapped once so an agent does not have to read the
 repository before it can use it.
 
-One of the fifty-two, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
+One of the sixty, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
 the Black Hole Perturbation Toolkit is an umbrella of twenty-four packages, of which
 five (`qnm`, `KerrGeoPy`, `FastEMRIWaveforms`, `BHPTNRSurrogate`, `WaSABI`) are mapped
 in source here and the rest are listed with language, status and purpose so they can be found. It says so explicitly,
@@ -98,6 +98,7 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`bilby_pipe`](bilby_pipe) | [LIGO GitLab](https://git.ligo.org/lscsoft/bilby_pipe) | [bilby-pipe](https://pypi.org/project/bilby-pipe/) | One ini file into a full submittable bilby workflow |
 | [`jim`](jim) | [GitHub](https://github.com/kazewong/jim) | [jimgw](https://pypi.org/project/jimgw/) | JAX inference with normalizing-flow enhanced MCMC |
 | [`dot-PE`](dot-PE) | [GitHub](https://github.com/JonathanMushkin/dot-PE) | not on PyPI | Sampler-free inference and evidence by matrix multiplication |
+| [`RIFT`](RIFT) | [GitHub](https://github.com/oshaughn/research-projects-RIT) | [RIFT](https://pypi.org/project/RIFT/) | Exact extrinsic marginalization, fitted intrinsic surface |
 | [`gwfast`](gwfast) | [GitHub](https://github.com/CosmoStatGW/gwfast) | [gwfast](https://pypi.org/project/gwfast/) | Fisher forecasts for detector networks, in JAX with automatic differentiation |
 | [`CHIMERA`](CHIMERA) | [GitHub](https://github.com/CosmoStatGW/CHIMERA) | [chimera-gw](https://pypi.org/project/chimera-gw/) | Hierarchical standard-siren cosmology, with or without a galaxy catalogue |
 | [`GWFish`](GWFish) | [GitHub](https://github.com/janosch314/GWFish) | [GWFish](https://pypi.org/project/GWFish/) | Fisher forecasts with detector motion and localization as a primary output |
@@ -137,6 +138,18 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`McFACTS`](McFACTS) | [GitHub](https://github.com/McFACTS/McFACTS) | [mcfacts](https://pypi.org/project/mcfacts/) | The full AGN disc channel, capture through merger |
 | [`pAGN`](pAGN) | [GitLab](https://gitlab.com/aatrani/pagn) | [pagn](https://pypi.org/project/pagn/) | Parametric AGN disc solutions, the disc McFACTS migrates through |
 | [`gwpopulation`](gwpopulation) | [GitHub](https://github.com/ColmTalbot/gwpopulation) | [gwpopulation](https://pypi.org/project/gwpopulation/) | Hierarchical population inference on numpy, cupy or jax |
+| [`gwpopulation_pipe`](gwpopulation_pipe) | [LIGO GitLab](https://git.ligo.org/RatesAndPopulations/gwpopulation_pipe) | [gwpopulation-pipe](https://pypi.org/project/gwpopulation-pipe/) | The workflow layer: posterior collection and the selection function |
+| [`gravpop`](gravpop) | [GitHub](https://github.com/potatoasad/gravpop) | [gravpop](https://pypi.org/project/gravpop/) | Population features at the edges of a bounded domain |
+
+### Searches, bursts and detector characterisation
+
+| Map | Source | PyPI | What for |
+|---|---|---|---|
+| [`gstlal`](gstlal) | [LIGO GitLab](https://git.ligo.org/lscsoft/gstlal) | not on PyPI | Streaming matched-filter search as GStreamer elements |
+| [`pycWB`](pycWB) | [LIGO GitLab](https://git.ligo.org/yumeng.xu/pycwb) | [PycWB](https://pypi.org/project/PycWB/) | Coherent WaveBurst unmodelled search, modular Python over a C++ core |
+| [`bayeswave`](bayeswave) | [LIGO GitLab](https://git.ligo.org/lscsoft/bayeswave) | not on PyPI | Wavelet reconstruction separating signal, glitch and noise |
+| [`pyomicron`](pyomicron) | [GitHub](https://github.com/gwpy/pyomicron) | [pyomicron](https://pypi.org/project/pyomicron/) | Workflow around the Omicron trigger generator |
+| [`iDQ`](iDQ) | [LIGO GitLab](https://git.ligo.org/reed.essick/iDQ) | [idq](https://pypi.org/project/idq/) | Low-latency statistical data quality from auxiliary channels |
 
 ### LLMs and gravitational wave physics
 
