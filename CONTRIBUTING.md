@@ -74,7 +74,7 @@ competent in general, it does not belong here. When in doubt, ask in the PR.
 
 ## What a software map must contain
 
-`software/` is a third tree with its own contract. A map is not a skill: it carries no
+`skills/software/` is a third tree with its own contract. A map is not a skill: it carries no
 physics claims and needs no citations, because its subject is a codebase rather than a
 result. What it needs instead:
 
@@ -96,7 +96,7 @@ result. What it needs instead:
    `sys.path` from your laptop. A check enforces this, because the failure is invisible
    to whoever introduced it.
 6. **A `Falling back to exploration` section** pointing at
-   `software/EXPLORATION.md`, with the version-check command for that package. The map
+   `skills/software/EXPLORATION.md`, with the version-check command for that package. The map
    must tell its reader when to stop believing it.
 7. **A conventions-and-traps section.** This is the part that earns the file. If you
    cannot name a way the package is quietly misused, you have not finished reading it,

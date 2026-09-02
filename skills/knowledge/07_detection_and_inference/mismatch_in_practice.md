@@ -1,0 +1,170 @@
+---
+id: mismatch-in-practice
+title: A mismatch below a thousandth is usually measuring the time grid
+layer: 07_detection_and_inference
+version: 0.1.0
+maturity: validated
+primary_source: numerical experiment against PyCBC and LALSuite 7.26
+source_equations: []
+requires:
+  - matched-filtering-optimality
+used_by: []
+checks:
+  - scripts/check_mismatch_practice.py
+---
+
+## Purpose
+
+`matched_filtering_optimality.md` derives the noise-weighted inner product and the
+optimal signal-to-noise ratio. **Mismatch is the currency those become in practice**,
+and it is quoted far more often than it is qualified. This file records the numerical
+behaviour of the standard tools, because **at least one of three settings routinely
+dominates the answer**, and one of them silently imposes a floor that invalidates
+accuracy claims.
+
+Every result here is established by **numerical experiment**, not transcribed.
+
+## Core relations
+
+For a signal recovered with a mismatched template:
+
+```
+recovered SNR / optimal SNR   =  match
+fractional SNR loss           =  1 - match  =  mismatch
+fractional event rate loss    =  1 - match^3
+```
+
+**[verified]** as an identity across template offsets from `0.1` to `2.0 M_sun`. The
+cube is because detection volume goes as the cube of signal-to-noise.
+
+This fixes the conventional thresholds:
+
+- **Match `>= 0.97`** gives `1 - 0.97^3 = 8.7%` rate loss, the usual ten percent
+  budget.
+- **Mismatch `< 1/(2 rho^2)`** is the standard indistinguishability criterion, which
+  at `rho = 25` is `8e-4`.
+
+**That second number is below the floor described next**, which is the trap this file
+exists for.
+
+## The discrete time-grid floor
+
+`match` maximizes over time shift by inverse-FFTing the correlation, so by default it
+samples **only offsets on the discrete sample grid**. A waveform offset by a fraction
+of a sample cannot be aligned, and the residual appears as mismatch that has nothing
+to do with the waveform.
+
+Shifting a waveform by a known amount at `dt = 2.44e-4 s`, **[verified]**:
+
+| shift | default | `subsample_interpolation=True` |
+|---|---|---|
+| exactly `53 dt` | 0.0 | 0.0 |
+| `53.2 dt` | `2.8e-4` | `4.7e-6` |
+| **`53.5 dt`, worst case** | **`1.7e-3`** | `2.3e-5` |
+
+**The default floor is about `1.7e-3` at half-sample offset**, and sub-sample
+interpolation improves it by roughly `75x`.
+
+**So any mismatch quoted below about `1e-3` at default settings is measuring the time
+grid.** A median mismatch at the `1e-4` level means either interpolation was on, or
+the sample rate was high enough to push the floor down, or the number is an artefact.
+
+**And it is worst at half-sample offset and zero on-grid**, so across a parameter
+sweep it varies erratically and **looks like scatter rather than bias.** That is why
+it survives review.
+
+## The lower cutoff usually dominates
+
+Mismatch between two `IMRPhenomD` waveforms differing by `0.5 M_sun` in `m1`, same
+PSD, varying only the lower cutoff, **[verified]**:
+
+| `f_low` | mismatch |
+|---|---|
+| 20 Hz | `2.32e-2` |
+| 30 Hz | `6.18e-3` |
+| 50 Hz | `2.11e-3` |
+| 80 Hz | `9.86e-4` |
+
+**A factor of 23 across a routine range of choices**, because the inspiral carries
+most of the distinguishing phase and lowering `f_low` adds cycles.
+
+The **upper** cutoff usually does not matter provided it sits above merger: for a
+`30 + 20 M_sun` system the mismatch is stable to five digits from 400 Hz to 2048 Hz
+**[verified]**. For lighter systems, or models differing in the ringdown, it will.
+
+**A mismatch without its `f_low`, `f_high` and PSD is not a number.**
+
+## PSD construction
+
+The PSD's own low-frequency cutoff must be **at or below** the match's `f_low`.
+Building `aLIGOZeroDetHighPower(flen, df, 20.0)` and calling `match` with
+`low_frequency_cutoff=15.0` returns **`nan`**, because the PSD is exactly zero below
+20 Hz and the inner product divides by it; building the same PSD at `f_low = 10`
+gives a finite `4.03e-2`. **[verified]**
+
+**A `nan` mismatch is almost always this, and it is not a waveform problem.**
+
+The PSD, both waveforms and the frequency grid must share `delta_f`. PyCBC raises
+rather than silently interpolating, which is the right behaviour and worth relying on.
+
+## Inputs and output
+
+**Input**: two frequency-domain waveforms resized to a common length, a PSD on the
+same grid, and the band `(f_low, f_high)`.
+**Output**: a match in `[0,1]` and the index of the maximizing time shift.
+
+```python
+flen = int(f_nyquist / df) + 1
+psd = aLIGOZeroDetHighPower(flen, df, psd_flow)      # psd_flow <= f_low
+m, index = match(h1, h2, psd=psd,
+                 low_frequency_cutoff=f_low,
+                 high_frequency_cutoff=f_high,
+                 subsample_interpolation=True)
+```
+
+## Conventions
+
+`sigmasq` uses `norm = 4.0 * delta_f` over non-negative frequencies and takes the real
+part, consistent with the one-sided PSD convention of
+`matched_filtering_optimality.md`. **[verified]** against LALSuite 7.26.
+
+`match` maximizes over time **and** phase; `overlap` does neither. A two-waveform
+match is not a fitting factor, which is a maximization over a whole bank.
+
+## Failure modes
+
+1. **Quoting a mismatch below `1e-3` without sub-sample interpolation.** You are
+   measuring the time grid.
+2. **Quoting a mismatch without its `f_low`.** It can move the answer by `23x`.
+3. **Using `overlap` where `match` was intended**, producing phase-dependent noise.
+4. **Calling a two-waveform match a fitting factor.**
+5. **Reading a low mismatch as amplitude accuracy.** Match is amplitude-blind by
+   construction, since it normalizes both waveforms.
+6. **Debugging a `nan` mismatch as a waveform problem** when the PSD's `f_low`
+   exceeds the match's.
+7. **Comparing against a published mismatch computed with a different PSD or band.**
+8. **Claiming indistinguishability at `mismatch < 1/(2 rho^2)` for high `rho`** while
+   sitting on the default time-grid floor. At `rho = 25` the criterion is `8e-4` and
+   the floor is `1.7e-3`.
+9. **Measuring against a numerical-relativity waveform at default settings.** SXS
+   quotes a truncation mismatch of `~1e-4`, **17 times below this floor**, so the
+   default settings cannot resolve the reference's own error. See
+   `skills/knowledge/10_numerical_relativity/catalogue_error_budgets.md`.
+
+## Boundary of this source
+
+These are properties of the tools, established by experiment against one version of
+PyCBC and LALSuite 7.26, and they can change between releases. Nothing here derives
+the inner product or the optimality of matched filtering, which is
+`matched_filtering_optimality.md`. Template bank placement, effectualness over a
+bank, and the relation between mismatch and parameter bias are not covered.
+
+## Source
+
+Numerical experiment against **PyCBC** and **LALSuite 7.26**, reproduced in
+`scripts/check_mismatch_practice.py`. The theory this rests on is derived from open
+sources in `matched_filtering_optimality.md`.
+
+Textbook treatments of matched filtering exist in Creighton & Anderson and in
+Maggiore. **They are closed sources and are not used here**; every claim above is
+established numerically rather than cited.

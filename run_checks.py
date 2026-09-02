@@ -1,9 +1,9 @@
 """Run every validation script in the repository and summarise.
 
-Two trees carry checks:
+Two trees carry checks, both under skills/:
 
-  knowledge/<layer>/scripts/check_*.py       atomic, source-anchored knowledge
-  software/_checks/scripts/check_*.py        structural checks on the code maps
+  skills/knowledge/<layer>/scripts/check_*.py   atomic, source-anchored knowledge
+  skills/software/_checks/scripts/check_*.py    structural checks on the code maps
 
 A file whose checks fail should not be trusted until the discrepancy is resolved:
 either the text is wrong, or the software it describes has changed.
@@ -20,6 +20,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).parent
+SKILLS = ROOT / "skills"
 REQUIRED_KNOWLEDGE_FIELDS = ("id", "title", "layer", "version", "maturity",
                              "primary_source", "checks")
 
@@ -27,11 +28,11 @@ REQUIRED_KNOWLEDGE_FIELDS = ("id", "title", "layer", "version", "maturity",
 def collections():
     """Every directory that may carry a scripts/ subdirectory, in report order."""
     found = []
-    knowledge = ROOT / "knowledge"
+    knowledge = SKILLS / "knowledge"
     if knowledge.is_dir():
         found.extend(("knowledge", path) for path in sorted(knowledge.iterdir())
                      if path.is_dir())
-    software = ROOT / "software"
+    software = SKILLS / "software"
     if software.is_dir():
         found.extend(("software", path) for path in sorted(software.iterdir())
                      if path.is_dir())
@@ -60,7 +61,7 @@ def validate_cross_references(directory):
     make the repository misdescribe itself.  This catches either.
     """
     problems = []
-    pattern = re.compile(r"`(knowledge/[A-Za-z0-9_./-]+?\.md)`")
+    pattern = re.compile(r"`(skills/knowledge/[A-Za-z0-9_./-]+?\.md)`")
     for path in sorted(directory.rglob("*.md")):
         if any(part.startswith(".") for part in path.parts):
             continue        # editor and notebook checkpoint copies are not content
