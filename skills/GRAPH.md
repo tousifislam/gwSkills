@@ -21,11 +21,11 @@ attachments instead.
 | Knowledge files | 171 |
 | Ideas files | 33 |
 | Pitfalls files | 10 |
-| Scientific practice files | 9 |
-| **Nodes** | **223** |
-| `requires` edges declared | 524 |
+| Scientific practice files | 11 |
+| **Nodes** | **225** |
+| `requires` edges declared | 529 |
 | `used_by` edges declared | 116 |
-| **Dependency edges, union** | **561** |
+| **Dependency edges, union** | **566** |
 | `[[wiki-link]]` references in prose | 451 |
 | Software attachments | 139 |
 | Packages mapped | 60 |
@@ -51,7 +51,7 @@ Longest dependency chain: **25** steps from a foundation to a leaf.
 | 2 | 10 | `gauge-transformations-and-lorenz-gauge`, `higher-mode-searches`, `kerr-qnm-spectrum`, ... |
 | 3 | 20 | `backwards-one-body`, `black-hole-response-and-late-time-tails`, `degeneracy-removing-coordinates-and-folding`, ... |
 | 4 | 19 | `amortized-inference-and-the-training-prior`, `bob-validation-and-the-superkick-disagreement`, `catalogue-error-budgets`, ... |
-| 5 | 14 | `conditioning-on-the-noise-and-the-analysis-settings`, `curved-background-perturbations`, `exact-black-holes-in-matter`, ... |
+| 5 | 15 | `conditioning-on-the-noise-and-the-analysis-settings`, `curved-background-perturbations`, `exact-black-holes-in-matter`, ... |
 | 6 | 4 | `geometric-optics-regime`, `importance-sampling-and-the-sample-efficiency`, `quadrupole-formula`, ... |
 | 7 | 5 | `effective-stress-energy-tensor`, `geodesic-deviation-and-detector-response`, `multipole-moments-and-radiation`, ... |
 | 8 | 3 | `burst-sources-and-the-energy-distance-wall`, `circular-binary-strain`, `quadrupole-luminosity` |
@@ -66,7 +66,7 @@ Longest dependency chain: **25** steps from a foundation to a leaf.
 | 17 | 13 | `alignment-window-dependence`, `bondi-accretion-and-nuclear-length-scales`, `early-universe-backgrounds`, ... |
 | 18 | 13 | `black-hole-spectroscopy-programme`, `cosmic-strings`, `eccentric-eob-and-generic-orbits`, ... |
 | 19 | 9 | `dense-cluster-dynamics`, `eccentric-phenom-models`, `eccentric-surrogates-and-the-radial-phase`, ... |
-| 20 | 3 | `eccentric-precessing-binaries`, `second-order-self-force-waveforms`, `the-first-principle-is-not-to-fool-yourself` |
+| 20 | 4 | `eccentric-precessing-binaries`, `second-order-self-force-waveforms`, `the-first-principle-is-not-to-fool-yourself`, ... |
 | 21 | 4 | `beyond-adiabatic-emri-dynamics`, `intermediate-mass-ratio-gap`, `strong-inference`, ... |
 | 22 | 1 | `generic-emri-waveforms` |
 | 23 | 1 | `environmental-effects-in-waveforms` |
@@ -96,6 +96,7 @@ graph LR
   subgraph ideas
     ganderson["Anderson"]
     gastrophysics["astrophysics"]
+    gchandrasekhar["chandrasekhar"]
     gcosmology["cosmology"]
     gdataanalysis["data analysis"]
     gdirac["Dirac"]
@@ -106,6 +107,7 @@ graph LR
     gparameterestimation["pitfalls: PE"]
     gplatt["Platt"]
     gpoincare["Poincare"]
+    gpolya["polya"]
     gringdown["ringdown"]
     gsurrogatemodeling["pitfalls: surrogates"]
     gwaveformmodeling["pitfalls: waveforms"]
@@ -141,6 +143,7 @@ graph LR
   g07detectionandinference -->|3| g02binarydynamics
   g07detectionandinference -->|3| g04blackholes
   g11multimessenger -->|3| g08blackholeastrophysics
+  gchandrasekhar -->|3| g04blackholes
   geinstein -->|3| g03waveformmodelling
   gfundamentalphysics -->|3| g02binarydynamics
   gfundamentalphysics -->|3| gwaveformmodelling
@@ -151,37 +154,39 @@ graph LR
 
 Row depends on column. Knowledge layers are numbered; idea domains are `WM` waveform modelling, `FP` fundamental physics, `A` astrophysics, `C` cosmology, `DA` data analysis.
 
-|  | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | A | A | C | DA | D | E | F | FP | M | PP | P | P | R | PS | PW | WM | W |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **01 fundamentals** | 38 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **02 binary dynamics** | 12 | 46 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **03 waveform modelling** |  | 3 | 42 | 2 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **04 black holes** |  | 2 |  | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **05 environments** |  | 2 |  | 5 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **06 propagation** | 1 | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **07 inference** | 4 | 3 |  | 3 |  | 1 | 25 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **08 BH astrophysics** |  | 5 |  | 2 |  |  |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **09 tests of GR** |  | 1 |  | 1 | 1 |  | 1 |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **10 numerical relativity** |  |  |  |  |  |  |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **11 multimessenger** | 2 | 1 |  |  |  | 1 | 1 | 3 |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **12 machine learning** | 1 |  |  |  |  |  | 5 |  |  |  | 1 | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **Anderson** |  | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **astrophysics** | 2 | 7 | 2 | 1 | 2 | 1 | 2 | 24 |  |  | 1 |  |  | 2 |  | 2 |  |  |  | 1 |  |  |  |  |  |  |  | 2 |  |
-| **cosmology** | 4 |  |  |  |  | 2 | 7 | 6 |  |  | 4 |  |  |  | 2 | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| **data analysis** | 1 | 1 | 4 |  |  |  | 16 |  |  |  | 1 | 4 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
-| **Dirac** |  |  | 2 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **Einstein** |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **Feynman** |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |
-| **fundamental physics** | 1 | 3 | 2 | 17 |  |  |  | 1 | 6 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  | 3 |  |
-| **Medawar** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |
-| **pitfalls: PE** |  |  | 1 |  |  |  | 4 |  |  |  |  | 1 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| **Platt** |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| **Poincare** |  | 1 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **ringdown** |  | 1 | 1 | 7 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |
-| **pitfalls: surrogates** |  |  | 6 |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **pitfalls: waveforms** |  | 1 | 4 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| **waveform modelling** |  | 6 | 20 | 5 | 2 |  | 3 |  | 2 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
-| **Wigner** |  | 1 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | A | A | C | C | DA | D | E | F | FP | M | PP | P | P | P | R | PS | PW | WM | W |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **01 fundamentals** | 38 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **02 binary dynamics** | 12 | 46 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **03 waveform modelling** |  | 3 | 42 | 2 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **04 black holes** |  | 2 |  | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **05 environments** |  | 2 |  | 5 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **06 propagation** | 1 | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **07 inference** | 4 | 3 |  | 3 |  | 1 | 25 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **08 BH astrophysics** |  | 5 |  | 2 |  |  |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **09 tests of GR** |  | 1 |  | 1 | 1 |  | 1 |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **10 numerical relativity** |  |  |  |  |  |  |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **11 multimessenger** | 2 | 1 |  |  |  | 1 | 1 | 3 |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **12 machine learning** | 1 |  |  |  |  |  | 5 |  |  |  | 1 | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **Anderson** |  | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **astrophysics** | 2 | 7 | 2 | 1 | 2 | 1 | 2 | 24 |  |  | 1 |  |  | 2 |  |  | 2 |  |  |  | 1 |  |  |  |  |  |  |  |  | 2 |  |
+| **chandrasekhar** |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **cosmology** | 4 |  |  |  |  | 2 | 7 | 6 |  |  | 4 |  |  |  |  | 2 | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| **data analysis** | 1 | 1 | 4 |  |  |  | 16 |  |  |  | 1 | 4 |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
+| **Dirac** |  |  | 2 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **Einstein** |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **Feynman** |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |
+| **fundamental physics** | 1 | 3 | 2 | 17 |  |  |  | 1 | 6 |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  | 3 |  |
+| **Medawar** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |
+| **pitfalls: PE** |  |  | 1 |  |  |  | 4 |  |  |  |  | 1 |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| **Platt** |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| **Poincare** |  | 1 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **polya** |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |
+| **ringdown** |  | 1 | 1 | 7 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |
+| **pitfalls: surrogates** |  |  | 6 |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **pitfalls: waveforms** |  | 1 | 4 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| **waveform modelling** |  | 6 | 20 | 5 | 2 |  | 3 |  | 2 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
+| **Wigner** |  | 1 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 ## Load-bearing files
 
@@ -216,7 +221,7 @@ The twenty most depended-upon, by number of files built on them.
 are where the set bottoms out, and each should be anchored directly on a primary
 source rather than on another file.
 
-**51 leaves**, which nothing yet builds on: 20 in
+**53 leaves**, which nothing yet builds on: 20 in
 `knowledge/` and 15 in `ideas/`. A leaf is not a defect. It is either
 the current edge of the set or a result nothing has needed yet.
 
@@ -315,7 +320,7 @@ this set currently routes through it.
 ## A known asymmetry
 
 `requires` is maintained and `used_by` is not. There are
-**524** declared `requires` edges against
+**529** declared `requires` edges against
 **116** declared `used_by`, and
 **37** of the latter are not confirmed by a `requires` on the other
 side. Those are not false statements. "A is used by B" can be true while B's own
@@ -394,7 +399,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `geodesic-deviation-and-detector-response` | `antenna-patterns-and-network-geometry` |
 | `geometric-optics-regime` | `cmb-and-inflationary-background`, `effective-stress-energy-tensor`, `short-wave-expansion` |
 | `global-fit-problem` | `galactic-ultracompact-binaries`, `more-is-different`, `overlapping-lisa-sources`, `unmodelled-discovery-space` |
-| `good-qnm-fit-not-qnm-detection` | `the-first-principle-is-not-to-fool-yourself` |
+| `good-qnm-fit-not-qnm-detection` | `the-first-principle-is-not-to-fool-yourself`, `verification-is-not-proof` |
 | `gw-frequency-bands` | `cmb-and-inflationary-background`, `continuous-waves-and-the-spindown-limit`, `cosmic-strings`, `intermediate-mass-black-holes`, `multiband-binary-evolution`, `overlapping-lisa-sources`, `phase-transitions`, `ultralight-fields` |
 | `gw-polarizations` | `geodesic-deviation-and-detector-response`, `spherical-harmonic-modes`, `test-mass-motion-and-proper-distance` |
 | `gw170817-and-the-speed-of-gravity` | `counterpart-searches-and-the-galaxy-count` |
@@ -409,7 +414,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `inclination-and-polarization-amplitudes` | `antenna-patterns-and-network-geometry`, `mismatch-in-practice`, `spherical-harmonic-modes`, `the-distance-inclination-degeneracy-and-alert-vetting` |
 | `initial-data-and-junk-radiation` | `catalogue-error-budgets`, `waveform-extraction-and-the-error-budget` |
 | `innermost-circular-orbit` | `beyond-adiabatic-emri-dynamics`, `effective-one-body-foundations`, `intermediate-mass-black-holes`, `massive-black-hole-growth`, `orbital-stability-criterion` |
-| `inverse-problems-and-non-uniqueness` | `good-qnm-fit-not-qnm-detection`, `overtone-start-time-dependence`, `report-evidence-against-your-own-hypothesis`, `the-first-principle-is-not-to-fool-yourself` |
+| `inverse-problems-and-non-uniqueness` | `good-qnm-fit-not-qnm-detection`, `overtone-start-time-dependence`, `report-evidence-against-your-own-hypothesis`, `the-first-principle-is-not-to-fool-yourself`, `verification-is-not-proof` |
 | `irreducible-mass-and-energy-extraction` | `final-mass-and-spin`, `spectral-instability-and-echoes`, `superradiance`, `teukolsky-asymptotics-and-boundary-conditions` |
 | `kerr-geodesics-and-the-carter-constant` | `beyond-adiabatic-emri-dynamics`, `generic-emri-waveforms`, `photon-orbits-and-the-black-hole-shadow`, `second-order-self-force-waveforms` |
 | `kerr-qnm-spectrum` | `black-hole-spectroscopy`, `black-hole-spectroscopy-programme`, `excitation-factors`, `final-mass-and-spin`, `inverse-problems-and-non-uniqueness`, `overtone-start-time-dependence`, `seeds-and-the-high-redshift-growth-problem`, `spherical-spheroidal-mode-mixing`, `spherical-vs-spheroidal-harmonics`, `superradiance`, `teukolsky-equation`, `ultralight-fields` |
@@ -472,7 +477,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `seobnrv5-construction` | `eob-beyond-general-relativity`, `self-force-information-in-eob` |
 | `short-wave-expansion` | `cosmological-propagation-and-standard-sirens`, `wave-lensing-and-the-morse-phase` |
 | `sky-localization-and-the-informative-non-detection` | `counterpart-searches-and-the-galaxy-count`, `standard-sirens` |
-| `spectral-instability-and-echoes` | `black-hole-spectroscopy`, `black-hole-spectroscopy-programme`, `exact-black-holes-in-matter`, `horizon-tests` |
+| `spectral-instability-and-echoes` | `black-hole-spectroscopy`, `black-hole-spectroscopy-programme`, `exact-black-holes-in-matter`, `horizon-tests`, `simplicity-as-a-mark-of-truth` |
 | `spherical-harmonic-modes` | `black-hole-spectroscopy-programme`, `spherical-spheroidal-mode-mixing`, `spherical-vs-spheroidal-harmonics` |
 | `spherical-spheroidal-mode-mixing` | `black-hole-spectroscopy`, `some-structures-are-conventions`, `spherical-vs-spheroidal-harmonics` |
 | `spin-orbit-and-spin-spin` | `orbital-precession-and-the-carrier-phase`, `taylor-approximants` |
@@ -486,7 +491,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `taylor-approximants` | `alignment-window-dependence`, `environmental-dephasing` |
 | `test-mass-motion-and-proper-distance` | `geodesic-deviation-and-detector-response` |
 | `testing-strategy-and-theory-requirements` | `binary-pulsar-tests`, `modified-gravity-waveforms`, `multipolar-no-hair-test`, `parametrized-post-einsteinian-framework`, `strong-field-consistency-tests`, `waveform-systematics-at-high-snr` |
-| `teukolsky-equation` | `generic-emri-waveforms`, `kerr-geodesics-and-the-carter-constant`, `second-order-self-force-waveforms`, `spherical-spheroidal-mode-mixing`, `teukolsky-asymptotics-and-boundary-conditions` |
+| `teukolsky-equation` | `generic-emri-waveforms`, `kerr-geodesics-and-the-carter-constant`, `second-order-self-force-waveforms`, `simplicity-as-a-mark-of-truth`, `spherical-spheroidal-mode-mixing`, `teukolsky-asymptotics-and-boundary-conditions` |
 | `the-2005-breakthrough` | `matter-and-the-astrophysical-reach`, `numerical-relativity-beyond-waveforms`, `waveform-extraction-and-the-error-budget` |
 | `the-3plus1-decomposition-and-hyperbolicity` | `choosing-coordinates`, `initial-data-and-junk-radiation`, `matter-and-the-astrophysical-reach`, `numerical-relativity-beyond-waveforms`, `the-2005-breakthrough`, `waveform-extraction-and-the-error-budget` |
 | `the-dimensionality-wall-in-surrogate-training` | `eccentric-precessing-binaries`, `mean-error-hides-worst-case`, `perturbation-theory-calibrated-to-numerical-relativity`, `surrogate-more-accurate-than-training-data` |
@@ -498,7 +503,7 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `transverse-traceless-gauge` | `curved-background-perturbations`, `gw-polarizations`, `local-definition-of-gws`, `test-mass-motion-and-proper-distance`, `tt-projection-operator` |
 | `tt-projection-operator` | `inclination-and-polarization-amplitudes`, `quadrupole-formula`, `quadrupole-luminosity`, `spherical-harmonic-modes` |
 | `twisting-up-and-its-limits` | `eccentric-precessing-binaries` |
-| `vanishing-tidal-love-numbers` | `exotic-compact-objects`, `horizon-tests`, `mathematical-beauty-as-a-guide`, `tidally-perturbed-black-holes` |
+| `vanishing-tidal-love-numbers` | `exotic-compact-objects`, `horizon-tests`, `mathematical-beauty-as-a-guide`, `simplicity-as-a-mark-of-truth`, `tidally-perturbed-black-holes` |
 | `waveform-accuracy-requirements` | `empirical-interpolation-and-reduced-order-quadrature`, `eob-waveform-models`, `fitting-factor-and-detection-rate`, `intermediate-mass-ratio-gap`, `lisa-analysis-regime`, `lisa-waveform-accuracy-gap`, `low-mismatch-is-not-pointwise-accuracy`, `mean-error-hides-worst-case`, `mismatch-depends-on-mass-and-psd`, `modelling-approach-domains`, `second-order-self-force-waveforms`, `waveform-error-marginalization`, `waveform-systematics-as-parameter-bias`, `waveform-systematics-at-high-snr` |
 | `waveform-extraction-and-the-error-budget` | `catalogue-error-budgets` |
 | `waveform-systematics-at-high-snr` | `high-snr-parameter-estimation`, `report-evidence-against-your-own-hypothesis`, `standard-sirens`, `strong-field-consistency-tests`, `waveform-error-marginalization`, `waveform-systematics-as-parameter-bias` |

@@ -3,7 +3,7 @@
 **Source-grounded views on how science should be done**, from scientists who wrote about
 their own practice.
 
-Nine entries, eight practitioners. Every one names a place in **this** repository where the
+Eleven entries, ten practitioners. Every one names a place in **this** repository where the
 practice was followed or violated, and the check refuses an entry that cannot.
 
 ## Why this is not `personas/`
@@ -28,7 +28,7 @@ carry a derived number, so:
 `observed_in` is validated. **An entry that cannot point at a concrete episode is a book
 note, and the check rejects it.**
 
-## The eight
+## The ten
 
 | Practitioner | Source | Asks |
 |---|---|---|
@@ -40,6 +40,8 @@ note, and the check rejects it.**
 | [`wigner/`](wigner) | *Unreasonable Effectiveness*, 1960 | Why does borrowed mathematics fit? |
 | [`anderson/`](anderson) | *More Is Different*, 1972 | Can I derive the level above? |
 | [`dirac/`](dirac) | *Mathematics and Physics*, 1939 | Should beauty decide? |
+| [`chandrasekhar/`](chandrasekhar) | Nobel Lecture, 1983 | Does simplicity track truth? |
+| [`polya/`](polya) | *On Plausible Reasoning*, 1950 | What is a passing check worth? |
 
 ## They disagree, and the tree says so
 
@@ -58,6 +60,11 @@ his entry records that divergence rather than smoothing it.
 clean derivations with no trace of what was tried first. His entry says which parts of the
 work answer him and which do not.
 
+**Pólya made the same charge about mathematics thirteen years earlier**, and supplied the
+logic behind Platt's strategy fourteen years before Platt: refutation is demonstrative and
+confirmation is not. **Chandrasekhar and Dirac agree that beauty is a guide and this
+repository has a measured case of it misleading**, which Dirac's entry carries.
+
 ## The copyright rule, inherited and enforced
 
 `README.md` states that knowledge is built from **open sources only** and that commercial
@@ -65,11 +72,14 @@ textbooks are private cross-checking references. That rule removed a standard te
 this repository entirely, and it applies here unchanged: **`source_status:
 commercial-excluded` fails the build.**
 
-That is not a formality. Two obvious candidates for this tree, Chandrasekhar's *Truth and
-Beauty* and Pólya's *How to Solve It*, are commercial books and cannot anchor a file as
-they stand. **Both are reachable by re-anchoring on an open source by the same author**, a
-Nobel lecture or a journal essay, exactly as a polarization convention was re-anchored from
-a textbook onto `ABCF`. Until that is done they are absent, and this paragraph is why.
+That is not a formality, and it has been exercised. Chandrasekhar's *Truth and Beauty* and
+Pólya's *How to Solve It* were the obvious sources for two entries and are commercial
+books. **Both were re-anchored on open primary sources by the same authors**, his 1983
+Nobel Lecture and his 1950 address to the International Congress of Mathematicians, and in
+both cases **the open source was the better one**: the lecture argues that simplicity
+tracks truth *through black holes* rather than in general, and the address is about the
+asymmetry between refutation and confirmation, which is what this repository's test
+discipline rests on. Availability was verified before either was written.
 
 ## What this tree is not
 
