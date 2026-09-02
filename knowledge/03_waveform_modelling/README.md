@@ -1,8 +1,12 @@
 # Layer 03: Waveform modelling
 
-Fifteen knowledge files, 66 checks, all passing. Anchored on the LISA Consortium
+Twenty-two knowledge files, 92 checks, all passing. Anchored on the LISA Consortium
 Waveform Working Group white paper, arXiv:2311.01300v3, with the modern
-effective-one-body literature carrying the second half.
+effective-one-body and phenomenological literatures carrying the rest.
+
+**The two production families are now covered symmetrically.** Six files on the
+effective-one-body side, seven on the phenomenological side, and
+`modelling_approach_domains.md` above both.
 
 This layer answers a different kind of question from layers 01 and 02. Those
 derive physics. This one carries the **engineering judgement that connects a
@@ -29,6 +33,13 @@ treated as a scaled-up ground-based problem.
 | `eob_beyond_general_relativity.md` | JPB | Modifying the QNM spectrum while keeping the GR remnant fit |
 | `reduced_basis_and_the_greedy_algorithm.md` | TV | Assuming a basis that fits also interpolates |
 | `empirical_interpolation_and_reduced_order_quadrature.md` | TV | Putting interpolation nodes anywhere but the EIM ones |
+| `phenomenological_construction.md` | PHF, GCH, LKF | Treating a Phenom accuracy figure as a property of the model |
+| `stationary_phase_and_the_time_domain_families.md` | EBH | Assuming the two Phenom families share a mode set |
+| `multibanding_and_the_phase_curvature.md` | GHMB | Setting the interpolation budget from the model's accuracy |
+| `ringdown_mode_mixing.md` | GCH, RHB | Fitting the spherical (3,2) ringdown with one frequency |
+| `twisting_up_and_its_limits.md` | PGC, HCT, THL | Reading a large inertial (2,1) as intrinsic |
+| `tidal_phase_and_the_love_number.md` | ADB, CRJ, ARC | Dismissing the tidal term because it is 5PN |
+| `eccentric_phenom_models.md` | PRG, PRB | Quoting an eccentricity without its reference frequency |
 
 ## Four results from the modern EOB literature
 
@@ -61,6 +72,52 @@ does.** A Kerr quasi-normal frequency is `f(chi)/M_f`, so the remnant mass enter
 **unit gain** by dimensions, against `0.56` for the spin. A beyond-GR ringdown test that
 modifies the spectrum but keeps general relativity's remnant fit misses the dominant
 channel entirely.
+
+## Four results from the phenomenological literature
+
+**A rotation cannot change `ell`.** The Wigner matrices that twist a co-precessing
+waveform into the inertial frame are block diagonal in `ell` and unitary within each
+block, to `1e-14`. So `IMRPhenomXP`, which twists up only the co-precessing `(2,2)`,
+**can never produce inertial `ell = 3`**, at any opening angle or calibration quality.
+And a co-precessing `(2,2)` at an opening angle of `0.7 rad` puts **`32 %` of its power
+into the inertial `(2,1)`**: most of a precessing binary's `(2,1)` is geometry, not
+intrinsic emission. The rotation does break the equatorial-symmetry relation in the
+inertial frame, but the recoil needs the co-precessing kind, which an aligned-spin input
+does not have. That is exactly what `PhenomXO4a` and `PhenomXPNR` add.
+
+**The spherical `(3,2)` ringdown channel is mostly leaked `(2,2)`.** Ringdown modes are
+spheroidal and the data are spherical, so at a remnant spin of `0.69` the `(2,2)`
+spheroidal carries `6.9 %` of its amplitude in the `l = 3` channel, and contamination
+equals signal at `A22/A32 = 14.4`. Measured with `IMRPhenomXHM`, the ratio runs `22` to
+`49`, so the channel is **`1.5` to `3.4` times more contamination than signal**. At zero
+spin the mixing is exactly zero; only modes sharing `m` mix, which is why `(3,3)` and
+`(4,4)` are clean and only `(3,2)` needs the treatment.
+
+**The multibanding grid thins as `f^(11/6)`.** From an interpolation-error budget,
+`h ~ sqrt(8 eps / |Psi''|)` with `Psi'' ~ f^(-11/3)`, the spacing at `1000 Hz` exceeds
+that at `20 Hz` by `1302.5`, exactly `(1000/20)^(11/6)`. A `32`-second uniform grid needs
+`31360` points and the adapted grid `650`, a **speedup of `48`** at a `1e-4` radian
+budget, which is `1e-8` in mismatch and therefore never the limiting error. The point
+count goes as `f_low^(-5/6)`, so **extending a search downward in frequency costs less
+than proportionally**.
+
+**A 5PN effect is measurable because its coefficient is `7800`.** At `1000 Hz` for a
+binary neutron star `x^5 = 2.5e-5`, so a natural-size 5PN coefficient would be invisible.
+`(39/2) Lambda_tilde` for `Lambda_tilde = 400` is `7800`, giving a `20 %` phase
+correction at the band edge and **`0.92` radians accumulated** from `20` to `1000 Hz`.
+
+## The stationary phase approximation, in hertz
+
+`eps = fdot/f^2` reaches `0.1` at:
+
+| `Mc` | `1.2` | `10` | `30` | `60` | `100 M_sun` |
+|---|---|---|---|---|---|
+| `eps = 0.1` at | `1156 Hz` | `139` | `46` | `23` | `14` |
+
+**For a binary neutron star the approximation is excellent across the band; for a heavy
+binary it has broken down before the signal enters it.** At `Mc = 60 M_sun` and `100 Hz`
+there is half a cycle left to coalescence. That is the quantitative case for the
+time-domain family, and it is derived rather than quoted.
 
 ## The criteria, in one place
 

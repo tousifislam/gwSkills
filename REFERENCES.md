@@ -3,7 +3,7 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All fifty-seven are open access.** No closed textbook anchors any knowledge file; the
+**All seventy-seven are open access.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -67,6 +67,26 @@ three that were used only as private cross-checks are noted at the end.
 | 55 | Julié, F.-L., Pompili, L. and Buonanno, A. (2024). "Inspiral-merger-ringdown waveforms in Einstein-scalar-Gauss-Bonnet gravity within EOB." | [2406.13654](https://arxiv.org/abs/2406.13654) | `03_waveform_modelling` | 1 |
 | 56 | Estellés, H. *et al.* (2026). "Adding equatorial-asymmetric effects for spin-precessing binaries into SEOBNRv5PHM." | [2506.19911](https://arxiv.org/abs/2506.19911) | `03_waveform_modelling` | 1 |
 | 57 | Mahesh, S., McWilliams, S. T. and Etienne, Z. (2025). "Spinning Effective-to-Backwards One Body (SEBOB)" **recorded, not used** | [2508.20418](https://arxiv.org/abs/2508.20418) | `03_waveform_modelling` | 0 |
+| 58 | Pratten, G. *et al.* (2020). "Setting the cornerstone for the IMRPhenomX family" (IMRPhenomXAS) | [2001.11412](https://arxiv.org/abs/2001.11412) | `03_waveform_modelling` | 1 |
+| 59 | García-Quirós, C. *et al.* (2020). "IMRPhenomXHM: A multi-mode frequency-domain model" | [2001.10914](https://arxiv.org/abs/2001.10914) | `03_waveform_modelling` | 2 |
+| 60 | García-Quirós, C., Husa, S., Mateu-Lucena, M. and Borchers, A. (2020). "Accelerating the evaluation of IMR waveforms with adapted grids" | [2001.10897](https://arxiv.org/abs/2001.10897) | `03_waveform_modelling` | 1 |
+| 61 | Pratten, G. *et al.* (2021). "Computationally efficient models for the dominant and sub-dominant harmonic modes of precessing BBHs" (IMRPhenomXPHM) | [2004.06503](https://arxiv.org/abs/2004.06503) | `03_waveform_modelling` | 1 |
+| 62 | Estellés, H. *et al.* (2020). "IMRPhenomTP: A phenomenological time domain model" | [2004.08302](https://arxiv.org/abs/2004.08302) | `03_waveform_modelling` | 1 |
+| 63 | Estellés, H. *et al.* (2020). "Time domain phenomenological model of GW subdominant harmonics" (IMRPhenomTHM) | [2012.11923](https://arxiv.org/abs/2012.11923) | `03_waveform_modelling` | 2 |
+| 64 | Estellés, H. *et al.* (2021). "New twists in compact binary waveform modelling" (IMRPhenomTPHM) | [2105.05872](https://arxiv.org/abs/2105.05872) | `03_waveform_modelling` | 1 |
+| 65 | Hamilton, E. *et al.* (2021). "The final twist: a model of GWs from precessing BBHs through merger and ringdown" (PhenomPNR) | [2107.08876](https://arxiv.org/abs/2107.08876) | `03_waveform_modelling` | 1 |
+| 66 | Yu, H., Roulet, J., Venumadhav, T., Zackay, B. and Zaldarriaga, M. (2023). "Accurate and Efficient Waveform Model for Precessing BBHs" (IMRPhenomXODE) | [2306.08774](https://arxiv.org/abs/2306.08774) | `03_waveform_modelling` | 1 |
+| 67 | Thompson, J. E. *et al.* (2023). "PhenomXO4a: a phenomenological GW model for precessing BBHs with higher multipoles and asymmetries" | [2312.10025](https://arxiv.org/abs/2312.10025) | `03_waveform_modelling` | 1 |
+| 68 | Colleoni, M. *et al.* (2024). "Fast frequency-domain GWs for precessing binaries with a new twist" (XPHM-SpinTaylor) | [2412.16721](https://arxiv.org/abs/2412.16721) | `03_waveform_modelling` | 1 |
+| 69 | Hamilton, E. *et al.* (2025). "PhenomXPNR: linking precessing inspirals and NR-calibrated merger-ringdown" | [2507.02604](https://arxiv.org/abs/2507.02604) | `03_waveform_modelling` | 1 |
+| 70 | Planas, M. de L. *et al.* (2025). "Time-domain phenomenological multipolar waveforms for aligned-spin BBHs in elliptical orbits" (IMRPhenomTEHM) | [2503.13062](https://arxiv.org/abs/2503.13062) | `03_waveform_modelling` | 1 |
+| 71 | Ramos-Buades, A., Henry, Q. and Haney, M. (2026). "Fast frequency-domain phenomenological modeling of eccentric aligned-spin BBHs" (IMRPhenomXE) | [2601.03340](https://arxiv.org/abs/2601.03340) | `03_waveform_modelling` | 1 |
+| 72 | Rosselló-Sastre, M., Husa, S. and Bera, S. (2024). "A waveform model for the missing quadrupole mode: memory and ringdown of the (2,0) harmonic" | [2405.17302](https://arxiv.org/abs/2405.17302) | `03_waveform_modelling` | 1 |
+| 73 | Colleoni, M. *et al.* (2025). "New GW model for precessing binary neutron stars with double-spin effects" (XAS/XP_NRTidalv2) | [2311.15978](https://arxiv.org/abs/2311.15978) | `03_waveform_modelling` | 2 |
+| 74 | Abac, A., Dietrich, T., Buonanno, A., Steinhoff, J. and Ujevic, M. (2024). "New and Robust GW Model for High-Mass-Ratio BNS with Dynamical Tides" (NRTidalv3) | [2311.07456](https://arxiv.org/abs/2311.07456) | `03_waveform_modelling` | 1 |
+| 75 | Abac, A. *et al.* (2025). "Leveraging NRTidalv3 to develop GW models with higher-order modes for BNS systems" | [2507.15426](https://arxiv.org/abs/2507.15426) | `03_waveform_modelling` | 1 |
+| 76 | London, L. *et al.* (2018). "First higher-multipole model of gravitational waves from spinning and coalescing BBHs" (PhenomHM) | [1708.00404](https://arxiv.org/abs/1708.00404) | `03_waveform_modelling` | 1 |
+| 77 | Khan, S., Chatziioannou, K., Hannam, M. and Ohme, F. (2018). "Phenomenological model for the GW signal from precessing BBHs with two-spin effects" (IMRPhenomPv3) | [1809.10113](https://arxiv.org/abs/1809.10113) | `03_waveform_modelling` | 1 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded

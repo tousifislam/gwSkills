@@ -25,7 +25,7 @@ result, with its assumptions, validity range and failure modes attached.
 |---|---|---|---|
 | [`01_fundamentals`](knowledge/01_fundamentals) | Flanagan & Hughes (2005), arXiv:gr-qc/0501041v3; Anderson et al., arXiv:gr-qc/0008066 | 23 | 100 |
 | [`02_binary_dynamics`](knowledge/02_binary_dynamics) | Blanchet, *Living Reviews*, arXiv:1310.1528; Bern et al., arXiv:1908.01493; Kosower et al., arXiv:1811.10950 | 26 | 120 |
-| [`03_waveform_modelling`](knowledge/03_waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300v3; Buonanno & Damour, arXiv:gr-qc/9811091; Tiglio & Villanueva, arXiv:2101.11608; the modern EOB literature (14 papers, see layer sources) | 15 | 66 |
+| [`03_waveform_modelling`](knowledge/03_waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300v3; Buonanno & Damour, arXiv:gr-qc/9811091; Tiglio & Villanueva, arXiv:2101.11608; the modern EOB and Phenom literatures (34 papers, see layer sources) | 22 | 92 |
 | [`04_black_holes`](knowledge/04_black_holes) | Berti, Cardoso & Starinets, arXiv:0905.2975; Cardoso, Biswas & Sarkar, arXiv:2511.14841; Ezquiaga & van de Meent (2026) | 19 | 102 |
 | [`05_environmental_effects`](knowledge/05_environmental_effects) | Cardoso, Biswas & Sarkar, arXiv:2511.14841 | 4 | 22 |
 | [`06_propagation_and_cosmology`](knowledge/06_propagation_and_cosmology) | Ezquiaga & van de Meent (2026) | 3 | 13 |
@@ -62,7 +62,7 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**661 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+**687 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
 structural checks on the software maps below.
 
 ```
@@ -126,6 +126,25 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**A rotation cannot change `ell`, so a quadrupole-only precessing model can never
+produce an inertial `ell = 3`.** The Wigner matrices that twist a co-precessing waveform
+into the inertial frame are block diagonal in `ell` and unitary within each block, to
+`1e-14`. And at an opening angle of `0.7 rad` a co-precessing `(2,2)` puts **`32 %` of
+its power into the inertial `(2,1)`**: most of a precessing binary's `(2,1)` is geometry,
+not intrinsic emission. The rotation does break the equatorial-symmetry relation in the
+inertial frame, but the recoil needs the co-precessing kind, which an aligned-spin input
+does not have.
+[`knowledge/03_waveform_modelling/twisting_up_and_its_limits.md`]
+
+**The spherical `(3,2)` ringdown channel is mostly leaked `(2,2)`.** Ringdown modes are
+spheroidal and the data are spherical, so at a remnant spin of `0.69` the `(2,2)`
+spheroidal carries `6.9 %` of its amplitude in the `l = 3` channel, and contamination
+equals signal at `A22/A32 = 14.4`. Measured with `IMRPhenomXHM` the ratio runs `22` to
+`49`, so the channel is **`1.5` to `3.4` times more contamination than signal**. At zero
+spin the mixing is exactly zero, and only modes sharing `m` mix, which is why `(3,2)`
+alone among the modelled modes needs the treatment.
+[`knowledge/03_waveform_modelling/ringdown_mode_mixing.md`]
 
 **Freezing a logarithm before you Pade it costs a factor of three in waveform
 accuracy.** EOB potentials are polynomials in `u = 1/r` whose coefficients are linear in

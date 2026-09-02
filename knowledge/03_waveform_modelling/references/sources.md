@@ -190,6 +190,72 @@ establishes the mechanism, not the size of the effect in `TEOBResumS`; the size 
 `NCG`'s measurement. The trap is general to any Pade, Chebyshev or continued-fraction
 resummation of a series containing logarithms, and is not an EOB-specific problem.
 
+## The phenomenological waveform literature
+
+Twenty papers, all open access, covering the `IMRPhenomX` and `IMRPhenomT` families and
+their precessing, eccentric and tidal extensions. Attribution is per claim in each file's
+`Source` section.
+
+| Tag | Reference | Knowledge file |
+|---|---|---|
+| `PHF` | Pratten, Husa, Estellés *et al.* (2020), arXiv:2001.11412v1, `IMRPhenomXAS` | `phenomenological_construction.md` |
+| `GCH` | García-Quirós, Colleoni, Husa *et al.* (2020), arXiv:2001.10914v2, `IMRPhenomXHM` | `phenomenological_construction.md`, `ringdown_mode_mixing.md` |
+| `LKF` | London, Khan, Fauchon-Jones *et al.* (2018), arXiv:1708.00404, `PhenomHM` | `phenomenological_construction.md` |
+| `GHMB` | García-Quirós, Husa, Mateu-Lucena & Borchers (2020), arXiv:2001.10897v1, adapted grids | `multibanding_and_the_phase_curvature.md` |
+| `PGC` | Pratten, García-Quirós, Colleoni *et al.* (2021), arXiv:2004.06503v2, `IMRPhenomXPHM` | `twisting_up_and_its_limits.md` |
+| `EBH` | Estellés, Ramos-Buades, Husa *et al.* (2020), arXiv:2004.08302v2, `IMRPhenomTP` | `stationary_phase_and_the_time_domain_families.md` |
+| `EHC` | Estellés, Husa, Colleoni *et al.* (2020), arXiv:2012.11923v1, `IMRPhenomTHM` | `stationary_phase_and_the_time_domain_families.md`, `ringdown_mode_mixing.md` |
+| `ECG` | Estellés, Colleoni, García-Quirós *et al.* (2021), arXiv:2105.05872v2, `IMRPhenomTPHM` | `stationary_phase_and_the_time_domain_families.md` |
+| `HLT` | Hamilton, London, Thompson *et al.* (2021), arXiv:2107.08876v1, `PhenomPNR` | `twisting_up_and_its_limits.md` |
+| `YRV` | Yu, Roulet, Venumadhav, Zackay & Zaldarriaga (2023), arXiv:2306.08774v2, `IMRPhenomXODE` | `twisting_up_and_its_limits.md` |
+| `THL` | Thompson, Hamilton, London *et al.* (2023), arXiv:2312.10025v1, `PhenomXO4a` | `twisting_up_and_its_limits.md` |
+| `CRG` | Colleoni, Ramis Vidal, García-Quirós *et al.* (2024), arXiv:2412.16721v1, `XPHM-SpinTaylor` | `twisting_up_and_its_limits.md` |
+| `HCT` | Hamilton, Colleoni, Thompson *et al.* (2025), arXiv:2507.02604v1, `PhenomXPNR` | `twisting_up_and_its_limits.md` |
+| `KCH` | Khan, Chatziioannou, Hannam & Ohme (2018), arXiv:1809.10113v1, `IMRPhenomPv3` | `twisting_up_and_its_limits.md` |
+| `PRB` | Planas, Ramos-Buades, García-Quirós *et al.* (2025), arXiv:2503.13062v1, `IMRPhenomTEHM` | `eccentric_phenom_models.md` |
+| `PRG` | Ramos-Buades, Henry & Haney (2026), arXiv:2601.03340v2, `IMRPhenomXE` | `eccentric_phenom_models.md` |
+| `RHB` | Rosselló-Sastre, Husa & Bera (2024), arXiv:2405.17302v2, the `(2,0)` mode | `ringdown_mode_mixing.md` |
+| `ADB` | Abac, Dietrich, Buonanno *et al.* (2024), arXiv:2311.07456v2, `NRTidalv3` | `tidal_phase_and_the_love_number.md` |
+| `CRJ` | Colleoni, Ramis Vidal, Johnson-McDaniel *et al.* (2025), arXiv:2311.15978v2 | `tidal_phase_and_the_love_number.md`, `multibanding_and_the_phase_curvature.md` |
+| `ARC` | Abac, Ramis Vidal, Colleoni *et al.* (2025), arXiv:2507.15426v1, multipolar `NRTidalv3` | `tidal_phase_and_the_love_number.md` |
+
+## Derived here, not taken from the phenomenological sources
+
+**None of the following appears in any of them.** Each is built from the algebra of the
+rotation, from `qnm` coefficients, from an interpolation-error integral, or by running
+`lalsimulation`:
+
+| Result | Where |
+|---|---|
+| **the Wigner rotation is block diagonal in `ell` and unitary within each block** | `check_twisting.py` |
+| a quadrupole co-precessing model cannot produce inertial `ell = 3` | `check_twisting.py` |
+| **`32 %` of a co-precessing `(2,2)`'s power lands in the inertial `(2,1)`** | `check_twisting.py` |
+| the rotation breaks the symmetry relation in the inertial frame but not the co-precessing one | `check_twisting.py` |
+| mixing is exactly zero at zero remnant spin, and only same-`m` modes mix | `check_mixing.py` |
+| **contamination equals signal in the `(3,2)` channel at `A22/A32 = 14.4`** | `check_mixing.py` |
+| every measured configuration sits `1.5` to `3.4` times above that | `check_mixing.py` |
+| **the adapted grid thins as `f^(11/6)`, giving a speedup of `48`** | `check_phenom.py` |
+| the point count goes as `f_low^(-5/6)`, so extending downward is sub-proportional | `check_phenom.py` |
+| the interpolation error is `1e-8` in mismatch and never limiting | `check_phenom.py` |
+| **`eps = 0.1` at `1156 Hz` for a binary neutron star and `23 Hz` at `Mc = 60`** | `check_phenom.py` |
+| C1 matching consumes `2(N-1)` coefficients | `check_phenom.py` |
+| the eccentricity series buys a factor of six per order at `e = 0.4` | `check_phenom.py` |
+| **`(39/2) Lambda ~ 7800` is what makes a 5PN term measurable** | `check_tidal.py` |
+| `0.92` radians of accumulated tidal phase for `Lambda = 400` | `check_tidal.py` |
+
+## Two software facts established by running, not reading
+
+**`IMRPhenomTHM` does not provide the `(3,2)` mode.** `EHC` discuss mode mixing for it;
+`SimInspiralChooseTDModes` in `lalsimulation` 6.2.0 returns `(2,2)`, `(2,1)`, `(3,3)`,
+`(4,4)`, `(5,5)` and their conjugates, and no `(3,2)` **[verified]**. Given the
+contamination result above that is a defensible choice, and it means the two Phenom
+families differ in physics content and not only in domain.
+
+**`lalsimulation` carries a separate multibanding routine for the mixing case**,
+`SimIMRPhenomXHMMultiBandOneModeMixing` beside `SimIMRPhenomXHMMultiBandOneMode`
+**[verified]**. Two spheroidal contributions means two Lorentzians, so two regions of
+high phase curvature, which a single-mode adapted grid does not anticipate.
+
 ## Still needed
 
 - **Per-source accuracy requirements.** `LWG` deliberately does not set them,
@@ -232,3 +298,16 @@ resummation of a series containing logarithms, and is not an EOB-specific proble
   and scattering is thin per corner.
 - **Asymmetric modes beyond `l = m <= 4`.** `EBEFP` model the asymmetry only there, so
   it remains structurally absent elsewhere.
+
+- **The accuracy of the co-precessing-frame approximation.** Twisting up assumes the
+  co-precessing waveform resembles an aligned-spin one, and that assumption has no small
+  parameter attached. None of the twenty papers quantifies it directly.
+- **Demixing the `(3,2)` channel.** The contamination is quantified here; recovering a
+  clean `(3,2)` frequency for spectroscopy would need the inverse transformation, which
+  no source used here performs.
+- **Overtone mixing.** All the coefficients here are for the fundamental.
+- **Eccentricity combined with precession.** Both Phenom eccentric models are
+  aligned-spin, as is the effective-one-body side.
+- **The systematic-error budget of bolt-on extensions.** Tidal, eccentric and precessing
+  sectors are each attached to an aligned-spin quasi-circular core, and no source
+  quantifies the error of the composition rather than of the parts.
