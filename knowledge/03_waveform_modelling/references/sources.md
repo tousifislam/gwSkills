@@ -111,6 +111,28 @@ conditioning, scalability and parallelization discussions.
 and reports speedups; those numbers move with each model release. The `L/n` speedup is
 an operation count and does not.
 
+## `BMPP`
+
+Buonanno, A., Mogull, G., Patil, R. and Pompili, L. (2024). "Post-Minkowskian Theory
+Meets the Spinning Effective-One-Body Approach for Bound-Orbit Waveforms."
+arXiv:2405.19181v2. **Open access.** A five-page letter with supplemental material.
+
+| Content | Knowledge file |
+|---|---|
+| the scattering-angle matching, the 5PM potentials, the NR comparison | `post_minkowskian_eob_waveforms.md` |
+
+### What is quoted and what is not
+
+**The `441` simulations and the qualitative comparison are quoted**; no mismatch
+number is. `BMPP`'s own wording is a median "somewhat lower" than a similarly
+calibrated `SEOBNRv5`, and the check asserts what that does and does not mean: a
+lower median leaves a large minority of individual cases worse, **[verified]** over
+many realizations. **Which model has the single worst case is sampling noise at this
+sample size and is deliberately not asserted.**
+
+The explicit potential coefficients live in an ancillary Mathematica file and are not
+reproduced.
+
 ## Still needed
 
 - **Per-source accuracy requirements.** `LWG` deliberately does not set them,

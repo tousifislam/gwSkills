@@ -3,7 +3,7 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All twenty-three are open access.** No closed textbook anchors any knowledge file; the
+**All twenty-eight are open access.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -33,8 +33,13 @@ three that were used only as private cross-checks are noted at the end.
 | 21 | Islam, T., Mehta, A. K., Ghosh, A., Varma, V., Ajith, P. and Sathyaprakash, B. S. (2020). "Testing the 'no-hair' nature of binary black holes." *Phys. Rev. D* **101**, 024032 | [1910.14259v1](https://arxiv.org/abs/1910.14259) | `09_tests_of_general_relativity` | 1 |
 | 22 | NANOGrav, `pulsar_timing_school` — teaching notebooks on pulsar timing data analysis | [github.com/nanograv/pulsar_timing_school](https://github.com/nanograv/pulsar_timing_school) | `07_detection_and_inference` | 2 |
 | 23 | Shannon, R. M. *et al.* (2026). "The SKAO Pulsar Timing Array." *Advancing Astrophysics with the SKA II* | [2607.03059v1](https://arxiv.org/abs/2607.03059) | `07_detection_and_inference` | 2 |
+| 24 | Tiglio, M. and Villanueva, A. (2021). "Reduced Order and Surrogate Models for Gravitational Waves." *Living Rev. Rel.* **25**, 2 | [2101.11608v1](https://arxiv.org/abs/2101.11608) | `03_waveform_modelling` | 2 |
+| 25 | Kosower, D. A., Maybee, B. and O'Connell, D. (2019). "Amplitudes, Observables, and Classical Scattering." *JHEP* **02**, 137 | [1811.10950v1](https://arxiv.org/abs/1811.10950) | `02_binary_dynamics` | 1 |
+| 26 | Bern, Z., Cheung, C., Roiban, R., Shen, C.-H., Solon, M. P. and Zeng, M. (2019). "Black Hole Binary Dynamics from the Double Copy and Effective Theory." *JHEP* **10**, 206 | [1908.01493v2](https://arxiv.org/abs/1908.01493) | `02_binary_dynamics` | 2 |
+| 27 | Kosower, D. A., Monteiro, R. and O'Connell, D. (2022). "The SAGEX Review on Scattering Amplitudes, Chapter 14: Classical Gravity from Scattering Amplitudes" | [2203.13025v2](https://arxiv.org/abs/2203.13025) | `02_binary_dynamics` | 1 |
+| 28 | Buonanno, A., Mogull, G., Patil, R. and Pompili, L. (2024). "Post-Minkowskian Theory Meets the Spinning Effective-One-Body Approach for Bound-Orbit Waveforms" | [2405.19181v2](https://arxiv.org/abs/2405.19181) | `02_binary_dynamics`, `03_waveform_modelling` | 2 |
 
-You supplied items 1, 7, 8, 9 and 19 as PDF or publisher links rather than arXiv
+You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded
 so the citations survive a dead link.
 

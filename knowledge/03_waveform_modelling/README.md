@@ -1,6 +1,6 @@
 # Layer 03: Waveform modelling
 
-Eight knowledge files, 32 checks, all passing. Anchored on the LISA Consortium
+Nine knowledge files, 39 checks, all passing. Anchored on the LISA Consortium
 Waveform Working Group white paper, arXiv:2311.01300v3.
 
 This layer answers a different kind of question from layers 01 and 02. Those

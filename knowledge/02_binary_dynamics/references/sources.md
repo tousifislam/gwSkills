@@ -104,6 +104,51 @@ covered in this same layer:
 | Spin, and the meaning of a spin vector | `spin_supplementary_conditions.md` |
 | Tidal and finite-size contributions | `effacement_and_tidal_effects.md` |
 
+## `BCRSSZ`, `KMOC`, `SAGEX`
+
+Bern, Z., Cheung, C., Roiban, R., Shen, C.-H., Solon, M. P. and Zeng, M. (2019).
+"Black Hole Binary Dynamics from the Double Copy and Effective Theory."
+*JHEP* **10**, 206. arXiv:1908.01493v2. **Open access.**
+
+Kosower, D. A., Maybee, B. and O'Connell, D. (2019). "Amplitudes, Observables, and
+Classical Scattering." *JHEP* **02**, 137. arXiv:1811.10950v1. **Open access.**
+
+Kosower, D. A., Monteiro, R. and O'Connell, D. (2022). "The SAGEX Review on Scattering
+Amplitudes, Chapter 14: Classical Gravity from Scattering Amplitudes."
+arXiv:2203.13025v2. **Open access.**
+
+| Source | Content | Knowledge file |
+|---|---|---|
+| BCRSSZ 1, Eq. (1.2), Fig. 1 | the PM organization and the PM/PN counting table | `post_minkowskian_expansion.md` |
+| KMOC 3.2, Eqs. (3.13)-(3.19) | observables as expectation values, the two-term split | `amplitudes_to_classical_observables.md` |
+| SAGEX | the double copy, and the waveform as an amplitudes observable | `amplitudes_to_classical_observables.md` |
+
+**These three anchor a different expansion from Blanchet's.** Layer 02 is otherwise a
+post-Newtonian layer; these two files are post-Minkowskian, and
+`post_minkowskian_expansion.md` records that neither expansion contains the other.
+
+### Results derived here rather than taken from these
+
+- **The counting relation.** `BCRSSZ` gives Fig. 1 as a table; that a term `G^n v^(2k)`
+  sits at PN order `(n-1) + k`, and that `3PM` at `v^6` therefore lands at `5PN`, is
+  stated and generated here rather than read off.
+- **The two-term split requires unitarity.** `KMOC` says "using unitarity we..." and
+  moves on. Expanding `S^dagger P S - P` directly gives
+  `i P T - i T^dagger P + T^dagger P T`, which is **not** the commutator form;
+  substituting `i T^dagger = i T + T^dagger T` from `S^dagger S = 1` is what produces
+  it. Both halves are asserted in the check.
+- **Boundary-to-bound is imaginary momentum.** That `p_infinity` is real for
+  `gamma > 1` and imaginary for `gamma < 1`, and that even powers survive the
+  continuation while odd ones do not, is checked rather than asserted.
+
+### What is not taken
+
+**No explicit 3PM Hamiltonian coefficients.** `BCRSSZ` is 134 pages of calculation;
+this layer takes its framing and its counting, not its results. The loop integration,
+integration-by-parts reduction, iteration subtraction and the explicit potential are
+outside. Likewise `KMOC`'s electrodynamic worked examples and `SAGEX`'s classical
+double copy for exact solutions.
+
 ## Still needed
 
 - **The harmonic decomposition of eccentric emission.** Peters & Mathews give the
@@ -136,6 +181,51 @@ and conventional** content: what the order counting means, which quantities are
 gauge dependent, which effects are hereditary, and where a coefficient is a claim
 about a regularization scheme. They deliberately do **not** carry the PN series
 coefficients themselves.
+
+## `BCRSSZ`, `KMOC`, `SAGEX`
+
+Bern, Z., Cheung, C., Roiban, R., Shen, C.-H., Solon, M. P. and Zeng, M. (2019).
+"Black Hole Binary Dynamics from the Double Copy and Effective Theory."
+*JHEP* **10**, 206. arXiv:1908.01493v2. **Open access.**
+
+Kosower, D. A., Maybee, B. and O'Connell, D. (2019). "Amplitudes, Observables, and
+Classical Scattering." *JHEP* **02**, 137. arXiv:1811.10950v1. **Open access.**
+
+Kosower, D. A., Monteiro, R. and O'Connell, D. (2022). "The SAGEX Review on Scattering
+Amplitudes, Chapter 14: Classical Gravity from Scattering Amplitudes."
+arXiv:2203.13025v2. **Open access.**
+
+| Source | Content | Knowledge file |
+|---|---|---|
+| BCRSSZ 1, Eq. (1.2), Fig. 1 | the PM organization and the PM/PN counting table | `post_minkowskian_expansion.md` |
+| KMOC 3.2, Eqs. (3.13)-(3.19) | observables as expectation values, the two-term split | `amplitudes_to_classical_observables.md` |
+| SAGEX | the double copy, and the waveform as an amplitudes observable | `amplitudes_to_classical_observables.md` |
+
+**These three anchor a different expansion from Blanchet's.** Layer 02 is otherwise a
+post-Newtonian layer; these two files are post-Minkowskian, and
+`post_minkowskian_expansion.md` records that neither expansion contains the other.
+
+### Results derived here rather than taken from these
+
+- **The counting relation.** `BCRSSZ` gives Fig. 1 as a table; that a term `G^n v^(2k)`
+  sits at PN order `(n-1) + k`, and that `3PM` at `v^6` therefore lands at `5PN`, is
+  stated and generated here rather than read off.
+- **The two-term split requires unitarity.** `KMOC` says "using unitarity we..." and
+  moves on. Expanding `S^dagger P S - P` directly gives
+  `i P T - i T^dagger P + T^dagger P T`, which is **not** the commutator form;
+  substituting `i T^dagger = i T + T^dagger T` from `S^dagger S = 1` is what produces
+  it. Both halves are asserted in the check.
+- **Boundary-to-bound is imaginary momentum.** That `p_infinity` is real for
+  `gamma > 1` and imaginary for `gamma < 1`, and that even powers survive the
+  continuation while odd ones do not, is checked rather than asserted.
+
+### What is not taken
+
+**No explicit 3PM Hamiltonian coefficients.** `BCRSSZ` is 134 pages of calculation;
+this layer takes its framing and its counting, not its results. The loop integration,
+integration-by-parts reduction, iteration subtraction and the explicit potential are
+outside. Likewise `KMOC`'s electrodynamic worked examples and `SAGEX`'s classical
+double copy for exact solutions.
 
 ## Still needed after the deep dive
 
