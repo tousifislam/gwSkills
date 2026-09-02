@@ -183,6 +183,20 @@ is superseded by the next catalogue rather than settled.
 - **claim:** Ground-based cross-correlation searches have set upper limits without an established terrestrial detection.
 - **does_not_imply:** anything about the nanohertz band, where pulsar timing arrays report evidence for a background. **Keeping the two separate is the single most common error in reading this result.**
 
+### Continuous waves
+- **type:** observational_nondetection
+- **strength:** observational
+- **home:** `knowledge/07_detection_and_inference/continuous_waves_and_the_spindown_limit.md`
+- **claim:** Targeted, directed and all-sky searches have produced upper limits rather than a detection. Limits are now reaching `epsilon` of a few times `1e-6`, at the edge of what a neutron star crust is thought able to sustain.
+- **does_not_imply:** that neutron stars are not deformed. **A limit above a pulsar's spindown limit constrains nothing that timing had not already established**, and the spindown limit is easiest to beat where it is least interesting: for the millisecond pulsar J0437-4715 it corresponds to `epsilon = 6.3e-9`, five orders below the crustal maximum. A `2 f_rot` null also says nothing about r-modes, which radiate near `4/3 f_rot`.
+
+### The all-sky sensitivity ceiling
+- **type:** numerical_floor
+- **strength:** conditional
+- **home:** `knowledge/07_detection_and_inference/coherent_and_semicoherent_searches.md`
+- **claim:** A fully coherent all-sky search cannot be run: the template count grows as `T^5`, so doubling the observation multiplies the cost by `32` and the sensitivity by `1.41`. Semi-coherent searches gain only `T^(1/4)`, so matching a coherent search requires the square of the observing time.
+- **does_not_imply:** that all-sky and targeted upper limits are comparable. A targeted search knows the sky position and phase from radio timing, so its template count is one and it can be coherent. **At fixed computing budget the achievable all-sky sensitivity can fall as the observation lengthens**, because cost outruns sensitivity by `T^(19/4)`.
+
 ### Unmodelled bursts
 - **type:** observational_nondetection
 - **strength:** observational
@@ -252,7 +266,6 @@ guide that this repository does not currently carry.
 
 | Entry | Kind | Why it is missing |
 |---|---|---|
-| Continuous-wave nondetections | observational_nondetection | No file covers continuous waves, neutron star ellipticity or r-modes; the whole source class is absent from the knowledge tree |
 | Persistent directional and radiometer searches | observational_nondetection | `stochastic_background_detection.md` covers isotropic backgrounds only |
 | Non-tensorial polarization null tests | null_test | Layer 01 establishes the two tensor polarizations; nothing covers scalar or vector content or what a network can separate |
 | Modified dispersion null tests | null_test | The speed-of-gravity bound is covered; a frequency-dependent dispersion relation is not |
@@ -266,6 +279,10 @@ to it: the machine-learning layer and the symbolic-regression work the `gwAgent`
 describes both rest on fits whose uniqueness is not established, and the non-complete
 quasinormal basis in Section 2 is the same failure wearing different clothes.
 
-The six that remain are genuine absences. **Continuous waves is the largest**, since the
-whole source class is missing from the knowledge tree rather than merely a null result
-about it.
+**Continuous waves was the largest of the remaining six and has been written**, as two
+files in layer 07 covering the source and the search, and both now appear above. It was
+the largest because the whole source class was absent from the knowledge tree rather than
+merely a null result about it, so closing it added physics rather than an index entry.
+
+Five remain, and they are narrower: each is a specific test or floor rather than a missing
+source class.

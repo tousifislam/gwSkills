@@ -50,13 +50,14 @@ refuses to hold an entry that does not say what it fails to rule out.**
 
 ## What the registry also does
 
-It records **six entries with no home yet**, honestly, as absences rather than as
+It records **five entries with no home yet**, honestly, as absences rather than as
 omissions. That is a to-do list with provenance attached, and it is the reason a registry
 is worth more than a folder: a folder can only list what was written, while a registry can
 name what was not.
 
-**It has already paid that way once.** The registry opened with seven such entries, and
-the one it identified as most consequential, inverse-problem non-uniqueness, was written
-immediately afterwards into
-`knowledge/07_detection_and_inference/inverse_problems_and_non_uniqueness.md`. The gap was
-visible only because the registry listed what the repository did not have.
+**It has already paid that way twice.** The registry opened with seven such entries. The
+one it identified as most consequential, inverse-problem non-uniqueness, and the one it
+identified as largest, continuous waves, were both written immediately afterwards, into
+layer 07. The second added a **source class** the repository did not have at all, not
+merely an index entry. Neither gap was visible from inside the knowledge tree, because a
+tree can only show what is in it.

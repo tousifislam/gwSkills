@@ -1,6 +1,6 @@
 # Layer 07: Detection and inference
 
-Thirteen knowledge files, 67 checks, all passing. Anchored on Ezquiaga & van de Meent
+Fifteen knowledge files, 78 checks, all passing. Anchored on Ezquiaga & van de Meent
 (2026), NBI lecture notes, Chapter 7, with Veitch et al. (2015), arXiv:1409.7215,
 Ashton et al. (2019), arXiv:1811.02042, and Roulet et al. (2022), arXiv:2207.03508,
 for the practice of inference, and Sathyaprakash & Schutz (2009),
@@ -36,6 +36,8 @@ uncertainty on a measured parameter actually means.
 | `hellings_downs_correlation.md` | NANOGrav `pulsar_timing_school`; SKAO | Reporting a common red process as a background detection |
 | `pulsar_timing_residuals_and_noise.md` | NANOGrav `pulsar_timing_school`; SKAO | Quoting a PTA sensitivity without timing-model marginalization |
 | `inverse_problems_and_non_uniqueness.md` | derived; `qnm` 0.4.4 | Reading an improved residual as a detection |
+| `continuous_waves_and_the_spindown_limit.md` | Riles, arXiv:2206.06447 | Quoting a limit that does not beat the spindown limit as a constraint |
+| `coherent_and_semicoherent_searches.md` | Riles, arXiv:2206.06447 | Comparing an all-sky upper limit against a targeted one |
 
 ## One object appears three times
 

@@ -42,7 +42,7 @@ result, with its assumptions, validity range and failure modes attached.
 | [`04_black_holes`](skills/knowledge/04_black_holes) | Berti, Cardoso & Starinets, arXiv:0905.2975; Cardoso, Biswas & Sarkar, arXiv:2511.14841; Ezquiaga & van de Meent (2026) | 19 | 102 |
 | [`05_environmental_effects`](skills/knowledge/05_environmental_effects) | Cardoso, Biswas & Sarkar, arXiv:2511.14841 | 4 | 22 |
 | [`06_propagation_and_cosmology`](skills/knowledge/06_propagation_and_cosmology) | Ezquiaga & van de Meent (2026) | 3 | 13 |
-| [`07_detection_and_inference`](skills/knowledge/07_detection_and_inference) | Ezquiaga & van de Meent (2026); Veitch et al., arXiv:1409.7215; Roulet et al., arXiv:2207.03508; Sathyaprakash & Schutz, arXiv:0903.0338; IAS, GstLAL and AresGW pipelines; NANOGrav pulsar_timing_school; SKAO PTA | 13 | 67 |
+| [`07_detection_and_inference`](skills/knowledge/07_detection_and_inference) | Ezquiaga & van de Meent (2026); Veitch et al., arXiv:1409.7215; Roulet et al., arXiv:2207.03508; Sathyaprakash & Schutz, arXiv:0903.0338; IAS, GstLAL and AresGW pipelines; NANOGrav pulsar_timing_school; SKAO PTA | 15 | 78 |
 | [`08_black_hole_astrophysics`](skills/knowledge/08_black_hole_astrophysics) | Celoria, Oliveri, Sesana & Mapelli, arXiv:1807.11489; Ezquiaga & van de Meent (2026); Mandel & Broekgaarden, arXiv:2107.14239 | 15 | 80 |
 | [`09_tests_of_general_relativity`](skills/knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259; Freire & Wex, arXiv:2407.16540 | 4 | 19 |
 | [`10_numerical_relativity`](skills/knowledge/10_numerical_relativity) | Sperhake, arXiv:1411.3997; Centrella et al., arXiv:1010.5260; Winicour, arXiv:0810.1903; Cook, arXiv:gr-qc/0007085; Lehner & Pretorius, arXiv:1405.4840; Baumgarte & Shapiro, arXiv:gr-qc/0211028; Cardoso et al., arXiv:1409.0014; SXS, RIT and MAYA catalogues; Foucart, arXiv:2209.02538 | 9 | 42 |
@@ -75,9 +75,9 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**777 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
+**788 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
 `ideas/`, 9 on the skill graph, 8 on the negative-result registry, and 297 structural
-checks on the software maps below. **1245 in total.**
+checks on the software maps below. **1256 in total.**
 
 ```
 python run_checks.py
@@ -129,10 +129,11 @@ detected" is a bound under a search and an observing run. **The distinction is a
 numerically**: an exact null is invariant under a change of observing time, an upper limit
 falls as `T^(-1/2)`, and the check computes both rather than describing them.
 
-It also records what is **absent**, and that has already paid. The registry opened with
-seven entries having no home; the one it flagged as most consequential was written
-immediately, and is below. Six remain, the largest being continuous waves, where the whole
-source class is missing rather than merely a null result about it.
+It also records what is **absent**, and that has already paid twice. The registry opened
+with seven entries having no home. The one it flagged as most consequential,
+inverse-problem non-uniqueness, and the one it flagged as largest, continuous waves, were
+both written immediately and are below. **The second added a source class the repository
+did not have at all.** Five narrower gaps remain.
 
 ## Software
 
@@ -191,6 +192,31 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**A continuous-wave upper limit means nothing until it beats the spindown limit, and the
+limit is easiest to beat where it is least interesting.** Assume counterfactually that
+*all* of a pulsar's observed slowdown goes into gravitational waves; that bounds the strain
+from timing alone, with no gravitational-wave data. Computing it from catalogue parameters
+reproduces the published figures, `1.42e-24` for the Crab and `3.28e-24` for Vela. A search
+whose limit sits **above** that has learned nothing. One that falls below it proves
+`E_gw/E_rot < (h_UL/h_sd)^2`, so beating it by a factor of two establishes that **less than
+`25 %`** of the slowdown is gravitational and the rest is magnetic dipole or wind. But the
+spindown limit for the millisecond pulsar J0437-4715 corresponds to an ellipticity of
+`6.3e-9`, **five orders of magnitude below what a crust could sustain**, because
+`h_sd` falls with the spindown rate and recycled pulsars are the steadiest rotators known.
+[`skills/knowledge/07_detection_and_inference/continuous_waves_and_the_spindown_limit.md`]
+
+**No all-sky continuous-wave search is coherent, and the exponents say why.** Coherent
+integration gains as `T^(1/2)` and incoherent power summing as `T^(1/4)`, so matching a
+coherent search needs the **square** of the observing time: coherent four years equals
+semi-coherent sixteen. But a coherent search must resolve frequency (`~T` templates),
+spindown (`~T^2`) and sky position through Doppler modulation (`~T^2`), giving
+`N ~ T^5`. **Doubling the observation multiplies the cost by `32` and the sensitivity by
+`1.41`**, and one day to one year is a factor of `6.5e12` in templates. So at fixed
+computing budget the achievable sensitivity **falls** as `T^(-19/4)`: a longer observation
+can be worse. And the `T^(1/4)` is not a continuous-wave quirk, it is the exponent of
+incoherent power summing, shared exactly with stochastic-background searches.
+[`skills/knowledge/07_detection_and_inference/coherent_and_semicoherent_searches.md`]
 
 **A fit that gets the frequency right to `0.08 %` gets the damping wrong by `34 %`, and
 the residual gives no hint.** Fit a genuine two-mode ringdown, the fundamental plus `0.7`

@@ -58,7 +58,7 @@ ENTRIES = entries()
 
 def check_the_registry_parses():
     """Twenty-eight entries, each with the four required fields."""
-    assert len(ENTRIES) == 29, len(ENTRIES)
+    assert len(ENTRIES) == 31, len(ENTRIES)
     for title, fields in ENTRIES:
         for required in ("type", "strength", "home", "claim", "does_not_imply"):
             assert required in fields, f"{title}: missing {required}"
@@ -148,16 +148,16 @@ def check_the_homeless_entries_are_counted():
     table = text.split("## 8. Entries with no home yet")[1]
     rows = [line for line in table.splitlines()
             if line.startswith("|") and "---" not in line and "| Entry |" not in line]
-    assert len(rows) == 6, len(rows)
+    assert len(rows) == 5, len(rows)
     readme = (SKILLS / "negative_results" / "README.md").read_text()
-    assert "six entries with no home" in readme
+    assert "five entries with no home" in readme
     # the README's claim and the table disagree by one unless both are counted the
     # same way, so the number is stated once and checked against the rows
     assert "**24 of the 30 entries" in readme
 
 
 CHECKS = [
-    ("structural  the registry parses into 29 complete entries",
+    ("structural  the registry parses into 31 complete entries",
      check_the_registry_parses),
     ("structural  every home resolves to a file that exists",
      check_every_home_resolves),

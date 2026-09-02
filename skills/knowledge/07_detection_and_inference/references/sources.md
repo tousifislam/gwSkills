@@ -266,3 +266,32 @@ What it does not settle: how to fix non-uniqueness. Bayesian model selection wit
 explicit parameter penalty, physically motivated amplitude priors and joint fits across
 events are all responses, and none is evaluated. The numbers are for one remnant spin and
 one window family; the scalings are general and the values are not.
+
+## Continuous waves
+
+`continuous_waves_and_the_spindown_limit.md` and `coherent_and_semicoherent_searches.md`
+are anchored on
+
+  Riles, K. (2023). *Searches for Continuous-Wave Gravitational Radiation*.
+  *Living Reviews in Relativity* **26**, 3. arXiv:2206.06447v2.
+  DOI 10.1007/s41114-023-00044-3. **Open access.**
+
+They were written to close the largest gap recorded in
+`skills/negative_results/REGISTRY.md`, where continuous waves appeared as an entry with no
+home: the whole source class was absent from this repository rather than merely a null
+result about it.
+
+Every number is computed from the formulae rather than quoted, which is how the spindown
+limits can be checked: the derived values for the Crab and Vela reproduce the published
+figures of `1.42e-24` and `3.28e-24`.
+
+**A first draft claimed that a pulsar three times faster beats one ten times closer.** It
+does not, `9` against `10`, and the check caught it. The corrected statement is about the
+population rather than a pair: `f_rot^2` spans `26` times more dynamic range across the
+observed population than `1/d` does.
+
+What these files do not settle: what ellipticity a neutron star crust can actually
+sustain, which is an equation-of-state question this repository does not cover and which
+the bounds are only interesting relative to; accreting systems, where the spindown
+argument does not apply in the same form; and the optimal segment length for a given
+computing budget, which is a search-design question `Riles` reviews rather than derives.
