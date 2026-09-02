@@ -1,9 +1,9 @@
 # Software maps
 
-Forty gravitational wave codes, each mapped once so an agent does not have to read the
+Forty-seven gravitational wave codes, each mapped once so an agent does not have to read the
 repository before it can use it.
 
-One of the forty, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
+One of the forty-seven, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
 the Black Hole Perturbation Toolkit is an umbrella of twenty-four packages, of which
 five (`qnm`, `KerrGeoPy`, `FastEMRIWaveforms`, `BHPTNRSurrogate`, `WaSABI`) are mapped
 in source here and the rest are listed with language, status and purpose so they can be found. It says so explicitly,
@@ -94,8 +94,14 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`gwMiner`](gwMiner) | [GitHub, restricted](https://github.com/tousifislam/gwMiner) | not on PyPI | Harmonic decomposition of eccentric waveforms, three ways |
 | [`pycbc`](pycbc) | [GitHub](https://github.com/gwastro/pycbc) | [PyCBC](https://pypi.org/project/PyCBC/) | Matched filtering, PSDs, template banks, search and inference |
 | [`cogwheel`](cogwheel) | [GitHub](https://github.com/jroulet/cogwheel) | [cogwheel-pe](https://pypi.org/project/cogwheel-pe/) | Parameter estimation by relative binning and marginalization |
+| [`gwpy`](gwpy) | [GitHub](https://github.com/gwpy/gwpy) | [gwpy](https://pypi.org/project/gwpy/) | The general-purpose data library: series with units and epochs attached |
+| [`bilby_pipe`](bilby_pipe) | [LIGO GitLab](https://git.ligo.org/lscsoft/bilby_pipe) | [bilby-pipe](https://pypi.org/project/bilby-pipe/) | One ini file into a full submittable bilby workflow |
+| [`jim`](jim) | [GitHub](https://github.com/kazewong/jim) | [jimgw](https://pypi.org/project/jimgw/) | JAX inference with normalizing-flow enhanced MCMC |
+| [`dot-PE`](dot-PE) | [GitHub](https://github.com/JonathanMushkin/dot-PE) | not on PyPI | Sampler-free inference and evidence by matrix multiplication |
 | [`gwfast`](gwfast) | [GitHub](https://github.com/CosmoStatGW/gwfast) | [gwfast](https://pypi.org/project/gwfast/) | Fisher forecasts for detector networks, in JAX with automatic differentiation |
 | [`CHIMERA`](CHIMERA) | [GitHub](https://github.com/CosmoStatGW/CHIMERA) | [chimera-gw](https://pypi.org/project/chimera-gw/) | Hierarchical standard-siren cosmology, with or without a galaxy catalogue |
+| [`GWFish`](GWFish) | [GitHub](https://github.com/janosch314/GWFish) | [GWFish](https://pypi.org/project/GWFish/) | Fisher forecasts with detector motion and localization as a primary output |
+| [`gwbench`](gwbench) | [GitLab](https://gitlab.com/sborhanian/gwbench) | [gwbench](https://pypi.org/project/gwbench/) | Fisher forecasts with three derivative routes and Cutler-Vallisneri bias |
 
 ### Numerical relativity data
 
@@ -125,6 +131,7 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`cBHBd`](cBHBd) | [GitHub](https://github.com/cBHBd/cBHBd) | [cbhbd](https://pypi.org/project/cbhbd/) | Cluster evolution in a tidal field, plus its BBH mergers |
 | [`fastcluster_open`](fastcluster_open) | [GitLab](https://gitlab.com/micmap/fastcluster_open) | not on PyPI | Script-based cluster hierarchical mergers |
 | [`precession`](precession) | [GitHub](https://github.com/dgerosa/precession) | [precession](https://pypi.org/project/precession/) | Multi-timescale precessing binary dynamics |
+| [`gwpopulation`](gwpopulation) | [GitHub](https://github.com/ColmTalbot/gwpopulation) | [gwpopulation](https://pypi.org/project/gwpopulation/) | Hierarchical population inference on numpy, cupy or jax |
 
 ### LLMs and gravitational wave physics
 
@@ -137,14 +144,16 @@ below and again in its own `SKILL.md`. A check enforces both.
 was made. It is a note about access, not about existence: the map still describes
 the code, and the `SKILL.md` says so.
 
-**Two PyPI answers in that table were established by asking PyPI, not by reading a
-README, and both differ from what the README says.** `CHIMERA` installs from the
+**Three answers in that table were established by asking rather than by reading a README,
+and all three differ from what a README says.** `CHIMERA` installs from the
 distribution **`chimera-gw`**; the PyPI project literally named `CHIMERA` is an
 unrelated image-generation package that installs cleanly and then fails at import.
 And `jax-nrsur7dq4-nn`'s README gives a `pip install` line for a project that does not
 exist on PyPI under that name or any normalisation of it, so the repository is the only
-install route. This is the reason the PyPI column is a required field rather than a
-courtesy.
+install route. And the GitHub mirror of `bilby_pipe` has a head commit from **August
+2021** while the LIGO GitLab repository is current and PyPI is at `1.9.2`, so that map was
+rebuilt from GitLab after the mirror was found stale. This is the reason the PyPI and forge
+columns are required fields rather than a courtesy.
 
 ## Adding a map
 

@@ -19,7 +19,7 @@ Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
 skills/
   knowledge/     twelve layers of source-anchored physics
   ideas/         thirty-three open problems, each with the size of its gap derived
-  software/      forty code maps
+  software/      forty-seven code maps
   pitfalls/      ten traps, each sprung by its own check rather than described
   negative_results/  a registry of nulls: what is ruled out, and what that does not imply
   GRAPH.md       the graph the three trees form, generated and checked
@@ -78,7 +78,7 @@ Blanchet, so no equation in either layer is transcribed.
 
 **788 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
 `ideas/`, 21 in `pitfalls/`, 9 on the skill graph, 8 on the negative-result registry, and
-321 structural checks on the software maps below. **1301 in total.**
+377 structural checks on the software maps below. **1357 in total.**
 
 ```
 python run_checks.py
@@ -167,15 +167,16 @@ did not have at all.** Five narrower gaps remain.
 ## Software
 
 Physics tells you what a number means. It does not tell you which function returns it.
-[`skills/software/`](skills/software) maps forty gravitational wave codes, one directory each, so an
+[`skills/software/`](skills/software) maps forty-seven gravitational wave codes, one directory each, so an
 agent can reach for the right entry point without reading the repository first.
 
 | Group | Maps |
 |---|---|
 | Waveform models | `lalsuite`, `pyseobnr`, `teobresums`, `gwsurrogate`, `BHPTNRSurrogate`, `gwModels`, `WaSABI`, `phenomxpy`, `WF4Py`, `jax-nrsur7dq4-nn` |
 | Eccentricity and remnants | `gw_eccentricity`, `surfinBH`, `gw_remnant`, `BHPTNR_Remnant` |
-| Waveform handling and analysis | `gwtools`, `gwModeller`, `BHPTutils`, `gwMiner`, `pycbc`, `cogwheel` |
-| Forecasting and cosmology | `gwfast`, `CHIMERA` |
+| Waveform handling and analysis | `gwtools`, `gwModeller`, `BHPTutils`, `gwMiner`, `pycbc`, `cogwheel`, `gwpy` |
+| Parameter estimation | `bilby`, `bilby_pipe`, `jim`, `dot-PE`, `ringdown` |
+| Forecasting and cosmology | `gwfast`, `GWFish`, `gwbench`, `CHIMERA`, `gwpopulation` |
 | Numerical relativity data | `sxs`, `scri`, `mayawaves` |
 | Remnants and ringdown | `gw_remnant`, `BHPTNR_Remnant`, `qnmfits`, `gwtails`, `ringdown` |
 | Populations and dynamics | `gwGenealogy`, `Rapster`, `cBHBd`, `fastcluster_open`, `precession` |
