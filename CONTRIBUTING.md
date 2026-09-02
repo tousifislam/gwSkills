@@ -70,9 +70,40 @@ competent in general, it does not belong here. When in doubt, ask in the PR.
    the source's validity range using the source's authority, which is the failure
    mode a source hierarchy exists to prevent.
 
+## What an idea must contain
+
+`skills/ideas/` is a third tree with its own contract, and it is the one where the
+temptation to write a bibliography is strongest. The full schema is
+[`skills/ideas/SCHEMA.md`](skills/ideas/SCHEMA.md). What matters most:
+
+1. **The size of the gap, derived here and checked.** An open problem without a number
+   attached is a topic, not a problem. The white paper establishes *that* the community
+   considers something open; your file establishes *how far*. If you cannot produce a
+   number, you are writing a summary, and the tree does not want one.
+2. **A community document as the source.** A white paper or working-group review, not an
+   ordinary paper arguing that its own subject is important. The distinction is the whole
+   basis of `statement_strength`: a paper proposing a method is not evidence that the
+   field regards the problem as open.
+3. **An honest `statement_strength`**, from the fixed vocabulary, validated by a check.
+   If nobody has proposed the idea and it follows from what you wrote, it is
+   `agent-generated-hypothesis`. **Label it.** Nine existing files carry at least one
+   claim marked that way, and they are more useful for being marked, not less.
+4. **An `Epistemic status` section** separating what the source says from what you
+   derived, sentence by sentence where the two are mixed. This is the idea tree's
+   equivalent of the knowledge tree's boundary section, and it serves the same purpose:
+   stopping a reader from attributing your reasoning to the paper's authority.
+5. **`requires:` and `software:` that resolve.** Every entry must name a knowledge `id:`
+   or a real directory in `skills/software/`. A research route naming a package nobody has
+   written is a dead route, and it should fail rather than read well.
+6. **A `How you would know you succeeded` section.** The measurement that would settle it.
+   If you cannot write one, the problem is not yet posed.
+
+Do not rank the problems or recommend what anyone should work on. The tree records what is
+open, how far, and which routes exist. Priority is the reader's judgement.
+
 ## What a software map must contain
 
-`skills/software/` is a third tree with its own contract. A map is not a skill: it carries no
+`skills/software/` is a fourth tree with its own contract. A map is not a skill: it carries no
 physics claims and needs no citations, because its subject is a codebase rather than a
 result. What it needs instead:
 
@@ -133,8 +164,18 @@ difference is the whole point:
   precisely why the error survived refereeing.
 - `check_tt_projector.py` asserts that a plausible misreconstruction of the
   projector fails for every propagation direction.
+- `check_accuracy_gap.py` asserts that LISA's accuracy shortfall factorises **exactly**
+  into `(1000/25)^2 x 10`, to machine precision rather than approximately, because an
+  exact claim that is only approximately true is a different claim.
+- `check_marginalization.py` takes the loud limit at `rho = 1e12` rather than tabulating
+  it, because the saturation the file describes is asymptotic and a table of three
+  signal-to-noise ratios cannot distinguish an asymptote from a coincidence.
 
-Two of the existing skills had text errors caught by their own checks on first run.
+Several existing files had text errors caught by their own checks on first run. Three from
+the ideas tree: the maximum non-spinning recoil escapes a globular cluster for every mass
+ratio below `0.84`, not merely for "unequal" ones; the confusion-foreground crossing is
+`1.09` mHz, not `1.2`; and the overtone resolvability penalty is `26`, not `27`. In each
+case the check was written first and the prose was corrected to it.
 
 For knowledge layers, derive rather than transcribe. `check_gauge_invariants.py`
 builds the decomposition from its definition and derives the invariance, so a

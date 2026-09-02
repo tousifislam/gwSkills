@@ -18,9 +18,10 @@ Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
 ```
 skills/
   knowledge/     twelve layers of source-anchored physics
+  ideas/         thirty open problems, each with the size of its gap derived
   software/      thirty-two code maps
   REFERENCES.md  every source, and where it landed
-run_checks.py    validates both trees
+run_checks.py    validates all three trees
 ```
 
 Everything a user loads is under [`skills/`](skills). Everything else at the top level is
@@ -72,12 +73,38 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**770 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 225
-structural checks on the software maps below.
+**770 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 138 in
+`ideas/` and 225 structural checks on the software maps below. **1133 in total.**
 
 ```
 python run_checks.py
 ```
+
+## Ideas
+
+`knowledge/` records what is settled. [`skills/ideas/`](skills/ideas) records what is not:
+thirty research problems drawn from the community white papers, one per file, in the same
+format and with the same discipline applied to a different object.
+
+| Domain | Source | Files | Checks |
+|---|---|---|---|
+| [`waveform_modelling`](skills/ideas/waveform_modelling) | LISA Consortium Waveform WG, arXiv:2311.01300 | 9 | 38 |
+| [`fundamental_physics`](skills/ideas/fundamental_physics) | Arun et al., arXiv:2205.01597 | 6 | 22 |
+| [`astrophysics`](skills/ideas/astrophysics) | Amaro-Seoane et al., arXiv:2203.06016 | 5 | 25 |
+| [`cosmology`](skills/ideas/cosmology) | Auclair et al., arXiv:2204.05434; Evans et al., arXiv:2306.13745 | 5 | 26 |
+| [`data_analysis`](skills/ideas/data_analysis) | arXiv:2311.01300 Sec. 3; Cuoco et al., arXiv:2412.15046 | 5 | 27 |
+
+**These are not white-paper summaries.** The rule that governs `knowledge/`, derive rather
+than transcribe, applies here to the stake: **an open problem without a number attached is
+a topic, not a problem**, so every file derives the size of its own gap and checks it. The
+white paper establishes *that* the community considers something open; the number saying
+*how far* is built here. That is what lets two research directions be compared instead of
+merely both admired.
+
+Every file carries a validated `statement_strength`, because "the LISA Waveform Working
+Group identifies X as an outstanding challenge" and "combining A and B might solve X" are
+different kinds of sentence and only one can be cited. Three of the thirty are
+`agent-generated-hypothesis` outright; nine carry at least one claim labelled that way.
 
 ## Software
 
@@ -135,6 +162,145 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**The LISA waveform accuracy gap contains no physics.** The requirement is
+`1 - M < 1/(N_s rho^2)`, giving `1.6e-3` for a loud event today and `1e-7` for ten stacked
+massive black hole binaries. Numerical relativity delivers `1e-4`, which is **`16` times
+better than needed today and `1000` times worse than needed then**, without having
+changed. And the ratio of the two requirements factorises *exactly*, to machine precision:
+
+```
+1.6e-3 / 1.0e-7  =  (1000/25)^2  x  10  =  16000
+```
+
+**Signal-to-noise ratio squared, times the number of sources you stack. Neither factor is
+a statement about gravity.** The models are not deficient in any way a waveform modeller
+could have noticed by studying waveforms; the detector got louder and the criterion goes
+as `rho^-2`. In phase the gap is `31.6`, the square root of `1000`, which is the number to
+quote to anyone who has to close it. **A route that attacks `rho` rather than the models,
+such as marginalising over model error, therefore addresses several problems at once**, and
+that reweights the field's allocation of effort.
+[`skills/ideas/waveform_modelling/lisa_waveform_accuracy_gap.md`]
+
+**Transient resonances are three hundred times larger than the term the self-force
+programme exists to compute.** The EMRI phase is `eps^-1 [Phi_0 + eps Phi_1 + ...]`, so
+adiabatic order goes as `eps^-1`, resonance crossings as `eps^-1/2`, and post-adiabatic
+order as `eps^0`. At `eps = 1e-5` that is `1e5` radians, `316` radians and `1` radian.
+**Second-order self-force is the hard, expensive, well-organised programme to compute the
+`1` radian term, while the `316` radian term is handled by an approximation nobody would
+accept for the smaller one.** The ordering is not in dispute; the comparison is not usually
+drawn. And post-adiabatic order clears the accuracy requirement by `141`, so **third order
+is unnecessary by two orders of magnitude**: the theory has a floor and a ceiling one order
+apart, which almost nothing else in waveform modelling does.
+[`skills/ideas/waveform_modelling/beyond_adiabatic_emri_dynamics.md`]
+
+**A hundred solar mass seed reaching a billion by redshift seven needs a ninety-five
+percent duty cycle since the Big Bang.** Eddington growth e-folds in `45` Myr, so `16.1`
+e-foldings take `725` Myr, and the universe is `761` Myr old at `z = 7` for Planck
+parameters. **The margin is `36` Myr.** And the requirement is logarithmic in the seed mass,
+so lowering the seed by a factor of `10` costs only `2.3` more e-foldings, `104` Myr, which
+is a seventh of all the time there is. **The tension is severe and shallow at once**: it
+cannot be fixed by adjusting the seed, and it can be fixed by any modest super-Eddington
+episode.
+[`skills/ideas/astrophysics/massive_black_hole_seeds.md`]
+
+**Marginalising over waveform error costs exactly the signal-to-noise ratio that made the
+source worth analysing.** Adding a model discrepancy in quadrature gives
+`sigma_eff = sqrt(sigma^2 + b^2)`, which tends to `b` in the loud limit. So a LISA source
+at `rho = 1000`, marginalised over an error that was `1 sigma` at `rho = 25`, measures
+parameters **as well as a source at `rho = 25`, and stops improving with loudness
+entirely.** That sounds like an argument against marginalising and is the opposite:
+`sigma_eff -> b` means every factor of improvement in the model buys a factor on the error
+bar, one for one, which is **not** true unmarginalised, where a better model merely shrinks
+a bias nobody can see. **Marginalisation is not an alternative to accurate waveforms. It is
+what makes improving them worth anything.**
+[`skills/ideas/data_analysis/waveform_error_marginalization.md`]
+
+**Every horizon test depends on the logarithm of where the surface is, so thirty orders of
+magnitude buy a factor of four.** The echo delay goes as `4M |ln epsilon|` and the tidal
+Love number as `1/|ln epsilon|`. Going from `epsilon = 1e-10` to `1e-40` changes either
+observable by `|ln 1e-40|/|ln 1e-10| = 4.00` exactly. **And it is the same factor in both,
+because it is the same logarithm, so the two channels are not independent probes.** A bound
+of `epsilon < 1e-20` sounds overwhelming and is a statement that an `O(1)` quantity was
+measured to tens of percent: **the exponent is an artefact of the parameterisation.** The
+research problem is to find an observable that depends on `epsilon` as a power, and tidal
+heating, where a horizon absorbs and a surface reflects, is the untaken candidate.
+[`skills/ideas/fundamental_physics/horizon_tests.md`]
+
+**The galactic confusion foreground ends where sources per frequency bin fall below one,
+and that is a property of the population, not the detector.** A four-year mission resolves
+`7.9` nHz; a gravitational-radiation-driven population thins as `f^(-8/3)`, so sources per
+bin go as `f^(-11/3)`. Crossing one source per bin gives **`1.09` mHz**, produced from a
+bandwidth and a power law with no noise curve involved. **A quieter instrument does not
+move it.** A longer mission does, as `T^(-3/11)`, which is `1.21` for a doubling, and a
+factor of `10` in the population's normalisation moves it by only `1.87`, so the answer is
+robust to the thing that is least well known.
+[`skills/ideas/data_analysis/overlapping_lisa_sources.md`]
+
+**The decihertz gap is three independent science cases, and no white paper makes the
+argument because each is written for one mission.** Superradiance probes boson masses
+`mu ~ 1/M`, so the unreached range `1.3e-15` to `1.3e-12` eV is exactly the `1e2` to `1e5`
+solar mass black holes nothing detects: **the boson mass gap and the black hole mass gap
+are the same gap.** A primordial `30 + 30` merger at `z = 30`, which would be decisive
+because it precedes star formation, is redshifted to `3.2` Hz, below the ground-based band.
+And formation-channel eccentricity, `0.60` at `10` mHz, has decayed to `9e-4` by `10` Hz:
+**the cleanest signature is `675` times larger in the band where there is no detector.**
+[`skills/ideas/fundamental_physics/ultralight_fields.md`,
+`skills/ideas/cosmology/primordial_black_holes.md`,
+`skills/ideas/astrophysics/dense_cluster_dynamics.md`]
+
+**A model that is unbiased today is biased at forty sigma at LISA loudness, having not
+changed.** Systematic bias is a property of the model and does not shrink with the
+signal-to-noise ratio; the statistical width goes as `1/rho`. So bias measured in standard
+deviations grows **linearly** with `rho`: `1 sigma` at `25` is `40 sigma` at `1000`.
+Stacking makes it worse, not better, because the noise averages down as `1/sqrt(N)` and a
+shared waveform error does not average at all, giving `126 sigma` for ten sources. The
+crossover is `rho ~ (1 - M)^(-1/2)`, which is **`100`** for the numerical-relativity floor:
+above today's detections, an order of magnitude below LISA's.
+[`skills/ideas/waveform_modelling/waveform_systematics_at_high_snr.md`]
+
+**A globular cluster retains a merger remnant only if the two black holes were within
+sixteen percent in mass, with no spin at all.** Maximising the non-spinning recoil fit gives
+`175` km/s at mass ratio `0.36`, which **escapes a globular cluster by `3.5`**. Solving
+`v(eta) = 50` km/s gives a retention threshold at mass ratio `0.84`. Adding spin only makes
+it worse, and the superkick exceeds every environment in the table including a massive
+galaxy. **So hierarchical growth needs a deeper potential, aligned spins, or near-equal
+masses**, and the middle option is in tension with itself: the dynamical channel that
+supplies repeated mergers is the one that randomises spins.
+[`skills/ideas/astrophysics/hierarchical_black_hole_growth.md`]
+
+**At mass ratio one hundred, neither method works.** Numerical relativity cost scales as
+`(1+q)^3/q`, from the orbit count going as `1/eta` and the Courant time step as `1/(1+q)`:
+`q = 100` is **`1288` times equal mass**, and `q = 10` to `q = 100` alone is `77`. The
+post-adiabatic self-force expansion neglects `O(eps)` radians, which at `q = 100` is
+`1e-2` against a requirement of `1.4e-3`: **short by `7.1`.** The domains do not overlap.
+**And the gap is opened by the accuracy demand, not by the mass ratio**: at the
+ground-based requirement the self-force wall moves from `q ~ 707` down to `q ~ 18` and the
+gap closes, the wall having moved by exactly the ratio of the two signal-to-noise ratios.
+[`skills/ideas/waveform_modelling/intermediate_mass_ratio_gap.md`]
+
+**The millihertz band is an electroweak-scale collider, and the mapping involves no
+astrophysics.** A first-order transition at `T_*` produces
+`f_0 = 1.65e-5 Hz x (f_*/H_*) x (T_*/100 GeV) x (g_*/100)^(1/6)`. Inverting, **LISA's
+`1e-4` to `1e-1` Hz is `60` GeV to `6e4` GeV**, three decades centred just above the
+electroweak scale, while the QCD scale lands in the pulsar timing band. The degree-of-freedom
+count enters as `g_*^(1/6)`, so a factor of `10` in it moves the frequency by `1.47`, less
+than a bin. **But the electroweak prediction at `1.65e-4` Hz sits `6.6` times inside the
+galactic confusion boundary derived above**, so the most important cosmological target in
+the band is a foreground-separation problem rather than a sensitivity problem.
+[`skills/ideas/cosmology/phase_transitions.md`]
+
+**The first overtone is twenty-six times harder to resolve than the first higher harmonic,
+and the harmonic is not there.** Running `qnm` at a remnant spin of `0.69`, the `(2,2,1)`
+overtone sits `2.2 %` from the fundamental in frequency and the `(3,3,0)` harmonic sits
+`58.5 %` away, so the required signal-to-noise ratio differs by `26`. **But the `(3,3)`
+amplitude scales with the mass asymmetry and vanishes identically at equal mass.** The
+well-separated mode is unexcited and the strongly excited mode is barely separated, and
+which failure you get is set by the source's mass ratio rather than by anything the analyst
+controls. The overtone is also the mode whose predicted frequency is least robust, since
+the Kerr spectrum is unstable in exactly the overtones: **three problems for that route and
+one for the other.**
+[`skills/ideas/fundamental_physics/black_hole_spectroscopy_programme.md`]
 
 **The choice of neutrino transport scheme decides whether a kilonova is predicted red or
 blue.** The ejecta electron fraction sets the opacity, and the lanthanide threshold sits
@@ -391,6 +557,11 @@ knowledge/<NN>_<topic>/
 ├── scripts/check_*.py       executable validation
 └── references/sources.md    full citations, and what the source does not settle
 
+ideas/<domain>/
+├── README.md                the domain index, and the gap in one number each
+├── <problem>.md             one file per research problem, schema in ideas/SCHEMA.md
+└── scripts/check_*.py       derives the size of the gap, and fails if it is misstated
+
 software/<package>/
 ├── SKILL.md                 what it is for, links, entry points, traps
 └── CODEMAP.md               structure and module guide, repository-relative
@@ -424,7 +595,10 @@ behavioural claim, and nothing that teaches a gwBenchmarks task.
 ## Sources
 
 Knowledge layers are built from **open sources only**, each layer anchored on one
-primary reference and stopping where that reference stops. Layer 01 is Flanagan &
+primary reference and stopping where that reference stops. `ideas/` is anchored on
+community white papers only, for the same reason in a different form: a working group
+stating that a problem is open is evidence about the field's position, and an ordinary
+paper arguing that its own subject matters is not. Layer 01 is Flanagan &
 Hughes (2005). Later layers are anchored on Blanchet's *Living Reviews*, Peters &
 Mathews, Anderson, Brady, Creighton & Flanagan (2001), and Teukolsky; the full map
 is in each layer's README.

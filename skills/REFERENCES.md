@@ -3,8 +3,8 @@
 Every source consulted during the build of this repository, in the order it was added,
 with where each one ended up.
 
-**All one hundred and twenty-five rows are open access; two are the same paper supplied
-twice, so one hundred and twenty-four distinct works. Five are recorded as assessed and
+**All one hundred and twenty-seven rows are open access; two are the same paper supplied
+twice, so one hundred and twenty-six distinct works. Three are recorded as assessed and
 not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
 policy on textbooks is at the end.
 
@@ -14,7 +14,7 @@ policy on textbooks is at the end.
 |---|---|---|---|---|
 | 1 | Flanagan, É. É. and Hughes, S. A. (2005). "The basics of gravitational wave theory." *New J. Phys.* **7**, 204 | [gr-qc/0501041v3](https://arxiv.org/abs/gr-qc/0501041) | `01_fundamentals` | 22 |
 | 2 | Blanchet, L. (2014). "Gravitational radiation from post-Newtonian sources and inspiralling compact binaries." *Living Rev. Rel.* **17**, 2 | [1310.1528](https://arxiv.org/abs/1310.1528) | `02_binary_dynamics` | 23 |
-| 3 | LISA Consortium Waveform Working Group (2023). "Waveform modelling for the Laser Interferometer Space Antenna." | [2311.01300v3](https://arxiv.org/abs/2311.01300) | `03_waveform_modelling` | 4 |
+| 3 | LISA Consortium Waveform Working Group (2023). "Waveform modelling for the Laser Interferometer Space Antenna." | [2311.01300v3](https://arxiv.org/abs/2311.01300) | `03_waveform_modelling`, `ideas/waveform_modelling`, `ideas/data_analysis` | 18 |
 | 4 | Buonanno, A. and Damour, T. (1999). "Effective one-body approach to general relativistic two-body dynamics." *Phys. Rev. D* **59**, 084006 | [gr-qc/9811091](https://arxiv.org/abs/gr-qc/9811091) | `03_waveform_modelling` | 1 |
 | 5 | Damour, T. and Nagar, A. (2023). *EOB review* | [2303.18046](https://arxiv.org/abs/2303.18046) | `03_waveform_modelling` | 1 |
 | 6 | Ossokine, S. *et al.* (2021). *SEOBNRv4PHM* | [2104.07533](https://arxiv.org/abs/2104.07533) | `03_waveform_modelling` | 1 |
@@ -50,7 +50,7 @@ policy on textbooks is at the end.
 | 36 | Boyle, M. *et al.* (SXS Collaboration) (2019). "The SXS Collaboration catalog of binary black hole simulations." *Class. Quantum Grav.* **36**, 195006 | [1904.04831v2](https://arxiv.org/abs/1904.04831) | `10_numerical_relativity` | 1 |
 | 37 | Healy, J. and Lousto, C. O. (2022). "Fourth RIT binary black hole simulations catalog." *Phys. Rev. D* **105**, 124010 | [2202.00018](https://arxiv.org/abs/2202.00018) | `10_numerical_relativity` | 1 |
 | 38 | Ferguson, D. *et al.* (2023). "Second MAYA Catalog of Binary Black Hole Numerical Relativity Waveforms" | [2309.00262](https://arxiv.org/abs/2309.00262) | `10_numerical_relativity` | 1 |
-| 39 | Cuoco, E., Cavaglia, M., Heng, I. S., Keitel, D. and Messenger, C. (2024). "Applications of machine learning in gravitational wave research with current interferometric detectors." LIGO-P2400077 | [2412.15046](https://arxiv.org/abs/2412.15046) | `12_machine_learning` | 6 |
+| 39 | Cuoco, E., Cavaglia, M., Heng, I. S., Keitel, D. and Messenger, C. (2024). "Applications of machine learning in gravitational wave research with current interferometric detectors." LIGO-P2400077 | [2412.15046](https://arxiv.org/abs/2412.15046) | `12_machine_learning`, `ideas/data_analysis` | 7 |
 | 40 | Corsi, A. *et al.* (2024). "Multi-messenger astrophysics of black holes and neutron stars as probed by ground-based gravitational wave detectors: from present to future." *Front. Astron. Space Sci.* **11**, 1386748 | [10.3389/fspas.2024.1386748](https://doi.org/10.3389/fspas.2024.1386748) | `11_multimessenger` | 3 |
 | 41 | Powell, J. and Lasky, P. D. (2025). "The DAWES review: Gravitational-wave burst astrophysics." *PASA* | [2410.12105v2](https://arxiv.org/abs/2410.12105) | `11_multimessenger` | 1 |
 | 42 | Nicholl, M. and Andreoni, I. (2024). "Electromagnetic follow-up of gravitational waves: review and lessons learned." *Phil. Trans. R. Soc. A* | [2410.18274v1](https://arxiv.org/abs/2410.18274) | `11_multimessenger` | 5 |
@@ -133,10 +133,12 @@ policy on textbooks is at the end.
 | 119 | Schäfer, G. and Jaranowski, P. (2024). "Hamiltonian formulation of GR and post-Newtonian dynamics of compact binaries." *Living Rev. Relativ.* **27**, 2 **arXiv ID located by search** | [1805.07240](https://arxiv.org/abs/1805.07240) | `02_binary_dynamics` | 1 |
 | 120 | Cardoso, V. and Pani, P. (2019). "Testing the nature of dark compact objects: a status report" **assessed, not used: superseded here by arXiv:2511.14841** | [1904.05363](https://arxiv.org/abs/1904.05363) | `not used` | 0 |
 | 121 | Liebling, S. L. and Palenzuela, C. "Dynamical Boson Stars" **assessed, not used: one ECO model, subsumed by the above** **arXiv ID located by search** | [1202.5809](https://arxiv.org/abs/1202.5809) | `not used` | 0 |
-| 122 | Amaro-Seoane, P. *et al.* "Astrophysics with the Laser Interferometer Space Antenna" **assessed, not used: a source-class catalogue** | [2203.06016](https://arxiv.org/abs/2203.06016) | `not used` | 0 |
-| 123 | "Cosmology with the Laser Interferometer Space Antenna" **assessed, not used: LISA-specific** | [2204.05434](https://arxiv.org/abs/2204.05434) | `not used` | 0 |
+| 122 | Amaro-Seoane, P. *et al.* (2023). "Astrophysics with the Laser Interferometer Space Antenna." *Living Rev. Rel.* **26**, 2 **reclassified, see below** | [2203.06016](https://arxiv.org/abs/2203.06016) | `ideas/astrophysics` | 5 |
+| 123 | Auclair, P. *et al.* (2023). "Cosmology with the Laser Interferometer Space Antenna." *Living Rev. Rel.* **26**, 5 **reclassified, see below** | [2204.05434](https://arxiv.org/abs/2204.05434) | `ideas/cosmology` | 5 |
 | 124 | "Primordial black holes and their gravitational-wave signatures" **assessed, not used: no existing hook** | [2310.19857](https://arxiv.org/abs/2310.19857) | `not used` | 0 |
 | 125 | Foucart, F. (2023). "Neutrino transport in general relativistic neutron star merger simulations." *Living Rev. Comput. Astrophys.* **9**, 1 **located by search** | [2209.02538](https://arxiv.org/abs/2209.02538) | `10_numerical_relativity` | 1 |
+| 126 | Arun, K. G. *et al.* (2022). "New Horizons for Fundamental Physics with LISA." *Living Rev. Rel.* **25**, 4 | [2205.01597](https://arxiv.org/abs/2205.01597) | `ideas/fundamental_physics` | 6 |
+| 127 | Evans, M. *et al.* (2023). "Cosmic Explorer: A Submission to the NSF MPSAC ngGW Subcommittee" | [2306.13745](https://arxiv.org/abs/2306.13745) | `ideas/cosmology`, `ideas/waveform_modelling`, `ideas/data_analysis` | 3 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded
@@ -146,6 +148,32 @@ so the citations survive a dead link.
 The material used from it is stable textbook content (the Hellings-Downs function, the
 timing likelihood, the power-law spectral density), and every result taken from it is
 re-derived in a check script rather than transcribed.
+
+## Two sources that were rejected and are now used
+
+Rows 122 and 123 were recorded as **assessed and not used**, on these grounds:
+
+> `2203.06016` **a source-class catalogue**
+> `2204.05434` **LISA-specific**
+
+Both judgements were correct for `knowledge/`, and **both are the reason the same
+documents are right for `ideas/`.** A knowledge layer needs a source that establishes a
+transferable result, and a catalogue of what a mission will observe does not establish
+one. An idea file needs a source that establishes **what a community regards as open**,
+and for that a mission-specific consensus document is the strongest evidence available,
+better than any individual paper.
+
+**The rows are reclassified rather than rewritten**, so that the original judgement and
+its reversal are both visible. Nothing about the assessment of their content changed; what
+changed is that a tree now exists whose contract they satisfy. The same logic admits
+`2205.01597` and `2306.13745`, which are new.
+
+`2310.19857`, on primordial black hole signatures, remains **not used**, and its recorded
+reason, "no existing hook", is now out of date, since
+`skills/ideas/cosmology/primordial_black_holes.md` would be one. It was not ingested
+because that file is anchored on the LISA cosmology white paper, which covers the same
+ground with a working group's attribution. **It is a genuine candidate for a later pass**,
+unlike the two above, which are now used.
 
 ## The one paper source that is not version-stable
 

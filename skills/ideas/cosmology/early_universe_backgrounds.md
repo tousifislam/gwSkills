@@ -1,0 +1,103 @@
+---
+id: early-universe-backgrounds
+title: Every cosmological background sits underneath an astrophysical one, so the problem is separation and not sensitivity
+domain: cosmology
+version: 0.1.0
+status: open
+maturity: established-open-problem
+origin_type: white-paper
+statement_strength: community-consensus
+question: Can a primordial background be separated from the astrophysical foreground that covers it in every band, and which discriminator does the separating?
+requires: [stochastic-background-detection, cmb-and-inflationary-background, hellings-downs-correlation, overlapping-lisa-sources, merger-rate-densities, phase-transitions]
+possible_routes: [spectral shape separation, anisotropy, non-Gaussianity and the popcorn statistic, subtracting resolved sources, cross-correlation between detectors]
+software: [pycbc, bilby]
+sources: [arXiv:2204.05434]
+checks: scripts/check_backgrounds.py
+---
+
+## Question
+
+**Three bands, three cosmological backgrounds, three astrophysical foregrounds on top of
+them. What tells them apart?**
+
+## Why it matters
+
+The cosmological backgrounds are the only direct probe of the universe before
+recombination other than the microwave background, and they reach energy scales the
+microwave background cannot. **In every band the limiting factor is a foreground rather
+than an instrument**, which changes what "improving the measurement" means.
+
+## The size of the gap
+
+**The pairing, band by band.**
+
+| band | cosmological target | astrophysical foreground on top of it |
+|---|---|---|
+| Nanohertz | cosmic strings, phase transitions at the QCD scale | massive black hole binaries |
+| **Millihertz** | electroweak phase transition, cosmic strings | **unresolved galactic binaries** |
+| Hectohertz | inflationary, exotic | unresolved compact binary mergers |
+
+**In each row the foreground is louder than the target**, and in the millihertz row it is
+decisively so: `../data_analysis/overlapping_lisa_sources.md` derives that the galactic
+confusion foreground extends to `1.09` mHz, and `phase_transitions.md` derives that an
+electroweak transition peaks near `1.7e-4` Hz. **The most important cosmological target in
+the LISA band sits an order of magnitude inside the foreground** **[verified]**.
+
+**Four discriminators exist and they are not equally strong.**
+
+| Discriminator | Cosmological | Astrophysical | Strength |
+|---|---|---|---|
+| **Spectral shape** | model dependent power law | model dependent power law | weak, they overlap |
+| **Isotropy** | isotropic | **the galaxy is a disc** | **strong** |
+| **Gaussianity** | Gaussian by construction | a sum of discrete sources, so intermittent | strong at low duty cycle |
+| **Correlation between detectors** | present | present | none, it separates signal from noise, not signal from signal |
+
+**Isotropy is the strongest and is the least used.** A cosmological background is isotropic
+to the level of primordial perturbations, roughly `1e-5`; the galactic foreground traces a
+disc and is anisotropic at order unity. **That is five orders of magnitude of contrast in a
+quantity nobody needs a better instrument to measure**, only a mission long enough for the
+antenna pattern to sweep the sky, which LISA's annual motion supplies automatically.
+
+**Non-Gaussianity is the second.** An astrophysical background made of discrete events is
+not Gaussian when the events do not overlap; it becomes Gaussian only in the confusion
+limit. **So the two discriminators are complementary in exactly the right way**: where the
+foreground is confused it is Gaussian and the popcorn statistic fails, and where it is
+confused it is also where it is dense, which is where the anisotropy is largest.
+
+## What is missing
+
+1. **An anisotropy-based separation applied to a real data set.** The formalism exists and
+   the application does not.
+2. **A foreground model good enough to subtract rather than merely characterise.** For the
+   hectohertz band this means the merger rate to high redshift,
+   [[merger-rate-densities]], which is itself uncertain by a factor of a few.
+3. **A statement of what a null result excludes.** A bound on the total background is a
+   bound on the sum, so it constrains a cosmological model only after the astrophysical
+   part is subtracted, with its own uncertainty.
+
+## Possible routes
+
+- **Anisotropy**, the strongest and least developed.
+- **Non-Gaussianity**, complementary to it by construction.
+- **Spectral separation**, standard and weak.
+- **Subtracting resolved sources**, which is the global fit again and improves the
+  hectohertz case most.
+
+## How you would know you succeeded
+
+An upper limit or detection of a cosmological background in which the astrophysical
+contribution is separated by an observable other than its assumed spectral index, with the
+separation demonstrated on injected data containing both.
+
+## Epistemic status
+
+Stochastic backgrounds and their astrophysical contamination are the LISA cosmology white
+paper's [**community-consensus**]. **The band-by-band pairing table, the observation that
+the electroweak target sits an order of magnitude inside the galactic foreground derived
+elsewhere in this repository, the ranking of the four discriminators, the five orders of
+magnitude of isotropy contrast, and the complementarity between anisotropy and
+non-Gaussianity are derived here.**
+
+## Sources
+
+Auclair, P. *et al.* (2023). arXiv:2204.05434. **Open access.**

@@ -1,0 +1,108 @@
+---
+id: multiband-binary-evolution
+title: A thirty solar mass binary is in the LISA band nineteen years before it is in the ground-based one, and that lever arm is four decades in frequency
+domain: astrophysics
+version: 0.1.0
+status: open
+maturity: active-research
+origin_type: white-paper
+statement_strength: community-identified-opportunity
+question: What does observing one binary in two bands measure that observing it in either band alone cannot?
+requires: [circular-orbital-decay, gw-frequency-bands, chirp-mass, eccentricity-evolution, formation-channels, environmental-effects-in-waveforms, modified-gravity-waveforms]
+possible_routes: [archival search triggered by a ground-based detection, LISA-triggered pre-merger alerts, joint inference across bands, eccentricity measurement in the millihertz band]
+software: [lalsuite, pycbc, bilby]
+sources: [arXiv:2203.06016, arXiv:2205.01597]
+checks: scripts/check_multiband.py
+---
+
+## Question
+
+**One source, two detectors, twenty years apart. What is that worth?**
+
+## Why it matters
+
+Multiband observation is usually justified by improved sky localisation and early warning.
+**Those are the smaller half of it.** The larger half is that the two bands are separated
+by four decades in frequency, and several of the most important open questions in this
+repository are questions about a **frequency exponent** rather than about an amplitude.
+
+## The size of the gap
+
+**The timing.** For an equal-mass `30 + 30` solar mass binary, chirp mass `26.1` solar
+masses, the time to coalescence from a given frequency is
+`t_c = (5/256) M_c (pi M_c f)^(-8/3)`: **[verified]**
+
+| `f` | time to merger |
+|---|---|
+| `2` mHz | `1405` yr |
+| `5` mHz | `122` yr |
+| **`10` mHz** | **`19.2` yr** |
+| `20` mHz | `3.0` yr |
+| `50` mHz | `0.26` yr |
+
+**The steepness is the point.** `t_c` goes as `f^(-8/3)`, so **a factor of `2` in
+frequency is a factor of `6.3` in warning time** **[verified]**. A LISA-detectable
+stellar-mass binary is either decades away or months away, with very little in between,
+and which one it is depends on where it happened to be when the mission started.
+
+**The lever arm.** From `10` mHz to `100` Hz is **four decades in frequency**
+**[verified]**, and the corresponding span in the post-Newtonian variable `x` is
+`(1e4)^(2/3) = 464`.
+
+**Why that matters more than the localisation.**
+[[environmental-effects-in-waveforms]] establishes that an environmental dephasing and a
+modified-gravity dipole enter at the same negative post-Newtonian order and are exactly
+degenerate within one band. **Separating them requires measuring the exponent, and the
+power to measure an exponent is the span in frequency, not the signal-to-noise ratio at
+any point in it.** A single band spanning three decades gives a factor of `100` in `x`; the
+multiband combination gives `464`, and more importantly it gives it with the two ends
+measured by independent instruments with independent systematics **[verified]**.
+
+**And eccentricity.** [[eccentricity-evolution]] establishes that eccentricity decays as
+the binary hardens, so by the time a dynamically formed binary reaches the ground-based
+band it is circular. **In the millihertz band it is not.** Multiband observation is
+therefore the only way to measure the eccentricity of a source whose merger is observed,
+and eccentricity is the cleanest discriminator between [[formation-channels]].
+
+## What is missing
+
+1. **A detection.** No stellar-mass binary has been observed in the millihertz band.
+2. **The archival search strategy.** A ground-based detection gives the parameters, so the
+   LISA data can be searched afterwards at known sky position and phase, which is a far
+   easier search than a blind one. **The formalism for that triggered search across a
+   decades-long data set is not established.**
+3. **Joint inference across two instruments separated by years.** The waveform must be
+   coherent across the gap, which is [[lisa-waveform-accuracy-gap]] over `1e5` cycles
+   rather than over one band, and no model has been demonstrated to that standard.
+
+Item 3 is where this connects back to waveform modelling, and it is more demanding than
+either band alone: **the phase must be right across four decades of frequency, not merely
+within each band.**
+
+## Possible routes
+
+- **Archival triggered search**, the cheapest and most likely first detection.
+- **LISA-triggered pre-merger alerts**, valuable and rare, given the steep `f^(-8/3)`.
+- **Joint exponent measurement**, which is the scientific case this file argues is
+  undersold.
+- **Eccentricity in the millihertz band**, the formation-channel discriminator.
+
+## How you would know you succeeded
+
+A single binary with a phase model coherent from `10` mHz to `100` Hz, and a measured
+post-Newtonian exponent for any deviation, rather than a measured coefficient at an
+assumed exponent.
+
+## Epistemic status
+
+Multiband sources are named by the LISA astrophysics and fundamental physics white papers
+[**community-identified-opportunity**]. **The timing table, the `f^(-8/3)` steepness and
+its factor of `6.3` per octave, the `464` span in `x`, and the argument that the exponent
+measurement rather than the localisation is the principal scientific return are derived
+here**; the last is [**agent-generated-hypothesis**].
+
+## Sources
+
+Amaro-Seoane, P. *et al.* (2023). arXiv:2203.06016. **Open access.**
+
+Arun, K. G. *et al.* (2022). arXiv:2205.01597. **Open access.**

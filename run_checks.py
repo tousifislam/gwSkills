@@ -1,15 +1,23 @@
 """Run every validation script in the repository and summarise.
 
-Two trees carry checks, both under skills/:
+Three trees carry checks, all under skills/:
 
   skills/knowledge/<layer>/scripts/check_*.py   atomic, source-anchored knowledge
+  skills/ideas/<domain>/scripts/check_*.py      open problems, and the size of each gap
   skills/software/_checks/scripts/check_*.py    structural checks on the code maps
 
 A file whose checks fail should not be trusted until the discrepancy is resolved:
 either the text is wrong, or the software it describes has changed.
 
-Frontmatter in knowledge files is validated too.  A `checks:` field naming a
+Frontmatter is validated too, in both prose trees.  A `checks:` field naming a
 script that does not exist is a broken contract, not a cosmetic problem.
+
+Ideas carry two extra obligations.  Their controlled vocabularies are checked against
+fixed sets, because `statement_strength` is the field that separates "a working group
+calls this a challenge" from "this file proposes it", and a typo there silently
+promotes a hypothesis to a citation.  And their `requires:` and `software:` must
+resolve, because a research route naming a package that does not exist is a dead route
+and should fail rather than read well.
 
 Run: python run_checks.py
 """
@@ -23,19 +31,40 @@ ROOT = pathlib.Path(__file__).parent
 SKILLS = ROOT / "skills"
 REQUIRED_KNOWLEDGE_FIELDS = ("id", "title", "layer", "version", "maturity",
                              "primary_source", "checks")
+REQUIRED_IDEA_FIELDS = ("id", "title", "domain", "version", "status", "maturity",
+                        "origin_type", "statement_strength", "question", "sources",
+                        "checks")
+IDEA_VOCABULARY = {
+    "status": {"open", "partially-addressed", "contested", "resolved"},
+    "maturity": {"established-open-problem", "active-research", "emerging",
+                 "speculative"},
+    "origin_type": {"white-paper", "review", "agent-derived"},
+    "statement_strength": {"community-consensus", "community-identified-opportunity",
+                           "single-group-claim", "agent-generated-hypothesis"},
+}
 
 
 def collections():
-    """Every directory that may carry a scripts/ subdirectory, in report order."""
+    """Every directory that may carry a scripts/ subdirectory, in report order.
+
+    Editor and notebook checkpoint directories are skipped here as well as in the
+    file walks below; one of them appeared inside a tree and was reported as a
+    content directory with a malformed file in it.
+    """
     found = []
     knowledge = SKILLS / "knowledge"
     if knowledge.is_dir():
         found.extend(("knowledge", path) for path in sorted(knowledge.iterdir())
-                     if path.is_dir())
+                     if path.is_dir() and not path.name.startswith("."))
+    ideas = SKILLS / "ideas"
+    if ideas.is_dir():
+        found.extend(("ideas", path) for path in sorted(ideas.iterdir())
+                     if path.is_dir() and not path.name.startswith(".")
+                     and path.name != "references")
     software = SKILLS / "software"
     if software.is_dir():
         found.extend(("software", path) for path in sorted(software.iterdir())
-                     if path.is_dir())
+                     if path.is_dir() and not path.name.startswith("."))
     return found
 
 
@@ -53,9 +82,12 @@ def frontmatter(path):
     return fields
 
 
-PATH_REFERENCE = re.compile(r"`(skills/(?:knowledge|software)/[A-Za-z0-9_./-]+?\.md)`")
+PATH_REFERENCE = re.compile(
+    r"`(skills/(?:knowledge|ideas|software)/[A-Za-z0-9_./-]+?\.md)`")
 ID_REFERENCE = re.compile(r"\[\[([a-z0-9-]+)\]\]")
-ID_LIST = re.compile(r"(?m)^(?:requires|used_by):\s*(?:\[(.*?)\]|\n((?:\s+-\s+\S+\n)+))")
+ID_LIST = re.compile(
+    r"(?m)^(?:requires|used_by|opens|connects_to):\s*(?:\[(.*?)\]|\n((?:\s+-\s+\S+\n)+))")
+SOFTWARE_LIST = re.compile(r"(?m)^software:\s*\[(.*?)\]")
 
 
 def known_ids():
@@ -67,16 +99,65 @@ def known_ids():
     three are checked now.
     """
     found = set()
-    knowledge = SKILLS / "knowledge"
-    if not knowledge.is_dir():
-        return found
-    for path in knowledge.rglob("*.md"):
-        if any(part.startswith(".") for part in path.parts):
+    for tree in ("knowledge", "ideas"):
+        directory = SKILLS / tree
+        if not directory.is_dir():
+            continue
+        for path in directory.rglob("*.md"):
+            if any(part.startswith(".") for part in path.parts):
+                continue
+            fields = frontmatter(path)
+            if fields and "id" in fields:
+                found.add(fields["id"])
+    return found
+
+
+def known_packages():
+    """Every package directory under skills/software/."""
+    software = SKILLS / "software"
+    if not software.is_dir():
+        return set()
+    return {path.name for path in software.iterdir()
+            if path.is_dir() and not path.name.startswith("_")}
+
+
+def validate_ideas(directory, packages):
+    """Return a list of frontmatter problems in one ideas domain.
+
+    The vocabulary check is the point.  `statement_strength` records whether a
+    community document called something a challenge or whether this repository
+    inferred it, and those carry completely different weight in an argument.  A
+    misspelling that slipped through would read as a citation.
+    """
+    problems = []
+    for path in sorted(directory.glob("*.md")):
+        if path.name in ("README.md", "SCHEMA.md"):
             continue
         fields = frontmatter(path)
-        if fields and "id" in fields:
-            found.add(fields["id"])
-    return found
+        if fields is None:
+            problems.append(f"{path.name}: no frontmatter")
+            continue
+        for field in REQUIRED_IDEA_FIELDS:
+            if field not in fields:
+                problems.append(f"{path.name}: missing '{field}'")
+        for field, allowed in IDEA_VOCABULARY.items():
+            value = fields.get(field)
+            if value is not None and value not in allowed:
+                problems.append(f"{path.name}: '{field}' is '{value}', "
+                                f"not one of {sorted(allowed)}")
+        if fields.get("domain") not in (None, directory.name):
+            problems.append(f"{path.name}: domain '{fields['domain']}' "
+                            f"is not '{directory.name}'")
+        if not fields.get("question", "").rstrip().endswith("?"):
+            problems.append(f"{path.name}: 'question' is not a question")
+        for listed in SOFTWARE_LIST.findall(path.read_text()):
+            for name in (x.strip() for x in listed.split(",")):
+                if name and name not in packages:
+                    problems.append(f"{path.name}: no software map for '{name}'")
+        target = fields.get("checks", "null")
+        if target not in ("null", "") and not (directory / target).is_file():
+            problems.append(f"{path.name}: checks '{target}' does not exist")
+    return problems
 
 
 def validate_cross_references(directory, identifiers):
@@ -156,13 +237,19 @@ def main():
     frontmatter_problems = []
     directories = 0
     identifiers = known_ids()
+    packages = known_packages()
 
     for tree, directory in collections():
         scripts_dir = directory / "scripts"
         has_scripts = scripts_dir.is_dir() and any(scripts_dir.glob("check_*.py"))
-        problems = (validate_knowledge(directory)
-                    + validate_cross_references(directory, identifiers)
-                    if tree == "knowledge" else [])
+        if tree == "knowledge":
+            problems = (validate_knowledge(directory)
+                        + validate_cross_references(directory, identifiers))
+        elif tree == "ideas":
+            problems = (validate_ideas(directory, packages)
+                        + validate_cross_references(directory, identifiers))
+        else:
+            problems = []
         if not has_scripts and not problems:
             continue
         directories += 1
