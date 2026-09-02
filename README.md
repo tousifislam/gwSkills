@@ -19,7 +19,7 @@ Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
 skills/
   knowledge/     twelve layers of source-anchored physics
   ideas/         thirty-three open problems, each with the size of its gap derived
-  software/      forty-seven code maps
+  software/      fifty-two code maps
   pitfalls/      ten traps, each sprung by its own check rather than described
   negative_results/  a registry of nulls: what is ruled out, and what that does not imply
   GRAPH.md       the graph the three trees form, generated and checked
@@ -78,7 +78,7 @@ Blanchet, so no equation in either layer is transcribed.
 
 **788 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
 `ideas/`, 21 in `pitfalls/`, 9 on the skill graph, 8 on the negative-result registry, and
-377 structural checks on the software maps below. **1357 in total.**
+417 structural checks on the software maps below. **1397 in total.**
 
 ```
 python run_checks.py
@@ -167,7 +167,7 @@ did not have at all.** Five narrower gaps remain.
 ## Software
 
 Physics tells you what a number means. It does not tell you which function returns it.
-[`skills/software/`](skills/software) maps forty-seven gravitational wave codes, one directory each, so an
+[`skills/software/`](skills/software) maps fifty-two gravitational wave codes, one directory each, so an
 agent can reach for the right entry point without reading the repository first.
 
 | Group | Maps |
@@ -179,7 +179,7 @@ agent can reach for the right entry point without reading the repository first.
 | Forecasting and cosmology | `gwfast`, `GWFish`, `gwbench`, `CHIMERA`, `gwpopulation` |
 | Numerical relativity data | `sxs`, `scri`, `mayawaves` |
 | Remnants and ringdown | `gw_remnant`, `BHPTNR_Remnant`, `qnmfits`, `gwtails`, `ringdown` |
-| Populations and dynamics | `gwGenealogy`, `Rapster`, `cBHBd`, `fastcluster_open`, `precession` |
+| Populations and dynamics | `gwGenealogy`, `Rapster`, `cBHBd`, `fastcluster_open`, `precession`, `COSMIC`, `COMPAS`, `CMC`, `McFACTS`, `pAGN` |
 | LLMs and GW physics | `gwBenchmarks`, `gwAgent` |
 
 Each map is a `SKILL.md` (what the package is for, links, entry points, and the

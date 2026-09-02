@@ -1,9 +1,9 @@
 # Software maps
 
-Forty-seven gravitational wave codes, each mapped once so an agent does not have to read the
+Fifty-two gravitational wave codes, each mapped once so an agent does not have to read the
 repository before it can use it.
 
-One of the forty-seven, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
+One of the fifty-two, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
 the Black Hole Perturbation Toolkit is an umbrella of twenty-four packages, of which
 five (`qnm`, `KerrGeoPy`, `FastEMRIWaveforms`, `BHPTNRSurrogate`, `WaSABI`) are mapped
 in source here and the rest are listed with language, status and purpose so they can be found. It says so explicitly,
@@ -131,6 +131,11 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`cBHBd`](cBHBd) | [GitHub](https://github.com/cBHBd/cBHBd) | [cbhbd](https://pypi.org/project/cbhbd/) | Cluster evolution in a tidal field, plus its BBH mergers |
 | [`fastcluster_open`](fastcluster_open) | [GitLab](https://gitlab.com/micmap/fastcluster_open) | not on PyPI | Script-based cluster hierarchical mergers |
 | [`precession`](precession) | [GitHub](https://github.com/dgerosa/precession) | [precession](https://pypi.org/project/precession/) | Multi-timescale precessing binary dynamics |
+| [`COSMIC`](COSMIC) | [GitHub](https://github.com/COSMIC-PopSynth/COSMIC) | [cosmic-popsynth](https://pypi.org/project/cosmic-popsynth/) | Rapid binary population synthesis, BSE lineage |
+| [`COMPAS`](COMPAS) | [GitHub](https://github.com/TeamCOMPAS/COMPAS) | not on PyPI | Rapid binary population synthesis, independent C++ implementation |
+| [`CMC`](CMC) | [GitHub](https://github.com/ClusterMonteCarlo/CMC-COSMIC) | not on PyPI | Orbit-averaged Monte Carlo for dense star clusters |
+| [`McFACTS`](McFACTS) | [GitHub](https://github.com/McFACTS/McFACTS) | [mcfacts](https://pypi.org/project/mcfacts/) | The full AGN disc channel, capture through merger |
+| [`pAGN`](pAGN) | [GitLab](https://gitlab.com/aatrani/pagn) | [pagn](https://pypi.org/project/pagn/) | Parametric AGN disc solutions, the disc McFACTS migrates through |
 | [`gwpopulation`](gwpopulation) | [GitHub](https://github.com/ColmTalbot/gwpopulation) | [gwpopulation](https://pypi.org/project/gwpopulation/) | Hierarchical population inference on numpy, cupy or jax |
 
 ### LLMs and gravitational wave physics
