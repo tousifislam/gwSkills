@@ -44,7 +44,7 @@ VALID_ACCESS = ("public", "restricted")
 
 # Forges the maps are allowed to name as a source of truth.
 FORGES = ("https://github.com/", "https://gitlab.com/", "https://bitbucket.org/",
-          "https://git.ligo.org/")
+          "https://git.ligo.org/", "https://gitlab.in2p3.fr/")
 
 REQUIRED_SECTIONS = ("## Links", "## Falling back to exploration")
 
