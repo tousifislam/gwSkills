@@ -8,6 +8,9 @@ primary_source: lisa-wg-2311.01300
 source_equations: ["1", "2"]
 requires: []
 used_by: [fitting-factor-and-detection-rate, modelling-approach-domains]
+  - the-parametric-fit-is-the-remaining-free-choice
+  - eccentric-inspiral-matched-to-a-circular-merger
+  - surrogates-for-exotic-compact-objects
 checks: scripts/check_accuracy_requirements.py
 ---
 

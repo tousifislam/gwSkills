@@ -3,8 +3,8 @@
 Every source consulted during the build of this repository, in the order it was added,
 with where each one ended up.
 
-**All one hundred and twenty-seven rows are open access; two are the same paper supplied
-twice, so one hundred and twenty-six distinct works. Three are recorded as assessed and
+**All one hundred and forty rows are open access; two are the same paper supplied
+twice, so one hundred and thirty-nine distinct works. Three are recorded as assessed and
 not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
 policy on textbooks is at the end.
 
@@ -139,6 +139,19 @@ policy on textbooks is at the end.
 | 125 | Foucart, F. (2023). "Neutrino transport in general relativistic neutron star merger simulations." *Living Rev. Comput. Astrophys.* **9**, 1 **located by search** | [2209.02538](https://arxiv.org/abs/2209.02538) | `10_numerical_relativity` | 1 |
 | 126 | Arun, K. G. *et al.* (2022). "New Horizons for Fundamental Physics with LISA." *Living Rev. Rel.* **25**, 4 | [2205.01597](https://arxiv.org/abs/2205.01597) | `ideas/fundamental_physics` | 6 |
 | 127 | Evans, M. *et al.* (2023). "Cosmic Explorer: A Submission to the NSF MPSAC ngGW Subcommittee" | [2306.13745](https://arxiv.org/abs/2306.13745) | `ideas/cosmology`, `ideas/waveform_modelling`, `ideas/data_analysis` | 3 |
+| 128 | Tiglio, M. and Villanueva, A. (2021). "On the stability and accuracy of the Empirical Interpolation Method and Gravitational Wave Surrogates." *Class. Quantum Grav.* **38**, 145014 | [2009.06151v2](https://arxiv.org/abs/2009.06151) | `03_waveform_modelling`, `pitfalls/surrogate_modeling` | 10 |
+| 129 | Cerino, F., Diaz-Pace, J. A. and Tiglio, M. (2022). "An automated parameter domain decomposition approach for gravitational wave surrogates using hp-greedy refinement" | [2212.08554v1](https://arxiv.org/abs/2212.08554) | `03_waveform_modelling` | 7 |
+| 130 | Cerino, F., Diaz-Pace, A., Tassone, E., Tiglio, M. and Villegas, A. (2023). "Hyperparameter optimization of hp-greedy reduced basis for gravitational wave surrogates" | [2310.15143v1](https://arxiv.org/abs/2310.15143) | `03_waveform_modelling` | 7 |
+| 131 | Barsotti, D., Cerino, F., Tiglio, M. and Villanueva, A. (2022). "Gravitational wave surrogates through automated machine learning." *Class. Quantum Grav.* **39**, 085011 | [2110.08901v1](https://arxiv.org/abs/2110.08901) | `03_waveform_modelling` | 6 |
+| 132 | Tiglio, M. and Villanueva, A. (2021). "On ab initio-based, free and closed-form expressions for gravitational waves." *Nature Sci. Rep.* **11**, 5054 | [1911.00644v3](https://arxiv.org/abs/1911.00644) | `03_waveform_modelling` | 6 |
+| 133 | Huerta, E. A. *et al.* (2018). "Eccentric, nonspinning, inspiral, Gaussian-process merger approximant (ENIGMA)." *Phys. Rev. D* **97**, 024031 | [1711.06276v2](https://arxiv.org/abs/1711.06276) | `03_waveform_modelling` | 5 |
+| 134 | Paul, K. *et al.* (2025). "ESIGMAHM: An Eccentric, Spinning inspiral-merger-ringdown waveform model with Higher Modes." *Phys. Rev. D* **111**, 084074 | [2409.13866v2](https://arxiv.org/abs/2409.13866) | `03_waveform_modelling` | 5 |
+| 135 | Luna, R. *et al.* (2024). "Numerical relativity surrogate models for exotic compact objects: head-on mergers of equal-mass Proca stars." *Phys. Rev. D* **110**, 024004 | [2404.01395v2](https://arxiv.org/abs/2404.01395) | `03_waveform_modelling` | 4 |
+| 136 | Morras, G., Pratten, G. and Schmidt, P. (2025). "Improved post-Newtonian waveform model for inspiralling precessing-eccentric compact binaries." *Phys. Rev. D* **111**, 084052 | [2502.03929v2](https://arxiv.org/abs/2502.03929) | `ideas/waveform_modelling`, `software/pyEFPE` | 0 |
+| 137 | Morras, G., Nuno Siles, J. F. and Garcia-Bellido, J. (2023). "Efficient Reduced Order Quadrature Construction Algorithms for Fast Gravitational Wave Inference." *Phys. Rev. D* **108**, 123025 | [2307.16610v1](https://arxiv.org/abs/2307.16610) | `03_waveform_modelling`, `software/EigROQ` | 1 |
+| 138 | Tissino, J. *et al.* (2023). "Combining effective-one-body accuracy and reduced-order-quadrature speed for BNS parameter estimation with machine learning (`mlgw-bns`)." *Phys. Rev. D* **107**, 084037 | [2210.15684v2](https://arxiv.org/abs/2210.15684) | `software/JenpyROQ` | 0 |
+| 139 | Andrade, T. *et al.* (2021). "GRChombo: An adaptable numerical relativity code for fundamental physics." *J. Open Source Softw.* **6** | [doi:10.21105/joss.03703](https://doi.org/10.21105/joss.03703) | `software/GRChombo` | 0 |
+| 140 | Galley, C. R. *et al.*, `RomPy`, the reduced-order modelling toolkit implementing Field *et al.* (2014); see row 78 | [bitbucket.org/chadgalley/rompy](https://bitbucket.org/chadgalley/rompy) | `software/rompy` | 0 |
 
 Items 1, 7, 8, 9, 19 and 24 entered as PDF or publisher links rather than arXiv abstract
 pages. The arXiv identifiers above were resolved afterwards and are recorded so the

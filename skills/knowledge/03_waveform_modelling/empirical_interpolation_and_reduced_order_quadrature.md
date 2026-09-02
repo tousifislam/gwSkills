@@ -2,16 +2,20 @@
 id: empirical-interpolation-and-reduced-order-quadrature
 title: Where you put the nodes decides whether interpolation works at all
 layer: 03_waveform_modelling
-version: 0.1.0
+version: 0.2.0
 maturity: provisional
 primary_source: arXiv:2101.11608
+secondary_sources: ["arXiv:2009.06151"]
 source_equations: ["91", "92"]
 requires:
   - reduced-basis-and-the-greedy-algorithm
   - waveform-accuracy-requirements
-used_by: []
+used_by:
+  - hp-greedy-and-local-reduced-bases
+  - the-parametric-fit-is-the-remaining-free-choice
 checks:
   - scripts/check_reduced_order.py
+  - scripts/check_eim_node_optimality.py
 ---
 
 ## Purpose
@@ -66,12 +70,72 @@ exponential decay bought in `reduced_basis_and_the_greedy_algorithm.md` is destr
 by a bad node choice.
 
 **And `TV` records the floor: `Lambda_n` grows at least logarithmically for *any*
-choice of nodes.** There is no perfect placement, only near-optimal ones. Chebyshev
-nodes attain the floor's rate; the EIM nodes are the data-driven analogue for a basis
-that is not polynomial.
+choice of nodes.** There is no perfect placement, only near-optimal ones, and
+Chebyshev nodes attain the floor's rate.
 
 **So node placement is not a tuning detail. It decides whether interpolation converges
 at all.**
+
+## Correction, v0.2.0: what the EIM actually optimizes
+
+**Version 0.1.0 of this file called the EIM nodes "the data-driven analogue" of
+Chebyshev nodes. That is the misperception `TV21` was written to correct, and it is
+withdrawn here.**
+
+Chebyshev nodes are near-optimal *for the Lebesgue constant*. The EIM optimizes
+something else. `TV21` proves that at each iteration the EIM chooses the node
+
+> "so as to make the related Vandermonde-type matrix as invertible as possible; **not
+> necessarily optimizing its conditioning or accuracy of the interpolant as is
+> sometimes thought**."
+
+Invertibility and conditioning are different targets. A matrix can be invertible by a
+comfortable margin and still be badly conditioned, and it is conditioning, not
+invertibility, that controls how the interpolation coefficients respond to noise in
+the data.
+
+**[verified]** by direct measurement. Take a two-parameter family, build the greedy
+basis, select the EIM nodes, then run a **local search that swaps one node at a time**,
+starting *at* the EIM nodes. If the EIM minimized either quantity, no single swap could
+lower it. Every size tried is improved by a swap:
+
+| `n` | EIM `Lambda_n` | after swaps | gain | EIM `cond` | after swaps | gain |
+|---|---|---|---|---|---|---|
+| 10 | `6.29` | `2.23` | **`2.8x`** | `5.48` | `1.42` | **`3.9x`** |
+| 12 | `6.18` | `2.35` | **`2.6x`** | `6.79` | `1.89` | **`3.6x`** |
+| 14 | `4.35` | `2.47` | **`1.8x`** | `4.35` | `1.82` | **`2.4x`** |
+| 16 | `4.94` | `2.50` | **`2.0x`** | `6.45` | `2.14` | **`3.0x`** |
+
+**The EIM nodes are not even a local optimum of either quantity.** The measurement is
+made where the greedy basis has converged (max residual below `1e-2`), so what is being
+compared is amplification, not basis error.
+
+**[verified]** also that **the two objectives disagree**: the node set reached by
+minimizing `Lambda_n` differs from the one reached by minimizing the condition number
+at nearly every size. "Optimal nodes" is ambiguous until the objective is named.
+
+`TV21` introduces two nested EIM variants that optimize conditioning and the Lebesgue
+constant respectively, and reports that the relationship between the three criteria is
+subtle rather than a strict ordering.
+
+**This is not only a theoretical remedy: a production code already does it.** EigROQ
+(arXiv:2307.16610, mapped at `skills/software/EigROQ/`) starts from the standard EIM
+nodes and **walks them locally to minimize `||A^(-1)||_F`**, with `A` the same
+Vandermonde-type matrix, using a rank-one update to keep each step `O(n^2)`.
+**[verified]** that this objective is a smooth surrogate for the amplification: since
+`||A^(-1)||_F^2 = sum_i sigma_i^(-2)`, it brackets `1/sigma_min` between `1` and
+`sqrt(n)`. **The improvement argued for here is deployed practice, not a proposal.**
+
+**What survives from v0.1.0:** node placement still decides everything, equispaced
+nodes are still catastrophic, and `1 + Lambda_n` is still the amplification factor. What
+changes is the claim that the EIM lands near the optimum. **It lands somewhere
+serviceable, and a factor of two to four is available to anyone who asks for it.**
+
+The practical reading is not that surrogates are wrong. The bases these models use are
+converged well past the accuracy they claim, so a `Lambda_n` of `6` instead of `2`
+is absorbed. The reading is that **a well-conditioned EIM system is a thing to check,
+not a thing to assume**, and the trap is set out in
+`skills/pitfalls/surrogate_modeling/eim_nodes_are_not_optimal_nodes.md`.
 
 ## Reduced order quadrature
 
@@ -140,6 +204,7 @@ regression, and their error is not controlled by anything above.
 2. **Assuming a good basis implies a good interpolant.** The two errors differ by
    `1 + Lambda_n`.
 3. **Expecting a perfect node choice.** The logarithmic growth is a proven floor.
+   But the floor is not where the EIM sits: see the v0.2.0 correction above.
 4. **Quoting an ROQ speedup without `L` and `n`.** It is exactly their ratio.
 5. **Reusing ROQ weights across events.** They depend on the data.
 6. **Trusting a surrogate outside its training region.** Neither the greedy error nor
@@ -160,6 +225,11 @@ comparison of ROQ against other quadrature schemes in Sec. 13.1.
 Tiglio, M. and Villanueva, A. (2021). "Reduced Order and Surrogate Models for
 Gravitational Waves." *Living Reviews in Relativity* **25**, 2. arXiv:2101.11608v1.
 **Open access.** Secs. 9, 10, 11, 13, 14, Eqs. (91), (92).
+
+`TV21`: Tiglio, M. and Villanueva, A. (2021). "On the stability and accuracy of the
+Empirical Interpolation Method and Gravitational Wave Surrogates." *Classical and
+Quantum Gravity* **38**, 145014. arXiv:2009.06151v2. **Open access preprint.** The
+source of the v0.2.0 correction.
 
 Software: `skills/software/gwsurrogate/` and `skills/software/BHPTNRSurrogate/` map codes that build
 and evaluate surrogates. **`skills/software/bilby/` maps the code that consumes them**: its

@@ -7,7 +7,8 @@ maturity: provisional
 primary_source: lisa-wg-2311.01300
 source_equations: ["6"]
 requires: [waveform-accuracy-requirements]
-used_by: []
+used_by:
+  - eccentric-inspiral-matched-to-a-circular-merger
 checks: scripts/check_accuracy_requirements.py
 ---
 

@@ -9,6 +9,8 @@ source_equations: ["60"]
 requires: []
 used_by:
   - empirical-interpolation-and-reduced-order-quadrature
+  - hp-greedy-and-local-reduced-bases
+  - surrogates-for-exotic-compact-objects
 checks:
   - scripts/check_reduced_order.py
 ---

@@ -32,7 +32,7 @@ breaks*.
 |---|---|---|
 | [`waveform_modeling/`](waveform_modeling) | 3 | A mismatch is not a property of a waveform pair |
 | [`ringdown/`](ringdown) | 3 | An excellent fit is not a detection |
-| [`surrogate_modeling/`](surrogate_modeling) | 2 | Beating your training data is not being better than it |
+| [`surrogate_modeling/`](surrogate_modeling) | 3 | Beating your training data is not being better than it |
 | [`parameter_estimation/`](parameter_estimation) | 2 | A narrow posterior can be a narrow prior |
 
 ## The result this tree opened with

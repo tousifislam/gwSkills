@@ -9,7 +9,8 @@ source_equations: []
 requires:
   - surrogates-and-the-numerical-relativity-error-floor
   - eccentric-eob-and-generic-orbits
-used_by: []
+used_by:
+  - eccentric-inspiral-matched-to-a-circular-merger
 checks:
   - scripts/check_surrogates.py
 ---

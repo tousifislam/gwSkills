@@ -1,6 +1,6 @@
 # Layer 03: Waveform modelling
 
-Thirty-one knowledge files, 114 checks, all passing. Anchored on the LISA Consortium
+Thirty-five knowledge files, 144 checks, all passing. Anchored on the LISA Consortium
 Waveform Working Group white paper, arXiv:2311.01300v3, with the modern
 effective-one-body, phenomenological, surrogate and Backwards One Body literatures
 carrying the rest.
@@ -41,7 +41,9 @@ treated as a scaled-up ground-based problem.
 | `eccentric_eob_and_generic_orbits.md` | AGB, FvdMB | Carrying a quasi-circular accuracy figure into an eccentric analysis |
 | `eob_beyond_general_relativity.md` | JPB | Modifying the QNM spectrum while keeping the GR remnant fit |
 | `reduced_basis_and_the_greedy_algorithm.md` | TV | Assuming a basis that fits also interpolates |
-| `empirical_interpolation_and_reduced_order_quadrature.md` | TV | Putting interpolation nodes anywhere but the EIM ones |
+| `empirical_interpolation_and_reduced_order_quadrature.md` | TV, TV21 | Assuming the EIM nodes are well conditioned because they are invertible |
+| `hp_greedy_and_local_reduced_bases.md` | C22, C23 | Reading a leaf's greedy residual as the model error at depth |
+| `the_parametric_fit_is_the_remaining_free_choice.md` | B21, TV21b | Quoting a fit residual as the waveform error |
 | `phenomenological_construction.md` | PHF, GCH, LKF | Treating a Phenom accuracy figure as a property of the model |
 | `stationary_phase_and_the_time_domain_families.md` | EBH | Assuming the two Phenom families share a mode set |
 | `multibanding_and_the_phase_curvature.md` | GHMB | Setting the interpolation budget from the model's accuracy |
@@ -55,6 +57,8 @@ treated as a scaled-up ground-based problem.
 | `perturbation_theory_calibrated_to_numerical_relativity.md` | IFH, RFK | Mixing `m1` and `M` durations |
 | `remnant_surrogates.md` | VGS, DMS | Using a remnant prediction without its uncertainty |
 | `eccentric_surrogates_and_the_radial_phase.md` | NRF, IVL | Comparing eccentricities without their reference times |
+| `eccentric_inspiral_matched_to_a_circular_merger.md` | H18, P25 | Using it where the binary has not circularised |
+| `surrogates_for_exotic_compact_objects.md` | L24 | Reading a good exotic fit as evidence against a black hole |
 | `backwards_one_body.md` | McW (4), (6), (7) | Using `sech^(1/2)` with BOB's `gamma` |
 | `bob_validation_and_the_superkick_disagreement.md` | KBM, MZS, MME | Quoting a BOB result without its flavour |
 | `the_direct_wave_and_what_bob_explains.md` | KBM 2026 | Treating the post-merger signal as a mode sum plus noise |

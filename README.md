@@ -19,8 +19,8 @@ Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
 skills/
   knowledge/     twelve layers of source-anchored physics
   ideas/         thirty-three open problems, each with the size of its gap derived
-  software/      seventy-one code maps
-  pitfalls/      ten traps, each sprung by its own check rather than described
+  software/      seventy-eight code maps
+  pitfalls/      eleven traps, each sprung by its own check rather than described
   scientific_practice/  how to think about science, anchored in this repository's own record
   negative_results/  a registry of nulls: what is ruled out, and what that does not imply
   GRAPH.md       the graph the three trees form, generated and checked
@@ -77,10 +77,10 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**788 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
-`ideas/`, 21 in `pitfalls/`, 9 on the skill graph, 9 on scientific practice, 8 on the
-negative-result registry, and 481 structural checks on the software maps below.
-**1470 in total.**
+**818 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
+`ideas/`, 24 in `pitfalls/`, 9 on the skill graph, 9 on scientific practice, 8 on the
+negative-result registry, and 625 structural checks on the software maps below.
+**1647 in total.**
 
 ```
 python run_checks.py
@@ -169,8 +169,8 @@ conclusion   therefore they are interchangeable
 ```
 
 And every file's check **springs the trap** instead of asserting it, constructing the case
-where the inference fails and measuring how wrong it gets. Ten pitfalls across four
-domains, `21` checks. The validator refuses a `tempting_inference` that reads as a warning
+where the inference fails and measuring how wrong it gets. Eleven pitfalls across four
+domains, `24` checks. The validator refuses a `tempting_inference` that reads as a warning
 rather than an inference, and refuses a pitfall with no demonstration.
 
 **This is a first increment.** Eight further domains are named in the tree as deliberately
@@ -206,7 +206,7 @@ did not have at all.** Five narrower gaps remain.
 ## Software
 
 Physics tells you what a number means. It does not tell you which function returns it.
-[`skills/software/`](skills/software) maps seventy-one gravitational wave codes, one directory each, so an
+[`skills/software/`](skills/software) maps seventy-eight gravitational wave codes, one directory each, so an
 agent can reach for the right entry point without reading the repository first.
 
 | Group | Maps |

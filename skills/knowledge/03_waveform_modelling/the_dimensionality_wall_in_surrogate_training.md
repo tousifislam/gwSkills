@@ -8,7 +8,8 @@ primary_source: Varma et al. (2019), arXiv:1905.09300; Blackman et al. (2018), a
 source_equations: []
 requires:
   - surrogates-and-the-numerical-relativity-error-floor
-used_by: []
+used_by:
+  - hp-greedy-and-local-reduced-bases
 checks:
   - scripts/check_surrogates.py
 ---

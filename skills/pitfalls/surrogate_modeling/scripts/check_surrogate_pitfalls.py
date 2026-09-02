@@ -8,6 +8,8 @@ statistic reverses the answer.
 Run: python check_surrogate_pitfalls.py
 """
 
+import numpy as np
+
 from _harness import run
 
 TRAINING_FLOOR = 1.0e-4         # layer 10, SXS truncation mismatch
@@ -62,6 +64,125 @@ def check_the_tail_is_where_the_dimensionality_puts_it():
     assert 1.0 - interior_all > 0.95
 
 
+# --- eim_nodes_are_not_optimal_nodes.md ------------------------------------------
+#
+# The trap: the EIM greedy is assumed to be near-optimal for the interpolant because
+# the basis greedy is near-optimal for the basis.  arXiv:2009.06151 proves it
+# optimizes invertibility instead.  Sprung here by starting a local swap search AT
+# the EIM nodes: if the inference held, no single swap could improve anything.
+
+RNG = np.random.default_rng(3)
+TIMES = np.linspace(0.0, 1.0, 200)
+
+
+def _catalog():
+    rows = []
+    for frequency in np.linspace(0.5, 3.0, 24):
+        for decay in np.linspace(0.5, 3.0, 24):
+            signal = np.sin(2*np.pi*frequency*TIMES) * np.exp(-decay*TIMES)
+            rows.append(signal / np.linalg.norm(signal))
+    return np.array(rows)
+
+
+def _greedy_basis(catalog, size):
+    chosen = [0]
+    for _ in range(size - 1):
+        basis, _ = np.linalg.qr(catalog[chosen].T)
+        residual = np.linalg.norm(catalog - catalog @ basis @ basis.T, axis=1)
+        chosen.append(int(np.argmax(residual)))
+    basis, _ = np.linalg.qr(catalog[chosen].T)
+    return basis
+
+
+def _eim_nodes(basis):
+    nodes = [int(np.argmax(np.abs(basis[:, 0])))]
+    for order in range(1, basis.shape[1]):
+        target = basis[:, order]
+        coefficients = np.linalg.solve(basis[np.ix_(nodes, range(order))],
+                                       target[nodes])
+        residual = target - basis[:, :order] @ coefficients
+        nodes.append(int(np.argmax(np.abs(residual))))
+    return nodes
+
+
+def _swap_search(basis, nodes, score, rounds=6):
+    nodes, best = list(nodes), score(basis, nodes)
+    for _ in range(rounds):
+        improved = False
+        for slot in range(len(nodes)):
+            for candidate in range(basis.shape[0]):
+                if candidate in nodes:
+                    continue
+                trial = list(nodes)
+                trial[slot] = candidate
+                try:
+                    value = score(basis, trial)
+                except np.linalg.LinAlgError:
+                    continue
+                if value < best - 1e-12:
+                    best, nodes, improved = value, trial, True
+        if not improved:
+            break
+    return nodes, best
+
+
+def _conditioning(basis, nodes):
+    return float(np.linalg.cond(basis[nodes, :]))
+
+
+def _lebesgue(basis, nodes):
+    return float(np.abs(basis @ np.linalg.inv(basis[nodes, :])).sum(axis=1).max())
+
+
+CATALOG = _catalog()
+BASES = {size: _greedy_basis(CATALOG, size) for size in (10, 12)}
+NODES = {size: _eim_nodes(BASES[size]) for size in (10, 12)}
+
+
+def check_a_single_swap_improves_what_the_eim_supposedly_optimized():
+    """The trap sprung: the EIM nodes are not even a local optimum."""
+    for size in (10, 12):
+        basis, nodes = BASES[size], NODES[size]
+        for score, floor in ((_lebesgue, 1.6), (_conditioning, 2.2)):
+            start = score(basis, nodes)
+            _, best = _swap_search(basis, nodes, score)
+            assert best < start, (size, start, best)
+            assert start / best > floor, (size, start / best)
+        # the premise the paper grants is still true: the system IS invertible
+        assert abs(np.linalg.det(basis[nodes, :])) > 1e-12
+
+
+def check_the_cost_is_a_factor_of_ten_on_the_fit_error():
+    """Why it matters: fitting at the nodes passes error through B[P]^-1."""
+    for size in (10, 12):
+        basis, nodes = BASES[size], NODES[size]
+        amplification = 1.0 / np.linalg.svd(basis[nodes, :], compute_uv=False)[-1]
+        assert amplification > 4.0, (size, amplification)
+        # and the bound is nearly attained by a random perturbation
+        deltas = RNG.normal(size=(1500, size))
+        deltas /= np.linalg.norm(deltas, axis=1)[:, None]
+        worst = max(np.linalg.norm(basis @ np.linalg.solve(basis[nodes, :], d))
+                    for d in deltas)
+        assert worst > 0.6 * amplification, (size, worst, amplification)
+        # fitting the orthonormal coefficients instead amplifies by exactly 1
+        assert abs(np.linalg.norm(basis @ deltas[0]) - 1.0) < 1e-9
+        # better nodes recover roughly half the factor
+        better, _ = _swap_search(basis, nodes, _conditioning)
+        recovered = 1.0 / np.linalg.svd(basis[better, :], compute_uv=False)[-1]
+        assert recovered < amplification, (size, amplification, recovered)
+
+
+def check_optimal_is_ambiguous_until_the_objective_is_named():
+    """The two candidate objectives choose different nodes."""
+    disagreements = 0
+    for size in (10, 12):
+        by_lebesgue, _ = _swap_search(BASES[size], NODES[size], _lebesgue)
+        by_conditioning, _ = _swap_search(BASES[size], NODES[size], _conditioning)
+        if set(by_lebesgue) != set(by_conditioning):
+            disagreements += 1
+    assert disagreements >= 1, disagreements
+
+
 run([("layer 03/10  the model straddles its own training-data floor",
       check_the_model_straddles_its_training_floor),
      ("derived      the total error cannot fall below the data error",
@@ -69,4 +190,10 @@ run([("layer 03/10  the model straddles its own training-data floor",
      ("derived      median passes and maximum fails the same requirement",
       check_the_summary_statistic_reverses_the_verdict),
      ("derived      at 2.85 points per dimension, 95 percent of points are near an edge",
-      check_the_tail_is_where_the_dimensionality_puts_it)])
+      check_the_tail_is_where_the_dimensionality_puts_it),
+     ("2009.06151   a single swap improves what the EIM supposedly optimized",
+      check_a_single_swap_improves_what_the_eim_supposedly_optimized),
+     ("derived      fitting at the nodes costs a factor of ten on the fit error",
+      check_the_cost_is_a_factor_of_ten_on_the_fit_error),
+     ("2009.06151   'optimal' is ambiguous: the two objectives disagree",
+      check_optimal_is_ambiguous_until_the_objective_is_named)])

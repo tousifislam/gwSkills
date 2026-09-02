@@ -12,6 +12,8 @@ requires:
 used_by:
   - the-dimensionality-wall-in-surrogate-training
   - hybridisation-and-the-length-of-a-simulation
+  - the-parametric-fit-is-the-remaining-free-choice
+  - surrogates-for-exotic-compact-objects
 checks:
   - scripts/check_surrogates.py
 ---

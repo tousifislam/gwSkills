@@ -10,8 +10,8 @@ statement_strength: community-identified-opportunity
 question: Can one waveform model carry both eccentricity and spin precession, when the parameter space is nine-dimensional and the largest catalogue ever built samples seven dimensions fewer than three points deep?
 requires: [the-dimensionality-wall-in-surrogate-training, eccentric-surrogates-and-the-radial-phase, twisting-up-and-its-limits, eccentric-eob-and-generic-orbits, eccentric-phenom-models, quasi-keplerian-eccentricities, orbital-precession-and-the-carrier-phase]
 possible_routes: [better parameterisation to reduce effective dimension, eccentric EOB with twisting, targeted simulations along the coupled directions, transfer between eccentric and precessing sectors]
-software: [gwsurrogate, pyseobnr, teobresums, lalsuite, phenomxpy]
-sources: [arXiv:2311.01300]
+software: [gwsurrogate, pyseobnr, teobresums, lalsuite, phenomxpy, pyEFPE]
+sources: [arXiv:2311.01300, arXiv:2502.03929]
 checks: scripts/check_eccentric_precessing.py
 ---
 
@@ -63,6 +63,31 @@ a chosen anomaly, and eccentricity decays during the inspiral
   families do reach eccentric orbits, and are not calibrated jointly with precession.
 - [[orbital-precession-and-the-carrier-phase]]: periastron advance, which is the timescale
   that collides with the spin-precession timescale below.
+
+## Progress: a PN inspiral that is both, and what it does not settle
+
+**One of the three missing items above has moved.** `pyEFPE` (Morras, Pratten and Schmidt,
+arXiv:2502.03929, mapped at `skills/software/pyEFPE/`) is a frequency-domain
+post-Newtonian model for the inspiral of binaries that are **precessing and eccentric at
+once**, built on multiple scale analysis with analytic Fourier mode amplitudes and a
+reported speedup of order `15` over the previous implementation.
+
+**It does not close this problem, and the reason is instructive.** `pyEFPE` is an
+**inspiral-only** model: the paper states it lacks higher-order PN corrections,
+higher-order modes, mode asymmetries, tidal interactions **and the merger-ringdown
+entirely**. So it addresses item 3 above, whether the effects factorise, by not making the
+twisting-up approximation at all, while leaving items 1 and 2 untouched.
+
+**The dimension counting is unaffected**, and this is the point worth carrying. `pyEFPE`
+is analytic, so it needs no training set and pays no `2.85^9` cost. **That is exactly why
+it exists in this regime and a surrogate does not.** The `8.1x` figure above is a
+statement about what NR-calibrated models can reach, and an analytic inspiral routes
+around it by giving up the merger, which is the part that requires NR.
+
+**The trade is explicit rather than hidden**, which makes it usable: an analytic
+precessing-eccentric inspiral plus a merger that nobody can yet supply. The gap this file
+records has therefore narrowed to **the merger and ringdown of a precessing eccentric
+binary**, which is still a nine-dimensional NR problem.
 
 ## What is missing
 
