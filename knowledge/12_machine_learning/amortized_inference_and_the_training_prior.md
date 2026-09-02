@@ -1,7 +1,7 @@
 ---
 id: amortized-inference-and-the-training-prior
 title: The training distribution is the prior, and importance sampling buys it back at the cost of being likelihood-free
-layer: 13_machine_learning
+layer: 12_machine_learning
 version: 0.1.0
 maturity: provisional
 primary_source: Cuoco, Cavaglia, Heng, Keitel & Messenger (2024), arXiv:2412.15046

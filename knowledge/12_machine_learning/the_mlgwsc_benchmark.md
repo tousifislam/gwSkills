@@ -1,7 +1,7 @@
 ---
 id: the-mlgwsc-benchmark
 title: A factor of 1.4 in distance is a factor of 2.7 in events, and it is entirely the real-noise term
-layer: 13_machine_learning
+layer: 12_machine_learning
 version: 0.1.0
 maturity: provisional
 primary_source: Cuoco, Cavaglia, Heng, Keitel & Messenger (2024), arXiv:2412.15046

@@ -1,7 +1,7 @@
 ---
 id: signal-duration-and-the-analysis-window
 title: A one-second window on a ten-second chirp keeps 64 percent of the signal-to-noise, not 9
-layer: 13_machine_learning
+layer: 12_machine_learning
 version: 0.1.0
 maturity: provisional
 primary_source: Cuoco, Cavaglia, Heng, Keitel & Messenger (2024), arXiv:2412.15046

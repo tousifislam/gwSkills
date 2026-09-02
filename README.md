@@ -30,15 +30,18 @@ result, with its assumptions, validity range and failure modes attached.
 | [`05_environmental_effects`](knowledge/05_environmental_effects) | Cardoso, Biswas & Sarkar, arXiv:2511.14841 | 4 | 22 |
 | [`06_propagation_and_cosmology`](knowledge/06_propagation_and_cosmology) | Ezquiaga & van de Meent (2026) | 3 | 13 |
 | [`07_detection_and_inference`](knowledge/07_detection_and_inference) | Ezquiaga & van de Meent (2026); Veitch et al., arXiv:1409.7215; Roulet et al., arXiv:2207.03508; Sathyaprakash & Schutz, arXiv:0903.0338; IAS, GstLAL and AresGW pipelines; NANOGrav pulsar_timing_school; SKAO PTA | 12 | 60 |
-| [`10_numerical_relativity`](knowledge/10_numerical_relativity) | Sperhake, arXiv:1411.3997; Centrella et al., arXiv:1010.5260; Winicour, arXiv:0810.1903; Cook, arXiv:gr-qc/0007085; Lehner & Pretorius, arXiv:1405.4840; Baumgarte & Shapiro, arXiv:gr-qc/0211028; Cardoso et al., arXiv:1409.0014; SXS, RIT and MAYA catalogues | 8 | 34 |
-| [`09_tests_of_general_relativity`](knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259 | 3 | 14 |
 | [`08_black_hole_astrophysics`](knowledge/08_black_hole_astrophysics) | Celoria, Oliveri, Sesana & Mapelli, arXiv:1807.11489; Ezquiaga & van de Meent (2026) | 14 | 74 |
-| [`13_machine_learning`](knowledge/13_machine_learning) | Cuoco, Cavaglia, Heng, Keitel & Messenger, arXiv:2412.15046 | 6 | 28 |
+| [`09_tests_of_general_relativity`](knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259 | 3 | 14 |
+| [`10_numerical_relativity`](knowledge/10_numerical_relativity) | Sperhake, arXiv:1411.3997; Centrella et al., arXiv:1010.5260; Winicour, arXiv:0810.1903; Cook, arXiv:gr-qc/0007085; Lehner & Pretorius, arXiv:1405.4840; Baumgarte & Shapiro, arXiv:gr-qc/0211028; Cardoso et al., arXiv:1409.0014; SXS, RIT and MAYA catalogues | 8 | 34 |
 | [`11_multimessenger`](knowledge/11_multimessenger) | Corsi et al., *Front. Astron. Space Sci.* **11**, 1386748; Nicholl & Andreoni, arXiv:2410.18274; Powell & Lasky, arXiv:2410.12105; Singhal et al., arXiv:2204.05648 | 6 | 28 |
+| [`12_machine_learning`](knowledge/12_machine_learning) | Cuoco, Cavaglia, Heng, Keitel & Messenger, arXiv:2412.15046 | 6 | 28 |
 
-**The layer numbers are reserved slots, not a sequence.** They follow the plan the
-repository was designed around, so a gap means "not written yet", never "missing by
-accident":
+**The layer numbers began as reserved slots rather than a sequence**, so that a gap
+would read as "not written yet" and never as "missing by accident". **They are now
+contiguous and there are no gaps**: every slot in the original plan is written, and a
+thirteenth reserved for scientific workflows was retired rather than filled, because
+procedural knowledge about running an analysis belongs in `software/` and has no open
+primary source to anchor on.
 
 | Slot | Topic | Status |
 |---|---|---|
@@ -53,8 +56,7 @@ accident":
 | 09 | tests of general relativity | written |
 | 10 | numerical relativity | written |
 | 11 | multimessenger and counterparts | written |
-| 12 | scientific workflows | reserved |
-| 13 | machine learning and data-driven methods | written |
+| 12 | machine learning and data-driven methods | written |
 
 Each layer is anchored on **one open primary source** and stops where that source
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
@@ -153,7 +155,7 @@ filtering" is the ceiling, not an achievement, and a network's only room to win 
 where the Gaussian-noise assumption fails. **The first mock data challenge found the
 opposite**: parity on Gaussian noise, and a factor of `1.4` in distance behind PyCBC on
 real O3 noise, which is `64 %` of the detectable volume.
-[`knowledge/13_machine_learning/learned_classifiers_and_the_likelihood_ratio.md`]
+[`knowledge/12_machine_learning/learned_classifiers_and_the_likelihood_ratio.md`]
 
 **A one-second analysis window keeps 64 % of a ten-second chirp, not 9 %.** The
 concentration of signal-to-noise near merger means the duration fraction and the
@@ -161,7 +163,7 @@ information fraction differ by sevenfold, and over half the concentration comes 
 the detector's rising low-frequency noise rather than from the waveform: with a flat
 spectrum the same window keeps `30 %`. The window objection to machine-learning
 searches is real and secondary, and cannot account for the benchmark gap.
-[`knowledge/13_machine_learning/signal_duration_and_the_analysis_window.md`]
+[`knowledge/12_machine_learning/signal_duration_and_the_analysis_window.md`]
 
 **The published quadrupole formula in Flanagan & Hughes is wrong.** The journal
 version and arXiv v1 and v2 print Eq. (4.23) with the transverse projection only,

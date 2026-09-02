@@ -1,7 +1,7 @@
 ---
 id: neural-posterior-estimation-and-js-divergence
 title: The metric used to validate learned posteriors has a ceiling of 0.69 nats and a floor of 0.002
-layer: 13_machine_learning
+layer: 12_machine_learning
 version: 0.1.0
 maturity: provisional
 primary_source: Cuoco, Cavaglia, Heng, Keitel & Messenger (2024), arXiv:2412.15046

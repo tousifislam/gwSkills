@@ -155,7 +155,7 @@ The first mock data challenge put learned searches beside `PyCBC` on the same da
 `PyCBC` led by a factor of `1.4`, which is a factor of `2.7` in detectable volume.**
 The gap is not the ranking statistic, which a converged classifier reproduces exactly,
 but everything in this file that surrounds it. See
-`knowledge/13_machine_learning/the_mlgwsc_benchmark.md`.
+`knowledge/12_machine_learning/the_mlgwsc_benchmark.md`.
 
 ## Failure modes
 

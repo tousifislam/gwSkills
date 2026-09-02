@@ -1,7 +1,7 @@
 ---
 id: detector-characterization-and-noise-subtraction
 title: Glitches outnumber signals four thousand to one, and 25 Mpc of range is worth 11 percent of the sky
-layer: 13_machine_learning
+layer: 12_machine_learning
 version: 0.1.0
 maturity: provisional
 primary_source: Cuoco, Cavaglia, Heng, Keitel & Messenger (2024), arXiv:2412.15046

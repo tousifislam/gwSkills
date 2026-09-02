@@ -9,7 +9,7 @@ arXiv:0903.0338, for detection statistics, and five pipeline papers
 are actually built.
 
 Machine-learning alternatives to everything in this layer are treated in
-`knowledge/13_machine_learning`, which is anchored on a separate review and derives why
+`knowledge/12_machine_learning`, which is anchored on a separate review and derives why
 a learned detection statistic cannot beat the matched filter where the matched filter
 is optimal.
 

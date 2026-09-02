@@ -10,7 +10,7 @@ layers were already pointing at it with nowhere to point:
 needs "a redshift from somewhere else" and cannot supply one;
 `knowledge/10_numerical_relativity/matter_and_the_astrophysical_reach.md` names neutron-star
 merger physics as the leading modelling uncertainty;
-`knowledge/13_machine_learning/signal_duration_and_the_analysis_window.md` records that
+`knowledge/12_machine_learning/signal_duration_and_the_analysis_window.md` records that
 the low-latency case motivating machine learning most strongly was never benchmarked.
 
 ## Files

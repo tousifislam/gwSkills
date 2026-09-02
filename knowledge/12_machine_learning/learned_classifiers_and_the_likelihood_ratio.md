@@ -1,7 +1,7 @@
 ---
 id: learned-classifiers-and-the-likelihood-ratio
 title: A perfectly trained classifier is a matched filter, so a network cannot win where matched filtering is optimal
-layer: 13_machine_learning
+layer: 12_machine_learning
 version: 0.1.0
 maturity: provisional
 primary_source: Cuoco, Cavaglia, Heng, Keitel & Messenger (2024), arXiv:2412.15046
