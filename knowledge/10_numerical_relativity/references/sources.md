@@ -84,17 +84,27 @@ it was written for:
 - **Cardoso *et al.* (2015), arXiv:1409.0014**, "Exploring New Physics Frontiers
   Through Numerical Relativity." Numerical relativity as a general computational
   method, including higher dimensions and fundamental physics.
-- **Cook's conformal decompositions**, for initial-data construction proper.
+**Two of the four have since been taken up**: `Cook`'s conformal decompositions in
+`initial_data_and_junk_radiation.md`, and `Lehner & Pretorius` in
+`matter_and_the_astrophysical_reach.md`. **Baumgarte & Shapiro** and
+**Cardoso et al.** remain unused.
 
 ## Still needed
 
-- **Matter.** Everything here is vacuum binary black holes. Neutron-star simulations
-  bring hydrodynamics, magnetic fields and an equation of state, none of it covered.
+- **Magnetohydrodynamics and neutrino transport in detail.**
+  `matter_and_the_astrophysical_reach.md` names them as `LP` does and develops
+  neither; they are the leading modelling uncertainty for neutron-star mergers.
+- **The 3+1 foundations at textbook depth**, for which Baumgarte & Shapiro (2003),
+  gr-qc/0211028, is the right source.
+- **Numerical relativity beyond waveforms** - higher dimensions, fundamental physics,
+  perturbative benchmarking - for which Cardoso et al. (2015), arXiv:1409.0014, is the
+  right source.
 - **Gravitational collapse**, and the critical phenomena literature.
 - **Mesh refinement and computational cost**, which is what actually limits catalogue
   coverage at high mass ratio and high spin.
-- **Initial-data construction**, `Cook` proper: the conformal decompositions and how
-  binary parameters are chosen.
+- **Quasiequilibrium and thin-sandwich initial data**, the constructions that reduce
+  junk radiation by abandoning conformal flatness. `initial_data_and_junk_radiation.md`
+  names the problem; `Cook` Secs. 2.3 onward are the answer and are not used.
 - **Quantitative error budgets** for the SXS, RIT and MAYA catalogues, which is what a
   user comparing against them actually needs.
 - **The characteristic formalism**, `W` proper, if Cauchy-characteristic extraction is

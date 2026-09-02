@@ -115,6 +115,12 @@ burst — **junk radiation** — before the simulation settles.
 the discarded length is a judgement call, and the binary's parameters **after** the
 junk has left differ slightly from the ones the initial data were built for.
 
+**And for a spinning hole it is unavoidable, not merely conventional.**
+`initial_data_and_junk_radiation.md` records the theorem: no conformally flat slicing
+of Kerr exists, so conformally flat data for a spinning black hole **cannot** be the
+stationary spacetime it is meant to represent. The junk vanishes at zero spin and
+grows with it, **[verified]**.
+
 ## Assumptions and domain of validity
 
 1. **Vacuum, asymptotically flat.** Extraction assumes a well-defined null infinity.

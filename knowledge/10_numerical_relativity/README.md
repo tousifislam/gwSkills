@@ -1,8 +1,9 @@
 # Layer 10: Numerical relativity
 
-Three knowledge files, 11 checks, all passing. Anchored on Sperhake (2015),
+Five knowledge files, 19 checks, all passing. Anchored on Sperhake (2015),
 arXiv:1411.3997, with Centrella, Baker, Kelly & van Meter (2010), arXiv:1010.5260,
-Winicour (2012), arXiv:0810.1903, and Cook (2000), arXiv:gr-qc/0007085.
+Winicour (2012), arXiv:0810.1903, Cook (2000), arXiv:gr-qc/0007085, and
+Lehner & Pretorius (2014), arXiv:1405.4840.
 
 **This layer exists because it is the reference frame for most of the others and was
 missing.** Layers 02, 03 and 04 carry post-Newtonian, post-Minkowskian,
@@ -19,6 +20,8 @@ against it without stating its own error.
 | `the_3plus1_decomposition_and_hyperbolicity.md` | S 2, 3; Cook 2 | Reading ADM's failure as a numerical problem |
 | `the_2005_breakthrough.md` | S; C | Attributing the breakthrough to computing power |
 | `waveform_extraction_and_the_error_budget.md` | W 1; C IV; Cook | Quoting a convergence study as the error budget |
+| `initial_data_and_junk_radiation.md` | Cook 2, 2.2, 3.2 | Treating junk radiation as a numerical artefact |
+| `matter_and_the_astrophysical_reach.md` | LP 2, 5 | Expecting a neutron-star waveform to reach BBH accuracy by refining |
 
 ## Why the equations would not run
 
@@ -59,8 +62,31 @@ plot bounds a quarter of the budget, and refinement reaches a floor set by the o
 three: with a fourth-order scheme the coarse regime returns an order of `4` and the
 fine regime under `2` **[verified]**.
 
+## Junk radiation is a theorem
+
+`Cook` records Garat and Price: **no spatial slicing of Kerr is axisymmetric,
+conformally flat, and smooth as `a -> 0`.** So conformally flat data for a spinning
+black hole cannot be Kerr, and since Kerr is stationary, the data must carry a
+dynamical component that is spurious by construction.
+
+**It follows that junk vanishes at zero spin and grows with it** — Schwarzschild *is*
+conformally flat in isotropic coordinates, **[verified]** exactly. That is a prediction
+of the theorem, not an observation about codes.
+
+## Matter changes the numerics, not only the physics
+
+Vacuum evolution is **linearly degenerate**: smooth data stay smooth, so high-order
+finite differencing and spectral methods apply. **Hydrodynamics shocks**, so
+finite-volume shock-capturing schemes are required, and those are first order at a
+discontinuity whatever their formal order. **[verified]**: the measured order of the
+total collapses toward the shock order.
+
+**So a binary-neutron-star waveform cannot be brought to binary-black-hole accuracy by
+refining.** The methods differ because the equations do.
+
 ## Checks
 
 ```
 python scripts/check_numerical_relativity.py
+python scripts/check_initial_data.py
 ```
