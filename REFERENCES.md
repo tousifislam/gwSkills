@@ -3,7 +3,7 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All ninety-eight are open access.** No closed textbook anchors any knowledge file; the
+**All one hundred and eight are open access.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -108,6 +108,16 @@ three that were used only as private cross-checks are noted at the end.
 | 96 | Nee, P. J., Ravichandran, A., Field, S. E., Islam, T. *et al.* (2025). "Eccentric BBHs: A new framework for NR waveform surrogates" (NRSurE) | [2510.00106](https://arxiv.org/abs/2510.00106) | `03_waveform_modelling` | 1 |
 | 97 | Islam, T., Ravichandran, A., Nee, P. J. *et al.* (2026). "Including higher-order modes in a quadrupolar eccentric NR surrogate" | [2604.17868](https://arxiv.org/abs/2604.17868) | `03_waveform_modelling` | 1 |
 | 98 | Ravichandran, A., Nee, P. J., Mitman, K. *et al.* (2026). "Merger remnant and eccentricity dynamics surrogates for eccentric nonspinning BBHs" | [2605.00124](https://arxiv.org/abs/2605.00124) | `03_waveform_modelling` | 1 |
+| 99 | Green, S. R., Simpson, C. and Gair, J. (2020). "Gravitational-wave parameter estimation with autoregressive neural network flows" | [2002.07656](https://arxiv.org/abs/2002.07656) | `12_machine_learning` | 1 |
+| 100 | Green, S. R. and Gair, J. (2020). "Complete parameter inference for GW150914 using deep learning" | [2008.03312](https://arxiv.org/abs/2008.03312) | `12_machine_learning` | 1 |
+| 101 | Dax, M., Green, S. R., Gair, J., Macke, J. H., Buonanno, A. and Schölkopf, B. (2021). "Real-Time Gravitational Wave Science with Neural Posterior Estimation" (DINGO) | [2106.12594](https://arxiv.org/abs/2106.12594) | `12_machine_learning` | 1 |
+| 102 | Dax, M. *et al.* (2022). "Group Equivariant Neural Posterior Estimation" (GNPE), ICLR 2022 | [2111.13139](https://arxiv.org/abs/2111.13139) | `12_machine_learning` | 1 |
+| 103 | Dax, M. *et al.* (2023). "Neural Importance Sampling for Rapid and Reliable GW Inference" (DINGO-IS), *PRL* **130**, 171403 | [2210.05686](https://arxiv.org/abs/2210.05686) | `12_machine_learning` | 1 |
+| 104 | Wildberger, J. *et al.* (2023). "Adapting to noise distribution shifts in flow-based GW inference" | [2211.08801](https://arxiv.org/abs/2211.08801) | `12_machine_learning` | 1 |
+| 105 | Wildberger, J. B. *et al.* (2023). "Flow Matching for Scalable Simulation-Based Inference" | [2305.17161](https://arxiv.org/abs/2305.17161) | `12_machine_learning` | 1 |
+| 106 | Dax, M. *et al.* (2025). "Real-time gravitational-wave inference for binary neutron stars using machine learning" (DINGO-BNS), *Nature* | [2407.09602](https://arxiv.org/abs/2407.09602) | `12_machine_learning` | 1 |
+| 107 | Kofler, A. *et al.* (2026). "Flexible Gravitational-Wave Parameter Estimation with Transformers" (DINGO-T1) **located by search** | [2512.02968](https://arxiv.org/abs/2512.02968) | `12_machine_learning` | 1 |
+| 108 | Leyde, K., Green, S. R., Dax, M., Mould, M., Fabbri, C. M. and Gair, J. (2026). "End-to-End Population Inference from GW Strain using Transformers" (DINGO-Pop) **located by search** | [2605.11274](https://arxiv.org/abs/2605.11274) | `12_machine_learning` | 1 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded

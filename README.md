@@ -34,7 +34,7 @@ result, with its assumptions, validity range and failure modes attached.
 | [`09_tests_of_general_relativity`](knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259 | 3 | 14 |
 | [`10_numerical_relativity`](knowledge/10_numerical_relativity) | Sperhake, arXiv:1411.3997; Centrella et al., arXiv:1010.5260; Winicour, arXiv:0810.1903; Cook, arXiv:gr-qc/0007085; Lehner & Pretorius, arXiv:1405.4840; Baumgarte & Shapiro, arXiv:gr-qc/0211028; Cardoso et al., arXiv:1409.0014; SXS, RIT and MAYA catalogues | 8 | 34 |
 | [`11_multimessenger`](knowledge/11_multimessenger) | Corsi et al., *Front. Astron. Space Sci.* **11**, 1386748; Nicholl & Andreoni, arXiv:2410.18274; Powell & Lasky, arXiv:2410.12105; Singhal et al., arXiv:2204.05648 | 6 | 28 |
-| [`12_machine_learning`](knowledge/12_machine_learning) | Cuoco, Cavaglia, Heng, Keitel & Messenger, arXiv:2412.15046 | 6 | 28 |
+| [`12_machine_learning`](knowledge/12_machine_learning) | Cuoco, Cavaglia, Heng, Keitel & Messenger, arXiv:2412.15046; the DINGO lineage (10 papers, see layer sources) | 12 | 41 |
 
 **The layer numbers began as reserved slots rather than a sequence**, so that a gap
 would read as "not written yet" and never as "missing by accident". **They are now
@@ -62,7 +62,7 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**701 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+**714 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
 structural checks on the software maps below.
 
 ```
@@ -126,6 +126,25 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**Ten percent sample efficiency is a proposal off by one and a half posterior widths.**
+`DINGO-IS` reports a median efficiency of `10 %` over `42` events, two orders of
+magnitude better than standard samplers. Inverting the `ESS/N = exp(-d^2)` law derived
+elsewhere in the layer turns that into `1.52 sigma` for the network and `2.63 sigma` for
+the samplers, which says the network gets the posterior's location and scale about right
+and its shape somewhat wrong. **And the paper's two headline numbers are one statement**:
+a `100x` efficiency gain and a `10x` reduction in log-evidence uncertainty are related by
+`sigma_lnZ ~ 1/sqrt(ESS)` exactly, so quoting both as separate advantages double counts.
+[`knowledge/12_machine_learning/importance_sampling_and_the_sample_efficiency.md`]
+
+**One of the two symmetries behind a thousandfold speedup is exact and the other is
+broken by the antenna patterns.** A joint shift of the data and the coalescence time
+leaves the likelihood unchanged to `1e-14`. A *relative* shift between detectors moves
+the source around a delay ring, and the H1-L1 response ratio varies by a factor of
+**`1.71`** around one such ring, computed from `lal`'s stored geometry. **That factor is
+the whole content of the word "approximate"**: the timing half of a sky shift is exact
+and the amplitude half is not.
+[`knowledge/12_machine_learning/equivariance_and_the_pose_of_the_data.md`]
 
 **Below fifty solar masses, most of a numerical-relativity surrogate is not numerical
 relativity.** Simulations are about twenty orbits long, and twenty orbits covers the

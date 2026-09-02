@@ -1,8 +1,13 @@
-# Layer 13: Machine learning in gravitational-wave analysis
+# Layer 12: Machine learning in gravitational-wave analysis
 
-Six knowledge files, 28 checks, all passing. Anchored on Cuoco, Cavaglia, Heng, Keitel
-& Messenger (2024), arXiv:2412.15046, LIGO-P2400077, a living review of machine-learning
-applications across the whole gravitational-wave data-analysis workflow.
+Twelve knowledge files, 41 checks, all passing. Anchored on Cuoco, Cavaglia, Heng,
+Keitel & Messenger (2024), arXiv:2412.15046, a living review of machine learning across
+the whole gravitational-wave data-analysis workflow, with the `DINGO` lineage read from
+its primary sources.
+
+**The layer has two halves.** The first six files are the survey view: what machine
+learning is being used for, and how well. The second six read one programme end to end,
+which is what makes the design decisions visible rather than only the results.
 
 The review is a survey and states plainly that a quantitative comparison against
 traditional methods is outside its scope. **That is exactly the gap this layer fills.**
@@ -19,6 +24,12 @@ figures required to be self-consistent, and none is transcribed.
 | `amortized_inference_and_the_training_prior.md` | CCHKM 3.6, 8.2 | Treating a trained network's prior as adjustable after the fact |
 | `detector_characterization_and_noise_subtraction.md` | CCHKM 5, 6.3, 8.1, 11 | Quoting a range improvement without its baseline |
 | `signal_duration_and_the_analysis_window.md` | CCHKM 7.1, 7.4, 10 | Confusing the duration fraction with the information fraction |
+| `neural_posterior_estimation_in_practice.md` | DGG 2021, GG 2020 | Reading the speed as the contribution |
+| `importance_sampling_and_the_sample_efficiency.md` | DGG 2023 | Counting the efficiency and evidence gains separately |
+| `equivariance_and_the_pose_of_the_data.md` | DGG 2022 | Treating both equivariances as exact |
+| `conditioning_on_the_noise_and_the_analysis_settings.md` | WDB, KDG | Assuming conditioning removes a frozen assumption |
+| `real_time_inference_for_neutron_star_mergers.md` | DGG 2025 | Reading a 30 percent area gain as decisive for follow-up |
+| `end_to_end_population_inference.md` | LGD 2026 | Reading it as solving the selection function |
 
 ## The result that orders the layer
 
@@ -78,6 +89,49 @@ concentration is supplied by the detector's rising low-frequency noise rather th
 the waveform: with a flat spectrum the same window keeps `30 %`. So the analysis-window
 objection to machine-learning searches, which the review raises, is real but secondary,
 and cannot account for the benchmark gap.
+
+## What reading the primary sources added
+
+**Ten percent sample efficiency is a proposal off by one and a half posterior widths.**
+`DINGO-IS` reports a median efficiency of `10 %` over `42` events. Inverting the
+`ESS/N = exp(-d^2)` law derived in `amortized_inference_and_the_training_prior.md`:
+
+| | efficiency | proposal offset |
+|---|---|---|
+| **`DINGO-IS` median** | `0.10` | **`1.52 sigma`** |
+| standard samplers | `0.001` | `2.63 sigma` |
+
+**And the paper's two headline numbers are one statement.** A `100x` efficiency gain and
+a `10x` reduction in the log-evidence uncertainty are related by
+`sigma_lnZ ~ 1/sqrt(ESS)` **[verified]** exactly. Quoting both as separate advantages
+double counts.
+
+**One equivariance is exact and the other is broken by the antenna patterns.** `GNPE`
+bought three orders of magnitude by standardizing the "pose" of the data under time
+shifts. A joint shift of the data and `t_c` leaves the likelihood unchanged to `1e-14`
+**[verified]**. A *relative* shift between detectors moves the source around a delay
+ring, and the H1-L1 response ratio varies by a factor of **`1.71`** around one such ring
+**[verified]** from `lal`'s stored geometry. **That factor is the whole content of
+"approximate"**: the timing half of a sky shift is exact and the amplitude half is not.
+
+**Conditioning moves the frozen assumption up one level rather than removing it.**
+`amortized_inference_and_the_training_prior.md` lists what a trained network has baked
+in; the primary sources show that the power spectral density, the prior, the detector
+network and the frequency range were each subsequently turned into conditioning
+variables. But a network conditioned on the noise still has the *distribution* of noises
+frozen, which is why a noise-conditioned network could only be trained after an observing
+run ended, and why forecasting spectra was needed to break the circularity. **One
+spectrum from the start of O3, plus O2's variability, covered `37` real events across the
+run.**
+
+**A thirty percent smaller sky map is a factor of `1.43`.** `DINGO-BNS` reduces the
+`90 %` credible area by a median `30 %` against BAYESTAR, and layer 11 gives the
+candidate-host count as scaling linearly with area. **It is real, free, and small** next
+to the factor of `1363` in searchable volume that layer 11 computes as GW170817's actual
+advantage, or even the factor of `7` the Virgo null was worth. **The result that is not
+incremental is the pre-merger alert**: inference minutes before merger targets precursor
+emission nobody has observed, which is a different thing from a faster post-merger
+answer.
 
 ## Three source errors, recorded and asserted
 
