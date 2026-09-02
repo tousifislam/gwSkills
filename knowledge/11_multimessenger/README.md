@@ -1,6 +1,6 @@
 # Layer 11: Multimessenger astronomy and counterparts
 
-Eight knowledge files, 43 checks, all passing. Anchored on four open reviews: Corsi et al.
+Nine knowledge files, 50 checks, all passing. Anchored on four open reviews: Corsi et al.
 (2024) for the science case, Nicholl & Andreoni (2024) for follow-up practice, Powell &
 Lasky (2025) for burst sources, and Singhal et al. (2022) for the counterpart landscape.
 
@@ -25,6 +25,7 @@ the low-latency case motivating machine learning most strongly was never benchma
 | `what_emits_light_and_what_does_not.md` | KST (14); Corsi 2.1, 2.4 | Setting the tidal-radius coefficient to one |
 | `kilonova_timescales_and_the_opacity_split.md` | Metzger 3, (6)-(8) | Treating blue and red kilonovae as separate mechanisms |
 | `r_process_heating_and_the_kilonova_luminosity.md` | Metzger 4, (21)-(25) | Reading an ejecta mass off a peak luminosity |
+| `opacity_composition_and_the_kilonova_colour.md` | Metzger 3.2, T4, (18) | Inferring a composition from a brightness rather than a colour |
 
 ## Four numbers, each derived here
 

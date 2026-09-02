@@ -201,21 +201,49 @@ heating is used**, and the others remain available.
 | **the r-process budget closes to a factor of a few, using layer 08's conversion** | `check_rprocess.py` |
 | GW170817 needed the disk outflow, on both mass and velocity | `check_rprocess.py` |
 
+## The third Metzger file
+
+`opacity_composition_and_the_kilonova_colour.md` uses Sec. 3.2, Table 4, Eq. (18) and
+Fig. 8. The atomic-structure calculations, the line expansion opacity formalism, r-process
+dust condensation, and the full radiative transfer that would give a spectrum rather than
+a blackbody are all outside it.
+
+| Result derived here | Where |
+|---|---|
+| **`T_eff ~ M^-0.163 v^-0.088 kappa^-0.413`, composed from `L` and `R`** | `check_opacity.py` |
+| **one order in opacity beats two in ejecta mass for the colour** | `check_opacity.py` |
+| the colour ordering follows from the opacity alone at fixed `M` and `v` | `check_opacity.py` |
+| `A_max = 130` sits ten mass units below the lanthanide onset at `140` | `check_opacity.py` |
+| **the neutron-to-seed count overshoots by `41 %` at `Y_e = 0.40`** | `check_opacity.py` |
+| a kilonova is four orders short of ionizing its own ejecta | `check_opacity.py` |
+| the disk wind is red or blue according to the remnant's lifetime | `check_opacity.py` |
+
+**The last row is the consequential one.** Table 4 places the disk wind in both the red
+and the blue rows, separated by whether the remnant collapsed promptly or survived.
+Neutrino irradiation from a surviving neutron star raises `Y_e`, which lowers `kappa`,
+which turns the transient blue. So a kilonova colour is a clock on the remnant, and the
+remnant's survival is set by the total mass against the maximum neutron-star mass. **A
+colour is an equation-of-state measurement obtained with no waveform and no tidal
+deformability**, which is an independent route to
+`knowledge/03_waveform_modelling/tidal_phase_and_the_love_number.md`'s physics.
+
 ## Still needed
 
 - **The Hubble-constant estimator.** Layer 06 records it as still needed and this layer
   supplies only the distance-inclination degeneracy that dominates its error budget.
   Bright against dark sirens, galaxy-catalogue weighting and selection effects are not
   covered by any of these four.
-- ~~**Kilonova modelling.**~~ **Written**, in two files:
-  `kilonova_timescales_and_the_opacity_split.md` for the peak time and the opacity split,
-  and `r_process_heating_and_the_kilonova_luminosity.md` for the heating rate,
-  thermalization and the peak luminosity. What remains is narrower than the original
-  entry: the **luminosity function** across the population, which `NA` state is not
-  observationally constrained and which one event cannot supply; the wavelength-dependent
-  opacities that turn a bolometric luminosity into colours; and the ejecta `Y_e`
-  distribution that sets `kappa` in the first place, which is neutrino transport and sits
-  in `knowledge/10_numerical_relativity/`.
+- ~~**Kilonova modelling.**~~ **Written**, in three files:
+  `kilonova_timescales_and_the_opacity_split.md` for the peak time,
+  `r_process_heating_and_the_kilonova_luminosity.md` for the heating rate and the peak
+  luminosity, and `opacity_composition_and_the_kilonova_colour.md` for where the opacity
+  comes from and what the colour measures. What remains is narrower again: the
+  **luminosity function** across the population, which `NA` state is not observationally
+  constrained and which one event cannot supply; the **atomic-structure calculations**
+  behind the lanthanide opacities, which `Metzger` calls "an unsolved problem in N-body
+  quantum mechanics"; and the ejecta `Y_e` **distribution**, which is neutrino transport
+  and belongs to `knowledge/10_numerical_relativity/`. The chain from `Y_e` to a colour is
+  now closed; what feeds it is not.
 - **Jet structure.** The GW170817 afterglow constrained a structured jet, which is the
   main result of the radio-to-X-ray campaign, and none of the arithmetic here touches it.
 - **r-process yields.** `Corsi` Sec. 2.1 makes this the leading science question and
