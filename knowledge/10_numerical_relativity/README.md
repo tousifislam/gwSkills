@@ -1,9 +1,11 @@
 # Layer 10: Numerical relativity
 
-Five knowledge files, 19 checks, all passing. Anchored on Sperhake (2015),
+Seven knowledge files, 26 checks, all passing. Anchored on Sperhake (2015),
 arXiv:1411.3997, with Centrella, Baker, Kelly & van Meter (2010), arXiv:1010.5260,
 Winicour (2012), arXiv:0810.1903, Cook (2000), arXiv:gr-qc/0007085, and
-Lehner & Pretorius (2014), arXiv:1405.4840.
+Lehner & Pretorius (2014), arXiv:1405.4840, Baumgarte & Shapiro (2003),
+arXiv:gr-qc/0211028, and Cardoso, Gualtieri, Herdeiro & Sperhake (2015),
+arXiv:1409.0014. **All seven sources offered have now been used.**
 
 **This layer exists because it is the reference frame for most of the others and was
 missing.** Layers 02, 03 and 04 carry post-Newtonian, post-Minkowskian,
@@ -22,6 +24,8 @@ against it without stating its own error.
 | `waveform_extraction_and_the_error_budget.md` | W 1; C IV; Cook | Quoting a convergence study as the error budget |
 | `initial_data_and_junk_radiation.md` | Cook 2, 2.2, 3.2 | Treating junk radiation as a numerical artefact |
 | `matter_and_the_astrophysical_reach.md` | LP 2, 5 | Expecting a neutron-star waveform to reach BBH accuracy by refining |
+| `choosing_coordinates.md` | BS 2.1, 5 | Choosing `alpha = 1` because it is simplest |
+| `numerical_relativity_beyond_waveforms.md` | Cardoso 2, 3, 5, 6 | Reading "numerical relativity" as "BBH waveforms" |
 
 ## Why the equations would not run
 
@@ -84,9 +88,28 @@ total collapses toward the shock order.
 **So a binary-neutron-star waveform cannot be brought to binary-black-hole accuracy by
 refining.** The methods differ because the equations do.
 
+## The gauge problem, exactly
+
+The simplest slicing, `alpha = 1`, fails in closed form. In vacuum the trace of the
+extrinsic curvature obeys `dK/dt = A_ij A^ij + K^2/3`, whose right-hand side is
+non-negative, so any perturbation grows without bound:
+
+```
+K( t )  =  3 K_0 / ( 3 - K_0 t )        singular at   t = 3 / K_0
+```
+
+**[verified]** in closed form and by integration, **and the blow-up time is
+resolution independent**. No refinement postpones it; the gauge must change. Maximal
+slicing does so by imposing `K = 0`, which turns the lapse into the solution of an
+**elliptic** equation — accurate, expensive, and the reason the hyperbolic `1 + log`
+driver of the 2005 methods matters.
+
 ## Checks
 
 ```
 python scripts/check_numerical_relativity.py
 python scripts/check_initial_data.py
+python scripts/check_gauge_conditions.py
 ```
+
+

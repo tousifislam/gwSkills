@@ -57,8 +57,9 @@ coordinate freedom, and they must be **chosen**. **[verified]** that the countin
 out: 6 metric components evolved, 4 gauge functions free.
 
 **And the choice is not cosmetic.** A bad gauge drives coordinates into the
-singularity; a good one avoids it. Gauge conditions are where much of the difficulty
-of numerical relativity actually lives, which is not obvious from the equations.
+singularity; a good one avoids it. **`choosing_coordinates.md` makes this exact**: the
+simplest choice, `alpha = 1`, reaches a coordinate singularity at a computable time
+`t = 3/K_0`, in a spacetime that may be becoming flat.
 
 ## Why ADM will not run
 

@@ -84,21 +84,26 @@ it was written for:
 - **Cardoso *et al.* (2015), arXiv:1409.0014**, "Exploring New Physics Frontiers
   Through Numerical Relativity." Numerical relativity as a general computational
   method, including higher dimensions and fundamental physics.
-**Two of the four have since been taken up**: `Cook`'s conformal decompositions in
-`initial_data_and_junk_radiation.md`, and `Lehner & Pretorius` in
-`matter_and_the_astrophysical_reach.md`. **Baumgarte & Shapiro** and
-**Cardoso et al.** remain unused.
+**All four have since been taken up**: `Cook`'s conformal decompositions in
+`initial_data_and_junk_radiation.md`, `Lehner & Pretorius` in
+`matter_and_the_astrophysical_reach.md`, `Baumgarte & Shapiro` in
+`choosing_coordinates.md`, and `Cardoso et al.` in
+`numerical_relativity_beyond_waveforms.md`. **Every source offered for this layer is
+now in use.**
 
 ## Still needed
 
 - **Magnetohydrodynamics and neutrino transport in detail.**
   `matter_and_the_astrophysical_reach.md` names them as `LP` does and develops
   neither; they are the leading modelling uncertainty for neutron-star mergers.
-- **The 3+1 foundations at textbook depth**, for which Baumgarte & Shapiro (2003),
-  gr-qc/0211028, is the right source.
-- **Numerical relativity beyond waveforms** - higher dimensions, fundamental physics,
-  perturbative benchmarking - for which Cardoso et al. (2015), arXiv:1409.0014, is the
-  right source.
+- **Slice stretching**, the pathology maximal slicing buys its singularity avoidance
+  with. `choosing_coordinates.md` names it and does not develop it.
+- **Horizon finding**, `BS` Sec. 6: apparent against event horizons, and the
+  quasi-local diagnostics that replace waveform extraction in non-astrophysical
+  simulations.
+- **Higher-dimensional and AdS formalism**, `Cardoso` Secs. 4 and 6.2. The effective
+  `3+1` reduction is named in `numerical_relativity_beyond_waveforms.md` and not
+  derived.
 - **Gravitational collapse**, and the critical phenomena literature.
 - **Mesh refinement and computational cost**, which is what actually limits catalogue
   coverage at high mass ratio and high spin.

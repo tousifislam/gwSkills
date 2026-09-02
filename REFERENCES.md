@@ -3,7 +3,7 @@
 Every source you supplied during the build of this repository, in the order you gave
 them, with where each one ended up.
 
-**All thirty-three are open access.** No closed textbook anchors any knowledge file; the
+**All thirty-five are open access.** No closed textbook anchors any knowledge file; the
 three that were used only as private cross-checks are noted at the end.
 
 ## Sources you supplied
@@ -43,6 +43,8 @@ three that were used only as private cross-checks are noted at the end.
 | 31 | Winicour, J. (2012). "Characteristic Evolution and Matching." *Living Rev. Rel.* **15**, 2 | [0810.1903](https://arxiv.org/abs/0810.1903) | `10_numerical_relativity` | 1 |
 | 32 | Cook, G. B. (2000). "Initial Data for Numerical Relativity." *Living Rev. Rel.* **3**, 5 | [gr-qc/0007085](https://arxiv.org/abs/gr-qc/0007085) | `10_numerical_relativity` | 2 |
 | 33 | Lehner, L. and Pretorius, F. (2014). "Numerical Relativity and Astrophysics." *ARA&A* **52**, 661 | [1405.4840](https://arxiv.org/abs/1405.4840) | `10_numerical_relativity` | 1 |
+| 34 | Baumgarte, T. W. and Shapiro, S. L. (2003). "Numerical Relativity and Compact Binaries." *Phys. Rept.* **376**, 41 | [gr-qc/0211028](https://arxiv.org/abs/gr-qc/0211028) | `10_numerical_relativity` | 1 |
+| 35 | Cardoso, V., Gualtieri, L., Herdeiro, C. and Sperhake, U. (2015). "Exploring New Physics Frontiers Through Numerical Relativity." *Living Rev. Rel.* **18**, 1 | [1409.0014](https://arxiv.org/abs/1409.0014) | `10_numerical_relativity` | 1 |
 
 You supplied items 1, 7, 8, 9, 19 and 24 as PDF or publisher links rather than arXiv
 abstract pages; the arXiv identifiers above were resolved afterwards and are recorded
@@ -73,17 +75,6 @@ renumbering. The five layers that use it each carry this caveat.
 
 Item 8, the Cardoso ICTS-TIFR notes, was also supplied as a Center of Gravity PDF
 link, but **does** have an arXiv identifier (2511.14841) and is pinned to it.
-
-## Offered but not used
-
-Four numerical-relativity reviews were supplied and deliberately not taken, to keep
-layer 10 to the gap it was written for. They are recorded in
-`knowledge/10_numerical_relativity/references/sources.md` with what each would suit:
-**Baumgarte & Shapiro (2003)**, [gr-qc/0211028](https://arxiv.org/abs/gr-qc/0211028),
-for the 3+1 foundations at textbook depth; and **Cardoso et al. (2015)**,
-[1409.0014](https://arxiv.org/abs/1409.0014), for numerical relativity beyond waveform
-modelling. Lehner & Pretorius and Cook's conformal decompositions have since been
-taken up, as items 32 and 33.
 
 ## Sources added without being asked
 
