@@ -1,12 +1,13 @@
 """Run every validation script in the repository and summarise.
 
-Five sets of checks, all under skills/:
+Six sets of checks, all under skills/:
 
   skills/knowledge/<layer>/scripts/check_*.py   atomic, source-anchored knowledge
   skills/ideas/<domain>/scripts/check_*.py      open problems, and the size of each gap
   skills/software/_checks/scripts/check_*.py    structural checks on the code maps
   skills/_graph/scripts/check_graph.py          the graph the other three form
   skills/negative_results/scripts/check_*.py    the registry of nulls, and its pointers
+  skills/pitfalls/<domain>/scripts/check_*.py   traps, each one sprung rather than stated
 
 A file whose checks fail should not be trusted until the discrepancy is resolved:
 either the text is wrong, or the software it describes has changed.
@@ -33,6 +34,12 @@ ROOT = pathlib.Path(__file__).parent
 SKILLS = ROOT / "skills"
 REQUIRED_KNOWLEDGE_FIELDS = ("id", "title", "layer", "version", "maturity",
                              "primary_source", "checks")
+REQUIRED_PITFALL_FIELDS = ("id", "title", "domain", "version", "severity",
+                           "tempting_inference", "sources", "checks")
+PITFALL_SEVERITY = {"high", "medium", "low"}
+PITFALL_SECTIONS = ("## Tempting inference", "## Why it is wrong",
+                    "## The demonstration", "## Symptoms", "## Correct practice")
+
 REQUIRED_IDEA_FIELDS = ("id", "title", "domain", "version", "status", "maturity",
                         "origin_type", "statement_strength", "question", "sources",
                         "checks")
@@ -64,6 +71,10 @@ def collections():
     negatives = SKILLS / "negative_results"
     if negatives.is_dir():
         found.append(("negatives", negatives))
+    pitfalls = SKILLS / "pitfalls"
+    if pitfalls.is_dir():
+        found.extend(("pitfalls", path) for path in sorted(pitfalls.iterdir())
+                     if path.is_dir() and not path.name.startswith("."))
     ideas = SKILLS / "ideas"
     if ideas.is_dir():
         found.extend(("ideas", path) for path in sorted(ideas.iterdir())
@@ -107,7 +118,7 @@ def known_ids():
     three are checked now.
     """
     found = set()
-    for tree in ("knowledge", "ideas"):
+    for tree in ("knowledge", "ideas", "pitfalls"):
         directory = SKILLS / tree
         if not directory.is_dir():
             continue
@@ -159,6 +170,52 @@ def validate_ideas(directory, packages):
         if not fields.get("question", "").rstrip().endswith("?"):
             problems.append(f"{path.name}: 'question' is not a question")
         for listed in SOFTWARE_LIST.findall(path.read_text()):
+            for name in (x.strip() for x in listed.split(",")):
+                if name and name not in packages:
+                    problems.append(f"{path.name}: no software map for '{name}'")
+        target = fields.get("checks", "null")
+        if target not in ("null", "") and not (directory / target).is_file():
+            problems.append(f"{path.name}: checks '{target}' does not exist")
+    return problems
+
+
+def validate_pitfalls(directory, identifiers, packages):
+    """Return a list of problems in one pitfalls domain.
+
+    The load-bearing check is that `tempting_inference` exists and reads as an
+    inference.  A pitfall without it is a warning, and the tree has a whole knowledge
+    layer of warnings already; the syllogism is what this tree adds.  The demonstration
+    section is required for the same reason: a trap nobody has sprung is a trap nobody
+    needs to believe.
+    """
+    problems = []
+    for path in sorted(directory.glob("*.md")):
+        if path.name in ("README.md", "SCHEMA.md"):
+            continue
+        text = path.read_text()
+        fields = frontmatter(path)
+        if fields is None:
+            problems.append(f"{path.name}: no frontmatter")
+            continue
+        for field in REQUIRED_PITFALL_FIELDS:
+            if field not in fields:
+                problems.append(f"{path.name}: missing '{field}'")
+        severity = fields.get("severity")
+        if severity is not None and severity not in PITFALL_SEVERITY:
+            problems.append(f"{path.name}: severity is '{severity}'")
+        if fields.get("domain") not in (None, directory.name):
+            problems.append(f"{path.name}: domain '{fields.get('domain')}' "
+                            f"is not '{directory.name}'")
+        inference = fields.get("tempting_inference", "")
+        if len(inference) < 40:
+            problems.append(f"{path.name}: 'tempting_inference' is too thin")
+        elif "therefore" not in inference.lower() and ", so " not in inference.lower():
+            problems.append(f"{path.name}: 'tempting_inference' does not read as an "
+                            f"inference; it needs a conclusion that does not follow")
+        for section in PITFALL_SECTIONS:
+            if section not in text:
+                problems.append(f"{path.name}: no '{section}' section")
+        for listed in SOFTWARE_LIST.findall(text):
             for name in (x.strip() for x in listed.split(",")):
                 if name and name not in packages:
                     problems.append(f"{path.name}: no software map for '{name}'")
@@ -255,6 +312,9 @@ def main():
                         + validate_cross_references(directory, identifiers))
         elif tree == "ideas":
             problems = (validate_ideas(directory, packages)
+                        + validate_cross_references(directory, identifiers))
+        elif tree == "pitfalls":
+            problems = (validate_pitfalls(directory, identifiers, packages)
                         + validate_cross_references(directory, identifiers))
         else:
             problems = []       # software maps and the graph carry their own

@@ -40,7 +40,7 @@ INLINE_LIST = re.compile(r"(?m)^software:\s*\[(.*?)\]")
 WIKI_LINK = re.compile(r"\[\[([a-z0-9-]+)\]\]")
 
 NOT_CONTENT = {"README.md", "SCHEMA.md", "sources.md", "PLAN.md", "GRAPH.md",
-               "EXPLORATION.md"}
+               "EXPLORATION.md", "REGISTRY.md"}
 
 LAYER_LABEL = {
     "01_fundamentals": "01 fundamentals",
@@ -60,6 +60,9 @@ LAYER_LABEL = {
     "astrophysics": "astrophysics",
     "cosmology": "cosmology",
     "data_analysis": "data analysis",
+    "waveform_modeling": "pitfalls: waveforms",
+    "surrogate_modeling": "pitfalls: surrogates",
+    "parameter_estimation": "pitfalls: PE",
 }
 
 
@@ -102,7 +105,7 @@ class Graph:
         if software.is_dir():
             self.packages = {p.name for p in software.iterdir()
                              if p.is_dir() and not p.name.startswith("_")}
-        for tree in ("knowledge", "ideas"):
+        for tree in ("knowledge", "ideas", "pitfalls"):
             directory = SKILLS / tree
             if not directory.is_dir():
                 continue

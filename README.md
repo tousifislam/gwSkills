@@ -20,6 +20,7 @@ skills/
   knowledge/     twelve layers of source-anchored physics
   ideas/         thirty-three open problems, each with the size of its gap derived
   software/      thirty-seven code maps
+  pitfalls/      ten traps, each sprung by its own check rather than described
   negative_results/  a registry of nulls: what is ruled out, and what that does not imply
   GRAPH.md       the graph the three trees form, generated and checked
   REFERENCES.md  every source, and where it landed
@@ -76,8 +77,8 @@ stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
 **788 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
-`ideas/`, 9 on the skill graph, 8 on the negative-result registry, and 297 structural
-checks on the software maps below. **1256 in total.**
+`ideas/`, 21 in `pitfalls/`, 9 on the skill graph, 8 on the negative-result registry, and
+297 structural checks on the software maps below. **1277 in total.**
 
 ```
 python run_checks.py
@@ -109,6 +110,34 @@ Group identifies X as an outstanding challenge" and "combining A and B might sol
 different kinds of sentence and only one can be cited. Three of the thirty-three are
 `agent-generated-hypothesis` outright; nine carry at least one claim labelled that way.
 **One file has been corrected by a source since it was written**, and says so at the top.
+
+## Pitfalls
+
+> A pitfall is a procedure, interpretation, assumption, convention or numerical choice
+> that looks reasonable but can produce a scientifically wrong conclusion.
+
+[`skills/pitfalls/`](skills/pitfalls) is separated from `negative_results/` by what it
+claims. That tree says *X has been shown not to occur*; this one says
+**if you do X this way, you can fool yourself.**
+
+Every file carries a **`tempting_inference`**: the false step written as a syllogism, so
+the break is visible rather than described.
+
+```
+premise      the mismatch between these two waveforms is 6.7e-4
+conclusion   therefore they are interchangeable
+             ^ at what total mass, against which noise curve?
+```
+
+And every file's check **springs the trap** instead of asserting it, constructing the case
+where the inference fails and measuring how wrong it gets. Ten pitfalls across four
+domains, `21` checks. The validator refuses a `tempting_inference` that reads as a warning
+rather than an inference, and refuses a pitfall with no demonstration.
+
+**This is a first increment.** Eight further domains are named in the tree as deliberately
+absent. The target is not a large number of warnings: the knowledge tree already carries
+**1138 `Failure modes` bullets**, and a pitfall that only restates one has not earned its
+file.
 
 ## Negative results
 
@@ -192,6 +221,19 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**A mismatch is not a property of a waveform pair.** Take one physical error, `0.5`
+radians tapered over the last two gravitational-wave cycles before peak, hold it fixed,
+and measure the mismatch of `IMRPhenomD` against itself with an aLIGO noise curve. It
+gives `6.7e-4` at `10` solar masses and `1.25e-2` at `160`: **a factor of `18.6` from a
+factor of one in the error.** And the direction is the reverse of the folklore that merger
+errors hide inside an integrated overlap. They hide at **low** mass, where the
+signal-to-noise ratio lives in the long inspiral, and are exposed at high mass where the
+merger is the whole signal. The lightest row also sits below the `1.7e-3` discrete-grid
+floor of a default `match` call, so the case where the error is best hidden is the case
+the standard tool cannot resolve. A model validated at one total mass is not validated at
+another.
+[`skills/pitfalls/waveform_modeling/mismatch_depends_on_mass_and_psd.md`]
 
 **A continuous-wave upper limit means nothing until it beats the spindown limit, and the
 limit is easiest to beat where it is least interesting.** Assume counterfactually that
