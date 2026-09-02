@@ -111,11 +111,42 @@ it was written for:
 `numerical_relativity_beyond_waveforms.md`. **Every source offered for this layer is
 now in use.**
 
+## `Foucart`
+
+Foucart, F. (2023). "Neutrino transport in general relativistic neutron star merger
+simulations." *Living Rev. Comput. Astrophys.* **9**, 1. arXiv:2209.02538.
+**Open access.**
+
+A `40000`-word review of the transport algorithms: equilibrium distributions, the moment
+formalism and its closures, Monte Carlo methods, and the neutrino-matter interaction
+rates. **`neutrino_transport_and_the_electron_fraction.md` uses its physical framing, its
+component table and its scheme comparisons, and none of the algorithmic content**, which
+remains available.
+
+| Result derived here | Where |
+|---|---|
+| **a `Delta Y_e` of `0.1` between schemes is the width of the whole blue/purple band** | `check_neutrinos.py` |
+| **the scheme choice flips red to blue: `10` in opacity, `2.59` in colour temperature** | `check_neutrinos.py` |
+| the closure choice, a few percent, stays inside one band | `check_neutrinos.py` |
+| **velocity controls the colour through composition, threefold over the direct term** | `check_neutrinos.py` |
+| faster ejecta is redder, not hotter, which reverses the direct scaling | `check_neutrinos.py` |
+
+**The cross-layer point.** Layer 11's
+`opacity_composition_and_the_kilonova_colour.md` concludes that a kilonova colour measures
+the remnant's lifetime and therefore the equation of state. This file supplies the caveat:
+the `Y_e` that determines the colour is uncertain, between transport schemes solving the
+same equations, by the width of the band the conclusion depends on. And that spread is a
+**lower** bound, because oscillations, pair annihilation and inelastic scattering are
+outside the equations being compared.
+
 ## Still needed
 
-- **Magnetohydrodynamics and neutrino transport in detail.**
-  `matter_and_the_astrophysical_reach.md` names them as `LP` does and develops
-  neither; they are the leading modelling uncertainty for neutron-star mergers.
+- ~~**Magnetohydrodynamics and neutrino transport in detail.**~~ **Neutrino transport
+  is written**: `neutrino_transport_and_the_electron_fraction.md`, from Foucart (2023),
+  arXiv:2209.02538, covering what sets the ejecta electron fraction and how much the
+  algorithm choice moves it. **Magnetohydrodynamics remains open**: `Foucart` covers
+  where it matters, not how it is solved, and the wind that carries most of the ejecta
+  mass is magnetically driven.
 - **Slice stretching**, the pathology maximal slicing buys its singularity avoidance
   with. `choosing_coordinates.md` names it and does not develop it.
 - **Horizon finding**, `BS` Sec. 6: apparent against event horizons, and the

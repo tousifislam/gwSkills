@@ -241,9 +241,12 @@ deformability**, which is an independent route to
   **luminosity function** across the population, which `NA` state is not observationally
   constrained and which one event cannot supply; the **atomic-structure calculations**
   behind the lanthanide opacities, which `Metzger` calls "an unsolved problem in N-body
-  quantum mechanics"; and the ejecta `Y_e` **distribution**, which is neutrino transport
-  and belongs to `knowledge/10_numerical_relativity/`. The chain from `Y_e` to a colour is
-  now closed; what feeds it is not.
+  quantum mechanics"; and the ejecta `Y_e` **distribution**, which is now written in
+  `knowledge/10_numerical_relativity/neutrino_transport_and_the_electron_fraction.md`.
+  The chain from `Y_e` to a colour is closed, and what feeds it is now bounded: transport
+  schemes disagree on `Y_e` by the width of the blue/purple band, which is enough to flip
+  the predicted colour. What remains genuinely open is the population luminosity function,
+  the lanthanide atomic data, and the magnetohydrodynamics that drives most of the mass.
 - **Jet structure.** The GW170817 afterglow constrained a structured jet, which is the
   main result of the radio-to-X-ray campaign, and none of the arithmetic here touches it.
 - **r-process yields.** `Corsi` Sec. 2.1 makes this the leading science question and

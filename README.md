@@ -32,7 +32,7 @@ result, with its assumptions, validity range and failure modes attached.
 | [`07_detection_and_inference`](knowledge/07_detection_and_inference) | Ezquiaga & van de Meent (2026); Veitch et al., arXiv:1409.7215; Roulet et al., arXiv:2207.03508; Sathyaprakash & Schutz, arXiv:0903.0338; IAS, GstLAL and AresGW pipelines; NANOGrav pulsar_timing_school; SKAO PTA | 12 | 60 |
 | [`08_black_hole_astrophysics`](knowledge/08_black_hole_astrophysics) | Celoria, Oliveri, Sesana & Mapelli, arXiv:1807.11489; Ezquiaga & van de Meent (2026); Mandel & Broekgaarden, arXiv:2107.14239 | 15 | 80 |
 | [`09_tests_of_general_relativity`](knowledge/09_tests_of_general_relativity) | Yunes, Siemens & Yagi, arXiv:2408.05240; Dhanpal et al., arXiv:1804.03297; Islam et al., arXiv:1910.14259; Freire & Wex, arXiv:2407.16540 | 4 | 19 |
-| [`10_numerical_relativity`](knowledge/10_numerical_relativity) | Sperhake, arXiv:1411.3997; Centrella et al., arXiv:1010.5260; Winicour, arXiv:0810.1903; Cook, arXiv:gr-qc/0007085; Lehner & Pretorius, arXiv:1405.4840; Baumgarte & Shapiro, arXiv:gr-qc/0211028; Cardoso et al., arXiv:1409.0014; SXS, RIT and MAYA catalogues | 8 | 34 |
+| [`10_numerical_relativity`](knowledge/10_numerical_relativity) | Sperhake, arXiv:1411.3997; Centrella et al., arXiv:1010.5260; Winicour, arXiv:0810.1903; Cook, arXiv:gr-qc/0007085; Lehner & Pretorius, arXiv:1405.4840; Baumgarte & Shapiro, arXiv:gr-qc/0211028; Cardoso et al., arXiv:1409.0014; SXS, RIT and MAYA catalogues; Foucart, arXiv:2209.02538 | 9 | 42 |
 | [`11_multimessenger`](knowledge/11_multimessenger) | Corsi et al., *Front. Astron. Space Sci.* **11**, 1386748; Nicholl & Andreoni, arXiv:2410.18274; Powell & Lasky, arXiv:2410.12105; Singhal et al., arXiv:2204.05648; Metzger, arXiv:1910.01617; Kyutoku et al., arXiv:2110.06218 | 9 | 50 |
 | [`12_machine_learning`](knowledge/12_machine_learning) | Cuoco, Cavaglia, Heng, Keitel & Messenger, arXiv:2412.15046; the DINGO lineage (10 papers, see layer sources) | 12 | 41 |
 
@@ -62,7 +62,7 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**762 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
+**770 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 239
 structural checks on the software maps below.
 
 ```
@@ -126,6 +126,18 @@ That discipline has already paid: the `ln(4v)` absorption at 3PN in
 not stated in any of the source texts.
 
 ## Findings worth the click
+
+**The choice of neutrino transport scheme decides whether a kilonova is predicted red or
+blue.** The ejecta electron fraction sets the opacity, and the lanthanide threshold sits
+at `Y_e ~ 0.25` with the blue/purple band spanning `0.25` to `0.35`, a width of `0.10`.
+Foucart reports that leakage and two-moment schemes disagree by exactly that: `Delta Y_e
+~ 0.1`. Propagating through layer 11's ladder, `Y_e = 0.20` gives `kappa = 30` and red,
+`Y_e = 0.30` gives `kappa = 3` and blue, **a factor of ten in opacity and `2.59` in colour
+temperature, from a numerical method.** The closure choice, which looks like the arbitrary
+ingredient, is a few percent and crosses nothing; **omitting absorption is what bites.**
+And the spread is a lower bound, since oscillations are outside the equations being
+compared.
+[`knowledge/10_numerical_relativity/neutrino_transport_and_the_electron_fraction.md`]
 
 **A kilonova's colour measures composition and essentially nothing else, and it is a
 clock on the remnant.** Composing the luminosity and photosphere scalings gives

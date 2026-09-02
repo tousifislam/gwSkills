@@ -1,6 +1,6 @@
 # Layer 10: Numerical relativity
 
-Eight knowledge files, 34 checks, all passing. Anchored on Sperhake (2015),
+Nine knowledge files, 42 checks, all passing. Anchored on Sperhake (2015),
 arXiv:1411.3997, with Centrella, Baker, Kelly & van Meter (2010), arXiv:1010.5260,
 Winicour (2012), arXiv:0810.1903, Cook (2000), arXiv:gr-qc/0007085, and
 Lehner & Pretorius (2014), arXiv:1405.4840, Baumgarte & Shapiro (2003),
@@ -27,6 +27,7 @@ against it without stating its own error.
 | `choosing_coordinates.md` | BS 2.1, 5 | Choosing `alpha = 1` because it is simplest |
 | `numerical_relativity_beyond_waveforms.md` | Cardoso 2, 3, 5, 6 | Reading "numerical relativity" as "BBH waveforms" |
 | `catalogue_error_budgets.md` | Boyle; Healy & Lousto; Ferguson | Quoting "numerical relativity error" as one number |
+| `neutrino_transport_and_the_electron_fraction.md` | Foucart 2, 6, (2) | Quoting an ejecta electron fraction without the transport scheme |
 
 ## Why the equations would not run
 
