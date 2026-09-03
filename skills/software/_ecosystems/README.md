@@ -24,10 +24,11 @@ crosswalks drifting as packages are remapped.
 | [`pulsar_timing.md`](pulsar_timing.md) | Nanohertz gravitational waves from a pulsar array |
 | [`stochastic_background.md`](stochastic_background.md) | Isotropic backgrounds in ground-based data |
 | [`rapid_alerts.md`](rapid_alerts.md) | What happens to a candidate between detection and a telescope |
+| [`parameter_estimation.md`](parameter_estimation.md) | Given a candidate, what were the source's parameters |
 
 **Further crosswalks are deliberately absent rather than forgotten**: compact-binary
-search, parameter estimation, numerical relativity, population inference, lensing and LISA
-are all mappable and none is written yet.
+search, numerical relativity, population inference, lensing and LISA are all mappable and
+none is written yet.
 
 ## Why these three came first
 
