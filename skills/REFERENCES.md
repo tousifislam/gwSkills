@@ -3,8 +3,8 @@
 Every source consulted during the build of this repository, in the order it was added,
 with where each one ended up.
 
-**All one hundred and sixty rows are open access; two are the same paper supplied
-twice, so one hundred and fifty-nine distinct works. Three are recorded as assessed and
+**All one hundred and seventy-five rows are open access; two are the same paper supplied
+twice, so one hundred and seventy-four distinct works. Three are recorded as assessed and
 not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
 policy on textbooks is at the end.
 
@@ -171,6 +171,21 @@ policy on textbooks is at the end.
 | 158 | Katz, M. L., Bayle, J.-B., Chua, A. J. K. and Vallisneri, M. (2022). "Assessing the data-analysis impact of LISA orbit approximations using a GPU-accelerated response model" | [2204.06633](https://arxiv.org/abs/2204.06633) | `software/fastlisaresponse` | 0 |
 | 159 | Bozzola, G. (2021). "kuibit: Analyzing Einstein Toolkit simulations with Python." *JOSS* **6**, 3099 | [doi:10.21105/joss.03099](https://doi.org/10.21105/joss.03099) | `software/kuibit` | 0 |
 | 160 | The SXS collaboration, `SpECTRE`, a task-based discontinuous Galerkin numerical relativity code | [doi:10.5281/zenodo.22125118](https://doi.org/10.5281/zenodo.22125118) | `software/spectre` | 0 |
+| 161 | LIGO and Virgo Collaborations (2018). "Effects of Data Quality Vetoes on a Search for Compact Binary Coalescences in Advanced LIGO's First Observing Run." *Class. Quantum Grav.* **35**, 065010 | [1710.02185v4](https://arxiv.org/abs/1710.02185) | `13_detector_characterization` | 4 |
+| 162 | Buikema, A., Cahillane, C., Mansell, G. L. *et al.* (2020). "Sensitivity and Performance of the Advanced LIGO Detectors in the Third Observing Run." *Phys. Rev. D* **102**, 062003 | [2008.01301v2](https://arxiv.org/abs/2008.01301) | `13_detector_characterization` | 8 |
+| 163 | Virgo Collaboration (2022). "Calibration of Advanced Virgo and reconstruction of detector strain h(t) during the Observing Run O3." *Class. Quantum Grav.* **39**, 045006 | [2107.03294v3](https://arxiv.org/abs/2107.03294) | `13_detector_characterization` | 4 |
+| 164 | LIGO Scientific Collaboration (2017). "Calibration of the Advanced LIGO detectors for the discovery of the binary black-hole merger GW150914." *Phys. Rev. D* **95**, 062003 | [1602.03845v2](https://arxiv.org/abs/1602.03845) | `13_detector_characterization` | 4 |
+| 165 | Wade, M., Betzwieser, J., Bhattacharjee, D. *et al.* (2025). "Toward Low-Latency, High-Fidelity Calibration of the LIGO Detectors with Enhanced Monitoring Tools" | [2508.08423v2](https://arxiv.org/abs/2508.08423) | `13_detector_characterization` | 0 |
+| 166 | LIGO Scientific Collaboration (2015). "Advanced LIGO." *Class. Quantum Grav.* **32**, 074001 | [1411.4547v1](https://arxiv.org/abs/1411.4547) | `13_detector_characterization` | 4 |
+| 167 | Danilishin, S. L. and Khalili, F. Ya. (2012). "Quantum Measurement Theory in Gravitational-Wave Detectors." *Living Rev. Rel.* **15**, 5 | [1203.1706v2](https://arxiv.org/abs/1203.1706) | `13_detector_characterization` | 4 |
+| 168 | Bond, C., Brown, D., Freise, A. and Strain, K. (2016). "Interferometer Techniques for Gravitational-Wave Detection." *Living Rev. Rel.* **19**, 3 **barely used, see layer sources** | [0909.3661v3](https://arxiv.org/abs/0909.3661) | `13_detector_characterization` | 0 |
+| 169 | Nguyen, P., Schofield, R. M. S., Effler, A. *et al.* (2021). "Environmental Noise in Advanced LIGO Detectors." *Class. Quantum Grav.* **38**, 145001 | [2101.09935v2](https://arxiv.org/abs/2101.09935) | `13_detector_characterization` | 4 |
+| 170 | LIGO and Virgo Collaborations (2016). "Characterization of transient noise in Advanced LIGO relevant to gravitational wave signal GW150914." *Class. Quantum Grav.* **33**, 134001 | [1602.03844v3](https://arxiv.org/abs/1602.03844) | `13_detector_characterization` | 4 |
+| 171 | Virgo Collaboration (2023). "Virgo Detector Characterization and Data Quality: tools." *Class. Quantum Grav.* **40**, 185006 | [2210.15634v2](https://arxiv.org/abs/2210.15634) | `13_detector_characterization` | 5 |
+| 172 | Virgo Collaboration (2023). "Virgo Detector Characterization and Data Quality: results from the O3 run." *Class. Quantum Grav.* **40**, 185005 | [2210.15633v2](https://arxiv.org/abs/2210.15633) | `13_detector_characterization` | 5 |
+| 173 | Arnaud, N. (2022). "LIGO-Virgo detector characterization and data quality (DetChar): from the O3 performance to the O4 preparation" | [2204.03566v1](https://arxiv.org/abs/2204.03566) | `13_detector_characterization` | 5 |
+| 174 | LIGO and Virgo Collaborations (2015). "Characterization of the LIGO detectors during their sixth science run." *Class. Quantum Grav.* **32**, 115012 | [1410.7764v2](https://arxiv.org/abs/1410.7764) | `13_detector_characterization` | 5 |
+| 175 | LIGO and Virgo Collaborations (2020). "A guide to LIGO-Virgo detector noise and extraction of transient gravitational-wave signals." *Class. Quantum Grav.* **37**, 055002 | [1908.11170v3](https://arxiv.org/abs/1908.11170) | `13_detector_characterization` | 0 |
 | 155 | Hoy, C. and Raymond, V. (2021). "PESummary: The code agnostic Parameter Estimation Summary page builder." *SoftwareX* **15**, 100765 | [doi:10.1016/j.softx.2021.100765](https://doi.org/10.1016/j.softx.2021.100765) | `software/pesummary` | 0 |
 
 Items 1, 7, 8, 9, 19 and 24 entered as PDF or publisher links rather than arXiv abstract
