@@ -26,10 +26,10 @@ crosswalks drifting as packages are remapped.
 | [`rapid_alerts.md`](rapid_alerts.md) | What happens to a candidate between detection and a telescope |
 | [`parameter_estimation.md`](parameter_estimation.md) | Given a candidate, what were the source's parameters |
 | [`lisa.md`](lisa.md) | The millihertz band, where every ground-based habit has to be unlearned |
+| [`numerical_relativity.md`](numerical_relativity.md) | Solving the Einstein equations, and using what comes out |
 
 **Further crosswalks are deliberately absent rather than forgotten**: compact-binary
-search, numerical relativity, population inference and lensing are all mappable and none is
-written yet.
+search, population inference and lensing are all mappable and none is written yet.
 
 ## Why these three came first
 

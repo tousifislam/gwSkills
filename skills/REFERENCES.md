@@ -3,8 +3,8 @@
 Every source consulted during the build of this repository, in the order it was added,
 with where each one ended up.
 
-**All one hundred and fifty-eight rows are open access; two are the same paper supplied
-twice, so one hundred and fifty-seven distinct works. Three are recorded as assessed and
+**All one hundred and sixty rows are open access; two are the same paper supplied
+twice, so one hundred and fifty-nine distinct works. Three are recorded as assessed and
 not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
 policy on textbooks is at the end.
 
@@ -169,6 +169,8 @@ policy on textbooks is at the end.
 | 156 | Williams, M. J., Veitch, J. and Messenger, C. (2023). "Importance nested sampling with normalising flows" | [2302.08526](https://arxiv.org/abs/2302.08526) | `software/nessai` | 0 |
 | 157 | Katz, M. L., Marsat, S., Chua, A. J. K., Babak, S. and Larson, S. L. (2020). "GPU-accelerated massive black hole binary parameter estimation with LISA" | [2005.01827](https://arxiv.org/abs/2005.01827) | `software/BBHx` | 0 |
 | 158 | Katz, M. L., Bayle, J.-B., Chua, A. J. K. and Vallisneri, M. (2022). "Assessing the data-analysis impact of LISA orbit approximations using a GPU-accelerated response model" | [2204.06633](https://arxiv.org/abs/2204.06633) | `software/fastlisaresponse` | 0 |
+| 159 | Bozzola, G. (2021). "kuibit: Analyzing Einstein Toolkit simulations with Python." *JOSS* **6**, 3099 | [doi:10.21105/joss.03099](https://doi.org/10.21105/joss.03099) | `software/kuibit` | 0 |
+| 160 | The SXS collaboration, `SpECTRE`, a task-based discontinuous Galerkin numerical relativity code | [doi:10.5281/zenodo.22125118](https://doi.org/10.5281/zenodo.22125118) | `software/spectre` | 0 |
 | 155 | Hoy, C. and Raymond, V. (2021). "PESummary: The code agnostic Parameter Estimation Summary page builder." *SoftwareX* **15**, 100765 | [doi:10.1016/j.softx.2021.100765](https://doi.org/10.1016/j.softx.2021.100765) | `software/pesummary` | 0 |
 
 Items 1, 7, 8, 9, 19 and 24 entered as PDF or publisher links rather than arXiv abstract
