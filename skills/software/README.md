@@ -1,9 +1,9 @@
 # Software maps
 
-Ninety-four gravitational wave codes, each mapped once so an agent does not have to read the
+One hundred gravitational wave codes, each mapped once so an agent does not have to read the
 repository before it can use it.
 
-One of the ninety-four, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
+One of the hundred, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
 the Black Hole Perturbation Toolkit is an umbrella of twenty-four packages, of which
 five (`qnm`, `KerrGeoPy`, `FastEMRIWaveforms`, `BHPTNRSurrogate`, `WaSABI`) are mapped
 in source here and the rest are listed with language, status and purpose so they can be found. It says so explicitly,

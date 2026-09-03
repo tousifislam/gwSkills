@@ -3,8 +3,8 @@
 Every source consulted during the build of this repository, in the order it was added,
 with where each one ended up.
 
-**All one hundred and fifty rows are open access; two are the same paper supplied
-twice, so one hundred and forty-nine distinct works. Three are recorded as assessed and
+**All one hundred and fifty-two rows are open access; two are the same paper supplied
+twice, so one hundred and fifty-one distinct works. Three are recorded as assessed and
 not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
 policy on textbooks is at the end.
 
@@ -162,6 +162,8 @@ policy on textbooks is at the end.
 | 148 | Pitkin, M. *et al.* (2022). "CWInPy: A Python package for inference with continuous gravitational-wave signals from pulsars." *JOSS* | [doi:10.21105/joss.04568](https://doi.org/10.21105/joss.04568) | `software/cwinpy` | 0 |
 | 149 | Bayley, J. *et al.* (2019). "SOAP: A generalised application of the Viterbi algorithm to searches for continuous gravitational waves." *Phys. Rev. D* **100**, 023006 | [doi:10.1103/PhysRevD.100.023006](https://doi.org/10.1103/PhysRevD.100.023006) | `software/soapcw` | 0 |
 | 150 | Renzini, A. I. *et al.*, `pygwb`, the LVK isotropic stochastic-background pipeline | [git.ligo.org/pygwb/pygwb](https://git.ligo.org/pygwb/pygwb) | `software/pygwb` | 0 |
+| 151 | Singer, L. P. and Price, L. R. (2016). "Rapid Bayesian position reconstruction for gravitational-wave transients" (BAYESTAR). *Phys. Rev. D* **93**, 024013 | [1508.03634](https://arxiv.org/abs/1508.03634) | `software/ligo.skymap` | 0 |
+| 152 | Nitz, A. H. (2024). "Robust, Rapid, and Simple Gravitational-wave Parameter Estimation" (GAMES) | [2410.05190](https://arxiv.org/abs/2410.05190) | `software/games-rapid-pe` | 0 |
 
 Items 1, 7, 8, 9, 19 and 24 entered as PDF or publisher links rather than arXiv abstract
 pages. The arXiv identifiers above were resolved afterwards and are recorded so the

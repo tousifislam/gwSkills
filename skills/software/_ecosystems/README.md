@@ -23,11 +23,11 @@ crosswalks drifting as packages are remapped.
 | [`continuous_waves.md`](continuous_waves.md) | Long-lived signals from spinning neutron stars |
 | [`pulsar_timing.md`](pulsar_timing.md) | Nanohertz gravitational waves from a pulsar array |
 | [`stochastic_background.md`](stochastic_background.md) | Isotropic backgrounds in ground-based data |
+| [`rapid_alerts.md`](rapid_alerts.md) | What happens to a candidate between detection and a telescope |
 
-**This is a first increment**, covering the three domains whose knowledge files had no
-software pointing at them. Further crosswalks are deliberately absent rather than
-forgotten: compact-binary search, parameter estimation, rapid alerts, numerical relativity,
-population inference, lensing and LISA are all mappable and none is written yet.
+**Further crosswalks are deliberately absent rather than forgotten**: compact-binary
+search, parameter estimation, numerical relativity, population inference, lensing and LISA
+are all mappable and none is written yet.
 
 ## Why these three came first
 
