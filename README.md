@@ -17,7 +17,7 @@ Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
 
 ```
 skills/
-  knowledge/     thirteen layers of source-anchored physics
+  knowledge/     fourteen layers of source-anchored physics
   ideas/         thirty-three open problems, each with the size of its gap derived
   software/      one hundred and nine code maps, plus ecosystem crosswalks
   pitfalls/      eleven traps, each sprung by its own check rather than described
@@ -51,6 +51,7 @@ result, with its assumptions, validity range and failure modes attached.
 | [`11_multimessenger`](skills/knowledge/11_multimessenger) | Corsi et al., *Front. Astron. Space Sci.* **11**, 1386748; Nicholl & Andreoni, arXiv:2410.18274; Powell & Lasky, arXiv:2410.12105; Singhal et al., arXiv:2204.05648; Metzger, arXiv:1910.01617; Kyutoku et al., arXiv:2110.06218 | 9 | 50 |
 | [`12_machine_learning`](skills/knowledge/12_machine_learning) | Cuoco, Cavaglia, Heng, Keitel & Messenger, arXiv:2412.15046; the DINGO lineage (10 papers, see layer sources) | 12 | 41 |
 | [`13_detector_characterization`](skills/knowledge/13_detector_characterization) | Nguyen et al., arXiv:2101.09935; Buikema et al., arXiv:2008.01301; Virgo DetChar, arXiv:2210.15633 and arXiv:2210.15634; Danilishin & Khalili, arXiv:1203.1706; plus 7 more, see layer sources | 7 | 29 |
+| [`14_scattering_amplitudes`](skills/knowledge/14_scattering_amplitudes) | Buonanno et al., arXiv:2204.05194; Dlapa, Kälin, Liu, Neef & Porto, arXiv:2210.05541; Porto, Riva & Yang, arXiv:2409.05860; Georgoudis, Heissenberg & Russo, arXiv:2312.07452 and arXiv:2402.06361; Bini, Damour & Geralico, arXiv:2309.14925; Sen, arXiv:2408.08851; plus 6 more, see layer sources | 9 | 57 |
 
 **The layer numbers began as reserved slots rather than a sequence**, so that a gap
 would read as "not written yet" and never as "missing by accident". **They are now
@@ -78,10 +79,10 @@ Each layer is anchored on **one open primary source** and stops where that sourc
 stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
-**853 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
+**910 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
 `ideas/`, 24 in `pitfalls/`, 9 on the skill graph, 9 on scientific practice, 8 on the
 negative-result registry, and 881 structural checks on the software maps and ecosystem crosswalks below.
-**1938 in total.**
+**1995 in total.**
 
 ```
 python run_checks.py

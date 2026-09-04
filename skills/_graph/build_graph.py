@@ -56,6 +56,7 @@ LAYER_LABEL = {
     "11_multimessenger": "11 multimessenger",
     "12_machine_learning": "12 machine learning",
     "13_detector_characterization": "13 detector characterization",
+    "14_scattering_amplitudes": "14 scattering amplitudes",
     "waveform_modelling": "waveform modelling",
     "fundamental_physics": "fundamental physics",
     "astrophysics": "astrophysics",

@@ -4,7 +4,7 @@ The skill set itself: three trees, and the reference list that covers them.
 
 | | |
 |---|---|
-| [`knowledge/`](knowledge) | **What a quantity means.** Twelve layers of atomic, source-anchored physics, one file per result, with its assumptions, validity range and failure modes attached. |
+| [`knowledge/`](knowledge) | **What a quantity means.** Fourteen layers of atomic, source-anchored physics, one file per result, with its assumptions, validity range and failure modes attached. |
 | [`ideas/`](ideas) | **What is still open, and how far.** Thirty research problems from the community white papers, each with the size of its own gap derived and checked. |
 | [`software/`](software) | **Where the code is.** One directory per package: what it is for, which module does which job, and which of its conventions will bite you. |
 | [`scientific_practice/`](scientific_practice) | **How to think about science.** Source-grounded views from scientists who wrote about their own practice, each anchored to a place in this repository where it was followed or violated. |

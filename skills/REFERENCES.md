@@ -3,8 +3,8 @@
 Every source consulted during the build of this repository, in the order it was added,
 with where each one ended up.
 
-**All one hundred and seventy-five rows are open access; two are the same paper supplied
-twice, so one hundred and seventy-four distinct works. Three are recorded as assessed and
+**All one hundred and ninety rows are open access; two are the same paper supplied
+twice, so one hundred and eighty-nine distinct works. Three are recorded as assessed and
 not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
 policy on textbooks is at the end.
 
@@ -186,6 +186,21 @@ policy on textbooks is at the end.
 | 173 | Arnaud, N. (2022). "LIGO-Virgo detector characterization and data quality (DetChar): from the O3 performance to the O4 preparation" | [2204.03566v1](https://arxiv.org/abs/2204.03566) | `13_detector_characterization` | 5 |
 | 174 | LIGO and Virgo Collaborations (2015). "Characterization of the LIGO detectors during their sixth science run." *Class. Quantum Grav.* **32**, 115012 | [1410.7764v2](https://arxiv.org/abs/1410.7764) | `13_detector_characterization` | 5 |
 | 175 | LIGO and Virgo Collaborations (2020). "A guide to LIGO-Virgo detector noise and extraction of transient gravitational-wave signals." *Class. Quantum Grav.* **37**, 055002 | [1908.11170v3](https://arxiv.org/abs/1908.11170) | `13_detector_characterization` | 0 |
+| 176 | Buonanno, A., Khalil, M., O'Connell, D., Roiban, R., Solon, M. P. and Zeng, M. (2022). "Snowmass White Paper: Gravitational Waves and Scattering Amplitudes" | [2204.05194v1](https://arxiv.org/abs/2204.05194) | `14_scattering_amplitudes` | 3 |
+| 177 | Dlapa, C., Kälin, G., Liu, Z., Neef, J. and Porto, R. A. (2023). "Radiation Reaction and Gravitational Waves at Fourth Post-Minkowskian Order." *Phys. Rev. Lett.* **130**, 101401 | [2210.05541v1](https://arxiv.org/abs/2210.05541) | `14_scattering_amplitudes` | 4 |
+| 178 | Dlapa, C., Kälin, G., Liu, Z. and Porto, R. A. (2024). "Local-in-time Conservative Binary Dynamics at Fourth Post-Minkowskian Order." *Phys. Rev. Lett.* **132**, 221401 | [2403.04853v2](https://arxiv.org/abs/2403.04853) | `14_scattering_amplitudes` | 2 |
+| 179 | Porto, R. A., Riva, M. M. and Yang, Z. (2025). "Nonlinear Gravitational Radiation Reaction: Failed Tail, Memories & Squares." *JHEP* | [2409.05860v2](https://arxiv.org/abs/2409.05860) | `14_scattering_amplitudes` | 2 |
+| 180 | Dlapa, C., Kälin, G., Liu, Z. and Porto, R. A. (2025). "Local-in-Time Conservative Binary Dynamics at Fifth Post-Minkowskian and First Self-Force Orders" | [2506.20665v1](https://arxiv.org/abs/2506.20665) | `14_scattering_amplitudes` | 2 |
+| 181 | Adamo, T., Cristofoli, A., Ilderton, A. and Klisch, S. (2023). "All order gravitational waveforms from scattering amplitudes." *Phys. Rev. Lett.* **131**, 011601 | [2210.04696v2](https://arxiv.org/abs/2210.04696) | `14_scattering_amplitudes` | 1 |
+| 182 | Georgoudis, A., Heissenberg, C. and Russo, R. (2024). "An eikonal-inspired approach to the gravitational scattering waveform." *JHEP* **03**, 089 | [2312.07452v2](https://arxiv.org/abs/2312.07452) | `14_scattering_amplitudes` | 3 |
+| 183 | Georgoudis, A., Heissenberg, C. and Russo, R. (2024). "Post-Newtonian Multipoles from the Next-to-Leading Post-Minkowskian Gravitational Waveform." *Phys. Rev. D* | [2402.06361v3](https://arxiv.org/abs/2402.06361) | `14_scattering_amplitudes` | 3 |
+| 184 | Alessio, F. and Di Vecchia, P. (2024). "2PM waveform from loop corrected soft theorems" | [2402.06533v2](https://arxiv.org/abs/2402.06533) | `14_scattering_amplitudes` | 1 |
+| 185 | Bini, D., Damour, T. and Geralico, A. (2024). "Comparing One-loop Gravitational Bremsstrahlung Amplitudes to the Multipolar-Post-Minkowskian Waveform." *Phys. Rev. D* **108**, 124052 **use v3, which corrects Eqs. (8.11) to (8.13) and (9.14)** | [2309.14925v3](https://arxiv.org/abs/2309.14925) | `14_scattering_amplitudes` | 2 |
+| 186 | Bini, D., Damour, T. and Geralico, A. (2024). "Gravitational Bremsstrahlung Waveform at the fourth Post-Minkowskian order and the second Post-Newtonian level" | [2407.02076v1](https://arxiv.org/abs/2407.02076) | `14_scattering_amplitudes` | 1 |
+| 187 | Sen, A. (2025). "Gravitational Wave Tails from Soft Theorem: A Short Review" | [2408.08851v2](https://arxiv.org/abs/2408.08851) | `14_scattering_amplitudes` | 1 |
+| 188 | Georgoudis, A., Gonçalves, V., Heissenberg, C. and Parra-Martinez, J. (2025). "Nonlinear Gravitational Memory in the Post-Minkowskian Expansion" | [2506.20733v1](https://arxiv.org/abs/2506.20733) | `14_scattering_amplitudes` | 1 |
+| 189 | Damour, T. (2020). "Radiative contribution to classical gravitational scattering at the third order in G." *Phys. Rev. D* **102**, 124008 **added, see layer sources** | [2010.01641v1](https://arxiv.org/abs/2010.01641) | `14_scattering_amplitudes` | 4 |
+| 190 | Kälin, G. and Porto, R. A. (2020). "From Boundary Data to Bound States." *JHEP* **01**, 072 **added, see layer sources** | [1910.03008v4](https://arxiv.org/abs/1910.03008) | `14_scattering_amplitudes` | 2 |
 | 155 | Hoy, C. and Raymond, V. (2021). "PESummary: The code agnostic Parameter Estimation Summary page builder." *SoftwareX* **15**, 100765 | [doi:10.1016/j.softx.2021.100765](https://doi.org/10.1016/j.softx.2021.100765) | `software/pesummary` | 0 |
 
 Items 1, 7, 8, 9, 19 and 24 entered as PDF or publisher links rather than arXiv abstract
@@ -246,7 +261,7 @@ link, but **does** have an arXiv identifier (2511.14841) and is pinned to it.
 
 ## Sources added without being asked
 
-Five sources were introduced to fill gaps rather than supplied by you, and are listed
+Seven sources were introduced to fill gaps rather than supplied by you, and are listed
 here for completeness:
 
 | Reference | Identifier | Layer |
@@ -256,8 +271,10 @@ here for completeness:
 | Berti, E. and Klein, A. (2014). "Mixing of spherical and spheroidal modes." | [1408.1860](https://arxiv.org/abs/1408.1860) | `04_black_holes` |
 | Jiménez-Forteza, X. *et al.* (2017). *Final mass and spin fits* | [1611.00332](https://arxiv.org/abs/1611.00332) | `04_black_holes` |
 | Berti, E. and Cardoso, V. (2006). *Quasinormal ringing excitation factors* | [gr-qc/0605118](https://arxiv.org/abs/gr-qc/0605118) | `04_black_holes` |
+| Damour, T. (2020). "Radiative contribution to classical gravitational scattering at the third order in G." | [2010.01641](https://arxiv.org/abs/2010.01641) | `14_scattering_amplitudes` |
+| Kälin, G. and Porto, R. A. (2020). "From Boundary Data to Bound States." | [1910.03008](https://arxiv.org/abs/1910.03008) | `14_scattering_amplitudes` |
 
-All five are open access.
+All seven are open access.
 
 ## Sources deliberately not used
 
