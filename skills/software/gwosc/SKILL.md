@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [data_access]
 package: gwosc
 mapped_against: "gwosc client at commit 9b72b79, 2026-07-13, read 2026-09-02"
 repository: https://git.ligo.org/gwosc/client

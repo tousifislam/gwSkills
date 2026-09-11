@@ -11,6 +11,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: phenomxpy
 mapped_against: "phenomxpy at commit 4121faf, 2026-06-23, read 2026-09-02"
 repository: https://gitlab.com/imrphenom-dev/phenomxpy

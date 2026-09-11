@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [lensing]
 package: glworia
 mapped_against: "glworia at commit dbedd36, 2024-03-22, read 2026-09-02"
 repository: https://github.com/mhycheung/glworia

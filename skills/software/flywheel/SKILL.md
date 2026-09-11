@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation, multimessenger]
 package: flywheel
 mapped_against: "flywheel at commit 6afb7da, 2026-05-25, read 2026-09-02"
 repository: https://github.com/JayWadekar/flywheel

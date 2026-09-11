@@ -110,9 +110,11 @@ result. What it needs instead:
 1. **`CODEMAP.md`**, written from the repository rather than from its documentation.
    Structure, then a module guide, then dependencies, then a working entry point.
 2. **`SKILL.md`** with frontmatter carrying `name` (matching the directory),
-   `description` (saying *when to load this*), `version`, `maturity`, `kind`, `package`,
-   `mapped_against`, `repository`, `repository_access`, `pypi`, `documentation` and
-   `related`.
+   `description` (saying *when to load this*), `version`, `maturity`, `kind`, `domain`,
+   `package`, `mapped_against`, `repository`, `repository_access`, `pypi`,
+   `documentation` and `related`. `domain` is an inline list from the vocabulary in
+   [`skills/software/README.md`](skills/software/README.md#domain-tags), primary tag
+   first; a new tag means adding it to that table and to the check together.
 3. **A forge URL and a PyPI answer**, in the frontmatter and echoed in the Links table.
    `repository` points at GitHub, GitLab, Bitbucket or LIGO GitLab; `pypi` is either the
    project URL or `none`, and the Links row then says *not on PyPI*. Verify the URLs

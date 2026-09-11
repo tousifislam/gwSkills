@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [lensing]
 package: lensinggw
 mapped_against: "lensingGW at commit 1e81393, 2021-05-19, read 2026-09-02"
 repository: https://gitlab.com/gpagano/lensinggw

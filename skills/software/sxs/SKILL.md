@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [numerical_relativity]
 package: sxs
 mapped_against: "sxs 2026.0.2"
 repository: https://github.com/sxs-collaboration/sxs

@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: jaxnrsur
 mapped_against: "JaxNRSur at commit 6839d7c, 2025-08-14, read 2026-09-02"
 repository: https://github.com/kazewong/JaxNRSur

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [ringdown_and_remnants]
 package: gw_remnant
 mapped_against: "gw_remnant 0.4.0, repository state of 2026-08-19"
 repository: https://github.com/tousifislam/gw_remnant

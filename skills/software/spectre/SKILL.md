@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [numerical_relativity]
 package: spectre
 mapped_against: "spectre at commit f6c47d1, 2026-09-02, read 2026-09-02"
 repository: https://github.com/sxs-collaboration/spectre

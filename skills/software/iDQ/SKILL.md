@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [detector_characterization, machine_learning]
 package: idq
 mapped_against: "iDQ at commit f66ec50, 2026-04-21, from git.ligo.org, read 2026-09-02"
 repository: https://git.ligo.org/reed.essick/iDQ

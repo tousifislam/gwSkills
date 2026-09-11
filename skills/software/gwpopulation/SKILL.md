@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: gwpopulation
 mapped_against: "gwpopulation at commit b3a34f9, 2026-07-17, read 2026-09-02"
 repository: https://github.com/ColmTalbot/gwpopulation

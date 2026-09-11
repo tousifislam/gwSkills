@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: EOBRun_module
 mapped_against: "TEOBResumS Dali branch, repository state of 2026-07-10"
 repository: https://bitbucket.org/eob_ihes/teobresums/

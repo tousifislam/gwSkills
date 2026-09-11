@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling, perturbation_theory, lisa]
 package: few
 mapped_against: "FastEMRIWaveforms repository state of 2026-09-01, branch master"
 repository: https://github.com/BlackHolePerturbationToolkit/FastEMRIWaveforms

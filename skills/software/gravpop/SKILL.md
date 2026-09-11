@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: gravpop
 mapped_against: "gravpop at commit 3b2cadf, 2025-11-14, read 2026-09-02"
 repository: https://github.com/potatoasad/gravpop

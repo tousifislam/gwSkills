@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [cosmology, populations]
 package: chimera-gw
 mapped_against: "CHIMERA 2.0.0, commit fd35f89, 2026-06-09, read 2026-09-02"
 repository: https://github.com/CosmoStatGW/CHIMERA

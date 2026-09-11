@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation, waveform_modelling]
 package: EigROQ
 mapped_against: "EigROQ at commit 84758b3, 2023-07-26, read 2026-09-02"
 repository: https://github.com/gmorras/EigROQ

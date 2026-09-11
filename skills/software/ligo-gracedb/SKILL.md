@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [multimessenger]
 package: ligo-gracedb
 mapped_against: "gracedb client at commit 21b78ed, 2026-08-17, read 2026-09-02"
 repository: https://git.ligo.org/computing/gracedb/client

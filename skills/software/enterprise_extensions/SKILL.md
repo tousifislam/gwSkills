@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [pulsar_timing, parameter_estimation]
 package: enterprise_extensions
 mapped_against: "enterprise_extensions at commit 0448a5f, 2026-07-15, read 2026-09-02"
 repository: https://github.com/nanograv/enterprise_extensions

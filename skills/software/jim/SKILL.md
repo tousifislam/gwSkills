@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation]
 package: jimgw
 mapped_against: "jim at commit 3d01168, 2025-07-24, read 2026-09-02"
 repository: https://github.com/kazewong/jim

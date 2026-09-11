@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [detector_characterization, searches, parameter_estimation]
 package: BayesWaveUtils
 mapped_against: "bayeswave at commit 3970a54, 2026-04-30, from git.ligo.org, read 2026-09-02"
 repository: https://git.ligo.org/lscsoft/bayeswave

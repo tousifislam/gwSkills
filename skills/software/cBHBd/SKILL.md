@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: cbhbd
 mapped_against: "cbhbd 1.0.1, repository state of 2026-06-30"
 repository: https://github.com/cBHBd/cBHBd

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling, perturbation_theory]
 package: not a Python package (Mathematica paclet)
 mapped_against: "WaSABI paclet 1.1.3, repository state of 2026-01-29"
 repository: https://github.com/BlackHolePerturbationToolkit/WaSABI

@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [numerical_relativity]
 package: kuibit
 mapped_against: "kuibit at commit 8bf134a, 2026-08-27, read 2026-09-02"
 repository: https://github.com/Sbozzolo/kuibit

@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [multimessenger, searches]
 package: gwcelery
 mapped_against: "gwcelery at commit ef971a8, 2026-09-01, read 2026-09-02"
 repository: https://git.ligo.org/emfollow/gwcelery

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: WF4Py
 mapped_against: "WF4Py at commit 38c5436, 2023-01-17, read 2026-09-02"
 repository: https://github.com/CosmoStatGW/WF4Py

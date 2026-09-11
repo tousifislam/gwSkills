@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling, searches, parameter_estimation]
 package: lal, lalsimulation
 mapped_against: "lalsuite 7.26"
 repository: https://git.ligo.org/lscsoft/lalsuite

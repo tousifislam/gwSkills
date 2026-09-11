@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: gwMiner
 mapped_against: "unversioned, repository state of 2025-07-28"
 repository: https://github.com/tousifislam/gwMiner

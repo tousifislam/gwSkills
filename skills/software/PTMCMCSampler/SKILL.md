@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [pulsar_timing, parameter_estimation]
 package: PTMCMCSampler
 mapped_against: "PTMCMCSampler at commit dd837f9, 2025-10-24, read 2026-09-02"
 repository: https://github.com/jellis18/PTMCMCSampler

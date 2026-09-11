@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [lensing, parameter_estimation]
 package: modwaveforms
 mapped_against: "modwaveforms at commit ff71786, 2025-10-07, read 2026-09-02"
 repository: https://github.com/ezquiaga/modwaveforms

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [lisa, parameter_estimation]
 package: lisaanalysistools
 mapped_against: "LISAanalysistools at commit 3b0a949, 2026-05-05, read 2026-09-02"
 repository: https://github.com/mikekatz04/LISAanalysistools

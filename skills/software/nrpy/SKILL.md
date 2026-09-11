@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [numerical_relativity]
 package: nrpy
 mapped_against: "nrpy at commit d82c1e3, 2026-08-31, read 2026-09-02"
 repository: https://github.com/nrpy/nrpy

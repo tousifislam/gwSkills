@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [multimessenger, machine_learning]
 package: kilonovanet
 mapped_against: "kilonovanet at commit c1632fc, 2021-12-11, read 2026-09-02"
 repository: https://github.com/klukosiute/kilonovanet

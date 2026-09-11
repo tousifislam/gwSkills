@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: cmc
 mapped_against: "CMC-COSMIC at commit e919b44, 2026-08-31, read 2026-09-02"
 repository: https://github.com/ClusterMonteCarlo/CMC-COSMIC

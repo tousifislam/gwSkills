@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation]
 package: dynesty
 mapped_against: "dynesty at commit d8affbc, 2026-08-08, read 2026-09-02"
 repository: https://github.com/joshspeagle/dynesty

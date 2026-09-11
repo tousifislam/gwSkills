@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [lisa, waveform_modelling, parameter_estimation]
 package: BBHx
 mapped_against: "BBHx at commit a5838ae, 2025-12-17, read 2026-09-02"
 repository: https://github.com/mikekatz04/BBHx

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [ringdown_and_remnants, perturbation_theory]
 package: BHPTNRremnant
 mapped_against: "BHPTNRremnant 0.0.4, repository state of 2026-02-25"
 repository: https://github.com/tousifislam/BHPTNR_Remnant

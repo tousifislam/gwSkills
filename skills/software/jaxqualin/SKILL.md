@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [ringdown_and_remnants]
 package: jaxqualin
 mapped_against: "jaxqualin at commit f30c5c9, 2026-02-19, read 2026-09-02"
 repository: https://github.com/mhycheung/jaxqualin

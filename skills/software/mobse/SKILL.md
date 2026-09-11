@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: mobse
 mapped_against: "mobse_open at commit 07f0d13, 2022-03-19, read 2026-09-02"
 repository: https://gitlab.com/micmap/mobse_open

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [lensing]
 package: lenstronomy
 mapped_against: "lenstronomy at commit a8726f6, 2026-08-30, read 2026-09-02"
 repository: https://github.com/lenstronomy/lenstronomy

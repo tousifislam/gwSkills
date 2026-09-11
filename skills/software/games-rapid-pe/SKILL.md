@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation]
 package: games-rapid-pe
 mapped_against: "games-rapid-pe at commit f60badf, 2024-10-08, read 2026-09-02"
 repository: https://github.com/gwastro/games-rapid-pe

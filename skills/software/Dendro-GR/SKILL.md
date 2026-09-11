@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [numerical_relativity]
 package: Dendro-GR
 mapped_against: "Dendro-GR at commit b3261e2, 2026-05-07, read 2026-09-02"
 repository: https://github.com/paralab/Dendro-GR

@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [ringdown_and_remnants]
 package: gwtails
 mapped_against: "gwtails 0.1.0, repository state of 2026-02-25"
 repository: https://github.com/tousifislam/gwtails

@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling, parameter_estimation]
 package: ripple
 mapped_against: "ripple at commit 41a64d4, 2024-04-29, read 2026-09-02"
 repository: https://github.com/kazewong/ripple

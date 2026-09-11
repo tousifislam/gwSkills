@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [multimessenger]
 package: surrogate_kne
 mapped_against: "surrogate_kne at commit 9935024, 2023-06-01, read 2026-09-02"
 repository: https://github.com/markoris/surrogate_kne

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [continuous_waves, parameter_estimation]
 package: cwinpy
 mapped_against: "cwinpy at commit 2cbb5be, 2026-06-13, read 2026-09-02"
 repository: https://github.com/cwinpy/cwinpy

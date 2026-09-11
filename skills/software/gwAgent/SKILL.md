@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [llm_agents, waveform_modelling]
 package: not a Python package
 mapped_against: "unversioned, repository state of 2026-05-13"
 repository: https://github.com/tousifislam/gwAgent

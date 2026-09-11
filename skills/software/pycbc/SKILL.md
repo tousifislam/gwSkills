@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [searches, parameter_estimation, waveform_modelling]
 package: pycbc
 mapped_against: "PyCBC 2.11.0"
 repository: https://github.com/gwastro/pycbc

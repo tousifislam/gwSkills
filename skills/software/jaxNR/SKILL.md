@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: contributed-unreviewed
 kind: software-map
+domain: [numerical_relativity]
 package: jaxNR
 mapped_against: "jaxNR at commit 6f7fd32, 2024-12-17, read 2026-09-02"
 repository: https://github.com/kazewong/jaxNR

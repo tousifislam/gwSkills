@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations, environmental_effects]
 package: mcfacts
 mapped_against: "McFACTS at commit 2d89bb6, 2026-02-10, read 2026-09-02"
 repository: https://github.com/McFACTS/McFACTS

@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: gw_eccentricity
 mapped_against: "gw_eccentricity at commit 9cc4b8f, 2026-09-01, read 2026-09-02"
 repository: https://github.com/vijayvarma392/gw_eccentricity

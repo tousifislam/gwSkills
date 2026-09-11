@@ -11,6 +11,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling, ringdown_and_remnants]
 package: gwModels
 mapped_against: "gwModels 0.2.0, repository state of 2026-08-03"
 repository: https://github.com/tousifislam/gwModels

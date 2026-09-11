@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation, machine_learning]
 package: nessai
 mapped_against: "nessai at commit fe11c84, 2026-06-29, read 2026-09-02"
 repository: https://github.com/mj-will/nessai

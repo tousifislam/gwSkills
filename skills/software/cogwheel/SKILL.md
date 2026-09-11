@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation]
 package: cogwheel
 mapped_against: "cogwheel-pe 1.6.0, repository state of 2026-04-07"
 repository: https://github.com/jroulet/cogwheel

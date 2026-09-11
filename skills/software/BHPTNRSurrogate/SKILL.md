@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling, perturbation_theory]
 package: BHPTNRSurrogate
 mapped_against: "BHPTNRSurrogate 0.1.0, repository state of 2026-08-19"
 repository: https://github.com/tousifislam/BHPTNRSurrogate

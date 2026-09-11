@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [ringdown_and_remnants, numerical_relativity]
 package: qnmfits
 mapped_against: "qnmfits 2025.3.1, repository state of 2026-01-20"
 repository: https://github.com/sxs-collaboration/qnmfits

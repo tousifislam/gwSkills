@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [searches]
 package: pycwb
 mapped_against: "pycWB at commit e93feb5, 2026-09-02, from git.ligo.org, read 2026-09-02"
 repository: https://git.ligo.org/yumeng.xu/pycwb

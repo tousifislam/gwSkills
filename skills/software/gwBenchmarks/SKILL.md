@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [llm_agents]
 package: gwbenchmarks
 mapped_against: "gwbenchmarks 0.1.0, repository state of 2026-08-19"
 repository: https://github.com/tousifislam/gwBenchmarks

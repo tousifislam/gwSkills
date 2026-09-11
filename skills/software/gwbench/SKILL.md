@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [forecasting]
 package: gwbench
 mapped_against: "gwbench at commit 4a591ba, 2026-07-09, read 2026-09-02"
 repository: https://gitlab.com/sborhanian/gwbench

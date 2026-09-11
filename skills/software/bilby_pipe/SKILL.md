@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation]
 package: bilby_pipe
 mapped_against: "bilby_pipe at commit be6c770, 2026-09-01, from git.ligo.org, read 2026-09-02"
 repository: https://git.ligo.org/lscsoft/bilby_pipe

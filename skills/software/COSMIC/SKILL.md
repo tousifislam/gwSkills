@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: cosmic
 mapped_against: "COSMIC at commit ebc3a70, 2026-08-04, read 2026-09-02"
 repository: https://github.com/COSMIC-PopSynth/COSMIC

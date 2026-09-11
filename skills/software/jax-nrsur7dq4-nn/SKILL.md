@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling, machine_learning, parameter_estimation]
 package: jax_nrsur7dq4_nn
 mapped_against: "jax-nrsur7dq4-nn 0.1.0, commit 94b4686, 2026-07-29, read 2026-09-02"
 repository: https://github.com/mpuerrer/jax-nrsur7dq4-nn

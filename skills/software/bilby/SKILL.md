@@ -11,6 +11,7 @@ description: >
 version: 0.1.0
 maturity: validated
 kind: software-map
+domain: [parameter_estimation, populations]
 package: bilby
 mapped_against: "bilby 2.8.0, installed package state of 2026-09-01"
 repository: https://github.com/bilby-dev/bilby

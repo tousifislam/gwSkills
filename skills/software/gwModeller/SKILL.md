@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling, numerical_relativity, perturbation_theory]
 package: gwModeller
 mapped_against: "gwModeller 0.2.0, repository state of 2026-08-19"
 repository: https://github.com/tousifislam/gwModeller

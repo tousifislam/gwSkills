@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [continuous_waves, searches]
 package: soapcw
 mapped_against: "soapcw at commit c08dff8, 2025-12-19, read 2026-09-02"
 repository: https://github.com/jcbayley/soapcw

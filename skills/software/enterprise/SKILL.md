@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [pulsar_timing, parameter_estimation]
 package: enterprise
 mapped_against: "enterprise at commit b58b0c1, 2026-07-15, read 2026-09-02"
 repository: https://github.com/nanograv/enterprise

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: gwpopulation_pipe
 mapped_against: "gwpopulation_pipe at commit 88c2e29, 2026-07-23, from git.ligo.org, read 2026-09-02"
 repository: https://git.ligo.org/RatesAndPopulations/gwpopulation_pipe

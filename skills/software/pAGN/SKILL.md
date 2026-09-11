@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [environmental_effects, populations]
 package: pagn
 mapped_against: "pAGN at commit 9bdd0c0, 2026-04-15, read 2026-09-02"
 repository: https://gitlab.com/aatrani/pagn

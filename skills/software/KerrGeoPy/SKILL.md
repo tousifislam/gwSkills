@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [perturbation_theory]
 package: kerrgeopy
 mapped_against: "KerrGeoPy repository state of 2026-09-01, branch main"
 repository: https://github.com/BlackHolePerturbationToolkit/KerrGeoPy

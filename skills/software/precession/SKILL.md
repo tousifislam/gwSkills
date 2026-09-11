@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling, populations]
 package: precession
 mapped_against: "precession 2.1.2, repository state of 2026-06-06"
 repository: https://github.com/dgerosa/precession

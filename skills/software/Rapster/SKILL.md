@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: rapster
 mapped_against: "rapster 2.10.3, repository state of 2026-06-29"
 repository: https://github.com/Kkritos/Rapster

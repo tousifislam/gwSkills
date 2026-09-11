@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation]
 package: pesummary
 mapped_against: "pesummary at commit 3bc32e9, 2026-07-07, read 2026-09-02"
 repository: https://git.ligo.org/lscsoft/pesummary

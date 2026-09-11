@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: compas_python_utils
 mapped_against: "COMPAS at commit e728869, 2026-08-26, read 2026-09-02"
 repository: https://github.com/TeamCOMPAS/COMPAS

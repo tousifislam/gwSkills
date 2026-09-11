@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [lensing, populations]
 package: gw_lensing
 mapped_against: "gw_lensing at commit c37fac2, 2026-07-13, read 2026-09-02"
 repository: https://github.com/ezquiaga/gw_lensing

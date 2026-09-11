@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [numerical_relativity, waveform_modelling]
 package: scri
 mapped_against: "scri 2024.0.13"
 repository: https://github.com/moble/scri

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [ringdown_and_remnants, parameter_estimation, tests_of_gr]
 package: ringdown
 mapped_against: "ringdown at commit b3e238e, 2026-09-01, read 2026-09-02"
 repository: https://github.com/maxisi/ringdown

@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [data_access, detector_characterization]
 package: gwpy
 mapped_against: "gwpy 8.1, commit 38653ff, 2026-08-28, read 2026-09-02"
 repository: https://github.com/gwpy/gwpy

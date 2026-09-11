@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [ringdown_and_remnants, parameter_estimation, numerical_relativity, tests_of_gr]
 package: bayRing
 mapped_against: "bayRing at commit af93908, 2026-05-18, read 2026-09-02"
 repository: https://github.com/GCArullo/bayRing

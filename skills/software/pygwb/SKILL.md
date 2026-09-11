@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [stochastic_background, searches]
 package: pygwb
 mapped_against: "pygwb at commit 23e4bb3, 2026-04-23, read 2026-09-02"
 repository: https://git.ligo.org/pygwb/pygwb

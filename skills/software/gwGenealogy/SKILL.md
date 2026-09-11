@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations, ringdown_and_remnants]
 package: gwGenealogy
 mapped_against: "gwGenealogy 0.1.0, repository state of 2026-06-13"
 repository: https://github.com/tousifislam/gwGenealogy

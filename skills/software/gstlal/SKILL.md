@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [searches, multimessenger]
 package: gstlal
 mapped_against: "gstlal at commit 52fab9d, 2026-08-19, from git.ligo.org, read 2026-09-02"
 repository: https://git.ligo.org/lscsoft/gstlal

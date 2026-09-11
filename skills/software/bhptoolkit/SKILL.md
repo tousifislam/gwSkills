@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [perturbation_theory, waveform_modelling]
 package: none
 mapped_against: "bhptoolkit.org/tools listing, retrieved 2026-09-01"
 repository: https://github.com/BlackHolePerturbationToolkit

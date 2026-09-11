@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: rompy
 mapped_against: "rompy at commit 4aebe1f, 2018-06-18, read 2026-09-02"
 repository: https://bitbucket.org/chadgalley/rompy

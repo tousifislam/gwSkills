@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [continuous_waves, searches]
 package: PyFstat
 mapped_against: "PyFstat at commit aa604ab, 2026-08-19, read 2026-09-02"
 repository: https://github.com/PyFstat/PyFstat

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: pyseobnr
 mapped_against: "pyseobnr 0.3.6"
 repository: https://git.ligo.org/waveforms/software/pyseobnr

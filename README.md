@@ -81,8 +81,8 @@ Blanchet, so no equation in either layer is transcribed.
 
 **910 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
 `ideas/`, 24 in `pitfalls/`, 9 on the skill graph, 9 on scientific practice, 8 on the
-negative-result registry, and 881 structural checks on the software maps and ecosystem crosswalks below.
-**1995 in total.**
+negative-result registry, and 991 structural checks on the software maps and ecosystem crosswalks below.
+**2105 in total.**
 
 ```
 python run_checks.py
@@ -227,8 +227,11 @@ agent can reach for the right entry point without reading the repository first.
 | LLMs and GW physics | `gwBenchmarks`, `gwAgent` |
 
 Each map is a `SKILL.md` (what the package is for, links, entry points, and the
-conventions that bite) beside a `CODEMAP.md` (structure and module guide). Three rules
-hold across the tree, each enforced by a check:
+conventions that bite) beside a `CODEMAP.md` (structure and module guide). Every
+`SKILL.md` also carries a `domain:` list from a fixed vocabulary of twenty-one tags in six
+families, so an agent can load the waveform maps, or the detection maps, without the
+rest; the vocabulary is in [`skills/software/README.md`](skills/software/README.md#domain-tags).
+Three rules hold across the tree, each enforced by a check:
 
 **Every path is relative to the software, never to a machine.** No home directory, no
 environment name, no `sys.path` from anyone's laptop.

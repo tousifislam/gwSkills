@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation]
 package: dot_pe
 mapped_against: "dot-PE at commit 6f6739f, 2026-07-19, read 2026-09-02"
 repository: https://github.com/JonathanMushkin/dot-PE

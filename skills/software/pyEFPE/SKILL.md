@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: pyEFPE
 mapped_against: "pyEFPE at commit 5399e06, 2026-08-05, read 2026-09-02; pyEFPE-LISA at commit 64d41cf, 2025-11-19"
 repository: https://github.com/gmorras/pyEFPE

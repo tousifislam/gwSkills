@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [multimessenger]
 package: ligo.skymap
 mapped_against: "ligo.skymap at commit 2fff02d, 2026-08-27, read 2026-09-02"
 repository: https://git.ligo.org/lscsoft/ligo.skymap

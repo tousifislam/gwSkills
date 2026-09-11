@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [searches]
 package: gwIAS-HM
 mapped_against: "gwIAS-HM at commit d044504, 2025-08-07, read 2026-09-02"
 repository: https://github.com/JayWadekar/gwIAS-HM

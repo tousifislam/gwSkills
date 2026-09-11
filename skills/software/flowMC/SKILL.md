@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation, machine_learning]
 package: flowMC
 mapped_against: "flowMC at commit b6a06e5, 2025-10-28, read 2026-09-02"
 repository: https://github.com/kazewong/flowMC

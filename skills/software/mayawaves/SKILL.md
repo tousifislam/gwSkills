@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [numerical_relativity]
 package: mayawaves
 mapped_against: "mayawaves 2025.12"
 repository: https://github.com/MayaWaves/mayawaves

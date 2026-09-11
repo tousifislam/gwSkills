@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: not a Python package
 mapped_against: "unversioned, repository state of 2024-12-16"
 repository: https://gitlab.com/micmap/fastcluster_open

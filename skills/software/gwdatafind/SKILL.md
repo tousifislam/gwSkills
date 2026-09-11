@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [data_access]
 package: gwdatafind
 mapped_against: "gwdatafind at commit bfee335, 2026-05-08, read 2026-09-02"
 repository: https://git.ligo.org/gwdatafind/gwdatafind

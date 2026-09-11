@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [detector_characterization]
 package: omicron
 mapped_against: "pyomicron at commit aeacc89, 2024-09-25, read 2026-09-02"
 repository: https://github.com/gwpy/pyomicron

@@ -63,6 +63,45 @@ this on PyPI", either the project URL or the words *not on PyPI*. A reader who c
 find the source cannot check the map, and a missing PyPI row reads as an oversight where
 "not on PyPI" reads as a fact. Checks enforce all three rules.
 
+## Domain tags
+
+Every `SKILL.md` carries a `domain:` list drawn from the vocabulary below, primary tag
+first, so an agent can load one domain of this tree rather than all hundred and nine
+maps. Filter by **family** for a coarse cut ("waveforms", "detection") and by **tag**
+for a fine one. Where a name already exists elsewhere in `skills/`, the tag reuses it,
+so a filter reaches the matching knowledge layers, idea domains, ecosystem crosswalks
+and pitfall domains with no lookup table in between.
+
+| family | tag | matches in `skills/` |
+|---|---|---|
+| waveforms | `waveform_modelling` | knowledge 02, 03; ideas `waveform_modelling`; pitfalls `waveform_modeling`, `surrogate_modeling` |
+| waveforms | `numerical_relativity` | knowledge 10; ecosystem `numerical_relativity` |
+| waveforms | `perturbation_theory` | knowledge 04 |
+| waveforms | `ringdown_and_remnants` | knowledge 04; pitfalls `ringdown` |
+| detection | `searches` | knowledge 07 |
+| detection | `detector_characterization` | knowledge 13 |
+| detection | `data_access` | knowledge 07, 13 |
+| inference | `parameter_estimation` | knowledge 07; ecosystem and pitfalls `parameter_estimation`; ideas `data_analysis` |
+| inference | `forecasting` | knowledge 01, 07 |
+| inference | `machine_learning` | knowledge 12 |
+| bands | `lisa` | ecosystem `lisa` |
+| bands | `pulsar_timing` | knowledge 07; ecosystem `pulsar_timing` |
+| bands | `continuous_waves` | knowledge 07; ecosystem `continuous_waves` |
+| bands | `stochastic_background` | knowledge 07; ecosystem `stochastic_background` |
+| astrophysics | `populations` | knowledge 08; ideas `astrophysics` |
+| astrophysics | `environmental_effects` | knowledge 05 |
+| astrophysics | `lensing` | knowledge 06 |
+| astrophysics | `cosmology` | knowledge 06; ideas `cosmology` |
+| astrophysics | `multimessenger` | knowledge 11; ecosystem `rapid_alerts` |
+| astrophysics | `tests_of_gr` | knowledge 09; ideas `fundamental_physics` |
+| meta | `llm_agents` | none |
+
+A package that does several jobs carries several tags; `pycbc` is
+`[searches, parameter_estimation, waveform_modelling]`. Knowledge layer 14, scattering
+amplitudes, has no tag because no mapped package serves it. The vocabulary is fixed in
+`_checks/scripts/check_software_maps.py`, which fails on a tag outside it, on a
+difference between it and this table, and on a tag no map carries.
+
 ## The maps
 
 Every map names its source forge and settles the PyPI question, in the table

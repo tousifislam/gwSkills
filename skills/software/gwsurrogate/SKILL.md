@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: gwsurrogate
 mapped_against: "gwsurrogate 1.1.8, repository state of 2026-06-19"
 repository: https://github.com/sxs-collaboration/gwsurrogate

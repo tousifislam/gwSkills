@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation, waveform_modelling]
 package: JenpyROQ
 mapped_against: "JenpyROQ at commit 77ecb8d, 2026-05-09, read 2026-09-02"
 repository: https://github.com/GCArullo/JenpyROQ

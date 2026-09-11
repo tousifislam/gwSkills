@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [perturbation_theory, waveform_modelling]
 package: bhpt_utils
 mapped_against: "unversioned, repository state of 2024-11-17"
 repository: https://github.com/tousifislam/BHPTutils

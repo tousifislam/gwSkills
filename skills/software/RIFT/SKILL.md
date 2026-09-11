@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [parameter_estimation]
 package: RIFT
 mapped_against: "research-projects-RIT at commit d6711ae, 2026-08-11, read 2026-09-02"
 repository: https://github.com/oshaughn/research-projects-RIT

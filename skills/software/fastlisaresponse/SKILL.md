@@ -8,6 +8,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [lisa]
 package: fastlisaresponse
 mapped_against: "fastlisaresponse at commit cf17d4a, 2026-03-18, read 2026-09-02"
 repository: https://github.com/mikekatz04/lisa-on-gpu

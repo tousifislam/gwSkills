@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [ringdown_and_remnants, perturbation_theory]
 package: qnm
 mapped_against: "qnm 0.4.4, installed package state of 2026-09-01"
 repository: https://github.com/BlackHolePerturbationToolkit/qnm

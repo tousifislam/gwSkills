@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [forecasting, multimessenger]
 package: GWFish
 mapped_against: "GWFish at commit 5a19d3b, 2026-04-20, read 2026-09-02"
 repository: https://github.com/janosch314/GWFish

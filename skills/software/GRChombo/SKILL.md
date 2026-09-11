@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [numerical_relativity]
 package: GRChombo
 mapped_against: "GRChombo at commit 37e6595, 2026-04-16, read 2026-09-02"
 repository: https://github.com/GRTLCollaboration/GRChombo

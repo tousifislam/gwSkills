@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations, machine_learning]
 package: POSYDON
 mapped_against: "POSYDON at commit 0ec3897, 2026-08-24, read 2026-09-02"
 repository: https://github.com/POSYDON-code/POSYDON

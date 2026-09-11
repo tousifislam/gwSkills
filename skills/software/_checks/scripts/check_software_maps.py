@@ -13,6 +13,8 @@ usable by an agent that was not there when it was written:
   5. every CODEMAP.md carries its provenance block
   6. nothing in the tree hard-codes a path or an environment from one machine
   7. every knowledge file a map claims to pair with actually exists
+  8. every SKILL.md declares its domains from a fixed vocabulary, and that
+     vocabulary is the one software/README.md documents
 
 Check 6 is the one that would silently rot the tree for everyone else: a map
 that names someone's home directory or conda environment is not portable, and
@@ -28,6 +30,10 @@ find the source is a map they cannot check, and "is this on PyPI" has to be
 answered either way: a bare absence reads as an oversight, "not on PyPI" reads
 as a fact.
 
+Check 8 is what lets an agent load one domain of the tree rather than all of it.
+A misspelt tag does not fail loudly on its own: the map just drops out of every
+filter, and nobody notices the package they were never shown.
+
 Run: python check_software_maps.py
 """
 
@@ -36,9 +42,37 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
-REQUIRED_FIELDS = ("name", "description", "version", "maturity", "kind",
+REQUIRED_FIELDS = ("name", "description", "version", "maturity", "kind", "domain",
                    "package", "mapped_against", "repository", "repository_access",
                    "pypi", "documentation", "related")
+
+# The controlled vocabulary for `domain:`, tag to family.  A map lists one or more
+# tags and the first is its primary domain; a family is what a reader filters by.
+# software/README.md carries the same table with what each tag matches elsewhere
+# in skills/, and check_domain_vocabulary keeps the two equal.
+DOMAIN_FAMILIES = {
+    "waveform_modelling": "waveforms",
+    "numerical_relativity": "waveforms",
+    "perturbation_theory": "waveforms",
+    "ringdown_and_remnants": "waveforms",
+    "searches": "detection",
+    "detector_characterization": "detection",
+    "data_access": "detection",
+    "parameter_estimation": "inference",
+    "forecasting": "inference",
+    "machine_learning": "inference",
+    "lisa": "bands",
+    "pulsar_timing": "bands",
+    "continuous_waves": "bands",
+    "stochastic_background": "bands",
+    "populations": "astrophysics",
+    "environmental_effects": "astrophysics",
+    "lensing": "astrophysics",
+    "cosmology": "astrophysics",
+    "multimessenger": "astrophysics",
+    "tests_of_gr": "astrophysics",
+    "llm_agents": "meta",
+}
 
 VALID_ACCESS = ("public", "restricted")
 
@@ -91,9 +125,42 @@ def software_dirs():
                   and not path.name.startswith("."))
 
 
+def domain_tags(directory):
+    """The `domain:` tags of one map, in order, or None if it has no inline list."""
+    fields = frontmatter(directory / "SKILL.md")
+    if fields is None:
+        return None
+    match = re.fullmatch(r"\[(.*)\]", fields.get("domain", ""))
+    if not match:
+        return None
+    return [tag.strip() for tag in match.group(1).split(",") if tag.strip()]
+
+
 def check_shared_files():
     assert (ROOT / "README.md").is_file(), "software/README.md is missing"
     assert (ROOT / "EXPLORATION.md").is_file(), "software/EXPLORATION.md is missing"
+
+
+def check_domain_vocabulary():
+    """The README's domain table is DOMAIN_FAMILIES, and every tag is in use.
+
+    A tag no map carries is a filter that silently returns nothing, which reads as
+    "no code exists for this" when the truth is "the tag was never applied".
+    """
+    text = (ROOT / "README.md").read_text()
+    parts = text.split("\n## Domain tags\n", 1)
+    assert len(parts) == 2, "software/README.md has no '## Domain tags' section"
+    section = parts[1].split("\n## ", 1)[0]
+    rows = re.findall(r"(?m)^\| ([a-z_]+) \| `([a-z_]+)` \|", section)
+    documented = {tag: family for family, tag in rows}
+    assert len(rows) == len(documented), "software/README.md lists a domain tag twice"
+    assert documented == DOMAIN_FAMILIES, (
+        "software/README.md domain table differs from DOMAIN_FAMILIES: "
+        f"{sorted(set(documented.items()) ^ set(DOMAIN_FAMILIES.items()))}")
+    used = {tag for directory in software_dirs()
+            for tag in (domain_tags(directory) or [])}
+    unused = sorted(set(DOMAIN_FAMILIES) - used)
+    assert not unused, f"domain tags no map carries: {', '.join(unused)}"
 
 
 def check_pair_exists(directory):
@@ -186,6 +253,16 @@ def check_knowledge_pairings(directory):
             f"{directory.name}: knowledge pairing '{target}' does not exist")
 
 
+def check_domain(directory):
+    tags = domain_tags(directory)
+    assert tags is not None, f"{directory.name}: domain is not an inline [list]"
+    assert tags, f"{directory.name}: domain is empty"
+    assert len(tags) == len(set(tags)), f"{directory.name}: domain repeats a tag"
+    unknown = [tag for tag in tags if tag not in DOMAIN_FAMILIES]
+    assert not unknown, (
+        f"{directory.name}: domain tag not in the vocabulary: {', '.join(unknown)}")
+
+
 def check_no_machine_paths(directory):
     for path in sorted(directory.glob("*.md")):
         text = path.read_text()
@@ -204,7 +281,14 @@ PER_DIRECTORY = [
     ("Links and exploration-fallback sections present", check_sections),
     ("CODEMAP.md provenance block present", check_provenance),
     ("every knowledge pairing resolves", check_knowledge_pairings),
+    ("domain tags drawn from the vocabulary", check_domain),
     ("no machine-specific paths", check_no_machine_paths),
+]
+
+SHARED = [
+    ("shared README.md and EXPLORATION.md present", check_shared_files),
+    ("domain vocabulary matches the README table, every tag in use",
+     check_domain_vocabulary),
 ]
 
 
@@ -215,13 +299,14 @@ def main():
     failures = 0
     total = 0
 
-    total += 1
-    try:
-        check_shared_files()
-        print("  PASS  shared README.md and EXPLORATION.md present")
-    except AssertionError as exc:
-        failures += 1
-        print(f"  FAIL  shared files  ({exc})")
+    for label, check in SHARED:
+        total += 1
+        try:
+            check()
+            print(f"  PASS  {label}")
+        except AssertionError as exc:
+            failures += 1
+            print(f"  FAIL  {label}  ({exc})")
 
     for label, check in PER_DIRECTORY:
         bad = []

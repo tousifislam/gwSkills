@@ -10,6 +10,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [forecasting]
 package: gwfast
 mapped_against: "gwfast 1.1.2, commit 8488749, 2025-07-09, read 2026-09-02"
 repository: https://github.com/CosmoStatGW/gwfast

@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [searches, machine_learning]
 package: TIER_GW
 mapped_against: "TIER_GW at commit 3d26efd, 2025-07-16, read 2026-09-02"
 repository: https://github.com/JayWadekar/TIER_GW

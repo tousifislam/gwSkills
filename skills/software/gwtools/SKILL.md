@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [waveform_modelling]
 package: gwtools
 mapped_against: "gwtools 1.2.0"
 repository: https://bitbucket.org/chadgalley/gwtools

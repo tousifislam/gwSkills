@@ -9,6 +9,7 @@ description: >
 version: 0.1.0
 maturity: provisional
 kind: software-map
+domain: [populations]
 package: gaiamock
 mapped_against: "gaiamock at commit dd30fdb, 2026-05-09, read 2026-09-02"
 repository: https://github.com/kareemelbadry/gaiamock
