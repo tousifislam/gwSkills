@@ -1,6 +1,6 @@
 # Layer 07: Detection and inference
 
-Fifteen knowledge files, 78 checks, all passing. Anchored on Ezquiaga & van de Meent
+Seventeen knowledge files, 91 checks, all passing. Anchored on Ezquiaga & van de Meent
 (2026), NBI lecture notes, Chapter 7, with Veitch et al. (2015), arXiv:1409.7215,
 Ashton et al. (2019), arXiv:1811.02042, and Roulet et al. (2022), arXiv:2207.03508,
 for the practice of inference, and Sathyaprakash & Schutz (2009),
@@ -38,6 +38,8 @@ uncertainty on a measured parameter actually means.
 | `inverse_problems_and_non_uniqueness.md` | derived; `qnm` 0.4.4 | Reading an improved residual as a detection |
 | `continuous_waves_and_the_spindown_limit.md` | Riles, arXiv:2206.06447 | Quoting a limit that does not beat the spindown limit as a constraint |
 | `coherent_and_semicoherent_searches.md` | Riles, arXiv:2206.06447 | Comparing an all-sky upper limit against a targeted one |
+| `pe_priors_lvk_and_ias.md` | GWTC-4.0 methods; IAS O3a; Roulet (B2), (B3); bilby, bilby_pipe, cogwheel code | Comparing LVK and IAS posteriors, or reading `chi_eff ~ 0` or a `chi_p` median, without the prior |
+| `eccentric_pe_priors_and_anomalies.md` | Planas (2.4)-(2.7); Gupte; Romero-Shaw 2022; Ramos-Buades 2023; pyseobnr, TEOBResumS code | Quoting an eccentricity or its Bayes factor without definition, reference frequency and prior |
 
 ## One object appears three times
 

@@ -3,8 +3,8 @@
 Every source consulted during the build of this repository, in the order it was added,
 with where each one ended up.
 
-**All one hundred and ninety rows are open access; two are the same paper supplied
-twice, so one hundred and eighty-nine distinct works. Three are recorded as assessed and
+**All two hundred and four rows are open access; two are the same paper supplied
+twice, so two hundred and three distinct works. Three are recorded as assessed and
 not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
 policy on textbooks is at the end.
 
@@ -201,6 +201,20 @@ policy on textbooks is at the end.
 | 188 | Georgoudis, A., Gonçalves, V., Heissenberg, C. and Parra-Martinez, J. (2025). "Nonlinear Gravitational Memory in the Post-Minkowskian Expansion" | [2506.20733v1](https://arxiv.org/abs/2506.20733) | `14_scattering_amplitudes` | 1 |
 | 189 | Damour, T. (2020). "Radiative contribution to classical gravitational scattering at the third order in G." *Phys. Rev. D* **102**, 124008 **added, see layer sources** | [2010.01641v1](https://arxiv.org/abs/2010.01641) | `14_scattering_amplitudes` | 4 |
 | 190 | Kälin, G. and Porto, R. A. (2020). "From Boundary Data to Bound States." *JHEP* **01**, 072 **added, see layer sources** | [1910.03008v4](https://arxiv.org/abs/1910.03008) | `14_scattering_amplitudes` | 2 |
+| 191 | Abac, A. G. *et al.* (LVK) (2025). "GWTC-4.0: Methods for Identifying and Characterizing Gravitational-wave Transients." *ApJL* **1004**, L21 | [2508.18081](https://arxiv.org/abs/2508.18081) | `07_detection_and_inference` | 1 |
+| 192 | Abbott, R. *et al.* (LVK) (2023). "GWTC-3: Compact Binary Coalescences Observed by LIGO and Virgo during the Second Part of the Third Observing Run." *Phys. Rev. X* **13** | [2111.03606](https://arxiv.org/abs/2111.03606) | `07_detection_and_inference` | 1 |
+| 193 | Abbott, R. *et al.* (LVK) (2024). "GWTC-2.1: Deep extended catalog of compact binary coalescences observed by LIGO and Virgo during the first half of the third observing run." *Phys. Rev. D* **109** | [2108.01045](https://arxiv.org/abs/2108.01045) | `07_detection_and_inference` | 1 |
+| 194 | Olsen, S. *et al.* (2022). "New binary black hole mergers in the LIGO-Virgo O3a data." *Phys. Rev. D* **106** | [2201.02252](https://arxiv.org/abs/2201.02252) | `07_detection_and_inference` | 1 |
+| 195 | Zackay, B. *et al.* (2019). "Highly spinning and aligned binary black hole merger in the Advanced LIGO first observing run." *Phys. Rev. D* **100** | [1902.10331](https://arxiv.org/abs/1902.10331) | `07_detection_and_inference` | 1 |
+| 196 | Olsen, S. *et al.* (2021). "Mapping the likelihood of GW190521 with diverse mass and spin priors." | [2106.13821](https://arxiv.org/abs/2106.13821) | `07_detection_and_inference` | 1 |
+| 197 | Callister, T. (2021). "A Thesaurus for Common Priors in Gravitational-Wave Astronomy." | [2104.09508](https://arxiv.org/abs/2104.09508) | `07_detection_and_inference` | 1 |
+| 198 | Planas, M. de Ll. *et al.* (2025). "Eccentric or circular? A reanalysis of binary black hole gravitational wave events for orbital eccentricity signatures." *Phys. Rev. D* **112** | [2504.15833](https://arxiv.org/abs/2504.15833) | `07_detection_and_inference` | 1 |
+| 199 | Gupte, N. *et al.* (2025). "Evidence for eccentricity in the population of binary black holes observed by LIGO-Virgo-KAGRA." *Phys. Rev. D* **112** | [2404.14286](https://arxiv.org/abs/2404.14286) | `07_detection_and_inference` | 1 |
+| 200 | Romero-Shaw, I. M., Lasky, P. D. and Thrane, E. (2022). "Four Eccentric Mergers Increase the Evidence that LIGO-Virgo-KAGRA's Binary Black Holes Form Dynamically." *ApJ* **940** | [2206.14695](https://arxiv.org/abs/2206.14695) | `07_detection_and_inference` | 1 |
+| 201 | Ramos-Buades, A., Buonanno, A. and Gair, J. (2023). "Bayesian inference of binary black holes with inspiral-merger-ringdown waveforms using two eccentric parameters." *Phys. Rev. D* **108** | [2309.15528](https://arxiv.org/abs/2309.15528) | `07_detection_and_inference` | 1 |
+| 202 | Knee, A. M. *et al.* (2022). "A Rosetta Stone for Eccentric Gravitational Waveform Models." *ApJ* **936** | [2207.14346](https://arxiv.org/abs/2207.14346) | `07_detection_and_inference` | 1 |
+| 203 | Clarke, T. A. *et al.* (2022). "Gravitational-wave inference for eccentric binaries: the argument of periapsis." *MNRAS* **517** | [2206.14006](https://arxiv.org/abs/2206.14006) | `07_detection_and_inference` | 1 |
+| 204 | Romero-Shaw, I. M., Lasky, P. D. and Thrane, E. (2019). "Searching for Eccentricity: Signatures of Dynamical Formation in the First Gravitational-Wave Transient Catalogue." *MNRAS* **490** | [1909.05466](https://arxiv.org/abs/1909.05466) | `07_detection_and_inference` | 1 |
 | 155 | Hoy, C. and Raymond, V. (2021). "PESummary: The code agnostic Parameter Estimation Summary page builder." *SoftwareX* **15**, 100765 | [doi:10.1016/j.softx.2021.100765](https://doi.org/10.1016/j.softx.2021.100765) | `software/pesummary` | 0 |
 
 Items 1, 7, 8, 9, 19 and 24 entered as PDF or publisher links rather than arXiv abstract

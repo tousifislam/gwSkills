@@ -295,3 +295,76 @@ sustain, which is an equation-of-state question this repository does not cover a
 the bounds are only interesting relative to; accreting systems, where the spindown
 argument does not apply in the same form; and the optimal segment length for a given
 computing budget, which is a search-design question `Riles` reviews rather than derives.
+
+## Priors
+
+`pe_priors_lvk_and_ias.md` is anchored on three papers and three code bases.
+
+  `GWTC4`: Abac, A. G. *et al.* (LIGO Scientific, Virgo and KAGRA Collaborations) (2025).
+  "GWTC-4.0: Methods for Identifying and Characterizing Gravitational-wave Transients."
+  *ApJL* **1004**, L21. arXiv:2508.18081. **Open access.** Sec. 5.5 states the priors; Secs. 5.9.1 and 5.9.2 give the settings for
+  O4a candidates and summarises GWTC-2.1 and GWTC-3.
+
+  `IAS`: Olsen, S., Venumadhav, T., Mushkin, J., Roulet, J., Zackay, B. and Zaldarriaga, M.
+  (2022). "New binary black hole mergers in the LIGO-Virgo O3a data." *Phys. Rev. D*
+  **106** (2022). arXiv:2201.02252. **Open access.** Table I and the discussion of the spin prior.
+
+  `Roulet`, above, Appendix B, Eqs. (B2), (B3), for the aligned-spin difference under the
+  flat effective-spin prior.
+
+Consulted for single statements: GWTC-3 (arXiv:2111.03606) for the NSBH mass-ratio default
+and the prior dependence of `chi_p`; GWTC-2.1 (arXiv:2108.01045) for its distance prior and
+cosmology; Zackay et al. (2019), arXiv:1902.10331, which introduced the flat effective-spin
+prior; Olsen et al. (2021), arXiv:2106.13821, which compares it with the isotropic prior;
+Callister (2021), arXiv:2104.09508, for analytic forms of the induced `chi_eff` and `chi_p`
+priors.
+
+Code read at: bilby `ae1fdf0` (2026-09-11), `bilby/gw/prior.py` and `bilby/gw/prior_files/`;
+bilby_pipe `be6c770` (2026-09-01), `bilby_pipe/data_files/` and `input.py`; cogwheel
+`fdede2f` (2026-04-07), `cogwheel/gw_prior/`.
+
+**Every consequence is computed rather than quoted**, in `scripts/check_priors.py`.
+
+**What these do not settle:** how much each prior moves individual catalogue events, which
+the catalogue papers do not tabulate, and the calibration-prior implementation error that
+`GWTC4` Sec. 5.9.3 reports for LHO and LLO in earlier catalogues.
+
+## Eccentric analyses
+
+`eccentric_pe_priors_and_anomalies.md` is anchored on four analyses of LVK data and two code
+bases.
+
+  `Planas`: Planas, M. de Ll., Ramos-Buades, A., García-Quirós, C. *et al.* (2025).
+  "Eccentric or circular? A reanalysis of binary black hole gravitational wave events for
+  orbital eccentricity signatures." *Phys. Rev. D* **112**. arXiv:2504.15833.
+  **Open access.** Sec. II, Eqs. (2.4)-(2.7) for `e_GW` and `l_GW`, and the priors.
+
+  `Gupte`: Gupte, N., Ramos-Buades, A., Buonanno, A. *et al.* (2025). "Evidence for
+  eccentricity in the population of binary black holes observed by LIGO-Virgo-KAGRA."
+  *Phys. Rev. D* **112**. arXiv:2404.14286. **Open access.** Secs. III, IV A.
+
+  Romero-Shaw, I. M., Lasky, P. D. and Thrane, E. (2022). "Four eccentric mergers increase
+  the evidence that LIGO-Virgo-KAGRA's binary black holes form dynamically." *ApJ* **940**.
+  arXiv:2206.14695. **Open access.**
+
+  Ramos-Buades, A., Buonanno, A. and Gair, J. (2023). "Bayesian inference of binary black
+  holes with inspiral-merger-ringdown waveforms using two eccentric parameters."
+  *Phys. Rev. D* **108**. arXiv:2309.15528. **Open access.** Sec. III.
+
+Consulted for single statements: Knee et al. (2022), arXiv:2207.14346, for the SEOBNRE to
+TEOBResumS eccentricity mapping and its log-uniform prior; Clarke et al. (2022),
+arXiv:2206.14006, for the resolvability of the argument of periapsis; Romero-Shaw et al.
+(2019), arXiv:1909.05466, for the original log-uniform eccentricity prior with reweighting.
+
+Code read at: pyseobnr 0.3.6, `generate_waveform.py` and `models/SEOBNRv5EHM.py`;
+TEOBResumS `758342d` (2026-07-10), `C/src/TEOBResumSPars.c`, `C/src/TEOBResumS.h` and
+`Python/Examples/`.
+
+**Every consequence is computed rather than quoted**, in `scripts/check_eccentric_priors.py`,
+including the Bayes-factor sensitivity, the anomaly transformation by Kepler's equation and
+the reference-frequency conversion by Peters' evolution. **A first draft of the anomaly check
+used a true anomaly unwrapped to `(0, 2 pi)` and reported that pericentre is favoured; the
+wrapped calculation shows the opposite**, and the file states the corrected direction.
+
+**What these do not settle:** eccentric and precessing analyses together, which none of the
+anchors perform, and astrophysical priors on the eccentric fraction.
