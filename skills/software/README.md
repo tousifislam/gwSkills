@@ -1,9 +1,9 @@
 # Software maps
 
-One hundred and nine gravitational wave codes, each mapped once so an agent does not have to read the
+One hundred and eleven codes used in gravitational wave research, each mapped once so an agent does not have to read the
 repository before it can use it.
 
-One of the hundred and nine, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
+One of the hundred and eleven, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
 the Black Hole Perturbation Toolkit is an umbrella of twenty-four packages, of which
 five (`qnm`, `KerrGeoPy`, `FastEMRIWaveforms`, `BHPTNRSurrogate`, `WaSABI`) are mapped
 in source here and the rest are listed with language, status and purpose so they can be found. It says so explicitly,
@@ -66,7 +66,7 @@ find the source cannot check the map, and a missing PyPI row reads as an oversig
 ## Domain tags
 
 Every `SKILL.md` carries a `domain:` list drawn from the vocabulary below, primary tag
-first, so an agent can load one domain of this tree rather than all hundred and nine
+first, so an agent can load one domain of this tree rather than all hundred and eleven
 maps. Filter by **family** for a coarse cut ("waveforms", "detection") and by **tag**
 for a fine one. Where a name already exists elsewhere in `skills/`, the tag reuses it,
 so a filter reaches the matching knowledge layers, idea domains, ecosystem crosswalks
@@ -127,6 +127,8 @@ below and again in its own `SKILL.md`. A check enforces both.
 
 | Map | Source | PyPI | What for |
 |---|---|---|---|
+| [`pysr`](pysr) | [GitHub](https://github.com/MilesCranmer/PySR) | [pysr](https://pypi.org/project/pysr/) | Symbolic regression over a Julia backend, returning a Pareto front of closed forms |
+| [`gplearn`](gplearn) | [GitHub](https://github.com/trevorstephens/gplearn) | [gplearn](https://pypi.org/project/gplearn/) | Genetic-programming symbolic regression in pure Python, with protected operators |
 
 ### Waveform handling and analysis
 

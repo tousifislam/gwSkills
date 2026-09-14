@@ -19,7 +19,7 @@ Companion to [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks)
 skills/
   knowledge/     fourteen layers of source-anchored physics
   ideas/         thirty-three open problems, each with the size of its gap derived
-  software/      one hundred and nine code maps, plus ecosystem crosswalks
+  software/      one hundred and eleven code maps, plus ecosystem crosswalks
   pitfalls/      eleven traps, each sprung by its own check rather than described
   scientific_practice/  how to think about science, anchored in this repository's own record
   negative_results/  a registry of nulls: what is ruled out, and what that does not imply
@@ -208,7 +208,7 @@ did not have at all.** Five narrower gaps remain.
 ## Software
 
 Physics tells you what a number means. It does not tell you which function returns it.
-[`skills/software/`](skills/software) maps one hundred and nine gravitational wave codes, one directory each, so an
+[`skills/software/`](skills/software) maps one hundred and eleven codes used in gravitational wave research, one directory each, so an
 agent can reach for the right entry point without reading the repository first.
 
 | Group | Maps |
@@ -225,6 +225,7 @@ agent can reach for the right entry point without reading the repository first.
 | Remnants and ringdown | `gw_remnant`, `BHPTNR_Remnant`, `qnmfits`, `gwtails`, `ringdown` |
 | Populations and dynamics | `gwGenealogy`, `Rapster`, `cBHBd`, `fastcluster_open`, `precession`, `COSMIC`, `COMPAS`, `CMC`, `McFACTS`, `pAGN` |
 | LLMs and GW physics | `gwBenchmarks`, `gwAgent` |
+| Symbolic regression | `pysr`, `gplearn` |
 
 Each map is a `SKILL.md` (what the package is for, links, entry points, and the
 conventions that bite) beside a `CODEMAP.md` (structure and module guide). Every
