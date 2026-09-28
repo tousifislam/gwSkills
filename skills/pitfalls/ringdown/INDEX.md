@@ -12,7 +12,7 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 
 | id | what it claims | built on, in this group | depended on by |
 |---|---|---|---|
-| `good-qnm-fit-not-qnm-detection` | An excellent quasinormal-mode fit is not a detection of the modes fitted | - | 2 |
+| `good-qnm-fit-not-qnm-detection` | An excellent quasinormal-mode fit is not a detection of the modes fitted | - | - |
 | `overtone-start-time-dependence` | Fitting later does not make the fit cleaner, it makes it worse conditioned | - | - |
 | `spherical-vs-spheroidal-harmonics` | The spherical (3,2) ringdown channel is mostly leaked (2,2) | - | - |
 

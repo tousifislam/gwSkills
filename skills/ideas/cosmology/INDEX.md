@@ -15,7 +15,7 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 | `cosmic-strings` | A string network radiates across every band at once, which makes it the one source a single detector cannot confirm | `early-universe-backgrounds` | - |
 | `early-universe-backgrounds` | Every cosmological background sits underneath an astrophysical one, so the problem is separation and not sensitivity | - | 2 |
 | `phase-transitions` | The millihertz band maps onto the electroweak scale, and the mapping is fixed by redshift alone | `early-universe-backgrounds` | - |
-| `primordial-black-holes` | One subsolar detection settles it, and no accumulation of ordinary detections ever will | - | 2 |
+| `primordial-black-holes` | One subsolar detection settles it, and no accumulation of ordinary detections ever will | - | - |
 | `standard-sirens` | The Hubble constant from sirens improves as the square root of the count, so the tension needs fifty events and the systematics of one | - | - |
 
 ## What this group is built on, elsewhere

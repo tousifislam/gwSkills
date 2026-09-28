@@ -12,13 +12,13 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 
 | id | what it claims | built on, in this group | depended on by |
 |---|---|---|---|
-| `backwards-one-body` | Run the light-ring congruence backwards and the merger falls out with nothing fitted | `modelling-approach-domains` | 4 |
+| `backwards-one-body` | Run the light-ring congruence backwards and the merger falls out with nothing fitted | `modelling-approach-domains` | 2 |
 | `bob-validation-and-the-superkick-disagreement` | Two papers disagree about whether BOB models the current quadrupole, and one says the other did not run BOB | `backwards-one-body` | 1 |
 | `eccentric-eob-and-generic-orbits` | Eccentric radiation reaction is good to five percent where circular is good to a thousandth | `effective-one-body-foundations`, `resummation-and-the-logarithm-trap` | 4 |
 | `eccentric-inspiral-matched-to-a-circular-merger` | Circularisation before merger is what lets an eccentric inspiral borrow a quasi-circular merger | `eccentric-surrogates-and-the-radial-phase`, `fitting-factor-and-detection-rate`, `waveform-accuracy-requirements` | - |
 | `eccentric-phenom-models` | An expansion in e squared buys a factor of six per order, which is why 0.4 is the working limit | `eccentric-eob-and-generic-orbits`, `phenomenological-construction` | 2 |
 | `eccentric-surrogates-and-the-radial-phase` | Changing what you parameterise by bought fifty times the accuracy, without more simulations | `eccentric-eob-and-generic-orbits`, `surrogates-and-the-numerical-relativity-error-floor` | 2 |
-| `effective-one-body-foundations` | The effective-one-body map, and why it works where the PN series fails | `modelling-approach-domains` | 6 |
+| `effective-one-body-foundations` | The effective-one-body map, and why it works where the PN series fails | `modelling-approach-domains` | 5 |
 | `empirical-interpolation-and-reduced-order-quadrature` | Where you put the nodes decides whether interpolation works at all | `reduced-basis-and-the-greedy-algorithm`, `waveform-accuracy-requirements` | 5 |
 | `eob-beyond-general-relativity` | The remnant moves the ringdown ten to a hundred times more than the modified spectrum does | `seobnrv5-construction` | 1 |
 | `eob-waveform-models` | The two production EOB lineages, and what they are calibrated to | `effective-one-body-foundations`, `waveform-accuracy-requirements` | 2 |
@@ -28,14 +28,14 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 | `hp-greedy-and-local-reduced-bases` | Splitting the parameter domain buys basis dimension and spends the error estimate | `empirical-interpolation-and-reduced-order-quadrature`, `reduced-basis-and-the-greedy-algorithm`, `the-dimensionality-wall-in-surrogate-training` | - |
 | `hybridisation-and-the-length-of-a-simulation` | Below fifty solar masses most of an NR surrogate is not numerical relativity | `surrogates-and-the-numerical-relativity-error-floor` | 2 |
 | `lisa-analysis-regime` | Why LISA analysis is not ground-based analysis | `waveform-accuracy-requirements` | 6 |
-| `modelling-approach-domains` | Which waveform formalism is valid where | `lisa-analysis-regime`, `waveform-accuracy-requirements` | 7 |
+| `modelling-approach-domains` | Which waveform formalism is valid where | `lisa-analysis-regime`, `waveform-accuracy-requirements` | 6 |
 | `multibanding-and-the-phase-curvature` | The grid you need thins as the eleven-sixths power of frequency, which is where the factor of fifty comes from | `phenomenological-construction`, `ringdown-mode-mixing` | 1 |
 | `perturbation-theory-calibrated-to-numerical-relativity` | A one-parameter change of mass unit carries perturbation theory down to mass ratio two and a half | `the-dimensionality-wall-in-surrogate-training` | 1 |
-| `phenomenological-construction` | Phenom solves no equation of motion, so calibration is not one ingredient among several | `modelling-approach-domains` | 7 |
+| `phenomenological-construction` | Phenom solves no equation of motion, so calibration is not one ingredient among several | `modelling-approach-domains` | 6 |
 | `post-minkowskian-eob-waveforms` | Scattering data calibrates a bound-orbit waveform, and it works | `effective-one-body-foundations`, `eob-waveform-models` | - |
 | `reduced-basis-and-the-greedy-algorithm` | Smooth parameter dependence buys exponential compression | - | 6 |
 | `remnant-surrogates` | An order of magnitude over the fitting formulae, and error bars that most fits do not carry | `surrogates-and-the-numerical-relativity-error-floor` | - |
-| `resummation-and-the-logarithm-trap` | Freezing a logarithm before you Pade it costs a factor of three in waveform accuracy | `effective-one-body-foundations` | 3 |
+| `resummation-and-the-logarithm-trap` | Freezing a logarithm before you Pade it costs a factor of three in waveform accuracy | `effective-one-body-foundations` | 2 |
 | `ringdown-mode-mixing` | The spherical (3,2) ringdown channel is mostly leaked (2,2), and that is a spin effect | `phenomenological-construction` | 2 |
 | `self-force-information-in-eob` | One formalism now spans mass ratios from one to fifty thousand, and the small-ratio end feeds the large | `modelling-approach-domains`, `seobnrv5-construction` | 1 |
 | `seobnrv5-construction` | The dominant mode is accurate to a thousandth in ninety percent of cases, and the full mode set in half | `eob-waveform-models`, `resummation-and-the-logarithm-trap` | 2 |

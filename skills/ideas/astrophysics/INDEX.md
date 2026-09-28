@@ -17,7 +17,7 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 | `hierarchical-black-hole-growth` | The maximum recoil from a non-spinning merger exceeds a globular cluster's escape velocity by three and a half | - | 2 |
 | `intermediate-mass-black-holes` | The intermediate-mass range merges at exactly the frequencies nothing observes, and a white dwarf can only be torn apart by a hole inside it | `hierarchical-black-hole-growth` | - |
 | `massive-black-hole-environments` | The final parsec is an astrophysics problem whose failure mode is a waveform systematic | - | - |
-| `massive-black-hole-seeds` | A hundred solar mass seed reaching a billion by redshift seven needs a ninety-five percent duty cycle since the Big Bang | - | 1 |
+| `massive-black-hole-seeds` | A hundred solar mass seed reaching a billion by redshift seven needs a ninety-five percent duty cycle since the Big Bang | - | - |
 | `multiband-binary-evolution` | A thirty solar mass binary is in the LISA band nineteen years before it is in the ground-based one, and that lever arm is four decades in frequency | - | - |
 
 ## What this group is built on, elsewhere

@@ -49,7 +49,6 @@ TREE_PURPOSE = {
     "knowledge": "source-anchored results, one file one result",
     "ideas": "open problems, each with the size of its gap derived",
     "pitfalls": "traps, each sprung by its own check",
-    "scientific_practice": "how to think about science, anchored in this record",
 }
 
 # Families are the coarse filter over software maps; the tags are the fine one.
@@ -174,7 +173,7 @@ it: depth distributions, cycles, layer inversions and a full reverse index.
 [`REFERENCES.md`](REFERENCES.md) is where every source landed."""]
 
     tree_rows = []
-    for tree in ("knowledge", "ideas", "pitfalls", "scientific_practice"):
+    for tree in ("knowledge", "ideas", "pitfalls"):
         if not by_tree[tree]:
             continue
         count = sum(1 for g in by_group if g[0] == tree)
@@ -208,7 +207,7 @@ is where an unfamiliar question is usually best entered.""")
             ", ".join(f"`{d}`" for d in doors) or "-"])
     parts.append(build_graph._table(knowledge_rows, ["layer", "files", "start here"]))
 
-    for tree in ("ideas", "pitfalls", "scientific_practice"):
+    for tree in ("ideas", "pitfalls"):
         rows = []
         for (owner, name), nodes in sorted(by_group.items()):
             if owner != tree:

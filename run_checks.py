@@ -1,6 +1,6 @@
 """Run every validation script in the repository and summarise.
 
-Seven sets of checks, all under skills/:
+Six sets of checks, all under skills/:
 
   skills/knowledge/<layer>/scripts/check_*.py   atomic, source-anchored knowledge
   skills/ideas/<domain>/scripts/check_*.py      open problems, and the size of each gap
@@ -8,7 +8,6 @@ Seven sets of checks, all under skills/:
   skills/_graph/scripts/check_graph.py          the graph the other three form
   skills/negative_results/scripts/check_*.py    the registry of nulls, and its pointers
   skills/pitfalls/<domain>/scripts/check_*.py   traps, each one sprung rather than stated
-  skills/scientific_practice/scripts/check_*.py  how science is done, anchored in this work
 
 A file whose checks fail should not be trusted until the discrepancy is resolved:
 either the text is wrong, or the software it describes has changed.
@@ -72,9 +71,6 @@ def collections():
     negatives = SKILLS / "negative_results"
     if negatives.is_dir():
         found.append(("negatives", negatives))
-    practice = SKILLS / "scientific_practice"
-    if practice.is_dir():
-        found.append(("practice", practice))
     pitfalls = SKILLS / "pitfalls"
     if pitfalls.is_dir():
         found.extend(("pitfalls", path) for path in sorted(pitfalls.iterdir())
@@ -122,7 +118,7 @@ def known_ids():
     three are checked now.
     """
     found = set()
-    for tree in ("knowledge", "ideas", "pitfalls", "scientific_practice"):
+    for tree in ("knowledge", "ideas", "pitfalls"):
         directory = SKILLS / tree
         if not directory.is_dir():
             continue
@@ -322,8 +318,6 @@ def main():
         elif tree == "pitfalls":
             problems = (validate_pitfalls(directory, identifiers, packages)
                         + validate_cross_references(directory, identifiers))
-        elif tree == "practice":
-            problems = validate_cross_references(directory, identifiers)
         else:
             problems = []       # software maps and the graph carry their own
         if not has_scripts and not problems:

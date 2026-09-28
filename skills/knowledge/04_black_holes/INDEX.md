@@ -21,16 +21,16 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 | `irreducible-mass-and-energy-extraction` | Irreducible mass, and the 29 percent that bounds everything | - | 4 |
 | `kerr-geodesics-and-the-carter-constant` | A fourth constant with no symmetry behind it, and the integrability it buys | `teukolsky-equation` | 4 |
 | `kerr-qnm-spectrum` | The Kerr spectrum, Zeeman splitting, and the mirror-mode trap | `quasinormal-mode-definition`, `schwarzschild-qnm-spectrum` | 12 |
-| `light-ring-and-the-eikonal-correspondence` | The light ring, and why a ringdown frequency is an orbital frequency | `quasinormal-mode-definition`, `schwarzschild-qnm-spectrum` | 10 |
+| `light-ring-and-the-eikonal-correspondence` | The light ring, and why a ringdown frequency is an orbital frequency | `quasinormal-mode-definition`, `schwarzschild-qnm-spectrum` | 9 |
 | `photon-orbits-and-the-black-hole-shadow` | The light ring splits, and the shadow is not centred on the black hole | `kerr-geodesics-and-the-carter-constant`, `light-ring-and-the-eikonal-correspondence` | - |
 | `quasinormal-mode-definition` | What a quasinormal mode is, and what it is not | - | 10 |
 | `schwarzschild-qnm-spectrum` | The Schwarzschild quasinormal spectrum | `quasinormal-mode-definition` | 3 |
-| `spectral-instability-and-echoes` | The spectrum is unstable, the early signal is not | `black-hole-response-and-late-time-tails`, `irreducible-mass-and-energy-extraction`, `light-ring-and-the-eikonal-correspondence` | 5 |
-| `spherical-spheroidal-mode-mixing` | Spherical-spheroidal mode mixing | `excitation-factors`, `kerr-qnm-spectrum`, `teukolsky-equation` | 3 |
+| `spectral-instability-and-echoes` | The spectrum is unstable, the early signal is not | `black-hole-response-and-late-time-tails`, `irreducible-mass-and-energy-extraction`, `light-ring-and-the-eikonal-correspondence` | 4 |
+| `spherical-spheroidal-mode-mixing` | Spherical-spheroidal mode mixing | `excitation-factors`, `kerr-qnm-spectrum`, `teukolsky-equation` | 2 |
 | `superradiance` | Superradiance, and why it needs rotation and dissipation but not a horizon | `irreducible-mass-and-energy-extraction`, `kerr-qnm-spectrum` | 3 |
 | `teukolsky-asymptotics-and-boundary-conditions` | Why the waveform is read off psi_4, and where superradiance comes from | `irreducible-mass-and-energy-extraction`, `superradiance`, `teukolsky-equation` | - |
-| `teukolsky-equation` | One equation for every spin, and the theorem that says it is enough | `kerr-qnm-spectrum`, `quasinormal-mode-definition` | 6 |
-| `vanishing-tidal-love-numbers` | Black holes do not polarize, and the reason is that a polynomial has no tail | - | 5 |
+| `teukolsky-equation` | One equation for every spin, and the theorem that says it is enough | `kerr-qnm-spectrum`, `quasinormal-mode-definition` | 5 |
+| `vanishing-tidal-love-numbers` | Black holes do not polarize, and the reason is that a polynomial has no tail | - | 3 |
 
 ## What this group is built on, elsewhere
 

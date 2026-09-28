@@ -12,13 +12,13 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 
 | id | what it claims | built on, in this group | depended on by |
 |---|---|---|---|
-| `amplitudes-to-classical-observables` | An observable is an expectation value, and unitarity supplies the second term | `post-minkowskian-expansion` | 4 |
+| `amplitudes-to-classical-observables` | An observable is an expectation value, and unitarity supplies the second term | `post-minkowskian-expansion` | 3 |
 | `chirp-mass` | The chirp mass, and which frame it is in | `circular-binary-flux` | 6 |
 | `circular-binary-flux` | Power radiated by a circular binary | `quadrupole-luminosity` | 6 |
 | `circular-orbit-energy-and-flux` | The circular-orbit energy and flux series | `circular-binary-flux`, `pn-order-counting`, `post-adiabatic-hereditary-integrals`, `tails-and-hereditary-integrals` | 4 |
 | `circular-orbital-decay` | Orbital decay, the chirp, and the coalescence time | `chirp-mass`, `circular-binary-flux` | 9 |
 | `eccentricity-evolution` | Eccentricity evolution and circularization | `peters-mathews-enhancement`, `quadrupole-luminosity` | 6 |
-| `effacement-and-tidal-effects` | The effacement principle, and why it is weaker than it sounds | `circular-binary-flux`, `pn-order-counting` | 2 |
+| `effacement-and-tidal-effects` | The effacement principle, and why it is weaker than it sounds | `circular-binary-flux`, `pn-order-counting` | 1 |
 | `first-law-and-self-force-comparison` | The first law of binary mechanics, and the PN versus self-force cross-check | `regularization-and-ambiguity-parameters`, `spin-supplementary-conditions` | 2 |
 | `inclination-and-polarization-amplitudes` | Inclination dependence of h-plus and h-cross | `chirp-mass` | 4 |
 | `innermost-circular-orbit` | The ICO, the ISCO, and where the PN series stops being trusted | `circular-orbital-decay`, `pn-order-counting` | 5 |
@@ -31,7 +31,7 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 | `post-adiabatic-hereditary-integrals` | Evaluating the tail integrals, and when the adiabatic approximation fails | `circular-orbital-decay`, `tails-and-hereditary-integrals` | 2 |
 | `post-minkowskian-expansion` | Expand in G and keep every power of velocity | `pn-order-counting` | 4 |
 | `quadrupole-luminosity` | The Einstein quadrupole luminosity and angular momentum flux | - | 5 |
-| `quasi-keplerian-eccentricities` | The three eccentricities, and which quantities are gauge invariant | `eccentricity-evolution`, `pn-order-counting` | 3 |
+| `quasi-keplerian-eccentricities` | The three eccentricities, and which quantities are gauge invariant | `eccentricity-evolution`, `pn-order-counting` | 2 |
 | `regularization-and-ambiguity-parameters` | Self-field regularization and the ambiguity parameters | `pn-order-counting` | 1 |
 | `spherical-harmonic-modes` | The h_lm modes, their conventions, and the parity rule | `inclination-and-polarization-amplitudes` | 4 |
 | `spin-orbit-and-spin-spin` | Spin-orbit and spin-spin contributions, and the phase they do not give you | `circular-orbit-energy-and-flux`, `spin-supplementary-conditions` | 2 |

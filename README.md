@@ -21,7 +21,6 @@ skills/
   ideas/         thirty-three open problems, each with the size of its gap derived
   software/      one hundred and eleven code maps, plus ecosystem crosswalks
   pitfalls/      eleven traps, each sprung by its own check rather than described
-  scientific_practice/  how to think about science, anchored in this repository's own record
   negative_results/  a registry of nulls: what is ruled out, and what that does not imply
   GRAPH.md       the graph the three trees form, generated and checked
   REFERENCES.md  every source, and where it landed
@@ -80,7 +79,7 @@ stops. Layer 02 derives its results from layer 01 and cross-checks them against
 Blanchet, so no equation in either layer is transcribed.
 
 **910 physics checks, all passing** against LALSuite 7.26, PyCBC and SymPy, plus 154 in
-`ideas/`, 24 in `pitfalls/`, 9 on the skill graph, 9 on scientific practice, 8 on the
+`ideas/`, 24 in `pitfalls/`, 9 on the skill graph, 8 on the
 negative-result registry, and 991 structural checks on the software maps and ecosystem crosswalks below.
 **2105 in total.**
 
@@ -115,42 +114,6 @@ different kinds of sentence and only one can be cited. Three of the thirty-three
 `agent-generated-hypothesis` outright; nine carry at least one claim labelled that way.
 **One file has been corrected by a source since it was written**, and says so at the top.
 
-## Scientific practice
-
-[`skills/scientific_practice/`](skills/scientific_practice) holds source-grounded views on
-**how science should be done**, from twelve thinkers, ten of them scientists writing about their own practice:
-Feynman on avoiding self-deception, Poincaré on telling a convention from a fact, Einstein
-on where physical concepts come from, Platt on designing the experiment that excludes,
-Medawar on whether a write-up shows its reasoning, Wigner on why borrowed mathematics fits,
-Anderson on what cannot be derived from the level below, Dirac on whether beauty should
-decide, Chandrasekhar on whether simplicity tracks truth, Pólya on what a passing check
-is actually worth, and, labelled as philosophers rather than practitioners, Popper on what
-would refute a claim and Kuhn on why asking when something was discovered usually has no
-answer.
-
-**They disagree, and the tree keeps the disagreement.** Dirac's strong form discounts
-experimental disagreement as an artefact to be resolved; Einstein's makes experience the
-sole arbiter. Both entries say so and name each other.
-
-**It is deliberately not `personas/`.** A historical scientist cannot consent to an AI
-persona, so nothing here impersonates: every file cites a **work**, records its author as a
-`source_author` rather than as a voice, and is written in this repository's own prose. A
-`personas/` tree, if it is ever built, is for living scientists who approved their own
-profile, and merging the two would launder the absence of consent. The check refuses any
-entry that declares a persona.
-
-Philosophy cannot carry a derived number, so the tree has a rule that keeps it honest:
-
-> **Every entry must name a place in this repository where the practice was followed or
-> violated, and that place must exist.**
-
-`observed_in` is validated, and at least two of the cited places must lie outside this
-tree. An entry that cannot point at a concrete episode is a book note, and the check
-rejects it. **The copyright rule is enforced too**: `source_status: commercial-excluded` fails the
-build. Chandrasekhar's *Truth and Beauty* and Pólya's *How to Solve It* are commercial
-books, and so are Popper's and Kuhn's canonical works. **All four were re-anchored on
-journal-published primary sources by the same authors**, verified before writing, and in
-every case the narrower source proved the better fit.
 
 ## Pitfalls
 
@@ -286,7 +249,6 @@ corrected rather than the assertion loosened**. A fourth was drafted at `30` and
 at `18.6` because the committed check disagreed with a scratch run. And `REFERENCES.md`
 records **twelve discrepancies found in published text**, which is the same obligation
 pointed outward.
-[`skills/scientific_practice/feynman/report_evidence_against_your_own_hypothesis.md`]
 
 **A mismatch is not a property of a waveform pair.** Take one physical error, `0.5`
 radians tapered over the last two gravitational-wave cycles before peak, hold it fixed,

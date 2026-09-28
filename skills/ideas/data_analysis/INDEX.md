@@ -12,7 +12,7 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 
 | id | what it claims | built on, in this group | depended on by |
 |---|---|---|---|
-| `global-fit-problem` | The global fit is a quarter of a million parameters whose dimension is not known in advance | - | 4 |
+| `global-fit-problem` | The global fit is a quarter of a million parameters whose dimension is not known in advance | - | 3 |
 | `high-snr-parameter-estimation` | At signal-to-noise ratio one thousand the waveform must be numerically reproducible to five parts in ten million, before any physics is checked | - | 1 |
 | `overlapping-lisa-sources` | The confusion foreground ends where the source count per frequency bin falls below one, and that is about one millihertz | `global-fit-problem` | 2 |
 | `rapid-inference` | Amortised inference removes the waveform from the inner loop and puts the prior there instead | - | - |

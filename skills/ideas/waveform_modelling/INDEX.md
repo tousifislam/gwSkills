@@ -13,14 +13,14 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 | id | what it claims | built on, in this group | depended on by |
 |---|---|---|---|
 | `beyond-adiabatic-emri-dynamics` | Transient resonances are seven orders of magnitude larger than the term everyone is computing | `second-order-self-force-waveforms` | 1 |
-| `eccentric-precessing-binaries` | Eccentricity and precession together are nine dimensions, and seven is already past the limit | - | 1 |
+| `eccentric-precessing-binaries` | Eccentricity and precession together are nine dimensions, and seven is already past the limit | - | - |
 | `environmental-effects-in-waveforms` | Environments enter at negative PN order, so the same cycles that measure gravity best measure gas best, and the two are degenerate | `generic-emri-waveforms` | 3 |
 | `faster-high-accuracy-waveforms` | Accuracy and speed are the same budget, and LISA needs three more orders of magnitude of each | `lisa-waveform-accuracy-gap` | 2 |
 | `generic-emri-waveforms` | EMRI waveforms must be generic, accurate to a radian over a hundred thousand cycles, and fast enough to sample | `beyond-adiabatic-emri-dynamics`, `second-order-self-force-waveforms` | 1 |
 | `intermediate-mass-ratio-gap` | At mass ratio one hundred, numerical relativity costs thirteen hundred times equal mass and self-force is still seven times short | `second-order-self-force-waveforms` | - |
 | `lisa-waveform-accuracy-gap` | The gap between LISA's accuracy requirement and today's best waveforms is a factor of a thousand, and none of it is physics | - | 4 |
 | `second-order-self-force-waveforms` | Second-order self-force is necessary and sufficient for EMRIs, and exists only for the simplest orbit | - | 3 |
-| `waveform-systematics-at-high-snr` | A model that is unbiased today is biased at forty sigma at LISA signal-to-noise, without changing | - | 6 |
+| `waveform-systematics-at-high-snr` | A model that is unbiased today is biased at forty sigma at LISA signal-to-noise, without changing | - | 5 |
 
 ## What this group is built on, elsewhere
 

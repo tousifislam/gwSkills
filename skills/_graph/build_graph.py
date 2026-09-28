@@ -110,7 +110,7 @@ class Graph:
         if software.is_dir():
             self.packages = {p.name for p in software.iterdir()
                              if p.is_dir() and not p.name.startswith("_")}
-        for tree in ("knowledge", "ideas", "pitfalls", "scientific_practice"):
+        for tree in ("knowledge", "ideas", "pitfalls"):
             directory = SKILLS / tree
             if not directory.is_dir():
                 continue
@@ -323,7 +323,7 @@ exist. Software maps are not nodes, because a package is not a claim; they appea
 attachments instead.""")
 
     tree_rows = [[f"{tree.replace('_', ' ').capitalize()} files", by_tree[tree]]
-                 for tree in ("knowledge", "ideas", "pitfalls", "scientific_practice")
+                 for tree in ("knowledge", "ideas", "pitfalls")
                  if by_tree[tree]]
     assert sum(by_tree.values()) == len(nodes)
     parts.append("## Scale\n\n" + _table(tree_rows + [

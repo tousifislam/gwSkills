@@ -21,7 +21,7 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 | `hellings-downs-correlation` | The smoking gun is a factor of two at zero separation | `matched-filtering-optimality`, `stochastic-background-detection` | 4 |
 | `hierarchical-population-inference` | The denominator is the whole problem | `bayesian-parameter-estimation-and-the-fisher-matrix` | 7 |
 | `higher-mode-searches` | Extrinsic parameters do not belong in a template bank | `detection-thresholds-and-coincidence`, `matched-filtering-optimality` | 2 |
-| `inverse-problems-and-non-uniqueness` | A fit that is good is not a decomposition that is right, and the overtone pair proves it | `bayesian-parameter-estimation-and-the-fisher-matrix`, `matched-filtering-optimality` | 7 |
+| `inverse-problems-and-non-uniqueness` | A fit that is good is not a decomposition that is right, and the overtone pair proves it | `bayesian-parameter-estimation-and-the-fisher-matrix`, `matched-filtering-optimality` | 3 |
 | `matched-filtering-optimality` | Why the optimal filter is the signal itself, and why that makes it a likelihood | - | 14 |
 | `mismatch-in-practice` | A mismatch below a thousandth is usually measuring the time grid | `matched-filtering-optimality` | 5 |
 | `pe-priors-lvk-and-ias` | LVK and IAS priors differ in spin and distance, and the spin difference moves chi_eff by a factor of four | `bayesian-parameter-estimation-and-the-fisher-matrix`, `hierarchical-population-inference`, `posterior-sampling-and-calibration` | 1 |

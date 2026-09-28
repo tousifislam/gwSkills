@@ -18,7 +18,7 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one.
 | `matter-and-the-astrophysical-reach` | Adding matter changes the numerical method, not just the physics | `the-2005-breakthrough`, `the-3plus1-decomposition-and-hyperbolicity` | 1 |
 | `neutrino-transport-and-the-electron-fraction` | The disagreement between two transport schemes is the width of the entire blue kilonova band | `matter-and-the-astrophysical-reach` | - |
 | `numerical-relativity-beyond-waveforms` | The same solver answers questions that have nothing to do with detectors | `the-2005-breakthrough`, `the-3plus1-decomposition-and-hyperbolicity` | - |
-| `the-2005-breakthrough` | Two independent routes to the same merger, in the same year | `choosing-coordinates`, `the-3plus1-decomposition-and-hyperbolicity` | 4 |
+| `the-2005-breakthrough` | Two independent routes to the same merger, in the same year | `choosing-coordinates`, `the-3plus1-decomposition-and-hyperbolicity` | 3 |
 | `the-3plus1-decomposition-and-hyperbolicity` | Ten equations, four of which are constraints, and one formulation that will not run | - | 6 |
 | `waveform-extraction-and-the-error-budget` | The waveform is defined at infinity and computed on a finite grid | `initial-data-and-junk-radiation`, `the-2005-breakthrough`, `the-3plus1-decomposition-and-hyperbolicity` | 1 |
 

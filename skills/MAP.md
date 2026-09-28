@@ -34,7 +34,6 @@ it: depth distributions, cycles, layer inversions and a full reverse index.
 | [`knowledge/`](knowledge) | 195 | 14 | source-anchored results, one file one result |
 | [`ideas/`](ideas) | 33 | 5 | open problems, each with the size of its gap derived |
 | [`pitfalls/`](pitfalls) | 11 | 4 | traps, each sprung by its own check |
-| [`scientific_practice/`](scientific_practice) | 13 | 12 | how to think about science, anchored in this record |
 | [`negative_results/`](negative_results/REGISTRY.md) | registry | - | what is ruled out, and what that does not imply |
 | [`software/`](software) | 111 | 21 | code maps, one per package, tagged by domain |
 
@@ -48,8 +47,8 @@ is where an unfamiliar question is usually best entered.
 |---|---|---|
 | [`01_fundamentals`](knowledge/01_fundamentals/INDEX.md) | 23 | `gw-frequency-bands`, `circular-binary-strain`, `quadrupole-formula` |
 | [`02_binary_dynamics`](knowledge/02_binary_dynamics/INDEX.md) | 27 | `pn-order-counting`, `circular-orbital-decay`, `chirp-mass` |
-| [`03_waveform_modelling`](knowledge/03_waveform_modelling/INDEX.md) | 36 | `waveform-accuracy-requirements`, `surrogates-and-the-numerical-relativity-error-floor`, `modelling-approach-domains` |
-| [`04_black_holes`](knowledge/04_black_holes/INDEX.md) | 19 | `kerr-qnm-spectrum`, `light-ring-and-the-eikonal-correspondence`, `quasinormal-mode-definition` |
+| [`03_waveform_modelling`](knowledge/03_waveform_modelling/INDEX.md) | 36 | `waveform-accuracy-requirements`, `surrogates-and-the-numerical-relativity-error-floor`, `lisa-analysis-regime` |
+| [`04_black_holes`](knowledge/04_black_holes/INDEX.md) | 19 | `kerr-qnm-spectrum`, `quasinormal-mode-definition`, `light-ring-and-the-eikonal-correspondence` |
 | [`05_environmental_effects`](knowledge/05_environmental_effects/INDEX.md) | 4 | `dynamical-friction-and-accretion`, `environmental-dephasing` |
 | [`06_propagation_and_cosmology`](knowledge/06_propagation_and_cosmology/INDEX.md) | 3 | `cosmological-propagation-and-standard-sirens`, `short-wave-expansion` |
 | [`07_detection_and_inference`](knowledge/07_detection_and_inference/INDEX.md) | 17 | `matched-filtering-optimality`, `bayesian-parameter-estimation-and-the-fisher-matrix`, `posterior-sampling-and-calibration` |
@@ -65,8 +64,8 @@ is where an unfamiliar question is usually best entered.
 
 | group | files | start here |
 |---|---|---|
-| [`astrophysics`](ideas/astrophysics/INDEX.md) | 7 | `hierarchical-black-hole-growth`, `massive-black-hole-seeds` |
-| [`cosmology`](ideas/cosmology/INDEX.md) | 5 | `early-universe-backgrounds`, `primordial-black-holes` |
+| [`astrophysics`](ideas/astrophysics/INDEX.md) | 7 | `hierarchical-black-hole-growth` |
+| [`cosmology`](ideas/cosmology/INDEX.md) | 5 | `early-universe-backgrounds` |
 | [`data_analysis`](ideas/data_analysis/INDEX.md) | 6 | `global-fit-problem`, `overlapping-lisa-sources` |
 | [`fundamental_physics`](ideas/fundamental_physics/INDEX.md) | 6 | `black-hole-spectroscopy-programme`, `horizon-tests` |
 | [`waveform_modelling`](ideas/waveform_modelling/INDEX.md) | 9 | `waveform-systematics-at-high-snr`, `lisa-waveform-accuracy-gap` |
@@ -76,26 +75,9 @@ is where an unfamiliar question is usually best entered.
 | group | files | start here |
 |---|---|---|
 | [`parameter_estimation`](pitfalls/parameter_estimation/INDEX.md) | 2 | `prior-dominated-posterior`, `waveform-systematics-as-parameter-bias` |
-| [`ringdown`](pitfalls/ringdown/INDEX.md) | 3 | `good-qnm-fit-not-qnm-detection` |
+| [`ringdown`](pitfalls/ringdown/INDEX.md) | 3 | `good-qnm-fit-not-qnm-detection`, `overtone-start-time-dependence` |
 | [`surrogate_modeling`](pitfalls/surrogate_modeling/INDEX.md) | 3 | `eim-nodes-are-not-optimal-nodes`, `mean-error-hides-worst-case` |
 | [`waveform_modeling`](pitfalls/waveform_modeling/INDEX.md) | 3 | `alignment-window-dependence`, `low-mismatch-is-not-pointwise-accuracy` |
-
-## Scientific practice
-
-| group | files | start here |
-|---|---|---|
-| [`anderson`](scientific_practice/anderson/INDEX.md) | 1 | `more-is-different` |
-| [`chandrasekhar`](scientific_practice/chandrasekhar/INDEX.md) | 1 | `simplicity-as-a-mark-of-truth` |
-| [`dirac`](scientific_practice/dirac/INDEX.md) | 1 | `mathematical-beauty-as-a-guide` |
-| [`einstein`](scientific_practice/einstein/INDEX.md) | 1 | `theoretical-concepts-are-constructed` |
-| [`feynman`](scientific_practice/feynman/INDEX.md) | 2 | `report-evidence-against-your-own-hypothesis`, `the-first-principle-is-not-to-fool-yourself` |
-| [`kuhn`](scientific_practice/kuhn/INDEX.md) | 1 | `discovery-is-a-process-not-an-event` |
-| [`medawar`](scientific_practice/medawar/INDEX.md) | 1 | `the-paper-misrepresents-the-reasoning` |
-| [`platt`](scientific_practice/platt/INDEX.md) | 1 | `strong-inference` |
-| [`poincare`](scientific_practice/poincare/INDEX.md) | 1 | `some-structures-are-conventions` |
-| [`polya`](scientific_practice/polya/INDEX.md) | 1 | `verification-is-not-proof` |
-| [`popper`](scientific_practice/popper/INDEX.md) | 1 | `a-claim-that-cannot-fail-says-nothing` |
-| [`wigner`](scientific_practice/wigner/INDEX.md) | 1 | `mathematics-developed-elsewhere-fits` |
 
 ## Software, by domain
 

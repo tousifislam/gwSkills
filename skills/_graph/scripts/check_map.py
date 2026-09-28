@@ -58,7 +58,7 @@ def check_every_door_exists():
 def check_every_linked_index_exists():
     """A link in the map to an index that was never generated is a dead end."""
     text = build_map.MAP.read_text()
-    links = re.findall(r"\]\(((?:knowledge|ideas|pitfalls|scientific_practice)/[^)]+)\)",
+    links = re.findall(r"\]\(((?:knowledge|ideas|pitfalls)/[^)]+)\)",
                        text)
     missing = sorted(link for link in links
                      if not (build_map.SKILLS / link).exists())
