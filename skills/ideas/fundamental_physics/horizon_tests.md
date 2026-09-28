@@ -96,12 +96,16 @@ of how well the horizon was tested.**
 |---|---|
 | Echo searches | A factor of `4` for `1e30` in `epsilon`, and the amplitude, which is not logarithmic |
 | Love number measurement | Same logarithm, so no independent information about `epsilon` |
-| Tidal heating during inspiral | Absorption at the horizon is an `O(1)` effect on the flux, **not logarithmic** |
+| Tidal heating during inspiral | Constrains the absorption at the surface, i.e. the reflectivity, rather than `epsilon` |
 | Population constraints | Many events, each weak, and the logarithm is unchanged |
 
-**The third row is the one worth pursuing** and it is the least discussed of the four. A
-horizon absorbs; a surface reflects. **The energy absorbed during a long inspiral is a
-power-law effect, not a logarithmic one**, which is exactly what item 1 asks for.
+Tidal heating addresses item 2, not item 1. Horizon absorption is a small correction to
+the flux: `Edot_H / Edot ~ v^8` for a non-spinning hole (Poisson and Sasaki,
+arXiv:gr-qc/9412027) and `~ v^5` for a spinning one (Tagoshi, Mano and Takasugi,
+arXiv:gr-qc/9711072). A reflecting object removes part of it, so the dephasing it leaves
+bounds the reflectivity. For LISA extreme-mass-ratio inspirals around rapidly spinning
+objects the projected bound is at the `0.01` percent level (Datta et al.,
+arXiv:1910.07841). It carries no power-law information about `epsilon`.
 
 ## How you would know you succeeded
 
