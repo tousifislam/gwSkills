@@ -1,6 +1,6 @@
 # Layer 07: Detection and inference
 
-Seventeen knowledge files, 91 checks, all passing. Anchored on Ezquiaga & van de Meent
+Seventeen knowledge files, 92 checks, all passing. Anchored on Ezquiaga & van de Meent
 (2026), NBI lecture notes, Chapter 7, with Veitch et al. (2015), arXiv:1409.7215,
 Ashton et al. (2019), arXiv:1811.02042, and Roulet et al. (2022), arXiv:2207.03508,
 for the practice of inference, and Sathyaprakash & Schutz (2009),
@@ -32,7 +32,7 @@ uncertainty on a measured parameter actually means.
 | `stochastic_background_detection.md` | SS 4.7.3, 8.1, (133), (134) | Expecting `T^(1/2)` improvement without a template |
 | `higher_mode_searches.md` | WB I, II; WP III, IV | Adding mode SNRs in quadrature |
 | `search_pipeline_architecture.md` | IAS; GST; ARES | Treating one pipeline's event list as the event list |
-| `mismatch_in_practice.md` | numerical experiment, PyCBC and LALSuite 7.26 | Quoting a mismatch below `1e-3` at default settings |
+| `mismatch_in_practice.md` | numerical experiment, PyCBC and LALSuite 7.26 | Quoting a mismatch below `1e-3` at default settings, or scoring real parts without aligning the phase |
 | `hellings_downs_correlation.md` | NANOGrav `pulsar_timing_school`; SKAO | Reporting a common red process as a background detection |
 | `pulsar_timing_residuals_and_noise.md` | NANOGrav `pulsar_timing_school`; SKAO | Quoting a PTA sensitivity without timing-model marginalization |
 | `inverse_problems_and_non_uniqueness.md` | derived; `qnm` 0.4.4 | Reading an improved residual as a detection |

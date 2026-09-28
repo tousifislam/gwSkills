@@ -154,7 +154,7 @@ def validate_ideas(directory, packages):
     """
     problems = []
     for path in sorted(directory.glob("*.md")):
-        if path.name in ("README.md", "SCHEMA.md"):
+        if path.name in ("README.md", "SCHEMA.md", "INDEX.md"):
             continue
         fields = frontmatter(path)
         if fields is None:
@@ -194,7 +194,7 @@ def validate_pitfalls(directory, identifiers, packages):
     """
     problems = []
     for path in sorted(directory.glob("*.md")):
-        if path.name in ("README.md", "SCHEMA.md"):
+        if path.name in ("README.md", "SCHEMA.md", "INDEX.md"):
             continue
         text = path.read_text()
         fields = frontmatter(path)
@@ -262,7 +262,7 @@ def validate_knowledge(directory):
     """Return a list of frontmatter problems in one knowledge layer."""
     problems = []
     for path in sorted(directory.glob("*.md")):
-        if path.name in ("README.md", "PLAN.md"):
+        if path.name in ("README.md", "PLAN.md", "INDEX.md"):
             continue
         fields = frontmatter(path)
         if fields is None:

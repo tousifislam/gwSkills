@@ -171,9 +171,56 @@ def check_rate_loss_identity():
     assert abs((1.0 - 0.97 ** 3) - 0.0873) < 1e-3
 
 
+def check_real_part_comparison_leaks_constant_phase():
+    """Alignment section: match absorbs a constant rotation of the complex waveform
+    exactly, but not of its real part, which retains a mismatch of order 1e-3."""
+    from pycbc.types import TimeSeries
+    from pycbc.waveform import get_td_waveform
+
+    phases = np.linspace(0.0, 2.0 * np.pi, 12, endpoint=False)
+
+    # Complex frequency-domain comparison: the rotation is absorbed completely.
+    for phase in phases:
+        value, _ = match(REFERENCE, REFERENCE * np.exp(1j * phase),
+                         psd=PSD, low_frequency_cutoff=F_LOW)
+        assert abs(value - 1.0) < 1e-10, (phase, value)
+
+    # Real-part comparison: it is not.
+    h_plus, h_cross = get_td_waveform(
+        approximant="IMRPhenomTHM", mass1=30.0, mass2=20.0,
+        delta_t=1.0 / 4096, f_lower=F_LOW, distance=400.0,
+    )
+    strain = np.array(h_plus.data) + 1j * np.array(h_cross.data)
+    delta_t = h_plus.delta_t
+
+    def real_part_mismatch(rotated, reference):
+        first = TimeSeries(np.real(rotated), delta_t=delta_t)
+        second = TimeSeries(np.real(reference), delta_t=delta_t)
+        length = 1
+        while length < max(len(first), len(second)):
+            length *= 2
+        first.resize(length)
+        second.resize(length)
+        fd_first = first.to_frequencyseries()
+        fd_second = second.to_frequencyseries()
+        psd = aLIGOZeroDetHighPower(len(fd_first), fd_first.delta_f, F_LOW)
+        value, _ = match(fd_first, fd_second, psd=psd,
+                         low_frequency_cutoff=F_LOW, high_frequency_cutoff=F_FINAL,
+                         subsample_interpolation=True)
+        return 1.0 - value
+
+    residues = [real_part_mismatch(strain * np.exp(1j * phase), strain) for phase in phases]
+
+    assert abs(residues[0]) < 1e-10, residues[0]
+    assert 2e-4 < np.mean(residues) < 8e-4, np.mean(residues)
+    assert 5e-4 < np.max(residues) < 2e-3, np.max(residues)
+    assert abs(phases[int(np.argmax(residues))] - np.pi / 2.0) < 0.6
+
+
 CHECKS = [
     ("section 1  match(h,h)=1 and amplitude invariance", check_self_match_and_amplitude_invariance),
     ("section 1  overlap = cos(phase), match maximizes it", check_overlap_versus_match),
+    ("alignment  real-part comparison leaks constant phase at 1e-3", check_real_part_comparison_leaks_constant_phase),
     ("section 2  sigma scales as 1/distance", check_sigma_scales_as_inverse_distance),
     ("section 3  discrete time-grid floor, on/off grid", check_discrete_time_grid_floor),
     ("section 4  f_low dominates, monotonic, >10x spread", check_flow_dominates),

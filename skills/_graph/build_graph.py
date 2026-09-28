@@ -40,7 +40,7 @@ INLINE_LIST = re.compile(r"(?m)^software:\s*\[(.*?)\]")
 WIKI_LINK = re.compile(r"\[\[([a-z0-9-]+)\]\]")
 
 NOT_CONTENT = {"README.md", "SCHEMA.md", "sources.md", "PLAN.md", "GRAPH.md",
-               "EXPLORATION.md", "REGISTRY.md"}
+               "EXPLORATION.md", "REGISTRY.md", "INDEX.md"}
 
 LAYER_LABEL = {
     "01_fundamentals": "01 fundamentals",

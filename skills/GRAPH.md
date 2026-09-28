@@ -18,15 +18,15 @@ attachments instead.
 
 |  | count |
 |---|---|
-| Knowledge files | 194 |
+| Knowledge files | 195 |
 | Ideas files | 33 |
 | Pitfalls files | 11 |
 | Scientific practice files | 13 |
-| **Nodes** | **251** |
-| `requires` edges declared | 591 |
+| **Nodes** | **252** |
+| `requires` edges declared | 593 |
 | `used_by` edges declared | 140 |
-| **Dependency edges, union** | **628** |
-| `[[wiki-link]]` references in prose | 454 |
+| **Dependency edges, union** | **630** |
+| `[[wiki-link]]` references in prose | 456 |
 | Software attachments | 142 |
 | Packages mapped | 112 |
 
@@ -59,7 +59,7 @@ Longest dependency chain: **25** steps from a foundation to a leaf.
 | 10 | 5 | `chirp-mass`, `cmb-and-inflationary-background`, `continuous-waves-and-the-spindown-limit`, ... |
 | 11 | 10 | `circular-orbital-decay`, `coherent-and-semicoherent-searches`, `cosmological-propagation-and-standard-sirens`, ... |
 | 12 | 15 | `amplitudes-to-classical-observables`, `antenna-patterns-and-network-geometry`, `exotic-compact-objects`, ... |
-| 13 | 16 | `common-envelope-and-supernova-kicks`, `dynamical-hardening-and-gw-crossover`, `end-to-end-population-inference`, ... |
+| 13 | 17 | `common-envelope-and-supernova-kicks`, `dynamical-hardening-and-gw-crossover`, `end-to-end-population-inference`, ... |
 | 14 | 14 | `circular-orbit-energy-and-flux`, `counterpart-searches-and-the-galaxy-count`, `faster-high-accuracy-waveforms`, ... |
 | 15 | 11 | `boundary-to-bound-map`, `core-collapse-and-evaporation`, `final-mass-and-spin`, ... |
 | 16 | 12 | `amplitude-and-mpm-waveforms-agree-once-frames-match`, `black-hole-spectroscopy`, `effective-one-body-foundations`, ... |
@@ -137,6 +137,7 @@ graph LR
   g12machinelearning -->|5| g07detectionandinference
   gdataanalysis -->|5| gwaveformmodelling
   gwaveformmodelling -->|5| g04blackholes
+  g03waveformmodelling -->|4| g02binarydynamics
   g07detectionandinference -->|4| g01fundamentals
   gcosmology -->|4| g01fundamentals
   gcosmology -->|4| g11multimessenger
@@ -145,7 +146,6 @@ graph LR
   gparameterestimation -->|4| g07detectionandinference
   gwaveformmodeling -->|4| g03waveformmodelling
   gwaveformmodeling -->|4| g07detectionandinference
-  g03waveformmodelling -->|3| g02binarydynamics
   g07detectionandinference -->|3| g04blackholes
   g11multimessenger -->|3| g08blackholeastrophysics
   gchandrasekhar -->|3| g04blackholes
@@ -163,7 +163,7 @@ Row depends on column. Knowledge layers are numbered; idea domains are `WM` wave
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **01 fundamentals** | 38 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **02 binary dynamics** | 12 | 46 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **03 waveform modelling** |  | 3 | 55 | 2 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **03 waveform modelling** |  | 4 | 56 | 2 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **04 black holes** |  | 2 |  | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **05 environments** |  | 2 |  | 5 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **06 propagation** | 1 | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -230,7 +230,7 @@ The twenty most depended-upon, by number of files built on them.
 are where the set bottoms out, and each should be anchored directly on a primary
 source rather than on another file.
 
-**62 leaves**, which nothing yet builds on: 27 in
+**63 leaves**, which nothing yet builds on: 28 in
 `knowledge/` and 15 in `ideas/`. A leaf is not a defect. It is either
 the current edge of the set or a result nothing has needed yet.
 
@@ -283,7 +283,7 @@ the established set a research problem actually needs.
 | fundamental physics | 6 | 21 | 6 |
 | waveform modelling | 9 | 30 | 7 |
 
-**85 of 194 knowledge files** are pulled
+**85 of 195 knowledge files** are pulled
 in by at least one open problem. The remainder are not unused; they are used by other
 knowledge files, and the difference is a rough measure of how much of the set is
 foundational rather than close to the research frontier.
@@ -330,7 +330,7 @@ this set currently routes through it.
 ## A known asymmetry
 
 `requires` is maintained and `used_by` is not. There are
-**591** declared `requires` edges against
+**593** declared `requires` edges against
 **140** declared `used_by`, and
 **37** of the latter are not confirmed by a `requires` on the other
 side. Those are not false statements. "A is used by B" can be true while B's own
@@ -499,12 +499,12 @@ What each file is used by, derived. Files with no dependents are omitted.
 | `sky-localization-and-the-informative-non-detection` | `counterpart-searches-and-the-galaxy-count`, `standard-sirens` |
 | `soft-expansion-fixes-memory-and-tails-from-momenta-alone` | `amplitude-and-mpm-waveforms-agree-once-frames-match` |
 | `spectral-instability-and-echoes` | `black-hole-spectroscopy`, `black-hole-spectroscopy-programme`, `exact-black-holes-in-matter`, `horizon-tests`, `simplicity-as-a-mark-of-truth` |
-| `spherical-harmonic-modes` | `black-hole-spectroscopy-programme`, `spherical-spheroidal-mode-mixing`, `spherical-vs-spheroidal-harmonics` |
+| `spherical-harmonic-modes` | `black-hole-spectroscopy-programme`, `frequency-domain-sign-conventions`, `spherical-spheroidal-mode-mixing`, `spherical-vs-spheroidal-harmonics` |
 | `spherical-spheroidal-mode-mixing` | `black-hole-spectroscopy`, `some-structures-are-conventions`, `spherical-vs-spheroidal-harmonics` |
 | `spin-orbit-and-spin-spin` | `orbital-precession-and-the-carrier-phase`, `taylor-approximants` |
 | `spin-supplementary-conditions` | `first-law-and-self-force-comparison`, `formation-channels`, `orbital-precession-and-the-carrier-phase`, `spin-orbit-and-spin-spin` |
 | `star-cluster-dynamics` | `core-collapse-and-evaporation`, `dense-cluster-dynamics`, `hierarchical-black-hole-growth`, `intermediate-mass-black-holes` |
-| `stationary-phase-and-the-time-domain-families` | `twisting-up-and-its-limits` |
+| `stationary-phase-and-the-time-domain-families` | `frequency-domain-sign-conventions`, `twisting-up-and-its-limits` |
 | `stochastic-background-detection` | `coherent-and-semicoherent-searches`, `cosmic-strings`, `early-universe-backgrounds`, `global-fit-problem`, `hellings-downs-correlation`, `overlapping-lisa-sources`, `phase-transitions`, `unmodelled-discovery-space` |
 | `superradiance` | `exotic-compact-objects`, `teukolsky-asymptotics-and-boundary-conditions`, `ultralight-fields` |
 | `surrogates-and-the-numerical-relativity-error-floor` | `eccentric-surrogates-and-the-radial-phase`, `hybridisation-and-the-length-of-a-simulation`, `lisa-waveform-accuracy-gap`, `mean-error-hides-worst-case`, `mismatch-depends-on-mass-and-psd`, `remnant-surrogates`, `surrogate-more-accurate-than-training-data`, `surrogates-for-exotic-compact-objects`, `the-dimensionality-wall-in-surrogate-training`, `the-parametric-fit-is-the-remaining-free-choice` |

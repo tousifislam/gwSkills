@@ -131,6 +131,48 @@ part, consistent with the one-sided PSD convention of
 `match` maximizes over time **and** phase; `overlap` does neither. A two-waveform
 match is not a fitting factor, which is a maximization over a whole bank.
 
+## Align before you compare, and compare the complex waveform
+
+A waveform mode carries **no absolute phase and no absolute time origin**. Both are
+conventions of whoever produced it: a numerical-relativity run, a surrogate and a
+post-Newtonian expression will disagree on each even when they describe the same
+binary. Before any time-domain comparison, residual plot or phase-difference figure,
+the standard practice is therefore to **fix that freedom at a reference epoch**, by
+choosing the time shift and constant rotation that align the two waveforms either
+
+- **over an early window**, typically a few hundred `M` of inspiral, where the
+  frequency evolves slowly and the alignment is robust, or
+- **at merger**, setting `t = 0` at the amplitude peak and `phi(t_peak)` equal for
+  both.
+
+Which epoch is chosen changes what a residual plot is showing, so it belongs in the
+caption.
+
+**In the frequency domain `match` does this alignment for you, but only if you hand it
+the complex waveform.** Rotating a complex frequency-domain waveform by a constant
+phase and matching it against the original returns exactly `1`: the maximization
+absorbs the rotation completely **[verified]**.
+
+**It does not absorb it if you compare only the real parts.** Feeding `Re h` and
+`Re(h e^{i psi})` into `match` as two real time series leaves a residue, because the
+real part mixes the positive and negative frequency content and the two no longer
+differ by a single overall phase. For a `30 + 20 M_sun` `IMRPhenomTHM` waveform,
+20 to 1024 Hz, aLIGO ZeroDetHighPower **[verified]**:
+
+| comparison | mismatch |
+|---|---|
+| complex, any rotation | `0` exactly |
+| real parts, `psi = 0` | `~1e-16` |
+| real parts, mean over `psi` | **`4.7e-4`** |
+| real parts, worst case at `psi = pi/2` | **`9.5e-4`** |
+
+**So a pipeline that scores `Re h` against `Re h_ref` is partly scoring the absolute
+phase**, at the `1e-3` level, which is the same order as the time-grid floor above.
+If the model being tested cannot predict that absolute phase, as when it is a function
+of intrinsic parameters alone, this contribution is irreducible for that model and sets
+a floor on any accuracy claim. Quote the phase-aligned number alongside the raw one, or
+compare the complex waveforms and let `match` do its job.
+
 ## Failure modes
 
 1. **Quoting a mismatch below `1e-3` without sub-sample interpolation.** You are
