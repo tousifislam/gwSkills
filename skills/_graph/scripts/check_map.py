@@ -1,15 +1,8 @@
 """Verify skills/MAP.md and the per-group INDEX.md files.
 
-The map exists to be trusted without being verified: an agent loads it first and
-decides, from it alone, which group to open.  A stale map is therefore worse than a
-missing one, because the failure is silent.  It sends the reader to a group that no
-longer holds what the map says it holds, and nothing in the group announces that.
-
-So the first check rebuilds every generated file and fails if what is committed
-differs.  The rest are invariants of the map as a navigation aid rather than of the
-graph, which `check_graph.py` already covers: every door the map opens must exist,
-every index it links to must be there, and every file in an indexed group must appear
-in its index.
+Checks that every generated file matches a fresh build, that every file the map names
+as an entry point exists, that every linked index exists, and that each index lists
+exactly the files in its group.
 
 Run: python check_map.py
 Requires: nothing beyond the standard library
@@ -29,7 +22,7 @@ GENERATED = build_map.targets(GRAPH)
 
 
 def check_the_committed_map_is_current():
-    """Regenerate and compare.  A stale map misdirects silently."""
+    """Regenerate and compare."""
     assert build_map.MAP.is_file(), "skills/MAP.md does not exist"
     stale = [path.relative_to(build_map.ROOT).as_posix()
              for path, text in GENERATED.items()
@@ -39,15 +32,10 @@ def check_the_committed_map_is_current():
 
 
 def check_every_door_exists():
-    """The identifiers the map offers as entry points must be real files.
-
-    `load_bearing` derives them from the graph, so this can only fail if the map is
-    stale, but it fails here with the identifier named rather than as a diff.
-    """
+    """The identifiers the map offers as entry points must be real files."""
     text = build_map.MAP.read_text()
     section = text.split("## Knowledge layers", 1)[-1].split("## Software", 1)[0]
-    # Only the last column holds identifiers; the first holds group names, which are
-    # not nodes, and reading the whole row reports every one of them as missing.
+    # Only the last column holds identifiers.
     doors = set()
     for row in re.findall(r"(?m)^\|.*\|\s*\d+\s*\|\s*(.*?)\s*\|\s*$", section):
         doors.update(re.findall(r"`([a-z0-9-]+)`", row))
@@ -56,7 +44,7 @@ def check_every_door_exists():
 
 
 def check_every_linked_index_exists():
-    """A link in the map to an index that was never generated is a dead end."""
+    """Every index the map links to exists."""
     text = build_map.MAP.read_text()
     links = re.findall(r"\]\(((?:knowledge|ideas|pitfalls)/[^)]+)\)",
                        text)
@@ -71,11 +59,9 @@ def check_each_index_covers_its_group():
         path = build_map.index_path(GRAPH, group)
         if not path.is_file():
             continue
-        # The claims table is the four-column one.  Matching any leading backticked
-        # cell also catches the two-column tables below it, whose first column holds
-        # group names and paths, and reports a neighbouring group as an extra node.
+        # Rows of the four-column table open with a link to the file.
         listed = set(re.findall(
-            r"(?m)^\| `([a-z0-9-]+)` \| [^|]* \| [^|]* \| [^|]* \|\s*$",
+            r"(?m)^\| \[`([a-z0-9-]+)`\]\([^)]+\) \| [^|]* \| [^|]* \| [^|]* \|\s*$",
             path.read_text()))
         assert listed == set(nodes), (
             f"{path.name} for {group[1]}: "

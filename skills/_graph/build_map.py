@@ -1,29 +1,12 @@
-"""Build skills/MAP.md and the per-group INDEX.md files, the cheap view of the set.
+"""Build skills/MAP.md and the per-group INDEX.md files.
 
-GRAPH.md answers "what shape is this graph": depth distributions, cycles, inversions,
-a reverse index over every node.  It is the right document for someone auditing the
-set, and the wrong one to hand an agent that has just been asked a question, because
-reading it costs more than most tasks are worth and still does not say what any
-individual file claims.
+Three levels of navigation, each loaded only when the one above points to it:
 
-This module builds the other view.  Three levels, each one cheap enough to load
-before knowing whether it is needed:
+  MAP.md              the trees, the groups, and the most depended-on files in each
+  <group>/INDEX.md    every file in one group, with its title and dependencies
+  the file itself
 
-  MAP.md              what exists: the trees, the layers, the domain families, and
-                      the load-bearing identifier in each group.  Loaded first,
-                      always, by anything that means to use the set at all.
-  <group>/INDEX.md    what each file in one group claims, as its `title`, with the
-                      identifiers it is built on.  Loaded when a group looks relevant.
-  the file itself     opened by path, one at a time, when its claim is the answer.
-
-The titles carry this.  A `title` in this repository is a sentence stating the file's
-result rather than naming its subject, so an index of titles is already an argument
-and not a table of contents, and an agent can usually decide from the index alone
-whether opening the file is worth it.
-
-`used_by` is not consulted directly here; `build_graph.Graph` already resolves it into
-the union with `requires`, and the reverse index derived from that union is what the
-"depended on by" counts below mean.
+GRAPH.md is the audit view of the same graph (depths, cycles, reverse index).
 
 Run: python build_map.py                 writes ../MAP.md and refreshes existing indexes
      python build_map.py --group 03_waveform_modelling   also creates that group's index
@@ -32,6 +15,7 @@ Run: python build_map.py                 writes ../MAP.md and refreshes existing
 """
 
 import collections
+import os
 import pathlib
 import re
 import sys
@@ -46,9 +30,9 @@ INDEX_NAME = "INDEX.md"
 DOMAIN_LIST = re.compile(r"(?m)^domain:\s*(?:\[(.*?)\]|(.*))$")
 
 TREE_PURPOSE = {
-    "knowledge": "source-anchored results, one file one result",
-    "ideas": "open problems, each with the size of its gap derived",
-    "pitfalls": "traps, each sprung by its own check",
+    "knowledge": "source-anchored results, one result per file",
+    "ideas": "open problems, with the size of each gap",
+    "pitfalls": "common errors, each reproduced by a check",
 }
 
 # Families are the coarse filter over software maps; the tags are the fine one.
@@ -104,17 +88,9 @@ def groups(graph):
 
 
 def load_bearing(graph, nodes, limit=3):
-    """The identifiers in `nodes` that the most other files are built on.
+    """The identifiers in `nodes` that the most other files depend on.
 
-    This is what makes the map explorable rather than merely enumerative: it names
-    the door into each group, so an agent with a question about waveform modelling
-    has somewhere to start that is not the alphabetically first file.
-
-    In a group where nothing is depended on, which is every one-file group in
-    `scientific_practice` and most of `pitfalls`, the ranking has nothing to say and
-    the files themselves are the door.  Naming them beats printing a dash: the column
-    exists to give somewhere to go, and a small group needs that no less than a large
-    one.
+    In a group where nothing is depended on, the first files by name are returned.
     """
     reverse = graph.dependents()
     ranked = sorted(nodes, key=lambda n: (-len(reverse.get(n, ())), n))
@@ -129,13 +105,10 @@ def index_path(graph, group):
 
 
 def render_map(graph, indexed=()):
-    """The document an agent loads before it knows what it needs.
+    """MAP.md.
 
-    `indexed` is the set of groups whose INDEX.md this run produces.  It is passed in
-    rather than read off the disk so that rendering does not depend on the order in
-    which this run happens to write its files: a map rendered before its indexes were
-    written would omit exactly the links the next run adds, and the staleness check
-    would fail on a repository nobody had touched.
+    `indexed` is the set of groups whose INDEX.md this run produces. It is passed in
+    rather than read from disk so the output does not depend on write order.
     """
     indexed = set(indexed)
     by_group = groups(graph)
@@ -143,34 +116,18 @@ def render_map(graph, indexed=()):
     families = _domain_families()
     tagged = _software_domains()
 
-    parts = ["""# The map
+    parts = ["""# Map of gwSkills
 
-**Generated. Do not edit.** Rebuild with
+Generated by `python skills/_graph/build_map.py`. Do not edit.
 
-```
-python skills/_graph/build_map.py
-```
-
-This is the cheap view of the set: what exists, and where to look next. It is meant to
-be read in full before any question is answered, so it says what each group is and
-nothing about what any file in it claims.
-
-Three levels, each loaded only when the one above says it is worth it:
-
-| level | file | what it gives |
+| level | file | contents |
 |---|---|---|
-| 1 | this file | the trees, the groups, and the door into each one |
-| 2 | `<group>/INDEX.md` | every file in one group, as the claim it makes |
-| 3 | the file itself | the result, its assumptions, its validity range, its checks |
+| 1 | this file | trees, groups, and the most depended-on files in each |
+| 2 | `<group>/INDEX.md` | every file in one group, with its title and dependencies |
+| 3 | the file | the result, its assumptions, validity range and checks |
 
-Edges are followed the same way at every level: `requires:` names what a file is built
-on, and the reverse of that relation names what would break if it were wrong. Software
-maps hang off files as `software:` attachments and are grouped by the domain tags at
-the end of this document.
-
-[`GRAPH.md`](GRAPH.md) is the other view, for auditing the structure rather than using
-it: depth distributions, cycles, layer inversions and a full reverse index.
-[`REFERENCES.md`](REFERENCES.md) is where every source landed."""]
+`requires:` in a file's frontmatter names what it is built on. [`GRAPH.md`](GRAPH.md)
+is the audit view; [`REFERENCES.md`](REFERENCES.md) lists every source."""]
 
     tree_rows = []
     for tree in ("knowledge", "ideas", "pitfalls"):
@@ -192,9 +149,7 @@ it: depth distributions, cycles, layer inversions and a full reverse index.
 
     parts.append("""## Knowledge layers
 
-Each layer is anchored on one open primary source and stops where that source stops.
-**Start here** names the files in the layer that the most others are built on, which
-is where an unfamiliar question is usually best entered.""")
+"Start here" lists the files in each layer that the most others depend on.""")
     knowledge_rows = []
     for (tree, name), nodes in sorted(by_group.items()):
         if tree != "knowledge":
@@ -231,15 +186,13 @@ is where an unfamiliar question is usually best entered.""")
         if not members:
             continue
         family_rows.append([
-            f"**{family}**",
+            family,
             ", ".join(f"`{tag}` ({counts[tag]})" for tag in members)])
     if family_rows:
         parts.append("""## Software, by domain
 
-One map per package under `software/<package>/SKILL.md`, each tagged with the domains
-it serves. A package may carry several tags. The count after each tag is how many maps
-carry it, so a tag with a small count is a thin corner of the set rather than a
-well-covered one.
+One map per package, at `software/<package>/SKILL.md`. The number after each tag is how
+many maps carry it.
 
 """ + build_graph._table(family_rows, ["family", "tags"]))
 
@@ -247,40 +200,34 @@ well-covered one.
 
 
 def render_index(graph, group):
-    """One group, as the claims its files make.
-
-    Dependencies are split into those inside the group and those outside it, because
-    the second kind is the reason to leave: it is the graph telling an agent which
-    other group it has to visit before this one will make sense.
-    """
+    """INDEX.md for one group: each file's title, and its dependencies inside and
+    outside the group."""
     tree, name = group
     nodes = groups(graph)[group]
     edges = graph.dependencies()
     reverse = graph.dependents()
     members = set(nodes)
+    here = index_path(graph, group).parent
+
+    def link(node):
+        target = ROOT / graph.nodes[node]["path"]
+        return f"[`{node}`]({os.path.relpath(target, here)})"
 
     heading = name.replace("_", " ")
     parts = [f"""# {heading}
 
-**Generated. Do not edit.** Rebuild with
-
-```
-python skills/_graph/build_map.py --group {name}
-```
-
-{len(nodes)} files. Each title is the claim the file makes, not its subject, so this
-index is usually enough to decide whether to open one. Paths are relative to the
-repository root; [`../../MAP.md`](../../MAP.md) is the level above this one."""]
+Generated by `python skills/_graph/build_map.py --group {name}`. Do not edit.
+Level above: [`MAP.md`](../../MAP.md). {len(nodes)} files."""]
 
     rows = []
     for node in nodes:
         fields = graph.nodes[node]
         inside = sorted(t for t in edges.get(node, ()) if t in members)
         used = len(reverse.get(node, ()))
-        rows.append([f"`{node}`", _escape(fields["title"]),
+        rows.append([link(node), _escape(fields["title"]),
                      ", ".join(f"`{t}`" for t in inside) or "-", used or "-"])
     parts.append(build_graph._table(
-        rows, ["id", "what it claims", "built on, in this group", "depended on by"]))
+        rows, ["file", "title", "requires, in this group", "required by"]))
 
     outside = collections.defaultdict(set)
     for node in nodes:
@@ -289,37 +236,15 @@ repository root; [`../../MAP.md`](../../MAP.md) is the level above this one."""]
                 continue
             outside[graph.nodes[target]["group"]].add(target)
     if outside:
-        rows = [[f"`{group_name}`", ", ".join(f"`{t}`" for t in sorted(targets))]
+        rows = [[f"`{group_name}`", ", ".join(link(t) for t in sorted(targets))]
                 for group_name, targets in sorted(outside.items())]
-        parts.append("""## What this group is built on, elsewhere
-
-Before a file here will make sense, these are the files it assumes. Load the group they
-are in, or the files themselves, rather than reading around them.
-
-""" + build_graph._table(rows, ["group", "files"]))
+        parts.append("## Requires, in other groups\n\n" + build_graph._table(
+            rows, ["group", "files"]))
 
     attached = sorted({p for node in nodes for p in graph.software.get(node, ())})
     if attached:
-        parts.append("## Software attached to this group\n\n" + ", ".join(
-            f"[`{p}`](../../software/{p}/SKILL.md)" for p in attached)
-            + "\n\nEach is a map of one package: what it does, how it is used, and what"
-              " it gets wrong.")
-    else:
-        # Every one of the 142 `software:` attachments sits on an ideas or pitfalls
-        # file; no knowledge file carries one.  Saying so is better than rendering
-        # nothing, which reads as "no code is relevant here", and better than
-        # inferring the tag from the group's name, which would be right for six of
-        # the fourteen knowledge layers and silently wrong about the other eight.
-        parts.append("""## Software for this group
-
-No file here names a package. `software:` attachments are carried by the ideas and
-pitfalls trees, and knowledge files do not use them, so the absence is a property of
-this tree rather than a statement that no code is relevant. Find the code maps by
-domain tag instead, in the table at the end of [`../../MAP.md`](../../MAP.md).""")
-
-    paths = [[f"`{node}`", f"`{graph.nodes[node]['path']}`"] for node in nodes]
-    parts.append("## Where the files are\n\n" + build_graph._table(
-        paths, ["id", "path"]))
+        parts.append("## Software maps attached to files here\n\n" + ", ".join(
+            f"[`{p}`](../../software/{p}/SKILL.md)" for p in attached))
 
     return "\n\n".join(parts).rstrip() + "\n"
 
