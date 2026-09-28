@@ -19,7 +19,7 @@ AMBIGUITY = Fraction(-1681, 1536)
 
 
 def check_the_coefficient_is_a_small_rational():
-    """C = -1681/1536, which a numerical fit would not produce."""
+    """C = -1681/1536 = -1.09440, as fixed by the analytic self-force input."""
     assert AMBIGUITY.numerator == -1681
     assert AMBIGUITY.denominator == 1536
     assert abs(float(AMBIGUITY) + 1.09440) < 1e-5

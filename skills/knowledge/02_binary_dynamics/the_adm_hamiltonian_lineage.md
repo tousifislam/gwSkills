@@ -42,9 +42,8 @@ The near-zone post-Newtonian computation, formally extended to all space, develo
 unambiguous **except for a single coefficient**, called `C`, tied to the arbitrariness of
 the infrared regulator scale inside a logarithm.
 
-**A single number the formalism could not determine.** And it was not a small effect: it
-sits in the 4PN binding energy, which is the quantity every waveform model is calibrated
-through.
+The undetermined coefficient enters the 4PN binding energy, and through it the
+conservative dynamics used by PN and EOB waveform models.
 
 Separately, `SJ` record that Bernard et al. (2016) computed the 4PN Fokker action in the
 harmonic lineage and obtained a nonlocal-in-time Lagrangian **inequivalent** to the ADM
@@ -77,10 +76,9 @@ ingredients 2 and 3 as a validation of dimensional regularization. **This file i
 were needed**: not as a check after the fact, but as an input without which the series was
 incomplete.
 
-**And `C = -1681/1536` is a rational number** **[verified]**, `-1.09440`, which is the
-signature of an analytic determination rather than a fit. A numerically determined
-coefficient would not be a ratio of small integers, and earlier numerical self-force work
-had only given it approximately.
+`C = -1681/1536 = -1.09440` (`scripts/check_adm.py`). It is exact because the self-force
+input was an analytic calculation; earlier numerical self-force work had only given it
+approximately.
 
 ## Where the lineages stand now
 
@@ -126,8 +124,8 @@ whole past, which is what a tail is. `SJ` denotes Schäfer & Jaranowski.
 3. **Comparing coordinate-dependent quantities between lineages.** Only gauge invariants
    are comparable, and the 4PN dispute was partly about the treatment of a term both
    agreed on.
-4. **Reading `C = -1681/1536` as a fit.** It is analytic, and its being a small rational is
-   the evidence.
+4. **Reading `C = -1681/1536` as a fit.** It was fixed by an analytic self-force
+   calculation, not fitted to numerical data.
 5. **Assuming the nonlocal tail term can be expanded away.** It is an integral over the
    past, and truncating it is what created the ambiguity.
 6. **Using self-force results only as a validation.** At 4PN they were an input the series
