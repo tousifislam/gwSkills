@@ -91,8 +91,9 @@ sensitive they are to the tidal-radius coefficient.
 
 **`summarycombine` merges results files; `summarycombine_posteriors` mixes posteriors.**
 These are different operations. **Mixing posteriors from different waveform models is a
-model-averaging choice**, and it must be stated, since the combined posterior is wider than
-either input for a reason that is not statistical uncertainty.
+model-averaging choice**, and it must be stated. The mixture's variance is the weighted
+mean of the input variances plus the variance of their means, so part of its width is the
+disagreement between models, which is systematic rather than statistical.
 
 **`summarypipe` reconstructs the configuration from a run directory**, which is how a result
 is made reproducible after the fact.
