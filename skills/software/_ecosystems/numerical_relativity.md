@@ -1,13 +1,13 @@
 # Numerical relativity
 
-**Solving the Einstein equations on a computer**, which is the only way to get a waveform
-through merger. Every surrogate, every phenomenological model and every effective-one-body
-calibration in this repository ultimately rests on the codes below.
+Solving the Einstein equations numerically is the only way to get a waveform through
+merger. Every surrogate, phenomenological model and effective-one-body calibration rests on
+the codes below.
 
-Layer 10 is the knowledge, and
+The theory is in `skills/knowledge/10_numerical_relativity/`, and
 `skills/knowledge/03_waveform_modelling/surrogates_and_the_numerical_relativity_error_floor.md`
-is the number that connects the two trees: **a model cannot be more accurate than the
-simulations it was built from.**
+states the link to waveform modelling: a model cannot be more accurate than the simulations
+it was built from.
 
 ## Doing it, against using it
 
@@ -30,49 +30,48 @@ simulations it was built from.**
 | [`../spectre/SKILL.md`](../spectre/SKILL.md) | Discontinuous Galerkin, task-based; SpEC's successor |
 | [`../GRChombo/SKILL.md`](../GRChombo/SKILL.md) | Finite difference on block-structured AMR; matter and fundamental physics |
 | [`../Dendro-GR/SKILL.md`](../Dendro-GR/SKILL.md) | Wavelet-adaptive octree, multi-GPU; high mass ratio |
-| [`../nrpy/SKILL.md`](../nrpy/SKILL.md) | **Generates** the right-hand sides the others hand-write |
+| [`../nrpy/SKILL.md`](../nrpy/SKILL.md) | Generates the right-hand sides the others hand-write |
 | [`../kuibit/SKILL.md`](../kuibit/SKILL.md) | Reads Einstein Toolkit output |
 | [`../sxs/SKILL.md`](../sxs/SKILL.md), [`../scri/SKILL.md`](../scri/SKILL.md) | The SXS catalogue, and frame fixing |
 | [`../mayawaves/SKILL.md`](../mayawaves/SKILL.md) | The MAYA catalogue |
 
-## Three discretisations, three different answers to the same problem
+## Three discretisations
 
-**The grid is the design decision.** Spectral elements converge faster than any power of the
+Spectral elements converge faster than any power of the
 element size where the solution is smooth, and communicate only through faces.
 Block-structured AMR refines by an explicit tagging criterion you write. Wavelet adaptivity
 refines wherever the solution's wavelet coefficients exceed a tolerance, so the grid is a
 function of the solution rather than of a rule.
 
-**The consequence for convergence testing differs in each case**, and it is the thing to get
-right before quoting an error: for wavelet adaptivity, halving the grid spacing while holding
+Convergence testing differs in each case and must be right before quoting an error: for
+wavelet adaptivity, halving the grid spacing while holding
 the wavelet tolerance fixed has not halved the error everywhere.
 
-## Where the waveform comes from, and what it costs
+## Waveform extraction
 
 **Finite-radius extraction is a systematic.** `psi_4` read on a coordinate sphere at radius
 `r` is not the waveform at infinity, and
 `skills/knowledge/10_numerical_relativity/waveform_extraction_and_the_error_budget.md`
-records that only multiple radii expose it. Every map here recommends the same probe: extract
-at several radii, rescale by `r`, and compare.
+records that only multiple radii expose it. Probe: extract at several radii, rescale by `r`,
+and compare.
 
 **Cauchy characteristic extraction removes the systematic instead of estimating it**, by
 evolving to future null infinity. `spectre`'s `Cce` system does this. It introduces its own
-choices, in particular the BMS frame, which is what [`../scri/SKILL.md`](../scri/SKILL.md)
-exists to fix.
+choices, in particular the BMS frame, which [`../scri/SKILL.md`](../scri/SKILL.md) fixes.
 
-**And `psi_4` is not strain.** Two time integrations separate them and each introduces an
-integration constant, which is why the choice of integration method changes the low-frequency
+**`psi_4` is not strain.** Two time integrations separate them and each introduces an
+integration constant, so the choice of integration method changes the low-frequency
 content.
 
-## Two things every simulation has that an analyst must handle
+## Junk radiation and error budgets
 
 **Junk radiation.** The initial data is not exactly a quasi-circular binary, and the
-difference radiates away over the first orbits. That stretch must be discarded. See
+difference radiates away over the first orbits, which must be discarded. See
 `skills/knowledge/10_numerical_relativity/initial_data_and_junk_radiation.md`.
 
 **A finite error budget.**
 `skills/knowledge/10_numerical_relativity/catalogue_error_budgets.md` covers what one
-contains, and it is the floor beneath every waveform model downstream.
+contains; it is the floor beneath every downstream waveform model.
 
 ## Where this connects to the rest of the tree
 
@@ -87,7 +86,7 @@ contains, and it is the floor beneath every waveform model downstream.
 
 ## What is not mapped here
 
-**The Einstein Toolkit itself is not mapped.** It is a meta-distribution assembled from many
+The Einstein Toolkit itself is not mapped. It is a meta-distribution assembled from many
 independently maintained thorns by a bootstrap script rather than a single repository, and
 mapping it as one package would misrepresent it; `kuibit` and `nrpy`'s `ETLegacy` and
 `CarpetX` backends are the parts of that world reached here. `SpEC`, the closed predecessor

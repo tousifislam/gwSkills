@@ -20,8 +20,8 @@ related: [cBHBd, fastcluster_open, gwGenealogy]
 
 # Rapster
 
-One of three cluster dynamics codes in this tree. `Rapster` is the most granular about
-formation channels: three-body binary formation, two-body GW capture, exchange
+One of three mapped cluster dynamics codes, and the most granular about formation
+channels: three-body binary formation, two-body GW capture, exchange
 interactions and Kozai-Lidov triples are separate modules, so the relative contribution
 of each channel is a direct output rather than an inference.
 
@@ -66,10 +66,10 @@ results = analyze_cluster(output_dir="./output")
   spectrum, including where the pair-instability gap falls. Rates are more sensitive to
   that choice than to most cluster parameters.
 - `Rapster` has been observed to pin `numpy` and `scipy` versions tightly enough to
-  conflict with a general GW environment, and to be installed `--no-deps` as a result.
-  When installed that way its dependency set is unverified.
-- Note the mismatch between repository name (`Rapster`) and import name (`rapster`). It
-  is not published on PyPI under either name; install it from a checkout.
+  conflict with a general GW environment, and so to be installed `--no-deps`, which leaves
+  its dependency set unverified.
+- The repository name is `Rapster`, the import name `rapster`. It is not on PyPI under
+  either name; install it from a checkout.
 
 ## Structure
 
@@ -77,14 +77,14 @@ results = analyze_cluster(output_dir="./output")
 
 ## Falling back to exploration
 
-Mapped against **rapster 2.10.3** (repository state of 2026-06-29).
+Mapped against rapster 2.10.3 (repository state of 2026-06-29).
 
 ```python
 import rapster
 print(getattr(rapster, "__version__", "?"), rapster.__file__)
 ```
 
-Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
-signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. The `Example/` directory is the fastest statement of the current
-input-file format, which changes more often than the module layout.
+Go to [`../EXPLORATION.md`](../EXPLORATION.md) when a name here does not exist, a
+signature disagrees, the installed version differs, or before saying this package cannot
+do something. `Example/` shows the current input-file format, which changes more often
+than the module layout.

@@ -1,11 +1,6 @@
-# McFACTS — Code Map
+# McFACTS: code map
 
-> **Provenance.** Mapped against McFACTS at commit `2d89bb6`, dated 2026-02-10, read
-> 2026-09-02. Every path below is relative to the repository root. No path here is tied to
-> any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against McFACTS at commit `2d89bb6`, dated 2026-02-10, read 2026-09-02. Paths are relative to the repository root. Where the installed code disagrees with this map, the code wins; see `Falling back to exploration` in `SKILL.md`.
 
 ## Directory structure
 
@@ -38,15 +33,15 @@ docs/, IOdocumentation.txt
 
 ## Module guide
 
-### `recipes/` — read this first
+### `recipes/`: the models
 The `ini` files are the models. `model_choice.ini` is the general template,
 `pAGN_test.ini` exercises the disc-model dependency, and `paper_1/`, `paper_2/`, `paper_3/`
-hold the configurations behind the published results. **This is the most direct record of
-what a McFACTS paper did.**
+hold the configurations behind the published results. Read these first: they are the most
+direct record of what a McFACTS paper did.
 
-### `physics/` — one module per process
-The separability is the design. Each process is its own module with its own prescriptions,
-so a run can turn one off and ask what changed. The ones that dominate a merger rate:
+### `physics/`: one module per process
+Each process is its own module with its own prescriptions, so a run can turn one off and
+compare. The ones that dominate a merger rate:
 
 | module | why it matters |
 |---|---|
@@ -60,29 +55,28 @@ so a run can turn one off and ask what changed. The ones that dominate a merger 
 ratio inspirals, tidal disruptions, and electromagnetic luminosities.
 
 ### `objects/agnobject.py`
-The data model. A single file defining what an object in the disc is and what is tracked
-about it, which bounds what can be output.
+The data model: what an object in the disc is and what is tracked about it, which bounds
+what can be output.
 
 ### `external/`
-Interfaces to external models. **`pAGN` enters here**, and it is a hard dependency declared
-in `pyproject.toml`.
+Interfaces to external models. `pAGN` enters here; it is a hard dependency declared in
+`pyproject.toml`.
 
 ### `mcfacts_random_state.py`
-Explicit random-state handling. Present because a population synthesis result is a
-distribution, and comparing two runs requires knowing whether the difference is the model
-or the seed.
+Explicit random-state handling. Comparing two population runs requires knowing whether the
+difference is the model or the seed.
 
 ### `IOdocumentation.txt`
 Documents the output files and columns. Read it before writing an analysis.
 
 ## Dependencies
 
-`numpy`, `scipy`, `astropy`, `pandas`, `matplotlib`, and **`pagn`**. Pure Python, 85 files,
-which is a notable contrast with [`../COMPAS/SKILL.md`](../COMPAS/SKILL.md) and
+`numpy`, `scipy`, `astropy`, `pandas`, `matplotlib`, and `pagn`. Pure Python, 85 files,
+in contrast with [`../COMPAS/SKILL.md`](../COMPAS/SKILL.md) and
 [`../CMC/SKILL.md`](../CMC/SKILL.md), where the physics is compiled.
 
 ## Relationship to pAGN
 
-[`../pAGN/SKILL.md`](../pAGN/SKILL.md) supplies the disc structure. **McFACTS is dynamics
-on top of a disc it does not compute**, so the disc model is an input with its own
+[`../pAGN/SKILL.md`](../pAGN/SKILL.md) supplies the disc structure. McFACTS computes
+dynamics on a disc it does not compute, so the disc model is an input with its own
 uncertainty and its own citation.

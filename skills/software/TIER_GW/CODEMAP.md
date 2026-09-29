@@ -1,8 +1,7 @@
 # TIER_GW: module guide
 
-**Provenance.** Read at commit `3d26efd`, 2025-07-16, on 2026-09-02. **If the code in front
-of you disagrees with this map, the code wins.** The repository is one notebook, so this map
-is a guide to its cells.
+**Provenance.** Mapped against commit `3d26efd`, 2025-07-16, read 2026-09-02. Where the installed code disagrees with this map, the code wins. The repository is one notebook, so this map is a guide to its cells.
+
 
 ## Layout
 
@@ -12,7 +11,7 @@ is a guide to its cells.
 | `README.md` | A pointer to a tokenized Zenodo record |
 | `LICENSE` | |
 
-**There is no package.** No `setup.py`, no `pyproject.toml`, no module, no tests.
+There is no package: no `setup.py`, no `pyproject.toml`, no module, no tests.
 
 ## Required data, not in the repository
 
@@ -33,9 +32,9 @@ notebook calls `Data/O3b`:
 | `0`-`4` | Imports, thread pinning, bank selection, data directory |
 | `5`-`9` | Load candidates and injections, identify coincident injections, find `triglist_dim` |
 | `10`-`15` | `triglist_pad_fn`, feature extraction across all candidate sets |
-| `16`-`23` | **Random forest**: feature assembly, train/test split, training, score histograms |
-| `24`-`38` | **`NeuralRatioEstimator`**: a PyTorch MLP classifier, trained and scored |
-| `39`-`50` | **Deep sets** over the trigger list |
+| `16`-`23` | Random forest: feature assembly, train/test split, training, score histograms |
+| `24`-`38` | `NeuralRatioEstimator`: a PyTorch MLP classifier, trained and scored |
+| `39`-`50` | Deep sets over the trigger list |
 
 ## The feature block, cell 12
 
@@ -66,7 +65,7 @@ Norm_fac   =  int df  |h_norm(f)|^2 / ...
 | `NeuralRatioEstimator(in_dim=20, layers=8)` | `30` | Classifier whose output is a likelihood ratio |
 | `to_tensor_on_device(x, device)` | `29` | |
 
-## Settings worth noting
+## Settings
 
 | Setting | Value | Where |
 |---|---|---|
@@ -78,7 +77,7 @@ Norm_fac   =  int df  |h_norm(f)|^2 / ...
 | epochs | `1000` | Cell `34` |
 | `MKL_NUM_THREADS`, `OMP_NUM_THREADS` | `1` | Cell `1` |
 
-**Checkpoints are written as `NN_classifier_{i_test}_{det}.pt`** and reloaded before
+Checkpoints are written as `NN_classifier_{i_test}_{det}.pt` and reloaded before
 evaluation, so the reported scores come from the best validation epoch rather than the last.
 
 ## Reading order

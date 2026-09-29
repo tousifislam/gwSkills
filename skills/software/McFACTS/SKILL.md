@@ -28,10 +28,10 @@ knowledge:
 # McFACTS
 
 **M**onte **C**arlo **F**or **A**GN **C**hannel **T**esting and **S**imulation. Its README
-calls it the first public open-source population synthesis code modelling the **full** AGN
-channel for detectable binary black hole mergers, and the emphasis on *full* is the point:
-capture into the disc, migration, accretion, binary formation, hardening and merger are all
-modelled rather than parameterised away.
+calls it the first public open-source population synthesis code modelling the full AGN
+channel for detectable binary black hole mergers: capture into the disc, migration,
+accretion, binary formation, hardening and merger are all modelled rather than
+parameterised away.
 
 `skills/knowledge/08_black_hole_astrophysics/formation_channels.md` covers the channels;
 this is the code for the one that is hardest to reduce to a rate.
@@ -54,52 +54,50 @@ Driven by an `ini` file. `recipes/` holds working configurations, including
 
 **The disc model is an external package and it dominates the result.** McFACTS depends on
 [`pAGN`](../pAGN/SKILL.md), which supplies the Sirko-Goodman and Thompson parametric AGN
-disc solutions. **The disc's density, temperature and aspect ratio set the migration rate,
-the capture rate and where binaries form**, so an AGN-channel prediction is a statement
-about a disc model at least as much as about dynamics. `recipes/pAGN_test.ini` exists
-because that dependency needs testing separately.
+disc solutions. The disc's density, temperature and aspect ratio set the migration rate,
+the capture rate and where binaries form, so an AGN-channel prediction is a statement
+about a disc model at least as much as about dynamics. `recipes/pAGN_test.ini` tests that
+dependency separately.
 
-**Migration traps are what make the channel work.** Black holes migrate through the disc
-and pile up where the migration torque changes sign. **That pile-up is the pairing
-mechanism**, so the trap's location, which comes from the disc model, largely sets the
-merger rate. A result that is insensitive to the disc model is more suspicious than one
-that is not.
+**Migration traps do the pairing.** Black holes migrate through the disc and pile up where
+the migration torque changes sign. The pile-up is the pairing mechanism, so the trap's
+location, which comes from the disc model, largely sets the merger rate. A result that is
+insensitive to the disc model is more suspicious than one that is not.
 
-**This channel predicts things the others do not**, which is why it is testable:
-accretion in the disc spins black holes up and aligns them, so the channel predicts
-**high, aligned spins**; and binaries formed and hardened in a gas disc can retain
-eccentricity. Compare `skills/ideas/astrophysics/dense_cluster_dynamics.md`, which records
-that the dynamical channel predicts isotropic spins, and note that **the two channels
-differ in the sign of the spin prediction**, not merely in magnitude.
+**This channel makes distinct predictions.** Accretion in the disc spins black holes up
+and aligns them, so the channel predicts high, aligned spins; binaries formed and hardened
+in a gas disc can retain eccentricity. Compare
+`skills/ideas/astrophysics/dense_cluster_dynamics.md`, which records that the dynamical
+channel predicts isotropic spins: the two channels differ in the sign of the spin
+prediction, not merely in magnitude.
 
 **Hierarchical mergers are natural here and the recoil still applies.** A disc can retain
 remnants that a cluster cannot, but the recoil is unchanged;
 `skills/ideas/astrophysics/hierarchical_black_hole_growth.md` derives that even the
-non-spinning maximum of `175` km/s escapes a globular cluster, and the AGN disc's advantage
-is a deeper potential rather than a smaller kick.
+non-spinning maximum of `175` km/s escapes a globular cluster. The AGN disc's advantage is
+a deeper potential, not a smaller kick.
 
 **The physics is one module per process and they are separable.** `physics/` holds
 `migration.py`, `accretion.py`, `dynamics.py`, `eccentricity.py`, `feedback.py`, `gw.py`,
-`tde.py`, `emri.py` and more. **Turning one off is a supported experiment**, which is the
-right way to ask what a conclusion depends on.
+`tde.py`, `emri.py` and more. Turning one off is a supported experiment for testing what a
+conclusion depends on.
 
-**Random state is explicit.** `mcfacts_random_state.py` exists so that runs are
-reproducible; a population comparison that does not fix it is comparing noise.
+**Random state is explicit.** `mcfacts_random_state.py` makes runs reproducible; a
+population comparison that does not fix it is comparing noise.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `src/mcfacts/physics/` is one module per
+See [`CODEMAP.md`](CODEMAP.md). In short: `src/mcfacts/physics/` is one module per
 process, `objects/agnobject.py` the data model, `setup/` and `inputs/` the configuration,
 `external/` the interfaces including pAGN, and `recipes/` the worked configurations.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `2d89bb6`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
-`recipes/model_choice.ini` first, because the ini is the model, then
-`src/mcfacts/physics/migration.py`, which is the process the channel turns on.
-`IOdocumentation.txt` documents the outputs.
+This map describes commit `2d89bb6`. Follow the protocol in
+[`../EXPLORATION.md`](../EXPLORATION.md): read `recipes/model_choice.ini` first, because
+the ini is the model, then `src/mcfacts/physics/migration.py`, the process the channel
+turns on. `IOdocumentation.txt` documents the outputs.
 
-A good probe: run the same configuration with two different pAGN disc models and compare
-the merger rate. **The spread is the disc-model uncertainty**, and it is the number an
-AGN-channel rate most needs attached to it.
+Probe: run the same configuration with two different pAGN disc models and compare the
+merger rate. The spread is the disc-model uncertainty, the number an AGN-channel rate most
+needs attached to it.

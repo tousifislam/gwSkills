@@ -1,14 +1,14 @@
 # Pulsar timing
 
-**A pulsar timing array measures nanohertz gravitational waves** by watching correlated
-deviations in the arrival times of pulses from millisecond pulsars across the sky. The
-wavelength is light-years; the detector is the Galaxy.
+A pulsar timing array measures nanohertz gravitational waves through correlated deviations
+in the arrival times of pulses from millisecond pulsars across the sky. The wavelength is
+light-years; the detector is the Galaxy.
 
-Two knowledge files govern everything below:
+Two knowledge files govern the analysis:
 `skills/knowledge/07_detection_and_inference/pulsar_timing_residuals_and_noise.md`, in which
-**the timing model absorbs the signal**, and
-`skills/knowledge/07_detection_and_inference/hellings_downs_correlation.md`, in which
-**the correlation, not the excess power, is the detection**.
+the timing model absorbs the signal, and
+`skills/knowledge/07_detection_and_inference/hellings_downs_correlation.md`, in which the
+correlation, not the excess power, is the detection.
 
 ## The path from pulses to a claim
 
@@ -47,9 +47,9 @@ Two knowledge files govern everything below:
 | [`../PTMCMCSampler/SKILL.md`](../PTMCMCSampler/SKILL.md) | Samples it. The proposal cycle is the part you tune |
 | [`../hasasia/SKILL.md`](../hasasia/SKILL.md) | Sensitivity curves and forecasts, no data required |
 
-## The one comparison that matters
+## `model_2a` against `model_3a`
 
-**`model_2a` against `model_3a`.** Both live in
+Both models live in
 [`../enterprise_extensions/SKILL.md`](../enterprise_extensions/SKILL.md)'s `models.py`.
 The first says every pulsar shows excess low-frequency power; the second says that power is
 correlated between pulsars in the specific angular pattern general relativity predicts.
@@ -58,14 +58,14 @@ correlated between pulsars in the specific angular pattern general relativity pr
 `enterprise_extensions` supplies the alternatives that make it a test rather than an
 assumption: monopole for clock errors, dipole for ephemeris errors, in `model_orfs.py`.
 
-**The significance is calibrated by sky scrambles**, which randomise the pulsar positions and
-destroy the true correlation while preserving everything else. **A correlation significance
-quoted without that null is not calibrated.**
+The significance is calibrated by sky scrambles, which randomise the pulsar positions and
+destroy the true correlation while preserving everything else. A correlation significance
+quoted without that null is uncalibrated.
 
 ## Install trap
 
 **`pip install enterprise` gets a Django library.** The package is `enterprise-pulsar`,
-while the import stays `import enterprise`. Recorded in
+while the import stays `import enterprise`. See
 [`../enterprise/SKILL.md`](../enterprise/SKILL.md).
 
 ## Where this connects to the rest of the tree

@@ -1,8 +1,7 @@
 # bayRing: module guide
 
-**Provenance.** Read at commit `af93908`, 2026-05-18, on 2026-09-02. **If the code in front
-of you disagrees with this map, the code wins.** The PyPI release `1.0.0` (2023-08-25) is a
-much older tree and this map does not describe it.
+**Provenance.** Mapped against commit `af93908`, 2026-05-18, read 2026-09-02. Where the installed code disagrees with this map, the code wins. The PyPI release `1.0.0` (2023-08-25) is a much older tree and this map does not describe it.
+
 
 ## Layout, by size
 
@@ -19,14 +18,13 @@ much older tree and this map does not describe it.
 | `injection.py` | `221` | Synthetic-signal construction |
 | `utils.py` | `217` | Path handling, RIT format reader, finite differences |
 
-**`postprocess.py` being the largest module is characteristic of the problem.** Ringdown
-inference produces answers that cannot be read off a single number, and most of the
-package's mass is in presenting the result carefully.
+`postprocess.py` is the largest module: ringdown results cannot be read off a single
+number, and most of the package is in presenting them.
 
 ## `template_waveforms.py`
 
-One class, `WaveformModel`, extending `cpnest.model.Model`. Its constructor is the honest
-summary of the package's scope:
+One class, `WaveformModel`, extending `cpnest.model.Model`. Its constructor summarises the
+package's scope:
 
 ```
 wf_model, N_ds_modes, Kerr_modes, tail, tail_modes, quadratic_modes,
@@ -34,29 +32,28 @@ KerrBinary_version='London2018', KerrBinary_amp_nc_version='bmrg-Jmrg',
 TEOB_template='RatExp', TEOB_merger_data=1, TEOB_global_fit=0
 ```
 
-**Every one of those is a modelling choice that moves the answer.** `KerrBinary_version`
+Each of these is a modelling choice that moves the answer. `KerrBinary_version`
 selects between `London2018` and `Carullo2024` amplitude fits; the latter carries
 noncircular parameters `Emrg`, `Jmrg`, `bmrg` taken from the NR metadata.
 
-Note `if not(self.wf_model=='KerrBinary'): wf_r = -wf_r`: **a sign convention that differs
-between templates**, applied inside the model. Conventions like this are why
-`skills/knowledge/03_waveform_modelling/` insists on stating them.
+Note `if not(self.wf_model=='KerrBinary'): wf_r = -wf_r`: a sign convention that differs
+between templates, applied inside the model. `skills/knowledge/03_waveform_modelling/`
+states such conventions explicitly.
 
 ## `inference.py`
 
 | Object | Role |
 |---|---|
 | `linear_inversion_methods`, `point_estimate_methods` | `'Linear-inversion'`, `'Minimization'` |
-| `_regularized_symmetric_inverse(matrix, eigenvalue_tol)` | **Regularised covariance inverse** |
+| `_regularized_symmetric_inverse(matrix, eigenvalue_tol)` | Regularised covariance inverse |
 | `estimate_least_squares_parameter_errors` | Errors from the least-squares covariance |
 | `read_parameter_bounds`, `read_parameter_start_minimization` | Priors and seeds, `nseeds` restarts |
 | `minimization_railing_check(..., tolerance=2.0)` | Flags parameters pinned at a prior edge |
 | `minimization_constraint_residuals` | Constrained least squares |
 | `_register_dynamic_inference_model` | Builds the sampler model class at run time |
 
-**The dynamic model class construction matters for debugging**: the class you are running
-does not exist as source text, which is why `_base_class_descriptor` and
-`_dynamic_inference_model_class_name` exist. `cpnest` workers using `spawn` must pickle it.
+The dynamic model class complicates debugging: the class being run does not exist as
+source text, hence `_base_class_descriptor` and `_dynamic_inference_model_class_name`. `cpnest` workers using `spawn` must pickle it.
 
 ## `QNM_utils.py`
 
@@ -74,7 +71,7 @@ Catalog readers for SXS, RIT, Teukolsky and RWZ-envelope simulations,
 `read_RWZ_env_simulation_parameters` and `read_Teukolsky_simulation_parameters` among them,
 plus `read_injection_modes`.
 
-**The first two hundred lines are compatibility shims**, not physics:
+The first two hundred lines are compatibility shims, not physics:
 `_patch_sxs_numba_bitwise_decoder`, `_sxs_numpy_xor`, `_sxs_numpy_diff`,
 `_quaternionic_numpy_exp`. They patch `sxs` and `quaternionic` numba paths. Treat them as a
 version-fragility warning.
@@ -87,11 +84,11 @@ version-fragility warning.
 | `mismatch_waveforms(deltaT_deltaPhi, ...)` | Mismatch optimised over time and phase shift |
 | `align_waveforms_with_mismatch`, `align_waveforms_at_peak` | The two alignment conventions |
 | `find_peak_time(t, A, ecc)` | Peak location, eccentricity-aware |
-| `compute_condition_number(acf)` | **Conditioning of the noise covariance** |
+| `compute_condition_number(acf)` | Conditioning of the noise covariance |
 | `acf_from_asd_no_window_at_edges` | ACF from an ASD file |
 | `extract_and_compute_psd_parameters` | |
 
-**`align_waveforms_with_mismatch` against `align_waveforms_at_peak` is a real fork.**
+`align_waveforms_with_mismatch` and `align_waveforms_at_peak` give different results;
 `skills/pitfalls/waveform_modeling/alignment_window_dependence.md` records what the choice
 costs.
 
@@ -114,7 +111,7 @@ scan.
 
 ## Tests
 
-`tests/` is substantial and unusually informative for reading the package:
+`tests/` is substantial and informative for reading the package:
 `test_start_time_ranges.py`, `test_higher_mode_mismatch.py`, `test_symmetry.py`,
 `test_catalog_filters.py`, `test_scoring.py`, `test_template_waveforms.py`.
 

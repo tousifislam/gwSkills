@@ -26,16 +26,15 @@ knowledge:
 
 # Black Hole Perturbation Toolkit
 
-An umbrella project collecting the community's black-hole-perturbation codes. **This
-is an index, not a map of any one package**: it exists so an agent can find which tool
-solves a problem without reading twenty-four repositories.
+An umbrella project collecting the community's black-hole-perturbation codes. This is an
+index of twenty-four repositories, not a map of any one package.
 
-Five of its members are mapped individually in this tree:
+Five of its members are mapped individually:
 [`qnm`](../qnm/SKILL.md), [`KerrGeoPy`](../KerrGeoPy/SKILL.md),
 [`FastEMRIWaveforms`](../FastEMRIWaveforms/SKILL.md),
 [`BHPTNRSurrogate`](../BHPTNRSurrogate/SKILL.md) and
-[`WaSABI`](../WaSABI/SKILL.md). **`qnm` is the only one verified by execution**; the
-other four are read from source.
+[`WaSABI`](../WaSABI/SKILL.md). `qnm` is the only one verified by execution; the other
+four are read from source.
 
 ## Links
 
@@ -47,11 +46,10 @@ other four are read from source.
 | Tool listing | https://bhptoolkit.org/tools/ |
 | Zenodo community | https://zenodo.org/communities/bhptoolkit/ |
 
-## The first thing to check: language
+## Language
 
-**Fourteen of the twenty-four are Mathematica paclets.** That is the toolkit's centre
-of gravity and the single most common surprise. A plan that assumes a Python import
-will fail for most of this list.
+**Fourteen of the twenty-four are Mathematica paclets.** A plan that assumes a Python
+import will fail for most of this list.
 
 | Language | Count | Callable from Python? |
 |---|---|---|
@@ -64,15 +62,15 @@ will fail for most of this list.
 
 ## The five Python packages
 
-**These are the ones usable directly from this repository's environments.**
+These are usable directly from Python.
 
 | Package | Purpose | Install | Mapped |
 |---|---|---|---|
-| [`qnm`](../qnm/SKILL.md) | Kerr QNM frequencies and spherical-spheroidal mixing | `pip install qnm` | **yes** |
-| [`FastEMRIWaveforms`](../FastEMRIWaveforms/SKILL.md) | fast accurate EMRI waveforms, CPU and GPU | `pip install fastemriwaveforms` | **yes** |
-| [`KerrGeoPy`](../KerrGeoPy/SKILL.md) | timelike geodesics in Kerr | `pip install kerrgeopy` | **yes** |
+| [`qnm`](../qnm/SKILL.md) | Kerr QNM frequencies and spherical-spheroidal mixing | `pip install qnm` | yes |
+| [`FastEMRIWaveforms`](../FastEMRIWaveforms/SKILL.md) | fast accurate EMRI waveforms, CPU and GPU | `pip install fastemriwaveforms` | yes |
+| [`KerrGeoPy`](../KerrGeoPy/SKILL.md) | timelike geodesics in Kerr | `pip install kerrgeopy` | yes |
 | [`pybhpt`](https://github.com/znasipak/pybhpt) | general black hole perturbation theory | `pip install pybhpt` | no |
-| [`BHPTNRSurrogate`](../BHPTNRSurrogate/SKILL.md) | perturbation-theory surrogates calibrated to NR | see its map | **yes** |
+| [`BHPTNRSurrogate`](../BHPTNRSurrogate/SKILL.md) | perturbation-theory surrogates calibrated to NR | see its map | yes |
 
 ## The full listing
 
@@ -137,7 +135,7 @@ Physics: `skills/knowledge/02_binary_dynamics/first_law_and_self_force_compariso
 | [FastEMRIWaveforms](../FastEMRIWaveforms/SKILL.md) | Python | stable | fast EMRI waveforms on CPU and GPU |
 | [WaSABI](../WaSABI/SKILL.md) | Mathematica | stable | self-force waveforms and SF-PN hybrids |
 | [BHPTNRSurrogate](../BHPTNRSurrogate/SKILL.md) | Python | stable | perturbation-theory surrogates calibrated to NR |
-| [EMRI Kludge Suite](https://github.com/alvincjk/EMRI_Kludge_Suite) | C/C++ | **deprecated** | kludge waveforms for generic EMRIs |
+| [EMRI Kludge Suite](https://github.com/alvincjk/EMRI_Kludge_Suite) | C/C++ | deprecated | kludge waveforms for generic EMRIs |
 
 Physics: `skills/knowledge/03_waveform_modelling/modelling_approach_domains.md` places
 EMRI modelling among the approaches.
@@ -163,7 +161,7 @@ as ground truth, not as a solver.
 `FastEMRIWaveforms` for new work.
 
 **Two entries share a name.** `qnm` (Python) and `QNM` (Mathematica) are different
-packages by different authors with different maturity. This tree maps the Python one.
+packages by different authors with different maturity. Only the Python one is mapped.
 
 **Beta status is declared, not inferred.** `Regge-Wheeler`, `QNM` (Mathematica),
 `RegularizationParameters` and `SelfForce-1D` are marked beta upstream.
@@ -173,15 +171,13 @@ A package's own README is the authority on its current state.
 
 ## Falling back to exploration
 
-**If the listing in front of you disagrees with this map, the listing wins.** This
-index was taken from `https://bhptoolkit.org/tools/` on 2026-09-01, and the toolkit
+This index was taken from `https://bhptoolkit.org/tools/` on 2026-09-01, and the toolkit
 adds and retires packages. Follow the protocol in
 [`../EXPLORATION.md`](../EXPLORATION.md): re-read the tools page, then the specific
 repository's README, then verify a call whose answer you already know.
 
 **None of the nineteen unmapped entries has been inspected in source.** Their
-descriptions here are the toolkit's own one-line summaries, not the result of reading
-their code. Treat them as pointers to follow, not as maps.
+descriptions are the toolkit's own one-line summaries; treat them as pointers, not maps.
 
 **Of the five that are mapped, only `qnm` is verified by execution.** `KerrGeoPy` and
 `FastEMRIWaveforms` were mapped by reading their repositories, and neither is

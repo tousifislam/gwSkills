@@ -1,9 +1,7 @@
 # Rapid alerts
 
-**What happens to a candidate after it is found.** A search pipeline produces a trigger; a
-telescope somewhere decides whether to point. Everything between those two moments is
-infrastructure, and it is the part of the observing chain the physics literature describes
-least.
+The infrastructure between a search pipeline's trigger and a telescope's decision to point
+is the part of the observing chain the physics literature describes least.
 
 `skills/knowledge/07_detection_and_inference/search_pipeline_architecture.md` ends where this
 begins.
@@ -51,7 +49,7 @@ begins.
 | [`../games-rapid-pe/SKILL.md`](../games-rapid-pe/SKILL.md) | Full parameter estimation in seconds, by importance sampling |
 | [`../iDQ/SKILL.md`](../iDQ/SKILL.md) | The data-quality statistic that can gate an alert |
 
-## Three things that are easy to get wrong
+## Common errors
 
 **A sky map is three-dimensional.** The quoted "90% area" is a marginal. Comparing areas
 between events without their distances is not a comparison, per
@@ -60,8 +58,7 @@ the searchable volume is what sets how many galaxies an observer must visit.
 
 **There is more than one sky map per event.** BAYESTAR's arrives in seconds from the
 pipeline's matched-filter output alone; a parameter-estimation map arrives hours later from
-posterior samples. **They are different objects.** An analysis quoting "the" sky map must say
-which.
+posterior samples. An analysis quoting "the" sky map must say which.
 
 **A superevent is not an event.** Several pipelines find the same signal; the superevent is
 the cluster, and the alert refers to it. FAR is per pipeline, so the publicly quoted FAR is
@@ -80,7 +77,7 @@ that of the superevent's preferred event.
 
 ## What is not mapped here
 
-**GraceDB itself is a service**, and only its client is mapped. The MBTA and SPIIR search
+GraceDB itself is a service, and only its client is mapped. The MBTA and SPIIR search
 pipelines that also feed it have no maps. GCN, SCiMMA and the Kafka brokers that carry public
 alerts are external services. `ligo-followup-advocate`, which drafts circular text, and the
 `igwn-alert` client are not mapped separately, the latter appearing inside `gwcelery`.

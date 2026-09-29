@@ -1,13 +1,13 @@
 # PTMCMCSampler: module guide
 
-**Provenance.** Read at commit `dd837f9`, 2025-10-24, on 2026-09-02. **If the code in front
-of you disagrees with this map, the code wins.**
+**Provenance.** Mapped against commit `dd837f9`, 2025-10-24, read 2026-09-02. Where the installed code disagrees with this map, the code wins.
+
 
 ## Layout
 
 | Path | Role |
 |---|---|
-| `PTMCMCSampler/PTMCMCSampler.py` | **The sampler**, one class |
+| `PTMCMCSampler/PTMCMCSampler.py` | The sampler, one class |
 | `PTMCMCSampler/nutsjump.py` | No-U-Turn-style gradient jump |
 | `PTMCMCSampler/nompi4py.py` | Import shim when MPI is absent |
 | `examples/` | Worked cases |
@@ -19,9 +19,9 @@ of you disagrees with this map, the code wins.**
 |---|---|
 | `__init__` | Dimensions, likelihood, prior, covariance |
 | `initialize` | Sets up the proposal cycle and output |
-| `sample` | **The run loop** |
+| `sample` | The run loop |
 | `PTMCMCOneStep` | One step of one chain |
-| `PTswap` | **Temperature exchange between chains** |
+| `PTswap` | Temperature exchange between chains |
 | `temperatureLadder(Tmin, Tmax, tstep)` | Builds the ladder |
 | `updateChains` | Bookkeeping across the ladder |
 | `writeOutput`, `_writeToFile` | Streams chains to disk |
@@ -40,7 +40,7 @@ of you disagrees with this map, the code wins.**
 
 | Method | Role |
 |---|---|
-| `addProposalToCycle(func, weight)` | **The extension point** |
+| `addProposalToCycle(func, weight)` | The extension point |
 | `addAuxilaryJump(func)` | A jump applied every iteration |
 | `randomizeProposalCycle` | Shuffles the weighted cycle |
 

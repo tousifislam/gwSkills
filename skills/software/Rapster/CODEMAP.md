@@ -1,11 +1,7 @@
-# Rapster — Code Map
+# Rapster: code map
 
-> **Provenance.** Mapped against rapster 2.10.3, repository state of 2026-06-29.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against rapster 2.10.3, repository state of 2026-06-29. Paths are relative to the repository root. Where the installed code disagrees with this map, the code wins; see `Falling back to exploration` in `SKILL.md`.
+
 
 ## Directory structure
 
@@ -35,19 +31,19 @@ Rapster/
 
 ## Module guide
 
-### `cluster_evolution.py` — main evolution loop
+### `cluster_evolution.py`: main evolution loop
 Drives cluster evolution: initializes cluster properties, forms binaries, evolves interactions, tracks mergers. Functions: `initialize_cluster()`, `form_binaries()`, `evolve_interactions()`, `update_cluster()`.
 
-### `binary_evolution.py` — binary dynamics
+### `binary_evolution.py`: binary dynamics
 Evolves compact binaries through hardening, GW inspiral, and merger.
 
-### `stellar_evolution.py` — stellar physics
+### `stellar_evolution.py`: stellar physics
 Maps initial stellar masses to compact remnants using SEVN and Fryer supernova prescriptions with natal kicks.
 
 ### `three_body_binary.py` / `two_body_capture.py` / `exchanges.py`
 Dynamical formation channels: three-body binary formation, GW capture of unbound pairs, and exchange interactions.
 
-### `triples.py` — Kozai-Lidov dynamics
+### `triples.py`: Kozai-Lidov dynamics
 Hierarchical triple interactions via the Kozai-Lidov mechanism.
 
 ### `tidal_disruptions.py`

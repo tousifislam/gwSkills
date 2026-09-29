@@ -1,7 +1,7 @@
 # PyFstat: module guide
 
-**Provenance.** Read at commit `aa604ab`, 2026-08-19, on 2026-09-02. **If the code in front
-of you disagrees with this map, the code wins.**
+**Provenance.** Mapped against commit `aa604ab`, 2026-08-19, read 2026-09-02. Where the installed code disagrees with this map, the code wins.
+
 
 ## Layout
 
@@ -10,7 +10,7 @@ of you disagrees with this map, the code wins.**
 | `mcmc_based_searches.py` | `3571` | `MCMCSearch` and its five variants |
 | `core.py` | `2607` | `ComputeFstat`, `SemiCoherentSearch`, base classes |
 | `grid_based_searches.py` | `1665` | `GridSearch` and variants, many defunct |
-| `optimal_setup_functions.py` | `292` | **Chooses the semi-coherent setup** |
+| `optimal_setup_functions.py` | `292` | Chooses the semi-coherent setup |
 | `make_sfts.py` | | SFT generation, `Writer` |
 | `snr.py` | | Signal-to-noise utilities |
 | `tcw_fstat_map_funcs.py` | | Transient F-statistic maps |
@@ -24,11 +24,11 @@ of you disagrees with this map, the code wins.**
 | Class | Role |
 |---|---|
 | `BaseSearchClass` | Shared machinery |
-| `ComputeFstat` | **The F-statistic**, coherent |
+| `ComputeFstat` | The F-statistic, coherent |
 | `SemiCoherentSearch` | Segmented, incoherently combined |
 | `SearchForSignalWithJumps` | Base for glitch handling |
 | `SemiCoherentGlitchSearch` | Semi-coherent with glitches |
-| `DeprecatedClass`, `DefunctClass` | **Markers for dead API** |
+| `DeprecatedClass`, `DefunctClass` | Markers for dead API |
 
 ## `mcmc_based_searches.py`
 
@@ -36,7 +36,7 @@ of you disagrees with this map, the code wins.**
 |---|---|
 | `MCMCSearch` | Coherent, sampled |
 | `MCMCSemiCoherentSearch` | Semi-coherent |
-| `MCMCFollowUpSearch` | **Progressive coherence ladder** |
+| `MCMCFollowUpSearch` | Progressive coherence ladder |
 | `MCMCGlitchSearch` | With glitches |
 | `MCMCTransientSearch` | Transient signals |
 
@@ -45,14 +45,14 @@ of you disagrees with this map, the code wins.**
 Live: `GridSearch`, `TransientGridSearch`, `SearchOverGridFile`, `GridGlitchSearch`.
 
 Defunct, and still importable: `SliceGridSearch`, `GridUniformPriorSearch`, `SlidingWindow`,
-`FrequencySlidingWindow`, `EarthTest`, `DMoff_NO_SPIN`. **Six of ten classes in this module
-are dead.**
+`FrequencySlidingWindow`, `EarthTest`, `DMoff_NO_SPIN`: six of the ten classes in this
+module.
 
 ## Elsewhere in the repository
 
 | Path | Contents |
 |---|---|
-| `examples/tutorials/` | **The on-ramp** |
+| `examples/tutorials/` | The on-ramp |
 | `examples/` | Grid, MCMC, transient, glitch and other cases |
 | `docs/` | Sphinx sources for readthedocs |
 | `Dockerfile`, `etc/` | Container and configuration |

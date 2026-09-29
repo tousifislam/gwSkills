@@ -1,14 +1,13 @@
 # Continuous waves
 
-**A continuous wave is a nearly monochromatic signal lasting the whole observation**, from a
+A continuous wave is a nearly monochromatic signal lasting the whole observation, from a
 spinning neutron star with a non-axisymmetric deformation. The analysis problem is the
 opposite of a compact binary's: the signal is always present and always far below the noise,
 so sensitivity comes from integration time rather than from a loud moment.
 
 `skills/knowledge/07_detection_and_inference/coherent_and_semicoherent_searches.md` derives
-the constraint everything here is organised around: **coherent sensitivity grows as `T^(1/2)`
-while coherent cost grows as `T^5`.** That single asymmetry explains why three quite
-different packages exist.
+the organising constraint: coherent sensitivity grows as `T^(1/2)` while coherent cost grows
+as `T^5`. That asymmetry is why three different packages exist.
 
 ## Which code, by what you know about the source
 
@@ -48,19 +47,18 @@ different packages exist.
 
 ## The data product is SFTs, not strain
 
-All three consume **short Fourier transforms**. `PyFstat` and `soapcw` both ship SFT
-generation for simulation; real searches read LVK SFT sets. **Strain-domain intuition about
-segment lengths does not transfer**: the SFT length is already a coherence choice.
+All three consume short Fourier transforms. `PyFstat` and `soapcw` both ship SFT
+generation for simulation; real searches read LVK SFT sets. Strain-domain intuition about
+segment lengths does not transfer: the SFT length is already a coherence choice.
 
-## The threshold that decides whether a result is a result
+## The spindown-limit threshold
 
-`skills/knowledge/07_detection_and_inference/continuous_waves_and_the_spindown_limit.md` is
-the file to read before quoting any continuous-wave upper limit. **A limit that does not beat
-the spindown limit constrains nothing that the pulsar's observed slowdown did not already
-constrain.** Report the ratio, not the strain.
+Read `skills/knowledge/07_detection_and_inference/continuous_waves_and_the_spindown_limit.md`
+before quoting any continuous-wave upper limit. A limit that does not beat the spindown limit
+constrains nothing beyond the pulsar's observed slowdown. Report the ratio, not the strain.
 
-For a targeted search the spindown limit is computable in advance, which is why
-`cwinpy` is where that threshold is most concrete.
+For a targeted search the spindown limit is computable in advance, so the threshold is
+most concrete in `cwinpy`.
 
 ## Where this connects to the rest of the tree
 

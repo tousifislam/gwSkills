@@ -1,22 +1,16 @@
-# Black Hole Perturbation Toolkit — Code Map
+# Black Hole Perturbation Toolkit: code map
 
-> **Provenance.** Mapped against the `bhptoolkit.org/tools` listing, retrieved
-> 2026-09-01. Paths below are repository names under the toolkit's GitHub
-> organization, not filesystem paths. No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against the `bhptoolkit.org/tools` listing, retrieved 2026-09-01. Paths below are repository names under the toolkit's GitHub organization, not filesystem paths. Where the installed code disagrees with this map, the code wins; see `Falling back to exploration` in `SKILL.md`.
 
-## What this map is, and is not
 
-The toolkit is **an umbrella organization, not a package**. There is no import, no
-top-level module, no single install. This file therefore maps the **organization**:
-which repository holds which capability.
+## Scope
 
-**Five members are mapped in source in this tree**: `qnm`, `KerrGeoPy`,
-`FastEMRIWaveforms`, `BHPTNRSurrogate` and `WaSABI`, each with its own directory.
-**The other nineteen entries below are indexed, not mapped** — the descriptions come
-from the toolkit's own listing.
+The toolkit is an umbrella organization, not a package: no import, no top-level module,
+no single install. This map covers which repository holds which capability.
+
+Five members are mapped in source, each with its own directory: `qnm`, `KerrGeoPy`,
+`FastEMRIWaveforms`, `BHPTNRSurrogate` and `WaSABI`. The other nineteen entries below are
+indexed, not mapped; their descriptions come from the toolkit's own listing.
 
 ## Organization structure
 
@@ -52,8 +46,6 @@ Outside the organization but listed by the toolkit:
 
 ## Capability index
 
-**Use this to go from a problem to a repository.**
-
 | I need | Repository | Language |
 |---|---|---|
 | Kerr QNM frequencies from Python | `qnm` | Python |
@@ -72,7 +64,7 @@ Outside the organization but listed by the toolkit:
 | circular-orbit flux ground truth | `CircularOrbitSelfForceData` | Mathematica (data) |
 | symbolic tensor calculus for black holes | `GeneralRelativityTensors` | Mathematica |
 
-## Which knowledge layers these serve
+## Knowledge files served
 
 | Repositories | Knowledge |
 |---|---|
@@ -94,7 +86,6 @@ Outside the organization but listed by the toolkit:
 
 ## Verified behaviour
 
-**None.** This map indexes an organization; it makes no claim about the behaviour of
-any package except `qnm`, whose behaviour is verified in
+None, except `qnm`, whose behaviour is verified in
 [`../qnm/CODEMAP.md`](../qnm/CODEMAP.md) against version 0.4.4. The `KerrGeoPy` and
 `FastEMRIWaveforms` maps are readings of source, not executions.

@@ -26,15 +26,14 @@ knowledge:
 
 # WF4Py
 
-Iacovelli's `WF4Py` is a set of **frequency-domain waveform models written in pure
-`numpy`, vectorised over events**. Every model takes a dictionary of arrays, one entry
+Iacovelli's `WF4Py` is a set of frequency-domain waveform models written in pure
+`numpy`, vectorised over events. Every model takes a dictionary of arrays, one entry
 per parameter, and returns the amplitude and phase for the whole set at once.
 
-It is the waveform layer that `gwfast` grew out of, and the two overlap heavily.
-**Use `WF4Py` when you want readable numpy and no automatic differentiation, and
-`gwfast` when you want JAX and Fisher matrices**; the model implementations are close
-relatives, so a convention established in one usually transfers, and that is worth
-checking rather than assuming.
+`gwfast` grew out of this waveform layer, and the two overlap heavily. Use `WF4Py` for
+readable numpy without automatic differentiation, and `gwfast` for JAX and Fisher
+matrices. The model implementations are close relatives, so a convention established in
+one usually transfers; check rather than assume.
 
 ## Links
 
@@ -48,8 +47,8 @@ checking rather than assuming.
 pip install git+https://github.com/CosmoStatGW/WF4Py
 ```
 
-**[verified]** 2026-09-02: there is no `WF4Py` project on PyPI, so the git install is
-the only route.
+As of 2026-09-02 there is no `WF4Py` project on PyPI, so the git install is the only
+route.
 
 ## Entry point
 
@@ -74,18 +73,18 @@ Models available: `NewtInspiral`, `TaylorF2_RestrictedPN`, `IMRPhenomD`,
 **Every parameter is an array, and the models are vectorised over it.** A scalar will
 often work by broadcasting and then fail somewhere non-obvious. Pass arrays.
 
-**Luminosity distance is in gigaparsecs.** Not megaparsecs, which is the LALSuite and
-`pycbc` convention, and not metres. `dL = 0.4` means `400` Mpc. **This is the single
-most likely way to be wrong by a factor of `1000` with this package**, and it is
-silent because the waveform is still a valid waveform.
+**Luminosity distance is in gigaparsecs.** Not megaparsecs, the LALSuite and `pycbc`
+convention, and not metres. `dL = 0.4` means `400` Mpc. Passing megaparsecs gives an
+error of a factor of `1000` with no warning raised, because the waveform is still a valid
+waveform.
 
 **Chirp mass is in solar masses and the mass ratio enters as `eta`.** The parameter set
 is `(Mc, eta)` rather than `(m1, m2)`. `WFutils` carries the conversions.
 
-**`Phi` is the gravitational-wave phase only.** The docstring is explicit: it excludes
-the reference phase and the time of coalescence. **Adding a template to data without
-restoring those two terms gives a template that is misaligned in both time and
-phase**, which looks like a low match rather than an error.
+**`Phi` is the gravitational-wave phase only.** The docstring states that it excludes
+the reference phase and the time of coalescence. A template compared with data without
+restoring those two terms is misaligned in both time and phase, which shows up as a low
+match rather than an error.
 
 **`fcutPar` is not always a frequency.** The base class stores it either in hertz, as
 for `TaylorF2_RestrictedPN`, or as an adimensional `Mf`, as for the IMR models, and
@@ -93,8 +92,8 @@ subclasses may redefine `fcut`. Read the model before comparing cut-off frequenc
 across two of them.
 
 **The model declares what it contains.** `is_tidal`, `is_HigherModes`,
-`is_Precessing` and `is_eccentric` are attributes on every model, and reading them is
-more reliable than inferring capability from the class name.
+`is_Precessing` and `is_eccentric` are attributes on every model; read them rather than
+inferring capability from the class name.
 
 **`objType` is one of `BBH`, `BNS`, `NSBH`** and selects which parameters are
 meaningful. `IMRPhenomD_NRTidalv2` expects `Lambda1` and `Lambda2`;
@@ -103,15 +102,14 @@ those mean and where the 5PN entry point sits.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `waveform_models/` holds one file
+See [`CODEMAP.md`](CODEMAP.md). `waveform_models/` holds one file
 per model, all subclassing `WaveFormModel` in `WFclass_definition.py`, and `WFutils.py`
 holds the constants and conversions they share.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map
-describes commit `38c5436`, which is from January 2023, so it is the oldest map in this
-tree and the most likely to have moved. Follow the protocol in
+This map describes commit `38c5436`, from January 2023, so the code may well have
+moved. Follow the protocol in
 [`../EXPLORATION.md`](../EXPLORATION.md): read `WF4Py/__init__.py` for the model list,
 then `waveform_models/WFclass_definition.py` for the interface every model implements,
 then the model file itself. There is no `__version__`; check the commit with
@@ -120,6 +118,6 @@ then the model file itself. There is no `__version__`; check the commit with
 git -C <clone> rev-parse --short HEAD
 ```
 
-A good probe: evaluate `IMRPhenomD` and `IMRPhenomXAS` on the same event and confirm
+Probe: evaluate `IMRPhenomD` and `IMRPhenomXAS` on the same event and confirm
 the amplitudes agree to within a few percent through the inspiral. If they do not, the
 calling convention has changed rather than the physics.
