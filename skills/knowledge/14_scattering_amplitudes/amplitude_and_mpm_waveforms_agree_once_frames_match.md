@@ -22,10 +22,10 @@ checks:
 Two formalisms compute the waveform of a gravitational scattering: the amplitude route
 of `waveform_from_the_five_point_amplitude_and_the_cut.md` and the multipolar
 post-Minkowskian route of
-`skills/knowledge/02_binary_dynamics/multipolar_post_minkowskian_construction.md`. **In
-2023 they disagreed at 2.5PN and in 2024 they agreed to 3PN.** Nothing in either
-calculation was wrong. This file records what was, and derives the object they were
-both computing.
+`skills/knowledge/02_binary_dynamics/multipolar_post_minkowskian_construction.md`. In
+2023 they disagreed at 2.5PN; in 2024, after matching the frame, the clock and the BMS
+supertranslation, they agreed to 3PN. The common object is the Newtonian bremsstrahlung
+quadrupole in `K_0(u)`, `K_1(u)` of `u = omega b / p_infinity`, `GHR2` Eq. (50).
 
 ## The object: Bessel functions of one variable
 
@@ -41,24 +41,28 @@ U_22  ~  - ( 2 K_0(u) + 3 u K_1(u) )
 U_33  ~  K_0(u)
 ```
 
-up to a common prefactor. **[verified]** by transforming the derived `Q'''` of the
-deflected line numerically and comparing the three ratios to the `33` component at
-`u = 0.5`, `1`, `2`, to one part in a million; **[verified]** that rescaling `v` and
-`omega` together leaves them unchanged. `BDG1` Eq. (6.8) is the same function on the
-equatorial plane. The transform identity behind it, `GHR2` Eq. (66),
+up to a common prefactor. Transforming the derived `Q'''` of the deflected line
+numerically reproduces the three ratios to the `33` component at `u = 0.5`, `1`, `2`, to
+one part in a million, and rescaling `v` and `omega` together leaves them unchanged.
+`BDG1` Eq. (6.8) is the same function on the equatorial plane. The transform identity
+behind it, `GHR2` Eq. (66),
 `INT e^(i omega t) dt / [1 + (p t / b)^2]^alpha = 2^(3/2 - alpha) sqrt(pi) u^(alpha - 1/2) K_(alpha - 1/2)(u) (b/p) / Gamma(alpha)`,
-**[verified]** at two orders and two frequencies.
+is checked at two orders and two frequencies.
 
-**The `12` component carries the memory pole.** **[verified]** that `u K_0 + K_1 -> 1/u`
-while `K_0` is only logarithmic: the velocity kick is along `b` and the velocity along
-the motion, so the product is where the `1/omega` sits.
+The `12` component carries the memory pole: `u K_0 + K_1 -> 1/u` while `K_0` is only
+logarithmic. The velocity kick is along `b` and the velocity along the motion, so the
+product carries the `1/omega`.
 
-**The one-loop odd kernel is the tree times a number.** `GHR2` Eq. (17a):
-`B_1O^(i) = -[sigma(sigma^2 - 3/2)/(sigma^2 - 1)^(3/2)] pi G E omega A_0`. **[verified]**
-that at low velocity the bracket is `-1/(2 v^3)`, so the multiplier is
+The one-loop odd kernel is the tree times a number. `GHR2` Eq. (17a):
+`B_1O^(i) = -[sigma(sigma^2 - 3/2)/(sigma^2 - 1)^(3/2)] pi G E omega A_0`. At low
+velocity the bracket is `-1/(2 v^3)`, so the multiplier is
 `pi G m u / (2 b v^2)`, `GHR2` Eq. (52) and `BDG1` Eq. (6.10). `BDG1` checked this
 "real Newtonian amplification factor" on the MPM side up to `l = 7`. It is Newtonian
 order, because `G m / (b v^2)` is the deflection angle.
+
+Checked in `scripts/check_bremsstrahlung_multipoles.py`: `check_component_ratios_match_the_bessel_form`,
+`check_u_is_the_pn_invariant_variable`, `check_transform_identity`,
+`check_memory_pole_sits_in_the_12_component`, `check_one_loop_odd_kernel_low_velocity`.
 
 ## The disagreement
 
@@ -68,8 +72,8 @@ identification `log(2 b_0 mu_IR) + gamma_E = 1/2`, Eq. (8.8), and then a residua
 `O(G^2 / c^5)` in their `W`, parametrised by fifteen coefficients, Eqs. (8.11) to (8.13),
 of which the ones linear in `nu` were the surprise: a difference in the 1PN correction
 to the quadrupole tail, visible in the probe limit. In the soft expansion the residual
-was an `omega log omega` term, Eq. (9.14). **The v3 of `BDG1` corrected Eqs. (8.11) to
-(8.13) and (9.14)**, and the corrected (9.14) agrees with `GHR1` Eq. (5.25).
+was an `omega log omega` term, Eq. (9.14). The v3 of `BDG1` corrected Eqs. (8.11) to
+(8.13) and (9.14), and the corrected (9.14) agrees with `GHR1` Eq. (5.25).
 
 ## The resolution, in three parts
 
@@ -88,8 +92,8 @@ an `O(G)` constant fixed by the incoming velocities. The map is
 `U -> U - T(n)`, `T(n) = 2 G (m_1 alpha_1 log alpha_1 + m_2 alpha_2 log alpha_2)`, and
 `GHR2` Eq. (61) implements it at generic frequency by doubling one term of the
 rescattering remainder: "multiplying the first term on the right-hand side of (34) by
-two". **The `O(G)` static term the PN waveform carries and the amplitude does not is
-this constant shear.**
+two". The `O(G)` static term the PN waveform carries and the amplitude does not is
+this constant shear.
 
 With those, and with the infrared subtraction done using the `D`-dimensional tree so
 that `eps / eps` terms survive, `GHR2` Eq. (28), the comparison closes: `GHR2` finds the
@@ -101,18 +105,19 @@ formalisms".
 
 ## Two things each side learned
 
-`GHR2` records them. **All the integer-PN `K_0`, `K_1` terms at one loop are the tree
-times the factor in Eq. (17a)**, which is "surprising for MPM", where they arise from
-the quasi-Keplerian expansion. **The tail formula fixes the `O(nu)` half-integer terms
-as the tree times a harmonic number**, `GHR2` Eqs. (79a), (81), `kappa_2 = 11/12`,
+`GHR2` records them. All the integer-PN `K_0`, `K_1` terms at one loop are the tree
+times the factor in Eq. (17a), which is "surprising for MPM", where they arise from
+the quasi-Keplerian expansion. The tail formula fixes the `O(nu)` half-integer terms
+as the tree times a harmonic number, `GHR2` Eqs. (79a), (81), `kappa_2 = 11/12`,
 `kappa_3 = 97/60`, `kappa_4 = 59/30`, which is "surprising for amplitudes".
 
 And the radiated energy and momentum computed from the multipoles, `GHR2` Eqs. (57),
 (64), reproduce the 3PM and 4PM losses of `DKLNP`: the `37/15` of
-`radiation_reaction_enters_through_angular_momentum_first.md`, **[verified]** to be the
-same number in both normalisations, the `1568/45`, and the `1491/400` along `b`, which
-`GHR2` identifies as "pure tail", the interference of the tree with the rescattering
-remainder.
+`radiation_reaction_enters_through_angular_momentum_first.md`, the same number in both
+normalisations, the `1568/45`, and the `1491/400` along `b`, which `GHR2` identifies as
+"pure tail", the interference of the tree with the rescattering remainder.
+
+Checked in `scripts/check_bremsstrahlung_multipoles.py`: `check_radiated_energy_leading_term`.
 
 ## The 4PM multipolar waveform
 
@@ -124,21 +129,21 @@ the quasi-Keplerian expansion, which generates master integrals beyond `K_0`, `K
 satisfying inhomogeneous Bessel equations with Bessel sources, `BDG2` Eqs. (4.26) to
 (4.29), expressible as Meijer G functions, Eqs. (A14), (A20). The 1.5PN piece is the
 tail factor times the 2PM waveform, Eq. (3.3), and the low-frequency expansion matches
-the soft theorems at `eta^0`, `eta^2`, `eta^4`, Eq. (6.2). **There is no two-loop
-amplitude to compare with yet**, and `BDG2` positions itself as the benchmark for one.
+the soft theorems at `eta^0`, `eta^2`, `eta^4`, Eq. (6.2). There is no two-loop
+amplitude to compare with yet, and `BDG2` positions itself as the benchmark for one.
 `BDG2` Appendix D also gives the `O(G^3)` energy spectrum in the rest frame of one body
 to thirtieth order in velocity, whose leading row is the Newtonian quadrupole spectrum
 and whose integral is `(37 pi / 15) v + (2393 pi / 840) v^3 + ...`, Eq. (D15).
 
 ## Assumptions and domain of validity
 
-1. **Scalar, non-spinning bodies**, positive frequencies, no static term.
-2. **The derived transform is the Newtonian quadrupole of the `O(G)`-deflected line**;
+1. Scalar, non-spinning bodies, positive frequencies, no static term.
+2. The derived transform is the Newtonian quadrupole of the `O(G)`-deflected line;
    ratios only, so the prefactor conventions of the sources are not tested.
-3. **`GHR2`'s agreement is to 2.5PN for `C^reg` and 3PN on the amplitude side**, with
+3. `GHR2`'s agreement is to 2.5PN for `C^reg` and 3PN on the amplitude side, with
    the MPM side sampled for the other kernels.
-4. **`BDG1` is compared only on the even-in-`phi` sector**, multipoles `2+`, `3-`, `4+`.
-5. **`BDG2` is fractional 2PN**, so radiation reaction and cubic terms at 2.5PN are
+4. `BDG1` is compared only on the even-in-`phi` sector, multipoles `2+`, `3-`, `4+`.
+5. `BDG2` is fractional 2PN, so radiation reaction and cubic terms at 2.5PN are
    outside it.
 
 ## Failure modes
@@ -173,18 +178,18 @@ tides, bound orbits, or the two-loop amplitude.
 
 `GHR2`: Georgoudis, A., Heissenberg, C. and Russo, R. (2024). "Post-Newtonian Multipoles
 from the Next-to-Leading Post-Minkowskian Gravitational Waveform." *Phys. Rev. D*.
-arXiv:2402.06361v3. **Open access.** Eqs. (17a), (26), (28), (33), (50), (52), (57),
+arXiv:2402.06361v3. Open access. Eqs. (17a), (26), (28), (33), (50), (52), (57),
 (61), (63), (64), (66), (79a), (81), Sec. VI.
 
 `BDG1`: Bini, D., Damour, T. and Geralico, A. (2024). "Comparing One-loop Gravitational
 Bremsstrahlung Amplitudes to the Multipolar-Post-Minkowskian Waveform." *Phys. Rev. D*
-**108**, 124052. arXiv:2309.14925v3. **Open access.** Secs. III, VI, VIII, IX,
-Eqs. (6.8), (6.10), (8.8), (8.11) to (8.13), (9.14). **Use v3.**
+**108**, 124052. arXiv:2309.14925v3. Open access. Secs. III, VI, VIII, IX,
+Eqs. (6.8), (6.10), (8.8), (8.11) to (8.13), (9.14). Use v3.
 
 `GHR1`: Georgoudis, A., Heissenberg, C. and Russo, R. (2024). *JHEP* **03**, 089.
-arXiv:2312.07452v2. **Open access.** Eqs. (5.17), (5.18), (5.22) to (5.25).
+arXiv:2312.07452v2. Open access. Eqs. (5.17), (5.18), (5.22) to (5.25).
 
 `BDG2`: Bini, D., Damour, T. and Geralico, A. (2024). "Gravitational Bremsstrahlung
 Waveform at the fourth Post-Minkowskian order and the second Post-Newtonian level."
-arXiv:2407.02076v1. **Open access.** Eqs. (1.9), (3.3), (4.26) to (4.29), (6.2), (D15),
+arXiv:2407.02076v1. Open access. Eqs. (1.9), (3.3), (4.26) to (4.29), (6.2), (D15),
 Appendices A, D.
