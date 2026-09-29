@@ -16,140 +16,129 @@ checks:
 
 ## Purpose
 
-Calibration turns a control-loop readout into a strain. **Its uncertainty is usually
-quoted and rarely propagated.** This file works out which astrophysical parameter each
-component of that uncertainty lands on, and when it stops being negligible.
+Calibration turns a control-loop readout into a strain. A fractional amplitude
+calibration error is the same fractional distance error, so `5%` amplitude dominates the
+distance budget above SNR `20`; timing calibration of `10 us` contributes arcminutes to
+localisation.
 
 ## The published budgets
 
 | | amplitude | phase | timing | band |
 |---|---|---|---|---|
-| **LIGO, GW150914** (`CAL15`) | `< 10%` | `< 10 deg` | | `20 Hz` to `1 kHz` |
-| **Virgo, O3** (`CALV`) | `5%` | `35 mrad` | `10 us` | `20` to `2000 Hz` |
+| LIGO, GW150914 (`CAL15`) | `< 10%` | `< 10 deg` | | `20 Hz` to `1 kHz` |
+| Virgo, O3 (`CALV`) | `5%` | `35 mrad` | `10 us` | `20` to `2000 Hz` |
 
-**[verified]** the phase figures are not in the same units: `35 mrad = 2.01 deg`, and
-`10 deg = 175 mrad`. **Virgo's O3 phase calibration is roughly five times tighter than
-LIGO's O1 figure**, and comparing the two numbers without converting gives the opposite
-impression.
+The phase figures are in different units: `35 mrad = 2.01 deg`, and `10 deg = 175 mrad`.
+Virgo's O3 phase calibration is roughly five times tighter than LIGO's O1 figure, the
+opposite of the impression the unconverted numbers give.
 
-`CALV` also states the Virgo uncertainties are **frequency independent** across the band,
-with the exception of larger values near `50 Hz`, and that the **photon calibrator** was
+`CALV` also states the Virgo uncertainties are frequency independent across the band,
+with the exception of larger values near `50 Hz`, and that the photon calibrator was
 used as the reference for the first time, cross-calibrating Virgo against LIGO.
+
+Checked in `scripts/check_calibration.py`: `check_the_two_phase_figures_are_in_different_units`.
 
 ## Amplitude is distance, one to one
 
-A gravitational-wave amplitude falls as `1/d`. **So a fractional amplitude calibration
-error is a fractional distance error of the same size**, with no dilution.
-
-**[verified]**:
+A gravitational-wave amplitude falls as `1/d`, so a fractional amplitude calibration
+error is a fractional distance error of the same size:
 
 | amplitude uncertainty | distance | volume |
 |---|---|---|
 | `5%` | `5%` | `15.8%` |
 | `10%` | `10%` | `33.1%` |
 
-**The volume figure is the one that reaches a rate.** A `10%` amplitude calibration is a
-third of the merger rate, which is comparable to the statistical uncertainty on rates from
-small catalogues.
+The volume figure enters a rate. A `10%` amplitude calibration is a third of the merger
+rate, comparable to the statistical uncertainty on rates from small catalogues.
+
+Checked in `scripts/check_calibration.py`: `check_amplitude_is_distance_one_to_one_and_cubes_into_volume`.
 
 ## When calibration overtakes statistics
 
-The statistical distance uncertainty for a loud signal scales roughly as `1/SNR`. Setting
-the two equal **[verified]**:
+The statistical distance uncertainty for a loud signal scales roughly as `1/SNR`.
+Setting the two equal:
 
 ```
 5%  amplitude  ->  dominates above  SNR  20
 10% amplitude  ->  dominates above  SNR  10
 ```
 
-**Above those signal-to-noise ratios the distance error is an instrument systematic, not a
-measurement uncertainty**, and it does not improve with a better waveform, a longer chain
-or a better sampler. `skills/knowledge/03_waveform_modelling/waveform_accuracy_requirements.md`
-sets the analogous threshold for waveform systematics; this is the detector-side
-counterpart, and **for the loudest events in a catalogue both are already binding.**
+Above those signal-to-noise ratios the distance error is an instrument systematic and
+does not improve with a better waveform, a longer chain or a better sampler.
+`skills/knowledge/03_waveform_modelling/waveform_accuracy_requirements.md` sets the
+analogous threshold for waveform systematics; for the loudest events in a catalogue both
+are already binding.
+
+Checked in `scripts/check_calibration.py`: `check_calibration_overtakes_statistics_at_a_computable_snr`.
 
 ## Timing is sky position
 
-**[verified]** against the LIGO baseline. Hanford and Livingston are about `3002 km`
-apart, a light travel time of `10.01 ms`. A timing uncertainty `dt` limits the direction
-cosine along that baseline by `dt / tau`:
+Hanford and Livingston are about `3002 km` apart, a light travel time of `10.01 ms`. A
+timing uncertainty `dt` limits the direction cosine along that baseline by `dt / tau`:
 
 ```
 10 us / 10.01 ms  =  1.0e-3      ->  0.057 deg  =  3.4 arcmin
 ```
 
-**That is far below the sky areas any real event achieves**, which are degrees to hundreds
-of square degrees. **So timing calibration is not what limits localisation**, and an
-observer chasing a counterpart is limited by signal-to-noise and network geometry instead.
-See `skills/knowledge/11_multimessenger/counterpart_searches_and_the_galaxy_count.md`.
+Real events achieve sky areas of degrees to hundreds of square degrees, so timing
+calibration does not limit localisation; signal-to-noise and network geometry do. See
+`skills/knowledge/11_multimessenger/counterpart_searches_and_the_galaxy_count.md`.
 
-**Phase calibration lands on the coalescence phase and, through it, weakly on the
-inclination.** `35 mrad` is small against the widths those parameters have.
+Phase calibration lands on the coalescence phase and, through it, weakly on the
+inclination. `35 mrad` is small against the widths those parameters have.
 
-## Latency is a third axis, and it is recent
+Checked in `scripts/check_calibration.py`: `check_timing_lands_on_arcminutes_not_degrees`.
 
-`CALLL` describes the O4 work: the calibrated strain is produced **at lower latency and
-more reliably**, with a tool for monitoring calibration in real time. **Low-latency
-calibration and offline calibration are different data products**, and the frame type
-records which; `skills/software/gwdatafind/` maps that trap, where `C00` is the online
-calibration and later versions are offline recalibrations.
+## Latency is a third axis
 
-**An analysis reproduced on a different frame type is running on differently calibrated
-strain**, which is exactly the systematic this file quantifies.
+`CALLL` describes the O4 work: the calibrated strain is produced at lower latency and
+more reliably, with a tool for monitoring calibration in real time. Low-latency and
+offline calibration are different data products, and the frame type records which;
+`skills/software/gwdatafind/` maps that trap, where `C00` is the online calibration and
+later versions are offline recalibrations. An analysis reproduced on a different frame
+type runs on differently calibrated strain.
 
 ## Assumptions and domain of validity
 
-1. **`CALV`'s figures are Virgo O3; `CAL15`'s are LIGO around GW150914.** Neither
-   transfers to another instrument or run.
-2. **The `1/SNR` statistical scaling is an order-of-magnitude statement.** Distance is
-   degenerate with inclination, so the real statistical uncertainty is larger and the
-   crossover SNR correspondingly higher.
-3. **Amplitude, phase and timing are quoted as independent**, and correlated calibration
-   errors across detectors behave differently, which is why cross-calibration through the
-   photon calibrator matters.
-4. **The timing calculation uses the LIGO-LIGO baseline** at optimal orientation. Other
-   pairs and other sky positions give larger angles.
-5. **Frequency independence is a Virgo O3 statement** with a stated exception near `50 Hz`.
-6. **Nothing here covers the calibration method itself**, only its uncertainty.
+1. `CALV`'s figures are Virgo O3; `CAL15`'s are LIGO around GW150914. Neither transfers to another instrument or run.
+2. The `1/SNR` statistical scaling is an order-of-magnitude statement. Distance is degenerate with inclination, so the real statistical uncertainty is larger and the crossover SNR correspondingly higher.
+3. Amplitude, phase and timing are quoted as independent; correlated calibration errors across detectors behave differently, which is why cross-calibration through the photon calibrator matters.
+4. The timing calculation uses the LIGO-LIGO baseline at optimal orientation. Other pairs and other sky positions give larger angles.
+5. Frequency independence is a Virgo O3 statement with a stated exception near `50 Hz`.
+6. Only the calibration uncertainty is covered, not the calibration method.
 
 ## Failure modes
 
-1. **Comparing a phase uncertainty in degrees to one in milliradians.** A factor of `57`.
-2. **Treating calibration uncertainty as negligible for loud events.** It is exactly there
-   that it dominates.
-3. **Quoting a rate without folding amplitude calibration into the volume.** A `10%`
-   amplitude is `33%` of the volume.
-4. **Assuming a better waveform reduces the distance error above the crossover.** It does
-   not; the error is instrumental.
+1. **Comparing a phase uncertainty in degrees to one in milliradians.** The units differ by a factor of `57`.
+2. **Treating calibration uncertainty as negligible for loud events.** Loud events are where it dominates.
+3. **Quoting a rate without folding amplitude calibration into the volume.** A `10%` amplitude is `33%` of the volume.
+4. **Assuming a better waveform reduces the distance error above the crossover.** The error there is instrumental.
 5. **Blaming localisation on timing calibration.** It contributes arcminutes.
-6. **Mixing frame types across an analysis**, so that different segments carry different
-   calibrations.
-7. **Assuming the low-latency and offline calibrations agree** to within the offline
-   uncertainty.
-8. **Carrying a single-detector calibration uncertainty into a network result** without
-   considering correlation between sites.
+6. **Mixing frame types across an analysis.** Different segments then carry different calibrations.
+7. **Assuming the low-latency and offline calibrations agree to within the offline uncertainty.** They are different data products.
+8. **Carrying a single-detector calibration uncertainty into a network result.** Correlation between sites must be considered.
 
 ## Boundary of this source
 
-This file takes the Virgo O3 uncertainty budget and the photon-calibrator reference from
-`CALV`, the GW150914 budget from `CAL15`, and the latency and monitoring work from
-`CALLL`. Not used: the modelling of the detector's opto-mechanical response, the
-control-loop treatment, the time-domain filter design, and the systematic-error estimation
+The Virgo O3 uncertainty budget and the photon-calibrator reference come from `CALV`,
+the GW150914 budget from `CAL15`, and the latency and monitoring work from `CALLL`. Not
+used: the modelling of the detector's opto-mechanical response, the control-loop
+treatment, the time-domain filter design, and the systematic-error estimation
 methodology in any of the three.
 
 ## Source
 
 `CALV`: Virgo Collaboration (2022). "Calibration of Advanced Virgo and reconstruction of
 detector strain h(t) during the Observing Run O3." *Classical and Quantum Gravity* **39**,
-045006. arXiv:2107.03294v3. **Open access preprint.**
+045006. arXiv:2107.03294v3. Open access preprint.
 
 `CAL15`: The LIGO Scientific Collaboration (2017). "Calibration of the Advanced LIGO
 detectors for the discovery of the binary black-hole merger GW150914." *Physical Review D*
-**95**, 062003. arXiv:1602.03845v2. **Open access preprint.**
+**95**, 062003. arXiv:1602.03845v2. Open access preprint.
 
 `CALLL`: Wade, M., Betzwieser, J., Bhattacharjee, D. *et al.* (2025). "Toward
 Low-Latency, High-Fidelity Calibration of the LIGO Detectors with Enhanced Monitoring
-Tools." arXiv:2508.08423v2. **Open access preprint.**
+Tools." arXiv:2508.08423v2. Open access preprint.
 
 Software: `skills/software/gwdatafind/` maps the frame-type trap that decides which
 calibration an analysis reads.
