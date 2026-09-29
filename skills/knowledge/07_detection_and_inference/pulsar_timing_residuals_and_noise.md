@@ -16,14 +16,13 @@ checks:
 
 ## Purpose
 
-A pulsar timing array does not measure strain. It measures **arrival times**, and
-everything else is inference. This file records the generative model those arrival
-times are fitted with, the reason that fit is dangerous, and where the background's
-predicted spectral index comes from.
+A pulsar timing array measures arrival times, not strain. The timing-model fit to those
+arrival times removes low-frequency gravitational-wave power, and the background's predicted
+index `gamma = 13/3` follows from Peters' circular decay.
 
 ## The residual, and what has already been removed
 
-Analysis is done not on times of arrival but on **residuals**:
+Analysis is done on **residuals**:
 
 ```
 dtau  =  tau_obs  -  tau_det( xi_est )
@@ -35,17 +34,16 @@ position, proper motion, parallax, and binary parameters where applicable.
 Linearizing about `xi_est` gives a **design matrix** `M` whose columns are the timing
 model basis functions, and the model is marginalized over.
 
-**This is where the danger lives.** The timing model basis functions are themselves
+The timing model basis functions are
 slow functions of time: a quadratic in spin-down, an annual sinusoid from position and
-parallax, a linear term from proper motion. **A gravitational-wave background is also
-a slow function of time.** So the fit that removes the timing model **also removes
-signal power**, at precisely the frequencies a PTA is most sensitive to.
+parallax, a linear term from proper motion. A gravitational-wave background is also
+a slow function of time, so the fit that removes the timing model also removes
+signal power at the frequencies a PTA is most sensitive to.
 
-**[verified]**: projecting a red timeseries orthogonally to a quadratic design matrix
+Projecting a red timeseries orthogonally to a quadratic design matrix
 removes most of its low-frequency power while leaving high frequencies intact.
-**The marginalization is not optional and it is not free**; it is a frequency-dependent
-filter applied before anything else, and every sensitivity statement must be made
-after it.
+The marginalization is a frequency-dependent filter applied before anything else, and
+every sensitivity statement must be made after it.
 
 ## The noise budget
 
@@ -53,18 +51,17 @@ The residual is modelled as a sum:
 
 | Component | Character |
 |---|---|
-| `tau_WN` | white noise, but **not** a single variance: per-observation errors, plus jitter and scaling factors |
-| `tau_RN` | red noise, low-frequency and autoregressive, **intrinsic to the pulsar** |
-| `tau_GW` | the background, red and **common** to all pulsars |
+| `tau_WN` | white noise, but not a single variance: per-observation errors, plus jitter and scaling factors |
+| `tau_RN` | red noise, low-frequency and autoregressive, intrinsic to the pulsar |
+| `tau_GW` | the background, red and common to all pulsars |
 
-**Intrinsic red noise and a gravitational-wave background have the same character in
-a single pulsar.** They are distinguished only by the angular correlation of
-`hellings_downs_correlation.md`, which is why that file's distinction between a common
-red process and a detection is the whole subject.
+Intrinsic red noise and a gravitational-wave background have the same character in
+a single pulsar. They are distinguished only by the angular correlation of
+`hellings_downs_correlation.md`, which separates a common red process from a detection.
 
 `SKAO` adds that many noise processes are **chromatic**, depending on radio frequency,
-which is what allows dispersion-measure variations from the interstellar medium to be
-separated from gravitational waves. **The gravitational-wave signal is achromatic.**
+while the gravitational-wave signal is achromatic; this separates dispersion-measure
+variations from the interstellar medium from gravitational waves.
 
 ## The power law, and where 13/3 comes from
 
@@ -74,12 +71,9 @@ Red processes are modelled as power laws. In the teaching materials,
 S(f)  =  ( A^2 yr^3 / (12 pi^2 T) ) ( f yr )^(-gamma) ,      gamma = 3 - 2 alpha
 ```
 
-with `alpha` the strain spectral index, `h_c ~ f^alpha`. **For a background from
+with `alpha` the strain spectral index, `h_c ~ f^alpha`. For a background from
 circular, gravitational-wave-driven massive black hole binaries, `alpha = -2/3` and
-`gamma = 13/3`.** **[verified]** as an exact rational.
-
-**That number is derivable from what layer 02 already has**, and the derivation is
-short enough to be worth carrying **[verified]**:
+`gamma = 13/3`, an exact rational. Derived here, not in the teaching materials:
 
 1. Binaries spend `dt/df ~ f^(-11/3)` per frequency interval, from Peters' circular
    decay in `skills/knowledge/02_binary_dynamics/circular_orbital_decay.md`.
@@ -88,17 +82,20 @@ short enough to be worth carrying **[verified]**:
    `h_c ~ f^(-2/3)`.
 4. Timing residuals integrate the strain twice, so `S ~ h_c^2 / f^3 ~ f^(-13/3)`.
 
-**So `gamma = 13/3` is not a fitting convention. It is Peters' formula, observed in
-the nanohertz band.** A measured index differing from `13/3` is evidence that the
-population is not purely circular and gravitational-wave driven, which is exactly how
+`gamma = 13/3` is Peters' formula observed in
+the nanohertz band. A measured index differing from `13/3` is evidence that the
+population is not purely circular and gravitational-wave driven, which is how
 PTAs constrain environmental coupling and eccentricity in massive black hole binaries,
 the question in
 `skills/knowledge/08_black_hole_astrophysics/massive_black_hole_binaries.md`.
 
 The `1/(12 pi^2)` prefactor is the same one appearing in
 `stochastic_background_detection.md`'s `S_gw = (3 H_0^2/10 pi^2) f^-3 Omega_gw`;
-**both are the standard conversion between a characteristic strain and a timing or
-strain power spectral density.**
+both are the standard conversion between a characteristic strain and a timing or
+strain power spectral density.
+
+Checked in `scripts/check_pulsar_timing.py`: `check_timing_model_removes_low_frequency_power`,
+`check_spectral_index_from_peters`, `check_a_different_index_means_different_physics`.
 
 ## Assumptions and domain of validity
 
@@ -118,13 +115,13 @@ strain power spectral density.**
 
 1. **Quoting a sensitivity without accounting for timing-model marginalization.** The
    fit removes low-frequency power before any search runs.
-2. **Treating the timing model as a nuisance that can be fitted and forgotten.** It is
+2. **Treating the timing model as a nuisance that can be fitted and forgotten.** It acts as
    a frequency-dependent filter on the signal.
 3. **Reading intrinsic red noise as a background.** In one pulsar they are
    indistinguishable; only the angular correlation separates them.
 4. **Treating white noise as one variance per pulsar.** It carries per-observation
    errors, jitter and scaling parameters.
-5. **Assuming `gamma = 13/3` when fitting.** Fixing it discards the very information
+5. **Assuming `gamma = 13/3` when fitting.** Fixing it discards the information
    that constrains binary environments and eccentricity.
 6. **Ignoring chromaticity.** Dispersion-measure variations are red and would
    otherwise be mistaken for signal.
@@ -147,7 +144,7 @@ NANOGrav, `pulsar_timing_school`, https://github.com/nanograv/pulsar_timing_scho
 in `materials/cit-busyweek/day4/day4funcs.py`.
 
 Shannon, R. M. *et al.* (2026). "The SKAO Pulsar Timing Array." arXiv:2607.03059v1.
-**Open access.**
+Open access.
 
 The `gamma = 13/3` derivation is assembled here from Peters' circular decay in
 `skills/knowledge/02_binary_dynamics/`, not transcribed.

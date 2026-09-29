@@ -13,9 +13,9 @@ checks: scripts/check_isolated_channel.py
 
 ## Purpose
 
-[[formation-channels]] names the ingredients of the common-evolution channel.
-This file is the two that decide whether anything survives it: the supernova, and
-the common envelope.
+Of the ingredients of the common-evolution channel in [[formation-channels]], two decide
+whether a binary survives: supernova kicks, typically `250 km/s` against orbital velocities of
+`10` to `100 km/s`, and the common envelope, controlled by the poorly known `lambda` and `alpha_ce`.
 
 ## A binary can be destroyed by mass loss alone
 
@@ -29,19 +29,18 @@ if
 v_f <= v_e = sqrt( 2 G (M_2 + M_c) / a_i )                    [COSM Eq. (3.10)]
 ```
 
-**For a perfectly symmetric explosion there is no kick at all, `v_f = v_i`, and the
-condition still bites:**
+For a perfectly symmetric explosion there is no kick, `v_f = v_i`, and the
+condition still applies:
 
 ```
 Delta M <= (M_1 + M_2) / 2                                    [COSM Eq. (3.11)]
 ```
 
-**[verified]** by deriving it from Eq. (3.10). **A binary is unbound if the
-supernova ejects more than half the total mass of the system**, with no asymmetry
-required. That is the classical result, and it is a hard geometric limit rather
-than a modelling choice.
+This follows from Eq. (3.10). A binary is unbound if the
+supernova ejects more than half the total mass of the system, with no asymmetry
+required, the classical result and a hard geometric limit rather than a modelling choice.
 
-## And usually it is destroyed by the kick
+## Supernova kicks
 
 Real explosions are asymmetric. `COSM` explains the mechanism for neutron stars:
 the collapsing outer shells bounce against the hard, degeneracy-supported new-born
@@ -49,7 +48,7 @@ core, and since the bounce is unlikely to be symmetric, momentum conservation
 recoils the remnant.
 
 Proper motions of Milky Way neutron stars give typical kicks around
-**250 km/s**, and the natal distribution is modelled as a Maxwellian with
+250 km/s, and the natal distribution is modelled as a Maxwellian with
 `sigma_v = 190 km/s`:
 
 ```
@@ -57,34 +56,31 @@ f(v) = sqrt(2/pi) ( v^2 / sigma_v^3 ) exp( -v^2 / (2 sigma_v^2) )
                                                               [COSM Eq. (3.12)]
 ```
 
-**[verified]** normalised, with mode `sqrt(2) sigma_v = 269 km/s` and mean
+It is normalised, with mode `sqrt(2) sigma_v = 269 km/s` and mean
 `2 sigma_v sqrt(2/pi) = 303 km/s`, bracketing the quoted 250.
 
-Now compare that with what the binary can absorb. The orbital velocity is the
-entire budget. **[verified]**, in km/s:
+The binary can absorb at most its orbital velocity, in km/s:
 
 | `M_1+M_2` | `1 AU` | `10 AU` | `100 AU` |
 |---|---|---|---|
 | `20 M_sun` | 133 | 42 | 13 |
 | `60 M_sun` | 231 | 73 | 23 |
-| `100 M_sun` | **298** | 94 | 30 |
+| `100 M_sun` | 298 | 94 | 30 |
 
 `COSM`'s quoted `10` to `100 km/s` corresponds to the wider separations, tens of AU,
-which is where massive binaries sit before a common envelope. **Across almost all of
-this table the typical kick of `250 km/s` exceeds the orbital velocity**, and `COSM`
+which is where massive binaries sit before a common envelope. Across almost all of
+this table the typical kick of `250 km/s` exceeds the orbital velocity, and `COSM`
 concludes that kicks "destroy the vast majority of the systems".
 
-**The exception is instructive.** Only the tightest *and* heaviest systems, around
+Only the tightest *and* heaviest systems, around
 `100 M_sun` at `1 AU`, reach `298 km/s` and can absorb a typical kick.
-**[verified]** So the supernova acts as a filter favouring heavy, tight binaries,
-which is the same direction the dynamical channel's bottleneck favours in
-[[dynamical-hardening-and-gw-crossover]]. **Two unrelated mechanisms, both
-selecting for heavy binaries.**
+The supernova thus favours heavy, tight binaries, the same direction the dynamical
+channel's bottleneck favours in [[dynamical-hardening-and-gw-crossover]].
 
-## The common envelope, and the two parameters nobody knows
+## The common envelope and its two uncertain parameters
 
 If the binary survives, it must still be brought from an AU-scale orbit to one
-that merges in a Hubble time. The common envelope does that. `COSM` is candid that
+that merges in a Hubble time. The common envelope does that. `COSM` states that
 a proper treatment needs 3D hydrodynamics with nuclear reactions and that "we do
 not have a clear solution to the problem", but energy balance gives the shape.
 
@@ -106,22 +102,18 @@ a_f / a_i = ( M_core / M_gs ) / [ 1 + 2 a_i M_env / (lambda alpha_ce R_L M_BH) ]
                                                               [COSM Eq. (3.18)]
 ```
 
-**[verified]** by deriving it from the energy balance rather than transcribing it.
+This is rederived from the energy balance. `COSM`: "the evaluation of `lambda` ... and
+`alpha_ce` ... suffer from large physical uncertainties." The step that decides whether the
+isolated channel produces merging binaries is controlled by these two parameters.
 
-**`COSM`'s own verdict: "the evaluation of `lambda` ... and `alpha_ce` ... suffer
-from large physical uncertainties."** The single step that decides whether the
-isolated channel produces merging binaries at all is controlled by two parameters
-that are not known.
-
-`COSM` also notes an **alternative** that avoids the problem entirely: in
+`COSM` also notes an alternative that avoids the common envelope: in
 chemically homogeneous evolution, tides in massive contact binaries induce high
 spins, rotational mixing prevents a clean core-envelope separation, the stars never
-become giants, and a compact binary forms **without any common envelope phase**.
+become giants, and a compact binary forms without any common envelope phase.
 
-## The rate estimate that is two orders of magnitude too high
+## A crude field rate estimate
 
-`COSM` Sec. 3.5 builds a deliberately crude estimate, and its value is that it
-fails honestly. **[verified]** arithmetic at each step:
+`COSM` Sec. 3.5 builds a deliberately crude estimate:
 
 | Step | Value |
 |---|---|
@@ -129,12 +121,11 @@ fails honestly. **[verified]** arithmetic at each step:
 | Salpeter IMF, fraction above `30 M_sun` | `0.3%` |
 | `70%` of massive stars in binaries, two per binary | `~3e5` progenitor binaries/Mpc³ |
 | Spread over `10 Gyr` of steady star formation | `3e-5 /yr/Mpc^3` |
-| Converted | **`3e4 /yr/Gpc^3`** |
+| Converted | `3e4 /yr/Gpc^3` |
 
-`COSM`: that is "**about two orders of magnitude higher than the upper end of the
-90% confidence interval estimated by LIGO**".
-
-The paper then names where the excess goes, and each is a real physical process:
+`COSM`: that is "about two orders of magnitude higher than the upper end of the
+90% confidence interval estimated by LIGO". The paper names three physical processes
+that remove the excess:
 
 1. **Most binaries are disrupted by the first supernova**, easily an order of
    magnitude.
@@ -143,9 +134,12 @@ The paper then names where the excess goes, and each is a real physical process:
 3. **Star formation is not steady.** The cosmic rate peaks at `z ~ 1.5` about an
    order of magnitude above today, while the measured rate is local.
 
-**Every one of the three corrections points the same way, downwards.** That is the
-useful lesson: the channel is not rate-limited by how many progenitors exist, it is
-rate-limited by how few survive.
+All three corrections point downwards: the channel is rate-limited by how few
+progenitors survive, not by how many exist.
+
+Checked in `scripts/check_isolated_channel.py`: `check_blaauw_limit`, `check_kick_distribution`,
+`check_kicks_exceed_orbital_velocities`, `check_common_envelope_ratio`,
+`check_smaller_lambda_tightens_the_orbit`, `check_field_rate_estimate`.
 
 ## Failure modes
 

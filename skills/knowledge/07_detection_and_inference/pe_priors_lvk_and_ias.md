@@ -17,12 +17,10 @@ checks:
 
 ## Purpose
 
-`skills/pitfalls/parameter_estimation/prior_dominated_posterior.md` establishes that a narrow
-posterior can be a narrow prior. **This file records what the priors actually are** in the
-two catalogue lineages, LIGO-Virgo-KAGRA (LVK) and the Institute for Advanced Study (IAS),
-as written in their code and their catalogue papers, and computes the consequences that
-decide whether a claim such as "chi_eff is consistent with zero" or "the binary precesses"
-says anything about the data.
+The LIGO-Virgo-KAGRA (LVK) and Institute for Advanced Study (IAS) catalogue priors differ in
+spin and distance: at `chi_eff = 0` the isotropic LVK spin prior has four times the density of
+the flat IAS one, so "chi_eff is consistent with zero" or "the binary precesses" may reflect the
+prior rather than the data (`skills/pitfalls/parameter_estimation/prior_dominated_posterior.md`).
 
 ## The two standard priors, side by side
 
@@ -43,7 +41,7 @@ effective spin, and comoving volume-time", with the flat effective-spin prior in
 Zackay et al. 2019 (arXiv:1902.10331) and compared with the isotropic one in Olsen et al.
 2021 (arXiv:2106.13821, Sec. II).
 
-**The reason IAS gives** is to be uniform in the best-measured combination, `chi_eff`,
+IAS chooses to be uniform in the best-measured combination, `chi_eff`,
 rather than to encode the dynamical-formation expectation of isotropic spins, `IAS` Secs. I and V.
 Both catalogues publish, or reweight to, the other prior for comparison.
 
@@ -84,8 +82,8 @@ built to match the IMRPhenomPv2 reduced-order-quadrature bases:
 | `128s.prior` | `[1.42, 2.60]` | 0.8 | `[1, 5e2]` |
 | `high_mass.prior` | `[25, 175]` | 0.99 | `[100, 7e3]` |
 
-**These files use plain `Uniform` in chirp mass and mass ratio**, not the
-`UniformInComponents*` classes, so they are **not** uniform in component masses. The
+These files use plain `Uniform` in chirp mass and mass ratio, not the
+`UniformInComponents*` classes, so they are not uniform in component masses. The
 templates beside them (`precessing_spin.prior.template`) use the component-uniform classes.
 Which one an analysis used is recorded only in its ini.
 
@@ -104,48 +102,48 @@ Which one an analysis used is recorded only in its ini.
 - **Flat `chi_eff`.** `UniformEffectiveSpinPrior` samples `chi_eff` on `(-1, 1)` and a cumulative
   `cumchidiff` that makes the aligned difference uniform over its allowed range, `Roulet`
   Eqs. (B2), (B3).
-- **Naming trap.** **cogwheel's `LVCPrior` is not LVK's catalogue prior in distance**: it is
+- **Naming trap.** cogwheel's `LVCPrior` differs from LVK's catalogue prior in distance: it is
   uniform in luminosity volume, while LVK catalogues are uniform in comoving volume and time.
 
 ## What the choices imply
 
-**The isotropic prior piles `chi_eff` near zero.** At `q = 1` with `a_max = 0.99`,
-**[verified]** by sampling:
+The isotropic prior concentrates `chi_eff` near zero. At `q = 1` with `a_max = 0.99`,
+by sampling:
 
 | | isotropic (LVK) | flat (IAS) |
 |---|---|---|
-| `P(|chi_eff| < 0.1)` | **0.355** | 0.100 |
-| density at `chi_eff = 0` | **2.0** | 0.5 |
-| `P(|chi_eff| > 0.5)` | **0.035** | 0.500 |
+| `P(|chi_eff| < 0.1)` | 0.355 | 0.100 |
+| density at `chi_eff = 0` | 2.0 | 0.5 |
+| `P(|chi_eff| > 0.5)` | 0.035 | 0.500 |
 
 The concentration is almost independent of mass ratio: `0.354` within `0.1` at `q = 0.5`.
-**So "chi_eff consistent with zero" under the isotropic prior carries a factor of about four
-of prior weight at zero** that the flat prior does not, and a large `|chi_eff|` has to
+Under the isotropic prior, "chi_eff consistent with zero" carries a factor of about four
+more prior weight at zero than under the flat prior, and a large `|chi_eff|` has to
 overcome a prior suppression of fourteen. Callister 2021 (arXiv:2104.09508, Sec. IV) gives
 the analytic forms of these priors.
 
-**Neither prior is flat in `chi_p`.** **[verified]**, prior medians at `q = 1`:
+Neither prior is flat in `chi_p`. Prior medians at `q = 1`:
 
 - **Isotropic:** `0.544`, with `P(chi_p < 0.1) = 0.024`; at `q = 0.5` the median is `0.381`.
 - **IAS flat `chi_eff` with in-plane disk:** `0.617`, with `P(chi_p < 0.1) = 0.012`.
 
-**A `chi_p` posterior peaking near `0.5` is what either prior produces with no precession
-information in the data**, which is why GWTC-3 notes that its `chi_p` posteriors peak at a
+Either prior produces a `chi_p` posterior peaking near `0.5` when the data carry no precession
+information; GWTC-3 notes that its `chi_p` posteriors peak at a
 moderate value set by the prior. Precession needs a prior-to-posterior comparison, a Bayes
 factor or a precession signal-to-noise ratio, not a `chi_p` median.
 
-**Uniform component masses favour unequal masses in `q`.** At fixed chirp mass,
-**[verified]**, over `q in [0.125, 1]`:
+Uniform component masses favour unequal masses in `q`. At fixed chirp mass,
+over `q in [0.125, 1]`:
 
 - **Equal-mass end:** `P(q > 0.8) = 0.100`, against `0.229` for a prior uniform in `q`.
 - **Unequal end:** `P(q < 0.25) = 0.357`, against `0.143`.
 - **Density ratio:** `p(0.125)/p(1) = 9.6`.
 
-A sampled mass-ratio histogram reproduces the formula to 5 percent. **A posterior leaning
-toward small `q` on a weak signal can be this prior.**
+A sampled mass-ratio histogram reproduces the formula to 5 percent. A posterior leaning
+toward small `q` on a weak signal can be this prior.
 
-**The two distance priors diverge with redshift.** Density of LVK's source-frame prior over
-a prior uniform in `d_L^2`, equal at low redshift, **[verified]** for flat ΛCDM with Planck15
+The two distance priors diverge with redshift. Density of LVK's source-frame prior over
+a prior uniform in `d_L^2`, equal at low redshift, for flat ΛCDM with Planck15
 parameters:
 
 | `d_L` | `z` | ratio |
@@ -157,6 +155,11 @@ parameters:
 GWTC-2.1 and GWTC-3 sampled with the Euclidean prior and reweighted afterwards
 (`GWTC4` Sec. 5.9.2), so their posterior samples went through this factor. Distant,
 high-mass events move most.
+
+Checked in `scripts/check_priors.py`: `check_isotropic_prior_piles_chi_eff_near_zero`,
+`check_isotropic_prior_suppresses_large_chi_eff`, `check_chi_eff_concentration_is_nearly_independent_of_q`,
+`check_both_priors_put_chi_p_away_from_zero`, `check_uniform_component_masses_favour_unequal_q`,
+`check_mass_ratio_density_by_sampling_component_masses`, `check_source_frame_distance_prior_falls_below_euclidean`.
 
 ## Inputs and output
 
@@ -187,7 +190,7 @@ exceeds what that prior alone produces.
 ## Failure modes
 
 1. **Comparing an LVK and an IAS posterior without reweighting.** The spin priors differ by a
-   factor of four at `chi_eff = 0`; differences in the posteriors can be entirely prior.
+   factor of four at `chi_eff = 0`, so posterior differences can be entirely prior.
 2. **Reading "consistent with zero" as evidence for small spins** under the isotropic prior,
    which puts a third of its mass within `0.1` of zero at any mass ratio.
 3. **Reading a `chi_p` median as precession.** Both priors put the median above `0.5` at

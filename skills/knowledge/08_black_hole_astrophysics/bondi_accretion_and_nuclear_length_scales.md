@@ -16,11 +16,10 @@ checks:
 
 ## Purpose
 
-`massive_black_hole_growth.md` takes the Eddington limit as given. This file
-supplies the accretion rate the gas supply would deliver **without** it, and shows
-why the limit is not a detail but the thing that makes the problem well posed. It
-also fixes the four length scales of a galactic nucleus, which
-`massive_black_hole_mass_measurements.md` needs in order to say what is observable.
+Bondi accretion, `Mdot_B ∝ M^2`, diverges in finite time; the Eddington limit assumed in
+`massive_black_hole_growth.md` caps it above `M_crit ~ 9e5 M_sun`. The four length scales of a
+galactic nucleus, with `r_i / r_s ~ 1e6`, set what
+`massive_black_hole_mass_measurements.md` can observe.
 
 ## Core equations
 
@@ -34,37 +33,35 @@ Mdot_B = 4 pi G^2 M^2 rho_inf / c_s^3    (lambda = 1)         [COSM Eq. (5.13)]
 ```
 
 with `lambda = Mdot / (4 pi r_B^2 c_s rho_inf)` the dimensionless eigenvalue of the
-transonic solution, `COSM` Eq. (5.12). **[verified]**: Eq. (5.13) is exactly
+transonic solution, `COSM` Eq. (5.12). Eq. (5.13) is exactly
 `lambda = 1` substituted into Eq. (5.12), and it is dimensionally
 `4 pi r_B^2 c_s rho_inf`, a flux of gas at the sound speed through the Bondi sphere.
 
-## The exponent is the whole story
+## Bondi versus Eddington growth
 
-**`Mdot_B` scales as `M^2`, not `M`.** That is a qualitatively different growth law
-from Eddington, and the difference is not a factor:
+`Mdot_B` scales as `M^2`, not `M`, a qualitatively different growth law
+from Eddington:
 
 | | `dM/dt` | Solution | Fate |
 |---|---|---|---|
-| Bondi | `k M^2` | `M_0 / (1 - k M_0 t)` | **diverges at finite `t = 1/(k M_0)`** |
+| Bondi | `k M^2` | `M_0 / (1 - k M_0 t)` | diverges at finite `t = 1/(k M_0)` |
 | Eddington | `M / tau` | `M_0 e^(t/tau)` | exponential, finite forever |
 
-**[verified]** by integrating both. `COSM` states the finite-time divergence; the
-consequence is that **Bondi accretion cannot be the growth law of a massive black
-hole**, because unchecked it would consume the universe on a schedule. Something
-must cap it, and that something is radiation pressure from the accretion flow
-itself, which Bondi's derivation ignores entirely.
+`COSM` states the finite-time divergence, so Bondi accretion cannot be the growth law
+of a massive black hole. Radiation pressure from the accretion flow, which Bondi's
+derivation ignores, caps it.
 
-**Which law applies is decided by mass.** Setting `Mdot_B = Mdot_Edd` gives
-**[derived]**
+Mass decides which law applies. Setting `Mdot_B = Mdot_Edd` gives
+(derived here, not in `COSM`)
 
 ```
 M_crit = c_s^3 m_p / ( epsilon sigma_T c G rho_inf )
 ```
 
-**[verified]** at about `9e5 M_sun` for `c_s = 100 km/s`, `epsilon = 0.1` and the
-gas density implied by `COSM`'s own normalization of Eq. (5.13). **Below `M_crit`
+which is about `9e5 M_sun` for `c_s = 100 km/s`, `epsilon = 0.1` and the
+gas density implied by `COSM`'s own normalization of Eq. (5.13). Below `M_crit`
 the gas supply is the bottleneck and Bondi governs; above it, radiation pressure is,
-and Eddington governs.** So Bondi is the right law for stellar-mass and
+and Eddington governs. Bondi is thus the right law for stellar-mass and
 intermediate-mass objects in dense gas, and the wrong one for the massive black
 holes whose growth `massive_black_hole_growth.md` computes. `M_crit` scales as
 `c_s^3 / rho_inf`, so the crossover moves by orders of magnitude between
@@ -81,22 +78,25 @@ environments.
 | `r_B = 2GM/c_s^2` | Bondi radius: same condition with gas sound speed | comparable, since `c_s ~ sigma` |
 | `r_gal` | host galaxy | `~1e5 pc` |
 
-**`r_i / r_s = (c/sigma)^2 ~ 1e6`** **[verified]**, an identity, not a coincidence:
+`r_i / r_s = (c/sigma)^2 ~ 1e6` is an identity:
 both radii are `2GM` over a squared speed, so their ratio is a squared speed ratio
 and nothing else. The black hole is felt over `1e-6` to `1e-3` of its host.
 
-**That ratio is the entire observational difficulty.** Resolving `r_i` at 1 mas,
+Resolving `r_i` at 1 mas,
 the best HST can do, means `~1 pc` at 100 Mpc, so direct dynamical masses stop at
 roughly that distance. Everything beyond is indirect, which is why
-`massive_black_hole_mass_measurements.md` is a chapter about calibration.
+`massive_black_hole_mass_measurements.md` is about calibration.
+
+Checked in `scripts/check_bh_astrophysics.py`: `check_bondi_rate_is_the_bondi_sphere_flux`,
+`check_bondi_scalings`, `check_bondi_diverges_in_finite_time`, `check_bondi_eddington_crossover`,
+`check_influence_radius_ratio_is_a_speed_ratio`, `check_influence_radius_limits_direct_measurement`.
 
 ## Assumptions and domain of validity
 
 1. **Spherical, steady, non-rotating, non-magnetized** flow onto a point mass at
    rest in uniform gas. Real nuclear gas has angular momentum and forms a disk;
    Bondi is then an upper bound on supply, not a rate.
-2. **No radiative feedback.** This is the assumption that fails, and its failure is
-   the point of the section above.
+2. **No radiative feedback.** This assumption fails above `M_crit`, as shown above.
 3. **Newtonian.** `r_B / r_s = (c/c_s)^2 / 2 ~ 1e6`, so relativity is irrelevant at
    the Bondi radius and essential at the horizon; the two never overlap.
 4. **`lambda = 1`.** The true eigenvalue depends on `gamma`, ranging over a factor
@@ -116,7 +116,7 @@ roughly that distance. Everything beyond is indirect, which is why
    `sigma ~ 540 km/s`; at the `M-sigma` value near `275 km/s` the same formula gives
    `~110 pc`. The influence radius also has a second, inequivalent definition, the
    radius enclosing twice the black hole mass in stars, which differs by a factor of
-   a few. **Always state which definition is meant.**
+   a few. State which definition is meant.
 5. **Dropping the `rho_inf` dependence.** The quoted `2.5e2 M_sun/yr` is at one
    fiducial density; the rate is linear in `rho_inf`.
 6. **Assuming `Mdot_B` sets the luminosity.** It sets the supply. The radiated

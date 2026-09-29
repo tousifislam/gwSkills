@@ -13,24 +13,24 @@ checks: scripts/check_bh_astrophysics.py
 
 ## Purpose
 
-Every stellar-mass black hole binary that merges had to be brought to a small
-separation somehow. Two mechanisms are on the table, they predict different
-things, and the difference is measurable.
+Merging stellar-mass black hole binaries are brought to small separation either by common
+evolution in the field or by dynamical capture in clusters. Spin alignment and eccentricity
+distinguish the two.
 
 ## The dichotomy
 
 `COSM` frames it as two channels "consistent with the first gravitational-wave
 observations":
 
-| | **Common evolution** | **Dynamical capture** |
+| | Common evolution | Dynamical capture |
 |---|---|---|
 | Where | isolated field binaries | dense environments, star clusters |
 | Mechanism | the two stars form bound and evolve together | two black holes meet and are captured |
-| Shrinking agent | **common envelope** | **three-body encounters** |
+| Shrinking agent | common envelope | three-body encounters |
 
 The common-evolution channel needs four ingredients [`COSM` Sec. 3]: the
-gravitational potential of a binary, **mass transfer** between the stars,
-**supernova kicks**, and the formation and evolution of a **common envelope**.
+gravitational potential of a binary, mass transfer between the stars,
+supernova kicks, and the formation and evolution of a common envelope.
 
 The dynamical channel needs cluster dynamics instead: relaxation, mass
 segregation, and the three-body hardening of
@@ -38,8 +38,7 @@ segregation, and the three-body hardening of
 
 ## The observational discriminant
 
-`COSM` states the expectation and immediately qualifies it, which is the honest
-version:
+`COSM` states the expectation and immediately qualifies it:
 
 > field binaries ... have spins aligned with the binary orbital angular momentum,
 > although **this is an active area of research and several alternatives have been
@@ -47,7 +46,7 @@ version:
 > measurements of the binary spins (together with their eccentricity) may shed
 > light on the formation of SBHBs.
 
-So the two handles are **spin alignment** and **eccentricity**:
+The two handles are spin alignment and eccentricity:
 
 - **Spin.** A binary that evolved together should inherit aligned angular momenta.
   A dynamically captured pair has no reason to be aligned, so isotropic spins point
@@ -58,12 +57,11 @@ So the two handles are **spin alignment** and **eccentricity**:
   dynamically hardened binary can be delivered to a tight, eccentric orbit too
   fast to circularise.
 
-**Both handles are the subject of other layers, and both are hard to measure.**
-In-plane spin components precess, so a spin is defined only at a stated reference
+Both are hard to measure. In-plane spin components precess, so a spin is defined only at a stated reference
 frequency ([[spin-supplementary-conditions]], failure mode 5). Eccentricity is gauge dependent beyond
 Newtonian order and comes in at least three varieties, per
 `skills/knowledge/02_binary_dynamics/quasi_keplerian_eccentricities.md`. A formation-channel
-claim rests on two of the least well-defined quantities in the field.
+claim therefore rests on two poorly defined quantities.
 
 ## Where the black holes are, in frequency
 
@@ -74,23 +72,25 @@ a black hole of mass `M` and Schwarzschild radius `r_s = 2GM/c^2`:
 f_c = (1/2 pi) sqrt( G M / r_s^3 ) ~ 1 kHz ( 10 M_sun / M )    [COSM Eq. (5.1)]
 ```
 
-**[verified]** this is algebraically **the same formula** as `FH` Eq. (6.1) in
+This is algebraically the same formula as `FH` Eq. (6.1) in
 `skills/knowledge/01_fundamentals/gw_frequency_bands.md`, which writes it as
-`c^3/(4 sqrt(2) pi G M) ~ 1e4 Hz (M_sun/M)`. Two papers, two layers, two
-normalisations, one relation.
+`c^3/(4 sqrt(2) pi G M) ~ 1e4 Hz (M_sun/M)`.
 
-The consequence `COSM` draws: massive black holes, `10^6` to `10^10 M_sun`, radiate
-far below the ground-based band and need a space-based detector. That is the same
-mass-band correspondence layer 01 records.
+`COSM` concludes that massive black holes, `10^6` to `10^10 M_sun`, radiate
+far below the ground-based band and need a space-based detector, the mass-band
+correspondence of `skills/knowledge/01_fundamentals/gw_frequency_bands.md`.
+
+Checked in `scripts/check_bh_astrophysics.py`: `check_characteristic_frequency_matches_layer_one`,
+`check_characteristic_frequency_normalisations_agree`.
 
 ## Assumptions and domain of validity
 
-1. The two channels are the two **currently favoured** ones; `COSM` does not claim
+1. The two channels are the two currently favoured ones; `COSM` does not claim
    they are exhaustive.
 2. The spin-alignment expectation for field binaries is explicitly flagged as
    unsettled.
-3. `COSM` is 2018 lecture notes. **Every rate, every population statement, and
-   every claim about what has been observed is superseded.** The channel physics
+3. `COSM` is 2018 lecture notes. Every rate, every population statement, and
+   every claim about what has been observed is superseded; the channel physics
    and the discriminants are not.
 4. Eq. (5.1) is a Newtonian order-of-magnitude estimate, as `COSM` says.
 
@@ -110,8 +110,8 @@ mass-band correspondence layer 01 records.
 ## Boundary of this source
 
 `COSM` Sec. 3 develops the common-evolution channel in detail: Roche lobes, mass
-transfer, supernova kicks and common envelope. Those are not carried here and are
-the largest gap in this layer. Population synthesis, merger-rate calculations and
+transfer, supernova kicks and common envelope. Those are carried in
+`roche_lobes_and_mass_transfer.md` and `common_envelope_and_supernova_kicks.md`, not here. Population synthesis, merger-rate calculations and
 the observed catalogue are entirely outside these lecture notes' 2018 vintage.
 
 ## Source

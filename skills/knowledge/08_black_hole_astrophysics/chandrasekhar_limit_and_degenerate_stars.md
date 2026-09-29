@@ -16,11 +16,10 @@ checks:
 
 ## Purpose
 
-`formation_channels.md` starts from compact objects and never says where the mass
-boundaries between white dwarfs, neutron stars and black holes come from. This file
-supplies the first one, and it turns out to be the cleanest result in stellar
-physics: **a maximum mass fixed by fundamental constants alone, with no reference to
-any property of a star.**
+The white-dwarf maximum mass, the first of the compact-object mass boundaries assumed in
+`formation_channels.md`, is `M_crit = M_Planck^3 / m_p^2 = 1.85 M_sun` by scaling and
+`1.4 M_sun` from the equation of state. It is fixed by fundamental constants alone, and it
+is sharp because relativistic electrons have `gamma = 4/3`.
 
 ## The scaling argument
 
@@ -33,20 +32,17 @@ E_F  ~  A (p c)        ~  A^(4/3) hbar c / R          [relativistic electrons]
 E_G  ~  - G (m_p A)^2 / R
 ```
 
-**Both energies scale as `1/R`.** **[verified]** That is the whole argument, and it
-is worth stating why it is decisive: **there is no equilibrium radius.** The total
-energy is a single power of `1/R`, so its sign is fixed once and for all by `A`, and
-compression either always helps or always hurts. **A star just below the limit is
-stable at any radius; a star just above it collapses from any radius.** The
-transition is a step, not a gradual softening, which is why the limit is sharp.
+Both energies scale as `1/R`, so there is no equilibrium radius. The total
+energy is a single power of `1/R`, its sign is fixed by `A`, and
+compression either always helps or always hurts. A star just below the limit is
+stable at any radius; a star just above it collapses from any radius. The
+transition is a step, which makes the limit sharp.
 
 Setting `E_F + E_G = 0`, `EvdM` Eqs. (4.2.4), (4.2.5):
 
 ```
 A_crit ~ ( hbar c / (G m_p^2) )^(3/2) = 2.2e57         M_crit ~ m_p A_crit = 1.85 M_sun
 ```
-
-**[verified]** numerically from the constants.
 
 ## The limit is three constants and nothing else
 
@@ -56,14 +52,12 @@ Since `hbar c / G = M_Planck^2`, the critical number is `(M_Planck/m_p)^3` and
 M_crit  =  M_Planck^3 / m_p^2
 ```
 
-**[verified]** as an exact identity, `1.85 M_sun` either way. **The maximum mass of a
-star contains no stellar physics.** No temperature, no composition, no radius, no
-opacity: `hbar`, `c`, `G` and the proton mass. **That is why the same combination
-recurs, with different numerical factors, for every degeneracy-supported object.**
+an exact identity, `1.85 M_sun` either way. The maximum mass contains no temperature,
+composition, radius or opacity: only `hbar`, `c`, `G` and the proton mass. The same
+combination recurs, with different numerical factors, for every degeneracy-supported object.
 
 The refined value from an actual equation of state is `1.4 M_sun`, so the scaling
-argument is high by about 30%, which for an argument that uses no equation of state
-at all is the point rather than a defect.
+argument, which uses no equation of state, is high by about 30%.
 
 ## The equation of state, and the exponent
 
@@ -75,32 +69,35 @@ relativistic:       p = (1/4) (3 pi^2)^(1/3) (hbar c)     n_e^(4/3)
 ```
 
 with stiffness `gamma = ((rho + p)/p)(dp/drho)`, `EvdM` Eq. (4.2.9), equal to `5/3`
-non-relativistically and **`4/3`** relativistically **[verified]** in the `p << rho`
+non-relativistically and `4/3` relativistically in the `p << rho`
 limit.
 
-**`gamma = 4/3` is the marginal index**, and this repository has met it before:
+`gamma = 4/3` is the marginal index:
 `cluster_formation_and_fragmentation.md` finds the Jeans mass exponent
-`(3 gamma - 4)/2` changing sign at exactly `4/3`. **The same critical index governs
+`(3 gamma - 4)/2` changing sign at exactly `4/3`. The same critical index governs
 whether a collapsing cloud fragments and whether a degenerate star can hold itself
-up**, because both ask whether pressure support scales with density faster or slower
+up, because both ask whether pressure support scales with density faster or slower
 than gravity does.
 
-**So the Chandrasekhar limit is what happens when a star's electrons become
-relativistic and its equation of state drifts onto the marginal index.** The star
-does not become unstable because it is heavy; it becomes unstable because
-`gamma -> 4/3`.
+The Chandrasekhar limit is reached when a star's electrons become
+relativistic and its equation of state drifts onto the marginal index: the instability
+follows from `gamma -> 4/3`, not from mass alone.
 
 ## Where white dwarfs sit
 
-`M_max ~ 1.4 M_sun` at `R ~ 1000 km` and `rho ~ 1e11 g/cm^3`: **the mass of the Sun
-in the volume of the Earth.** The compactness is
+`M_max ~ 1.4 M_sun` at `R ~ 1000 km` and `rho ~ 1e11 g/cm^3`, the mass of the Sun
+in the volume of the Earth. The compactness is
 
 ```
 G M / (c^2 R)  =  2.1e-3
 ```
 
-**[verified]**, so a white dwarf is a Newtonian object. General relativity is a
-correction here, and `tov_equation_and_maximum_masses.md` is where it stops being one.
+so a white dwarf is a Newtonian object. General relativity is a
+correction here; `tov_equation_and_maximum_masses.md` treats the regime where it is not.
+
+Checked in `scripts/check_stellar_limits.py`: `check_both_energies_scale_as_inverse_radius`,
+`check_critical_number_and_mass`, `check_limit_is_the_planck_mass_cubed`,
+`check_stiffness_exponents`, `check_compactness_separates_the_two_regimes`.
 
 ## Assumptions and domain of validity
 
@@ -111,8 +108,8 @@ correction here, and `tov_equation_and_maximum_masses.md` is where it stops bein
 3. **Charge neutrality with `A` protons per `A` electrons.** For a realistic
    composition the limit carries a factor `(Z/A)^2`, which is where the `1.4` versus
    `1.85` discrepancy mostly lives.
-4. **Newtonian gravity.** The scaling argument has no general relativity in it at
-   all, which is legitimate at `2e-3` compactness.
+4. **Newtonian gravity.** The scaling argument has no general relativity in it,
+   which is legitimate at `2e-3` compactness.
 5. **No rotation, no magnetic field**, both of which raise the limit.
 6. **Ideal Fermi gas**: no electrostatic corrections, no inverse beta decay, which
    is what ends the white dwarf branch physically.

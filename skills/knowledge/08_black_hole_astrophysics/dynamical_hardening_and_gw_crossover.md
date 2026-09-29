@@ -13,9 +13,9 @@ checks: scripts/check_bh_astrophysics.py
 
 ## Purpose
 
-How the dynamical channel actually shrinks a binary, where that mechanism hands
-over to gravitational radiation, and why the handover point is the bottleneck that
-decides whether a merger happens at all.
+Three-body hardening (`da/dt ∝ -a^2`) hands over to gravitational radiation (`da/dt ∝ -a^-3`)
+at `a*_gw`, `0.11 AU` for a `30 + 30 M_sun` binary in a typical cluster. The binary lingers
+there for `~3 Gyr`, and this bottleneck decides whether it merges.
 
 ## Two shrinking mechanisms with opposite scalings
 
@@ -28,7 +28,7 @@ da/dt|_3b = -(G H rho / sigma) a^2                            [COSM Eq. (4.115)]
 
 with `H ~ 15` to `20` a dimensionless hardening rate. `COSM` notes `H` rises only
 modestly from about 15 for circular binaries to 20 for very eccentric ones, so
-**three-body hardening is largely insensitive to eccentricity**, unlike
+three-body hardening is largely insensitive to eccentricity, unlike
 gravitational radiation.
 
 Gravitational-wave emission shrinks it at `da/dt|_gw ~ a^-3`. Together:
@@ -40,27 +40,26 @@ A = G H rho / sigma
 B = (64/5) (G^3/c^5) M_1 M_2 (M_1 + M_2) F(e)                 [COSM Eq. (4.117)]
 ```
 
-**`B` is exactly Peters' coefficient.** **[verified]**:
+`B` is exactly Peters' coefficient:
 `M_1 M_2 (M_1+M_2) = mu M^2`, so `B` is the `(64/5) mu M^2` of
 `skills/knowledge/02_binary_dynamics/eccentricity_evolution.md`, and `F(e)` is the
-Peters-Mathews enhancement factor. The astrophysics paper and the post-Newtonian
-one are using the same formula.
+Peters-Mathews enhancement factor.
 
 ## The bottleneck
 
-The two terms scale in **opposite directions**: hardening as `a^2`, radiation as
+The two terms scale in opposite directions: hardening as `a^2`, radiation as
 `a^-3`. Far out, encounters dominate; close in, radiation does. Setting them equal,
 
 ```
 a*_gw = [ 64 G^2 sigma M_1 M_2 M F(e) / (5 c^5 H rho) ]^(1/5)  [COSM Eq. (4.118)]
 ```
 
-**[verified]** by direct evaluation: for a `30 + 30 M_sun` binary in a cluster with
+By direct evaluation, for a `30 + 30 M_sun` binary in a cluster with
 `sigma = 10 km/s` and `rho = 1e5 M_sun/pc^3`, `a* = 0.11 AU`, consistent with the
 round `0.15 AU` `COSM` quotes as a normalisation.
 
-`COSM`'s key sentence: **"binaries spend most of their time at the transition
-separation."** Verified directly, the ratio of the two rates runs
+`COSM`: "binaries spend most of their time at the transition
+separation." The ratio of the two rates runs
 
 | `a` | `\|da/dt\|_3b / \|da/dt\|_gw` |
 |---|---|
@@ -68,45 +67,49 @@ separation."** Verified directly, the ratio of the two rates runs
 | `a*` | `1.000` |
 | `3 a*` | `243` |
 
-**[verified]** So the binary is slow at `a*` and fast on either side. Whether it
+The binary is slow at `a*` and fast on either side, so whether it
 merges is decided almost entirely by how long it lingers there:
 
 ```
 t(a*_gw) = sigma / (G H rho a*_gw) ~ 3 Gyr                    [COSM Eq. (4.119)]
 ```
 
-**[verified]**: `2.96 Gyr` at the reference values.
+This is `2.96 Gyr` at the reference values.
 
 ## Why heavier binaries merge more easily
 
 `COSM` states that "the mechanism efficiency increases with the black hole binary
-mass". Verified, with the same cluster: **[verified]**
+mass". With the same cluster:
 
 | Binary | `a*` | Bottleneck time |
 |---|---|---|
-| `10 + 10 M_sun` | 0.055 AU | **5.7 Gyr** |
+| `10 + 10 M_sun` | 0.055 AU | 5.7 Gyr |
 | `30 + 30 M_sun` | 0.106 AU | 3.0 Gyr |
 | `100 + 100 M_sun` | 0.218 AU | 1.4 Gyr |
-| `300 + 300 M_sun` | 0.421 AU | **0.74 Gyr** |
+| `300 + 300 M_sun` | 0.421 AU | 0.74 Gyr |
 
-**A `10 + 10` binary is marginal against a Hubble time while a `30 + 30` is
-comfortable.** `COSM` draws the conclusion: relatively massive binaries such as
+A `10 + 10` binary is marginal against a Hubble time while a `30 + 30` is
+comfortably within it. `COSM` concludes: relatively massive binaries such as
 GW150914 can harden dynamically and merge within a Hubble time, and if
 intermediate-mass black holes form in clusters, stellar hardening is an efficient
 way to merge them.
 
-**This is a selection effect built into the channel**, not a statement about what
-forms. The dynamical channel preferentially delivers heavy mergers.
+This selection effect is built into the channel and says nothing about what
+forms: the dynamical channel preferentially delivers heavy mergers.
+
+Checked in `scripts/check_bh_astrophysics.py`: `check_hardening_coefficient_is_peters`,
+`check_crossover_separation_and_lifetime`, `check_the_crossover_is_a_bottleneck`,
+`check_heavier_binaries_merge_more_easily`, `check_eccentricity_shortens_the_bottleneck`.
 
 ## Assumptions and domain of validity
 
-1. A **fixed** stellar background. Real clusters evolve, lose stars, and the core
+1. A fixed stellar background. Real clusters evolve, lose stars, and the core
    density changes.
-2. The binary must **stay in the cluster**. Three-body encounters also impart
+2. The binary must stay in the cluster. Three-body encounters also impart
    recoil, and a binary ejected before reaching `a*` never merges. `COSM` treats
    ejection among the other dynamical processes.
 3. `H ~ 15` to `20`, weakly eccentricity dependent.
-4. The GW term uses the **Newtonian** Peters formula, so everything in
+4. The GW term uses the Newtonian Peters formula, so everything in
    `skills/knowledge/02_binary_dynamics/eccentricity_evolution.md` applies, including
    that it is leading order and circular-orbit `F(e) = 1`.
 5. The quoted numbers are normalised to `sigma = 10 km/s`,
