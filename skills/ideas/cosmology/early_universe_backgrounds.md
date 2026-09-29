@@ -17,52 +17,57 @@ checks: scripts/check_backgrounds.py
 
 ## Question
 
-**Three bands, three cosmological backgrounds, three astrophysical foregrounds on top of
-them. What tells them apart?**
+Three bands, three cosmological backgrounds, three astrophysical foregrounds on top of
+them. What tells them apart?
 
 ## Why it matters
 
 The cosmological backgrounds are the only direct probe of the universe before
 recombination other than the microwave background, and they reach energy scales the
-microwave background cannot. **In every band the limiting factor is a foreground rather
-than an instrument**, which changes what "improving the measurement" means.
+microwave background cannot. In every band the limiting factor is a foreground rather
+than an instrument, so "improving the measurement" means improving the separation.
 
 ## The size of the gap
 
-**The pairing, band by band.**
+The pairing, band by band:
 
 | band | cosmological target | astrophysical foreground on top of it |
 |---|---|---|
 | Nanohertz | cosmic strings, phase transitions at the QCD scale | massive black hole binaries |
-| **Millihertz** | electroweak phase transition, cosmic strings | **unresolved galactic binaries** |
+| Millihertz | electroweak phase transition, cosmic strings | unresolved galactic binaries |
 | Hectohertz | inflationary, exotic | unresolved compact binary mergers |
 
-**In each row the foreground is louder than the target**, and in the millihertz row it is
-decisively so: `../data_analysis/overlapping_lisa_sources.md` derives that the galactic
+In each row the foreground is louder than the target, and in the millihertz row it is
+clearly so: `../data_analysis/overlapping_lisa_sources.md` derives that the galactic
 confusion foreground extends to `1.09` mHz, and `phase_transitions.md` derives that an
-electroweak transition peaks near `1.7e-4` Hz. **The most important cosmological target in
-the LISA band sits an order of magnitude inside the foreground** **[verified]**.
+electroweak transition peaks near `1.7e-4` Hz. The main cosmological target in the LISA
+band sits an order of magnitude inside the foreground.
 
-**Four discriminators exist and they are not equally strong.**
+Four discriminators exist, of unequal strength:
 
 | Discriminator | Cosmological | Astrophysical | Strength |
 |---|---|---|---|
-| **Spectral shape** | model dependent power law | model dependent power law | weak, they overlap |
-| **Isotropy** | isotropic | **the galaxy is a disc** | **strong** |
-| **Gaussianity** | Gaussian by construction | a sum of discrete sources, so intermittent | strong at low duty cycle |
-| **Correlation between detectors** | present | present | none, it separates signal from noise, not signal from signal |
+| Spectral shape | model dependent power law | model dependent power law | weak, they overlap |
+| Isotropy | isotropic | the galaxy is a disc | strong |
+| Gaussianity | Gaussian by construction | a sum of discrete sources, so intermittent | strong at low duty cycle |
+| Correlation between detectors | present | present | none, it separates signal from noise, not signal from signal |
 
-**Isotropy is the strongest and is the least used.** A cosmological background is isotropic
+**Isotropy** is the strongest and the least used. A cosmological background is isotropic
 to the level of primordial perturbations, roughly `1e-5`; the galactic foreground traces a
-disc and is anisotropic at order unity. **That is five orders of magnitude of contrast in a
-quantity nobody needs a better instrument to measure**, only a mission long enough for the
-antenna pattern to sweep the sky, which LISA's annual motion supplies automatically.
+disc and is anisotropic at order unity. That is five orders of magnitude of contrast, and
+measuring it needs no better instrument, only a mission long enough for the antenna
+pattern to sweep the sky, which LISA's annual motion supplies.
 
-**Non-Gaussianity is the second.** An astrophysical background made of discrete events is
+**Non-Gaussianity** is the second. An astrophysical background made of discrete events is
 not Gaussian when the events do not overlap; it becomes Gaussian only in the confusion
-limit. **So the two discriminators are complementary in exactly the right way**: where the
-foreground is confused it is Gaussian and the popcorn statistic fails, and where it is
-confused it is also where it is dense, which is where the anisotropy is largest.
+limit. The two discriminators are complementary: where the foreground is confused it is
+Gaussian and the popcorn statistic fails, but a confused foreground is also dense, which
+is where the anisotropy is largest.
+
+Checked in `scripts/check_backgrounds.py`: `check_the_isotropy_contrast`,
+`check_the_spectral_discriminator_is_the_weak_one`,
+`check_the_electroweak_target_is_inside_the_foreground`,
+`check_gaussianity_and_anisotropy_are_complementary`.
 
 ## What is missing
 
@@ -92,12 +97,12 @@ separation demonstrated on injected data containing both.
 ## Epistemic status
 
 Stochastic backgrounds and their astrophysical contamination are the LISA cosmology white
-paper's [**community-consensus**]. **The band-by-band pairing table, the observation that
-the electroweak target sits an order of magnitude inside the galactic foreground derived
-elsewhere in this repository, the ranking of the four discriminators, the five orders of
-magnitude of isotropy contrast, and the complementarity between anisotropy and
-non-Gaussianity are derived here.**
+paper's [community-consensus]. Derived here, not in the source: the band-by-band pairing
+table, the placement of the electroweak target an order of magnitude inside the galactic
+foreground of `../data_analysis/overlapping_lisa_sources.md`, the ranking of the four
+discriminators, the five orders of magnitude of isotropy contrast, and the
+complementarity between anisotropy and non-Gaussianity.
 
 ## Sources
 
-Auclair, P. *et al.* (2023). arXiv:2204.05434. **Open access.**
+Auclair, P. *et al.* (2023). arXiv:2204.05434. Open access.

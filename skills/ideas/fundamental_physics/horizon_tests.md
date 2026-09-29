@@ -17,25 +17,24 @@ checks: scripts/check_logarithmic_wall.py
 
 ## Question
 
-**How much better does an observation have to be to move a bound on the horizon by an
-order of magnitude?**
+How much better does an observation have to be to move a bound on the horizon by an
+order of magnitude?
 
 ## Why it matters
 
-"Testing the horizon" is stated as a goal by every next-generation science case. **This
-file establishes that the goal has a structural obstruction that is independent of the
-instrument**, and that the obstruction is the same one in every channel, which is not
-how the subject is usually presented.
+"Testing the horizon" is stated as a goal by every next-generation science case. The goal
+has a structural obstruction independent of the instrument, and the obstruction is the
+same in every channel.
 
 ## The size of the gap
 
 Parameterise the alternative by `epsilon`, the fractional proper distance by which a
 reflecting surface sits outside where the horizon would be. Two observables have been
-proposed and **both depend on `epsilon` only through `ln epsilon`.**
+proposed, and both depend on `epsilon` only through `ln epsilon`.
 
 **Echo delay.** The round trip from the light ring to the surface diverges
-logarithmically as the surface approaches the horizon, giving
-`dt ~ 4 M |ln epsilon|`. **[verified]** For a `60` solar mass remnant:
+logarithmically as the surface approaches the horizon, giving `dt ~ 4 M |ln epsilon|`.
+For a `60` solar mass remnant:
 
 | `epsilon` | echo delay | echo frequency |
 |---|---|---|
@@ -46,25 +45,26 @@ logarithmically as the surface approaches the horizon, giving
 
 **Tidal deformability.** [[vanishing-tidal-love-numbers]] establishes that a black hole's
 Love number vanishes identically. A surface at `epsilon` gives a non-zero value suppressed
-as `1 / |ln epsilon|`. **[verified]**
+as `1 / |ln epsilon|`.
 
-**Now the wall.** Going from `epsilon = 1e-10` to `epsilon = 1e-40` is **thirty orders of
-magnitude** in the physics being constrained, and in the observables it is
+**The logarithmic wall.** Going from `epsilon = 1e-10` to `epsilon = 1e-40` is thirty
+orders of magnitude in the physics being constrained, and in the observables it is
 
 ```
 |ln 1e-40| / |ln 1e-10|  =  4.00
 ```
 
-**exactly** **[verified]**. **A factor of four in the echo delay, a factor of four in the
-Love number, in exchange for thirty orders of magnitude in `epsilon`.** And the two
-channels give the *same* factor, because they are the same logarithm, so **combining them
-does not help**: they are not independent probes of `epsilon`, they are two readings of
-`ln epsilon`.
+exactly: a factor of four in the echo delay and in the Love number for thirty orders of
+magnitude in `epsilon`. The two channels give the same factor because they are the same
+logarithm, so combining them does not help: they are two readings of `ln epsilon`.
 
-**This inverts the usual reading of a strong constraint.** A bound of `epsilon < 1e-20`
-sounds overwhelming and is a statement that an `O(1)` quantity was measured to tens of
-percent. **The exponent in the bound is an artefact of the parameterisation, not a measure
-of how well the horizon was tested.**
+A bound of `epsilon < 1e-20` therefore states that an `O(1)` quantity was measured to
+tens of percent. The exponent in the bound is an artefact of the parameterisation, not a
+measure of how well the horizon was tested.
+
+Checked in `scripts/check_logarithmic_wall.py`: `check_the_tabulated_echo_delays`,
+`check_thirty_orders_buys_a_factor_of_four`, `check_the_two_channels_carry_the_same_logarithm`,
+`check_the_mass_scaling_is_separate_from_the_logarithm`.
 
 ## What is established
 
@@ -73,19 +73,19 @@ of how well the horizon was tested.**
 - [[vanishing-tidal-love-numbers]]: the exactly-zero result that makes any non-zero
   measurement meaningful.
 - [[spectral-instability-and-echoes]]: the ringdown spectrum is unstable to perturbations
-  far from the horizon, which is a **second** reason echoes are hard to interpret.
+  far from the horizon, a second reason echoes are hard to interpret.
 - [[black-hole-response-and-late-time-tails]]: what the unmodified response looks like,
   and it is not featureless.
 
 ## What is missing
 
 1. **An observable that depends on `epsilon` as a power rather than a logarithm.** None is
-   known. **This is the research problem**, and it is more valuable than any improvement to
+   known. This is the research problem, and it is more valuable than any improvement to
    the existing channels.
 2. **A statistical statement.** The delay is logarithmic, and the *amplitude* of a
-   reflected pulse depends on the reflectivity, which is a separate parameter that is not
-   logarithmically suppressed. **Constraining reflectivity rather than location may be the
-   better-posed question**, and it is not the question usually asked.
+   reflected pulse depends on the reflectivity, a separate parameter that is not
+   logarithmically suppressed. Constraining reflectivity rather than location may be the
+   better-posed question, and it is not the one usually asked.
 3. **Separating an echo from the ordinary response.**
    [[spectral-instability-and-echoes]] establishes that the mode spectrum is
    unstable, so a late-time feature is not automatically new physics.
@@ -116,16 +116,16 @@ is neither settled nor being asked.
 ## Epistemic status
 
 Horizon tests, echoes and exotic compact objects are named as targets by the LISA
-fundamental physics white paper [**community-identified-opportunity**]. The
+fundamental physics white paper [community-identified-opportunity]. The
 `4M |ln epsilon|` delay and the `1/|ln epsilon|` Love number suppression are standard.
-**The observation that both channels carry the same logarithm and are therefore not
-independent, the exact factor of `4` for `1e30`, the reading that the exponent in a bound
-on `epsilon` is an artefact of parameterisation, and the argument that tidal heating is
-the non-logarithmic channel are derived here** [**agent-generated-hypothesis**].
+Derived here, not in the sources [agent-generated-hypothesis]: the observation that both
+channels carry the same logarithm and are therefore not independent, the exact factor of
+`4` for `1e30`, the reading that the exponent in a bound on `epsilon` is an artefact of
+parameterisation, and the argument that tidal heating is the non-logarithmic channel.
 
 ## Sources
 
 Arun, K. G. *et al.* (2022). *New Horizons for Fundamental Physics with LISA*.
-arXiv:2205.01597. **Open access.**
+arXiv:2205.01597. Open access.
 
-LISA Consortium Waveform Working Group (2023). arXiv:2311.01300. **Open access.** Sec. 2.7.
+LISA Consortium Waveform Working Group (2023). arXiv:2311.01300. Open access. Sec. 2.7.

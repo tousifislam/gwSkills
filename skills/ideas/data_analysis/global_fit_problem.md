@@ -17,19 +17,18 @@ checks: scripts/check_global_fit.py
 
 ## Question
 
-**Every LISA source is in the data at once, all the time. How is that a posterior?**
+Every LISA source is in the data at once, all the time. How is that a posterior?
 
 ## Why it matters
 
-There is no LISA analysis that is not this analysis. **A single galactic binary's
-parameters cannot be quoted without the other thirty thousand**, because the residual
-after subtracting the wrong number of sources is not noise, and
-[[lisa-analysis-regime]] establishes that below about `3` mHz the galaxy is louder than
-the instrument.
+Every LISA analysis is part of this analysis. A single galactic binary's parameters
+cannot be quoted without the other thirty thousand, because the residual after
+subtracting the wrong number of sources is not noise, and [[lisa-analysis-regime]]
+establishes that below about `3` mHz the galaxy is louder than the instrument.
 
 ## The size of the gap
 
-**Count the parameters.** **[verified]**
+The parameter count:
 
 | Component | number | parameters each | total |
 |---|---|---|---|
@@ -37,25 +36,26 @@ the instrument.
 | Massive black hole binaries | `~10` | `11` | `110` |
 | EMRIs | `~10` | `14` | `140` |
 | Stochastic background and noise | | `~10` | `10` |
-| **Total** | | | **`~2.4e5`** |
+| Total | | | `~2.4e5` |
 
-Set that against current practice. **A ground-based compact binary posterior has `15`
-parameters, so the global fit is larger by a factor of `1.6e4`** **[verified]**. That is
-not a difference of degree in a way any sampler survives: the volume of a parameter space
-grows exponentially in its dimension, and no method in routine use scales past a few
-hundred.
+A ground-based compact binary posterior has `15` parameters, so the global fit is larger
+by a factor of `1.6e4`. The volume of a parameter space grows exponentially in its
+dimension, and no method in routine use scales past a few hundred.
 
-**And the dimension is itself unknown.** The number of resolvable binaries depends on how
-many can be separated, which depends on the fit. **So the posterior is over a space whose
-dimension is a random variable**, which rules out every fixed-dimension sampler outright,
-not as a matter of cost but of definition.
+The dimension is itself unknown. The number of resolvable binaries depends on how many
+can be separated, which depends on the fit, so the posterior is over a space whose
+dimension is a random variable. That excludes every fixed-dimension sampler by
+definition, not by cost.
 
 **The cost, if it were a sampling problem.** [[faster-high-accuracy-waveforms]] derives
 `95` years of serial waveform evaluation for `3e4` sources at `1e6` evaluations each.
-**That figure is not the obstacle**; three orders of magnitude of speedup reduces it to
-about a month. **The dimension and its variability are the obstacle**, and they do not
-respond to speed at all. That distinction is worth making, because effort spent on
-waveform speed is often justified by the global fit and does not address it.
+Three orders of magnitude of speedup reduces that to about a month. The dimension and its
+variability are the obstacle, and they do not respond to speed, so waveform-speed work
+justified by the global fit does not address it.
+
+Checked in `scripts/check_global_fit.py`: `check_the_parameter_count`,
+`check_it_is_four_orders_above_current_practice`, `check_the_cost_obstacle_responds_to_speed`,
+`check_the_dimension_obstacle_does_not`.
 
 ## What is established
 
@@ -70,14 +70,14 @@ waveform speed is often justified by the global fit and does not address it.
 1. **A demonstrated trans-dimensional sampler at this scale.** Reversible-jump methods
    handle unknown dimension and are not known to mix at `1e5` parameters.
 2. **A convergence diagnostic.** At `15` parameters, convergence is assessed by standard
-   tests. **At `2.4e5` there is no accepted test**, and a global fit that has not converged
-   is indistinguishable from one that has by any statistic currently reported.
+   tests. At `2.4e5` there is no accepted test, and no statistic currently reported
+   distinguishes a converged global fit from an unconverged one.
 3. **A treatment of the unresolved population.** Sources below the resolution threshold
-   form a foreground that must be modelled as noise, and **the threshold moves as the fit
-   improves**, so the split between signal and noise is itself part of the inference.
+   form a foreground that must be modelled as noise, and the threshold moves as the fit
+   improves, so the split between signal and noise is itself part of the inference.
 
-Item 3 is the structural difficulty. **The boundary between what is subtracted and what is
-noise is not fixed by the instrument. It is an output of the analysis.**
+Item 3 is the structural difficulty: the boundary between what is subtracted and what is
+noise is an output of the analysis, not fixed by the instrument.
 
 ## Possible routes
 
@@ -89,10 +89,12 @@ noise is not fixed by the instrument. It is an output of the analysis.**
 | Machine-learned proposals | Needs training data that is the thing being computed |
 | Frequency-domain decomposition | Sources are narrowband, so blocks are nearly independent, and only nearly |
 
-**The last row is the most promising and the least explored.** A galactic binary occupies
-a handful of frequency bins, so most pairs of sources are genuinely independent, and the
-`2.4e5`-dimensional problem is nearly block diagonal. **The question is how nearly**, and
-that is answerable with the existing simulated data sets.
+The last row is the most promising and the least explored. A galactic binary occupies a
+handful of frequency bins, so most pairs of sources are independent, and the
+`2.4e5`-dimensional problem is nearly block diagonal. How nearly is answerable with the
+existing simulated data sets.
+
+Checked in `scripts/check_global_fit.py`: `check_the_frequency_blocks_are_nearly_independent`.
 
 ## How you would know you succeeded
 
@@ -103,12 +105,12 @@ convergence statement that is not merely a chain length.
 ## Epistemic status
 
 The global fit, source confusion and their centrality are the white paper's
-[**community-consensus**]. **The parameter count, the factor `1.6e4` against ground-based
-practice, the separation of the cost obstacle from the dimension obstacle, and the
-observation that near block diagonality in frequency is the unexploited structure are
-derived here**; the last is [**agent-generated-hypothesis**].
+[community-consensus]. Derived here, not in the source: the parameter count, the factor
+`1.6e4` against ground-based practice, the separation of the cost obstacle from the
+dimension obstacle, and the observation that near block diagonality in frequency is the
+unexploited structure; the last is [agent-generated-hypothesis].
 
 ## Sources
 
-LISA Consortium Waveform Working Group (2023). arXiv:2311.01300. **Open access.**
+LISA Consortium Waveform Working Group (2023). arXiv:2311.01300. Open access.
 Sec. 3.1, Sec. 2.4.3.

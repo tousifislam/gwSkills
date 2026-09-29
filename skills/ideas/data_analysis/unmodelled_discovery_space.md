@@ -17,28 +17,26 @@ checks: scripts/check_discovery_space.py
 
 ## Question
 
-**Opening a band has historically produced sources nobody predicted. What is the
-sensitivity to a source with no template?**
+Opening a band has historically produced sources nobody predicted. What is the
+sensitivity to a source with no template?
 
 ## Why it matters
 
-**This file exists because of a property of the other thirty-two.** Every one of them
-assumes a waveform model: the accuracy gap is about how good the model is, the global fit
-is about fitting many models at once, the tests of general relativity are about a residual
-against a model. **None of them covers the case where there is no model**, and that case
-is where the history of astronomy says the discoveries are.
+The other open problems assume a waveform model: the accuracy gap concerns how good the
+model is, the global fit concerns fitting many models at once, the tests of general
+relativity concern a residual against a model. None covers the case where there is no
+model, and the history of astronomy puts the discoveries there.
 
 ## The size of the gap
 
-**Matched filtering is optimal, and that is the problem.**
-[[matched-filtering-optimality]] establishes that the optimal filter is the signal itself,
-which is exactly what an unknown source does not provide. The fallback is an excess-power
-or time-frequency search, which looks for power in a pixel without asking what shape it
-has, and pays for the freedom.
+Matched filtering is optimal, and that is the problem. [[matched-filtering-optimality]]
+establishes that the optimal filter is the signal itself, which an unknown source does
+not provide. The fallback is an excess-power or time-frequency search, which looks for
+power in a pixel without asking what shape it has, at a cost in sensitivity.
 
 The penalty is set by the number of independent pixels searched. A threshold that
 controls the false alarm rate over `N` pixels scales as `N^(1/4)` in signal-to-noise
-ratio. For a four-year observation across a `10` mHz band: **[verified]**
+ratio. For a four-year observation across a `10` mHz band:
 
 ```
 N  =  T x B  =  1.26e8 s  x  1e-2 Hz  =  1.26e6 pixels
@@ -48,50 +46,49 @@ distance reach           =  1/33.5
 volume reach    N^(3/4)  =  3.8e4   times smaller
 ```
 
-**An unmodelled source must be `33` times louder to be seen, so the searchable volume is
-smaller by a factor of `3.8e4`** **[verified]**. That is the price of not knowing what you
-are looking for, and it is the number this file exists to put on the discovery-potential
-argument, which the white papers make qualitatively.
+An unmodelled source must be `33` times louder to be seen, so the searchable volume is
+smaller by a factor of `3.8e4`. This puts a number on the discovery-potential argument,
+which the white papers make qualitatively.
 
-**The penalty is weak in the exponent and brutal in the volume**, which is worth stating
-carefully because both halves matter. Searching ten times more pixels costs only `1.8` in
-signal-to-noise ratio, so broadening a search is cheap. But the starting deficit against a
-matched filter is already `33`, and volume goes as the cube.
+The penalty is weak in the exponent and large in the volume. Searching ten times more
+pixels costs only `1.8` in signal-to-noise ratio, so broadening a search is cheap. But the
+starting deficit against a matched filter is already `33`, and volume goes as the cube.
+
+Checked in `scripts/check_discovery_space.py`: `check_the_pixel_count`,
+`check_the_sensitivity_penalty`, `check_the_penalty_is_weak_in_the_exponent`,
+`check_the_two_readings_are_both_true`.
 
 ## The part that is specific to a signal-dominated instrument
 
 [[lisa-analysis-regime]] establishes that LISA is signal dominated rather than noise
-dominated. **So an unmodelled search there is not looking for excess power over
-instrument noise. It is looking for excess power over the residual of a global fit**, and
-[[global-fit-problem]] establishes that the residual is not a solved object: its dimension
-is unknown and its convergence has no accepted diagnostic.
+dominated. An unmodelled search there looks for excess power over the residual of a
+global fit, not over instrument noise, and [[global-fit-problem]] establishes that the
+residual is not a solved object: its dimension is unknown and its convergence has no
+accepted diagnostic.
 
-**That inverts the usual order of work.** In a noise-dominated instrument the unmodelled
+This inverts the usual order of work. In a noise-dominated instrument the unmodelled
 search is the simplest analysis, needing no templates. Here it is downstream of the
 hardest one, because a discovery is a feature in a residual and the residual is an output
-of the global fit. **A source with no template can only be found after everything with a
-template has been subtracted correctly.**
+of the global fit. A source with no template can only be found after everything with a
+template has been subtracted correctly.
 
 ## What is missing
 
 1. **A time-frequency or wavelet search designed for this regime.**
-   [[lisa-analysis-regime]] already records that the stationarity assumption behind
+   [[lisa-analysis-regime]] records that the stationarity assumption behind
    frequency-domain analysis is dubious for LISA and that wavelet methods may be needed;
-   the unmodelled search is where that matters most, because a transient of unknown shape
-   is exactly what a stationary basis represents worst.
+   the unmodelled search is where that matters most, because a stationary basis
+   represents a transient of unknown shape worst.
 2. **A statement of what a null result excludes.** An unmodelled search that finds nothing
    constrains a region of signal space that is hard to describe, so the result is rarely
    quoted in a form another analysis can use.
 3. **Anomaly detection on the residual, with a false-alarm rate.** Machine-learning
-   methods are the obvious candidate and
+   methods are the obvious candidate, and
    `skills/knowledge/12_machine_learning/learned_classifiers_and_the_likelihood_ratio.md`
    carries the warning: a converged classifier reproduces the likelihood ratio and
-   therefore the matched filter, so **a network trained on simulated signals inherits the
-   template assumption it was supposed to escape.** An anomaly detector must be trained on
-   the noise, not on the signals.
-
-Item 3 is the one where the framing usually goes wrong, and this repository already has
-the result that shows why.
+   therefore the matched filter, so a network trained on simulated signals inherits the
+   template assumption it was meant to escape. An anomaly detector must be trained on the
+   noise, not on the signals. This is the item most often framed wrongly.
 
 ## Possible routes
 
@@ -112,20 +109,23 @@ presence of a full source population rather than in instrument noise alone.
 
 The discovery-potential argument, that opening a band historically reveals unanticipated
 sources and that the millihertz discovery space is large, is the white papers'
-[**community-identified-opportunity**]. **The `N^(1/4)` penalty applied to a four-year
-millihertz observation, the resulting `33` in signal-to-noise ratio and `3.8e4` in volume,
-the observation that an unmodelled search here is downstream of the global fit rather than
-independent of it, and the point that a classifier trained on templates cannot escape the
-template assumption are derived here.** The `N^(1/4)` scaling is the standard
-threshold behaviour for an incoherent search over independent pixels; a coherent search
-over a restricted family does better, by an amount that depends on the family.
+[community-identified-opportunity]. Derived here, not in the sources: the `N^(1/4)`
+penalty applied to a four-year millihertz observation, the resulting `33` in
+signal-to-noise ratio and `3.8e4` in volume, the observation that an unmodelled search
+here is downstream of the global fit rather than independent of it, and the point that a
+classifier trained on templates cannot escape the template assumption. The `N^(1/4)`
+scaling is the standard threshold behaviour for an incoherent search over independent
+pixels; a coherent search over a restricted family does better, by an amount that depends
+on the family.
+
+Checked in `scripts/check_discovery_space.py`: `check_the_conclusion_survives_a_different_band`.
 
 ## Sources
 
 Cornish, N. J., Berti, E., Holley-Bockelmann, K., Larson, S., McWilliams, S. *et al.*
 (2019). *The Discovery Potential of Space-Based Gravitational Wave Astronomy*.
-arXiv:1904.01438. **Open access.**
+arXiv:1904.01438. Open access.
 
 Baker, J., Bellovary, J., Bender, P. L., Berti, E., Caldwell, R. *et al.* (2019).
 *The Laser Interferometer Space Antenna: Unveiling the Millihertz Gravitational Wave Sky*.
-arXiv:1907.06482. **Open access.**
+arXiv:1907.06482. Open access.

@@ -17,61 +17,62 @@ checks: scripts/check_cluster_signatures.py
 
 ## Question
 
-**Dynamical and isolated formation produce different binaries. Do they produce different
-signals?**
+Dynamical and isolated formation produce different binaries. Do they produce different
+signals?
 
 ## Why it matters
 
 The formation-channel question is the main astrophysical use of the observed population,
-and **it is asked of quantities that the inspiral actively destroys.** Understanding
-which signatures survive, and where, is the difference between a measurement and an
-argument.
+and it is asked of quantities that the inspiral erases. Which signatures survive, and in
+which band, decides whether a channel is measured or argued.
 
 ## The size of the gap
 
-**Three proposed discriminators, and what happens to each.**
+Three proposed discriminators, and what happens to each:
 
 | Signature | Dynamical prediction | What erases it |
 |---|---|---|
-| **Eccentricity** | non-zero at formation | [[eccentricity-evolution]]: circularises as the binary hardens |
-| **Spin misalignment** | isotropic | nothing, but it is weakly measured |
-| **Mass above the gap** | present, via repeated merger | [[hierarchical-black-hole-growth]]: requires retention |
+| Eccentricity | non-zero at formation | [[eccentricity-evolution]]: circularises as the binary hardens |
+| Spin misalignment | isotropic | nothing, but it is weakly measured |
+| Mass above the gap | present, via repeated merger | [[hierarchical-black-hole-growth]]: requires retention |
 
-**Eccentricity is the cleanest and the most perishable.** Integrating Peters'
-circularisation from `e = 0.9` at `1` mHz: **[verified]**
+**Eccentricity** is the cleanest discriminator and the first to decay. Integrating Peters'
+circularisation from `e = 0.9` at `1` mHz:
 
 | band | frequency | eccentricity |
 |---|---|---|
-| **LISA** | `10` mHz | **`0.60`** |
+| LISA | `10` mHz | `0.60` |
 | between | `1` Hz | `0.010` |
-| **ground-based** | `10` Hz | **`8.8e-4`** |
+| ground-based | `10` Hz | `8.8e-4` |
 
-**The signature is `0.60` where there is no detector and `9e-4` where there is one**, a
+The eccentricity is `0.60` where there is no detector and `9e-4` where there is one, a
 suppression of `675` between the two bands. At small eccentricity the decay is
-`e ~ f^(-19/18)` **[verified]**, slightly faster than inverse frequency, and starting from
-a *smaller* formation eccentricity makes it worse rather than better: `e = 0.1` at `1` mHz
-leaves `6e-6` **[verified]**. **So the conclusion does not depend on assuming an extreme
-formation eccentricity.** [[dynamical-hardening-and-gw-crossover]]
-establishes where the handover from three-body hardening to gravitational-radiation decay
-occurs, and it is far below the ground-based band. **The signature exists in the millihertz
-band and is measured in the hundred-hertz band**, which is the whole difficulty, and it is
-the strongest astrophysical argument for [[multiband-binary-evolution]].
+`e ~ f^(-19/18)`, slightly faster than inverse frequency, and a smaller formation
+eccentricity makes it worse: `e = 0.1` at `1` mHz leaves `6e-6`. The conclusion therefore
+does not assume an extreme formation eccentricity. [[dynamical-hardening-and-gw-crossover]]
+places the handover from three-body hardening to gravitational-radiation decay far below
+the ground-based band. The signature exists in the millihertz band and is measured in the
+hundred-hertz band, which is the strongest astrophysical argument for
+[[multiband-binary-evolution]].
 
-**Spin misalignment survives but is weak.** Isotropic spins are the dynamical prediction
+Spin misalignment survives but is weak. Isotropic spins are the dynamical prediction
 and aligned spins the isolated one, and the discriminating power comes from the effective
-inspiral spin, which is a single number combining both spins and both tilts.
+inspiral spin, a single number combining both spins and both tilts.
 [[hierarchical-population-inference]] is the framework, and the caution of
-[[waveform-systematics-at-high-snr]] applies with force: **a common waveform error across
-the population does not average down, and the spin distribution is inferred from exactly
-the population average that a common error biases.**
+[[waveform-systematics-at-high-snr]] applies: a common waveform error across the
+population does not average down, and the spin distribution is inferred from the
+population average that a common error biases.
 
-**Mass above the gap survives and is contingent.** [[hierarchical-black-hole-growth]]
+Mass above the gap survives and is contingent. [[hierarchical-black-hole-growth]]
 establishes that retention rules out globular clusters on kinematic grounds, so a gap-mass
-detection is evidence for a dense environment and not for dynamics generically.
+detection is evidence for a dense environment, not for dynamics generically.
+
+Checked in `scripts/check_cluster_signatures.py`: `check_eccentricity_at_the_two_bands`,
+`check_the_asymptotic_scaling`, `check_a_smaller_initial_eccentricity_is_worse`.
 
 ## What is missing
 
-1. **Eccentricity measurement where eccentricity exists**, which is the millihertz band.
+1. **Eccentricity measurement in the millihertz band**, where the eccentricity exists.
 2. **A population-level spin analysis with waveform systematics included.** None exists.
 3. **A rate prediction that separates the cluster model from the delay time.**
    [[merger-rate-densities]] gives the framework; the same degeneracy as
@@ -80,7 +81,7 @@ detection is evidence for a dense environment and not for dynamics generically.
 
 ## Possible routes
 
-- **Millihertz eccentricity**, which is [[multiband-binary-evolution]] again.
+- **Millihertz eccentricity**, which is [[multiband-binary-evolution]].
 - **Spin misalignment distributions**, available now and systematics-limited.
 - **The mass function above the gap**, contingent on retention.
 - **Host association**, which would resolve the environment directly and requires a
@@ -95,11 +96,12 @@ distribution rather than an assumed one.
 ## Epistemic status
 
 Dense cluster dynamics and formation channels are named by the LISA astrophysics white
-paper [**community-identified-opportunity**]. **The eccentricity table, the `f^(-19/18)` small-eccentricity
-scaling, the organisation by which signatures survive to which band, the identification of
-eccentricity as simultaneously the cleanest and the most perishable, and the observation that the spin discriminator is inferred from
-the population average that a common waveform error biases are derived here.**
+paper [community-identified-opportunity]. Derived here, not in the source: the eccentricity
+table, the `f^(-19/18)` small-eccentricity scaling, the organisation by which signatures
+survive to which band, the identification of eccentricity as both the cleanest and the
+most perishable discriminator, and the observation that the spin discriminator is inferred
+from the population average that a common waveform error biases.
 
 ## Sources
 
-Amaro-Seoane, P. *et al.* (2023). arXiv:2203.06016. **Open access.**
+Amaro-Seoane, P. *et al.* (2023). arXiv:2203.06016. Open access.

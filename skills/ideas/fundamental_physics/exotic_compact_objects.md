@@ -17,54 +17,55 @@ checks: scripts/check_logarithmic_wall.py
 
 ## Question
 
-**Is there a model-independent discriminator, or does every test require assuming what the
-alternative is?**
+Is there a model-independent discriminator, or does every test require assuming what the
+alternative is?
 
 ## Why it matters
 
-Most beyond-GR tests constrain a parameter in a theory. **The Love number is different: it
-is exactly zero in general relativity**, so any non-zero measurement is a detection rather
-than a bound, and it does not require naming the alternative in advance. Null results with
-that structure are rare and worth identifying precisely.
+Most beyond-GR tests constrain a parameter in a theory. The Love number is exactly zero in
+general relativity, so any non-zero measurement is a detection rather than a bound, and
+it does not require naming the alternative in advance. Null tests with that structure are
+rare.
 
 ## The size of the gap
 
-**What makes the test clean.** [[vanishing-tidal-love-numbers]] establishes that the tidal
+**Why the test is clean.** [[vanishing-tidal-love-numbers]] establishes that the tidal
 Love numbers of a Kerr black hole vanish identically, not approximately.
 [[effacement-and-tidal-effects]] establishes why: the internal structure of a compact body
-decouples from its orbital dynamics until the tidal terms enter, at **5PN** order.
+decouples from its orbital dynamics until the tidal terms enter, at 5PN order.
 [[tidal-phase-and-the-love-number]] gives the phase term.
 
-**What makes it hard, in two independent ways.**
+**Why it is hard**, in two independent ways:
 
 1. **It enters at 5PN.** A high positive PN order means the effect is strongest at *high*
-   frequency, late in the inspiral, where there are fewest cycles. This is the exact
-   opposite of the environmental effects of
-   [[environmental-effects-in-waveforms]], which enter at negative PN order and are
-   strongest where the cycles are.
+   frequency, late in the inspiral, where there are fewest cycles. The environmental
+   effects of [[environmental-effects-in-waveforms]] are the opposite: they enter at
+   negative PN order and are strongest where the cycles are.
 2. **The signature is logarithmically suppressed.** [[horizon-tests]] establishes that an
    object with a surface at `epsilon` has a Love number going as `1/|ln epsilon|`, so a
-   thirty-order improvement in `epsilon` buys a factor of `4` **[verified]**.
+   thirty-order improvement in `epsilon` gives a factor of `4`.
 
-**Those two facts pull against each other in a useful way.** The first says the
-measurement is hard. **The second says that if you make it at all, you constrain
-`epsilon` enormously**, because the bound on `epsilon` is exponential in the bound on the
-Love number. **A factor of `2` improvement in a Love number measurement squares the bound
-on `epsilon`** **[verified]**. Bounds of `1e-20` and `1e-40` are the same measurement to
-within a factor of two, which is [[horizon-tests]]'s point read forwards rather than
-backwards.
+The two facts combine usefully. The first says the measurement is hard. The second says
+that any measurement constrains `epsilon` strongly, because the bound on `epsilon` is
+exponential in the bound on the Love number: a factor of `2` improvement in a Love number
+measurement squares the bound on `epsilon`. Bounds of `1e-20` and `1e-40` are the same
+measurement to within a factor of two, which is the result of [[horizon-tests]] read
+forwards.
+
+Checked in `scripts/check_logarithmic_wall.py`: `check_thirty_orders_buys_a_factor_of_four`,
+`check_the_bound_on_epsilon_is_exponential_in_the_measurement`.
 
 ## What is missing
 
-1. **A measurement at all.** No black-hole-mass system has had its Love number measured
-   to useful precision, because the 5PN term is small where the cycles are few.
+1. **A measurement.** No black-hole-mass system has had its Love number measured to
+   useful precision, because the 5PN term is small where the cycles are few.
 2. **The multipole structure beyond the quadrupole.**
-   [[multipolar-no-hair-test]] frames the general version, and it is a different
-   discriminator with a different suppression that nobody has compared against this one.
+   [[multipolar-no-hair-test]] frames the general version, a different discriminator with
+   a different suppression that has not been compared against this one.
 3. **The ergoregion instability bound.** [[superradiance]] establishes that a horizonless
-   object with an ergoregion is unstable. **That is arguably a stronger constraint than any
-   waveform measurement, and it is theoretical rather than observational**, so it is often
-   left out of observational papers where it belongs.
+   object with an ergoregion is unstable. That is arguably a stronger constraint than any
+   waveform measurement, and because it is theoretical rather than observational it is
+   often omitted from observational comparisons where it belongs.
 
 ## Possible routes
 
@@ -77,18 +78,18 @@ backwards.
 ## How you would know you succeeded
 
 A Love number measurement on a binary black hole with an error bar small enough to exclude
-zero, or to place a bound. **Note that "consistent with zero" is the expected outcome and
-is a real result**, since the prediction is exact.
+zero, or to place a bound. A "consistent with zero" result is the expected outcome and a
+real result, since the prediction is exact.
 
 ## Epistemic status
 
 Exotic compact objects and horizon tests are named by the LISA fundamental physics white
-paper [**community-identified-opportunity**]. The vanishing Love number and the 5PN
-entry point are established in `skills/knowledge/`. **The contrast with negative-PN
-environmental effects, the observation that exponential sensitivity of the `epsilon` bound
-is the same fact as logarithmic insensitivity of the observable, and the point that the
-ergoregion instability belongs in the observational comparison are derived here.**
+paper [community-identified-opportunity]. The vanishing Love number and the 5PN entry
+point are established in `skills/knowledge/`. Derived here, not in the source: the
+contrast with negative-PN environmental effects, the identity between exponential
+sensitivity of the `epsilon` bound and logarithmic insensitivity of the observable, and
+the point that the ergoregion instability belongs in the observational comparison.
 
 ## Sources
 
-Arun, K. G. *et al.* (2022). arXiv:2205.01597. **Open access.**
+Arun, K. G. *et al.* (2022). arXiv:2205.01597. Open access.

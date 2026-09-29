@@ -17,40 +17,41 @@ checks: scripts/check_seed_growth.py
 
 ## Question
 
-**Light seeds or heavy seeds, and which measurement decides it?**
+Light seeds or heavy seeds, and which measurement decides it?
 
 ## Why it matters
 
-This is the single question LISA's massive black hole science is built around, and unlike
-most of this repository's open problems it is decidable by a counting measurement rather
-than by a modelling advance. **The answer is in the mass function**, if the mass function
-can be measured at the redshifts where seeds are still visible as seeds.
+LISA's massive black hole science is built around this question, and it is decidable by
+a counting measurement rather than by a modelling advance. The answer is in the mass
+function, if the mass function can be measured at the redshifts where seeds are still
+visible as seeds.
 
 ## The size of the gap
 
-**The constraint is a race against the age of the universe.** Eddington-limited growth is
+The constraint is a race against the age of the universe. Eddington-limited growth is
 exponential with an e-folding time of about `45` Myr at a radiative efficiency of `0.1`.
-Reaching `1e9` solar masses by redshift `7`, when the universe is `761` Myr old
-**[verified]** for Planck parameters, requires: **[verified]**
+Reaching `1e9` solar masses by redshift `7`, when the universe is `761` Myr old for
+Planck parameters, requires:
 
-| seed | e-foldings needed | time at Eddington | **duty cycle required** |
+| seed | e-foldings needed | time at Eddington | duty cycle required |
 |---|---|---|---|
-| **`100`** solar masses | `16.1` | `725` Myr | **`95 %`** |
+| `100` solar masses | `16.1` | `725` Myr | `95 %` |
 | `1e3` | `13.8` | `622` Myr | `82 %` |
 | `1e5` | `9.2` | `414` Myr | `54 %` |
 
-**A light seed must accrete at the Eddington limit for ninety-five percent of the age of
-the universe, starting immediately.** That is not a constraint that a slightly different
-seed mass relieves: the requirement is logarithmic in the seed mass, so **lowering the
-seed by a factor of `10` costs only `2.3` more e-foldings, `104` Myr**, which is a seventh
-of the entire available time **[verified]**. **The tension is severe and it is shallow**,
-and both halves of that matter: it cannot be fixed by adjusting the seed mass, and it can
-be fixed by any mechanism that provides a modest amount of super-Eddington growth or an
-earlier start.
+A light seed must accrete at the Eddington limit for ninety-five percent of the age of
+the universe, starting immediately. The requirement is logarithmic in the seed mass, so
+lowering the seed by a factor of `10` costs only `2.3` more e-foldings, `104` Myr, a
+seventh of the available time. The tension is severe and shallow: it cannot be fixed by
+adjusting the seed mass, and it can be fixed by any mechanism that provides a modest
+amount of super-Eddington growth or an earlier start.
 
-**Which is exactly why the seed question is not answerable from the quasars.** The
-observed endpoint is consistent with several histories. **The discriminating measurement is
-at the other end**, on the seeds themselves.
+For the same reason the seed question is not answerable from the quasars: the observed
+endpoint is consistent with several histories. The discriminating measurement is on the
+seeds themselves.
+
+Checked in `scripts/check_seed_growth.py`: `check_the_age_of_the_universe`,
+`check_the_duty_cycles`, `check_the_requirement_is_logarithmic_in_the_seed_mass`.
 
 ## What is established
 
@@ -62,42 +63,42 @@ at the other end**, on the seeds themselves.
 ## What is missing
 
 1. **The occupation fraction of low-mass galaxies.** Light seeds predict black holes in
-   nearly every galaxy; heavy seeds predict them in few. **This is the cleanest
-   discriminator and it is an electromagnetic measurement**, hard because the black holes
-   are small and the galaxies are faint. Natarajan *et al.* (2019) place it alongside two
-   others that survive the erasure below: **local scaling relations at low black hole
-   mass**, and **high-redshift luminosity functions of accreting black holes**.
+   nearly every galaxy; heavy seeds predict them in few. This is the cleanest
+   discriminator and an electromagnetic measurement, hard because the black holes are
+   small and the galaxies faint. Natarajan *et al.* (2019) place it alongside two others
+   that survive the erasure below: local scaling relations at low black hole mass, and
+   high-redshift luminosity functions of accreting black holes.
 2. **The merger rate at seed masses.** LISA can detect `1e3` to `1e5` solar mass mergers
-   to high redshift. **The rate is the observable and it differs between scenarios by
-   orders of magnitude**, but see item 3.
+   to high redshift. The rate is the observable and differs between scenarios by orders
+   of magnitude, but see item 3.
 3. **The delay between galaxy merger and black hole merger.** A black hole pair must reach
-   sub-parsec separations before gravitational radiation takes over. **That delay is
-   uncertain by an order of magnitude and it multiplies every predicted rate**, so a rate
+   sub-parsec separations before gravitational radiation takes over. That delay is
+   uncertain by an order of magnitude and multiplies every predicted rate, so a rate
    measurement constrains the product of the seed model and the delay model, not either
    one.
 
-Item 3 is the reason a rate alone will not settle it, and it is why the mass function
-matters more than the rate: **the delay distribution changes when mergers happen, and the
-seed model changes what merges.**
+Because of item 3 a rate alone will not settle it, and the mass function matters more
+than the rate: the delay distribution changes when mergers happen, and the seed model
+changes what merges.
 
-Natarajan *et al.* frame the same difficulty more generally and more sharply: **accretion
-and mergers over cosmic time erase the initial conditions**, so the question is not which
-observable is most precise but which retains any memory of the seed at all. On that test
-the high-redshift merger rate wins, because it is measured before most of the erasing has
-happened. `intermediate_mass_black_holes.md` is the other side of the same argument: the
-seeds are intermediate-mass black holes, so finding them directly is the alternative to
-inferring them backwards through the erasure.
+Natarajan *et al.* frame the same difficulty more generally: accretion and mergers over
+cosmic time erase the initial conditions, so the question is which observable retains any
+memory of the seed. By that criterion the high-redshift merger rate is preferred, because
+it is measured before most of the erasure. `intermediate_mass_black_holes.md` is the other
+side of the argument: the seeds are intermediate-mass black holes, so finding them
+directly is the alternative to inferring them backwards through the erasure.
 
 ## Possible routes
 
-- **The mass function of merging massive black holes**, which is a shape rather than a
-  normalisation and is therefore less sensitive to the delay.
+- **The mass function of merging massive black holes**, a shape rather than a
+  normalisation and therefore less sensitive to the delay.
 - **The occupation fraction**, electromagnetic, and decisive.
 - **Direct detection of seed-mass mergers at high redshift**, which requires reaching
-  `1e3` solar masses at `z > 10`, where the age of the universe is `472` Myr
-  **[verified]** and the growth constraint is far tighter still.
-- **Joint modelling of the delay and the seeds**, which is honest and gives up on a clean
-  answer.
+  `1e3` solar masses at `z > 10`, where the age of the universe is `472` Myr and the
+  growth constraint is tighter still.
+- **Joint modelling of the delay and the seeds**, which gives up on a clean answer.
+
+Checked in `scripts/check_seed_growth.py`: `check_a_light_seed_fails_at_higher_redshift`.
 
 ## How you would know you succeeded
 
@@ -108,23 +109,22 @@ scenarios at a stated significance.
 ## Epistemic status
 
 The seed problem, the growth constraint and LISA's role in resolving it are the LISA
-astrophysics white paper's [**community-consensus**]. **The `761` Myr age at redshift
-seven, the duty cycles, the observation that the requirement is logarithmic in the seed
-mass so that lowering the seed by ten costs a seventh of the available time, and the
-argument that the mass function is more robust than the rate because the delay
-distribution multiplies the rate are derived here.** The `45` Myr e-folding time assumes
-a radiative efficiency of `0.1`; a lower efficiency shortens it and relieves the tension
-proportionally.
+astrophysics white paper's [community-consensus]. Derived here, not in the sources: the
+`761` Myr age at redshift seven, the duty cycles, the logarithmic dependence on seed mass
+(lowering the seed by ten costs a seventh of the available time), and the argument that
+the mass function is more robust than the rate because the delay distribution multiplies
+the rate. The `45` Myr e-folding time assumes a radiative efficiency of `0.1`; a lower
+efficiency shortens it and relieves the tension proportionally.
 
 ## Sources
 
 Amaro-Seoane, P. *et al.* (2023). *Astrophysics with the Laser Interferometer Space
-Antenna*. Living Reviews in Relativity **26**, 2. arXiv:2203.06016. **Open access.**
+Antenna*. Living Reviews in Relativity **26**, 2. arXiv:2203.06016. Open access.
 
 Natarajan, P., Ricarte, A., Baldassare, V., Bellovary, J., Bender, P. *et al.* (2019).
 *Disentangling nature from nurture: tracing the origin of seed black holes*.
-arXiv:1904.09326. **Open access.**
+arXiv:1904.09326. Open access.
 
 Colpi, M., Holley-Bockelmann, K., Bogdanovic, T., Natarajan, P., Bellovary, J. *et al.*
 (2019). *The gravitational wave view of massive black holes*. arXiv:1903.06867.
-**Open access.**
+Open access.
