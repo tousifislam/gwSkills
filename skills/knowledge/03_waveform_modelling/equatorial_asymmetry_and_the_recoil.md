@@ -16,11 +16,10 @@ checks:
 ## Purpose
 
 Waveform models build the modes `h_lm` and then, almost universally, fill in the
-negative-`m` modes with a symmetry relation instead of computing them. **That relation
-is an exact consequence of a symmetry the system may not have, and imposing it forces
-one physical observable to vanish identically.** This file derives which one, and gives
-what computing the modes honestly was worth. The same theme, an assumption baked into
-mode construction, covers the `m = 0` modes at the end.
+negative-`m` modes with the relation `h_{l,-m} = (-1)^l conj(h_{lm})`. For a precessing
+binary this forces the out-of-plane recoil to vanish identically; modelling the
+asymmetry cuts `SEOBNRv5PHM`'s median recoil error from `70 %` to `1 %`. The `m = 0`
+modes, also usually omitted, are covered at the end.
 
 ## The relation and what it assumes
 
@@ -31,9 +30,9 @@ h_{l,-m}  =  (-1)^l  conj( h_{lm} )
 ```
 
 This holds exactly for non-precessing binaries and is used to halve the number of modes
-that must be modelled. **For a precessing binary the orbital plane is not a symmetry
-plane**, and in the co-precessing frame the relation is violated. `EBEFP` call the
-violation *equatorial asymmetry*.
+that must be modelled. For a precessing binary the orbital plane is not a symmetry
+plane, and in the co-precessing frame the relation is violated. `EBEFP` call the
+violation **equatorial asymmetry**.
 
 ## What imposing it forces to zero
 
@@ -44,25 +43,27 @@ The linear momentum carried away has flux `dP^i/dt` proportional to
 dP_z/dt  ~  Int  |hdot|^2  cos(theta)  dOmega
 ```
 
-**If the mode relation holds, the radiated energy per solid angle is symmetric about
-the equator**, `dE/dOmega(pi - theta) = dE/dOmega(theta)`, **[verified]** to `1.9e-15`
-by direct summation of spin-weighted harmonics. The integrand of `dP_z/dt` is then an
+If the mode relation holds, the radiated energy per solid angle is symmetric about
+the equator, `dE/dOmega(pi - theta) = dE/dOmega(theta)`, to `1.9e-15` by direct
+summation of spin-weighted harmonics. The integrand of `dP_z/dt` is then an
 odd function about the equator, and the integral vanishes.
 
-**[verified]** numerically over five mode pairs: with the relation imposed,
+Numerically over five mode pairs, with the relation imposed,
 
 ```
 P_z / E  =  7.6e-17
 ```
 
-zero to machine precision. **This is not an approximation the model makes well or
-badly. It is an identity.** A model that fills in negative-`m` modes by the symmetry
-relation predicts *exactly* no recoil along the orbital angular momentum, at any mass
-ratio, any spin, and any calibration quality.
+zero to machine precision. This is an identity: a model that fills in negative-`m`
+modes by the symmetry relation predicts exactly no recoil along the orbital angular
+momentum, at any mass ratio, any spin, and any calibration quality.
+
+Checked in `scripts/check_modes.py`: `check_the_flux_is_symmetric_about_the_equator`,
+`check_the_symmetry_relation_forces_the_recoil_to_vanish`.
 
 ## The response is first order in the asymmetry
 
-Breaking the relation by a fractional amount `eps` in each mode pair **[verified]**:
+Breaking the relation by a fractional amount `eps` in each mode pair:
 
 | `eps` | `P_z / E` |
 |---|---|
@@ -71,12 +72,12 @@ Breaking the relation by a fractional amount `eps` in each mode pair **[verified
 | `1e-2` | `-4.3e-3` |
 | `1e-1` | `-4.1e-2` |
 
-**Linear in `eps` over three decades.** So the out-of-plane recoil is a first-order
-probe of a quantity that symmetric models set to zero: it is the most sensitive
-observable available for the asymmetry, and simultaneously the one such models cannot
-produce at all.
+The response is linear in `eps` over three decades. The out-of-plane recoil is a
+first-order probe of the asymmetry, and symmetric models cannot produce it.
 
-## What computing them buys
+Checked in `scripts/check_modes.py`: `check_the_response_is_first_order_in_the_asymmetry`.
+
+## Effect of modelling the asymmetry
 
 `EBEFP` add equatorial-asymmetric contributions to the `l = m <= 4` co-precessing modes
 of `SEOBNRv5PHM`, calibrated against `1523` precessing numerical-relativity waveforms
@@ -84,43 +85,45 @@ and single-spin precessing test-body plunging geodesics:
 
 | Quantity | `SEOBNRv5PHM` | with asymmetry |
 |---|---|---|
-| **median relative recoil error** | **`70 %`** | **`1 %`** |
+| median relative recoil error | `70 %` | `1 %` |
 | median unfaithfulness | baseline | up to `50 %` lower |
 
-**A factor of `70` in the recoil** **[verified]** arithmetic, which is what the section
-above predicts: the observable was structurally absent, not merely mismodelled. The
-unfaithfulness gain is real but ordinary; the recoil gain is categorical.
+A factor of `70` in the recoil, as the vanishing identity predicts: the observable was
+structurally absent. The unfaithfulness gain is at most a factor of two.
 
-Downstream, a reanalysis of GW200129 gives a **threefold increase in the spin-precessing
-Bayes factor**. An observable the model could not produce was being marginalized over.
+Checked in `scripts/check_modes.py`: `check_what_computing_the_modes_bought`.
+
+Downstream, a reanalysis of GW200129 gives a threefold increase in the spin-precessing
+Bayes factor.
 
 ## The other symmetry assumption: `m = 0`
 
-The `m = 0` modes are **real**, not complex, which is why the standard machinery does
-not apply to them: amplitude-and-phase decomposition, factorized resummation and
+The `m = 0` modes are real, not complex, so the standard machinery does not apply to
+them: amplitude-and-phase decomposition, factorized resummation and
 ringdown attachment all assume a complex mode with a well-defined phase. `A25` observes
-that state-of-the-art EOB models simply omit them from the co-precessing frame, and
-supplies the missing construction by **complexifying the real mode with a Hilbert
-transform**, applying the standard complex-mode treatment, and taking the real part at
+that state-of-the-art EOB models omit them from the co-precessing frame, and supplies
+the missing construction by complexifying the real mode with a Hilbert transform,
+applying the standard complex-mode treatment, and taking the real part at
 the end.
 
-The `(2,0)` mode is also where the **displacement memory** lives, which `A25` adds
+The `(2,0)` mode also carries the displacement memory, which `A25` adds
 through the Bondi-van der Burg-Metzner-Sachs balance laws. Against the
 `NRHybSur3dq8_CCE` surrogate, the equal-mass non-spinning quadrupole reaches a mismatch
-of `6e-4` at `50 M_sun` **at the inclination that maximizes the `(2,0)` contribution**,
-which is the honest way to quote it: the mode is invisible face-on and matters near edge
-on.
+of `6e-4` at `50 M_sun` at the inclination that maximizes the `(2,0)` contribution; the
+mode is invisible face-on and matters near edge on.
 
-`m = 0` modes matter most **when the radial acceleration is large**, so on eccentric
-orbits and during plunge, which is why they were tolerable to omit for quasi-circular
-inspiral and are not for the generic-orbit models of
+Checked in `scripts/check_modes.py`: `check_the_memory_mode_is_quoted_at_its_best_angle`.
+
+`m = 0` modes matter most when the radial acceleration is large, on eccentric orbits
+and during plunge, so they could be omitted for quasi-circular inspiral but not for the
+generic-orbit models of
 [[eccentric-eob-and-generic-orbits]].
 
 ## Inputs and output
 
 Input: the co-precessing-frame modes and a choice of whether to model negative `m`
-independently. Output: a mode set. **The recoil is an integral of the flux over the
-whole coalescence**, so an asymmetry present only near merger still dominates it, and a
+independently. Output: a mode set. The recoil is an integral of the flux over the
+whole coalescence, so an asymmetry present only near merger still dominates it, and a
 model accurate in unfaithfulness can be badly wrong in recoil.
 
 ## Assumptions and domain of validity
@@ -144,8 +147,7 @@ Buonanno, Enficiaud, Foo & Pompili; `A25` denotes Albanesi.
    of plane by construction, and whatever the model reports came from a separate fit,
    not from the waveform.
 2. **Judging the fix by unfaithfulness.** The mismatch improved by up to `50 %`; the
-   recoil improved by a factor of `70`. Unfaithfulness is insensitive to exactly the
-   thing that was missing.
+   recoil improved by a factor of `70`.
 3. **Assuming a well-calibrated precessing model has the asymmetry.** `SEOBNRv5PHM` is
    calibrated to hundreds of simulations and still had a `70 %` median recoil error,
    because calibration cannot supply a structurally absent degree of freedom.
@@ -162,9 +164,9 @@ Buonanno, Enficiaud, Foo & Pompili; `A25` denotes Albanesi.
 ## Boundary of this source
 
 `EBEFP` supply the asymmetric mode construction and the measured improvements; `A25`
-supplies the `m = 0` construction and the memory. **Neither states that the symmetry
-relation forces the out-of-plane recoil to vanish identically, and neither exhibits the
-linear response to the asymmetry**; both are derived here. `EBEFP` cover `l = m <= 4`
+supplies the `m = 0` construction and the memory. Derived here, not in `EBEFP` or `A25`:
+that the symmetry relation forces the out-of-plane recoil to vanish identically, and the
+linear response to the asymmetry. `EBEFP` cover `l = m <= 4`
 quasi-circular precessing systems only. Neither treats the recoil's astrophysical
 consequences, which are
 `skills/knowledge/08_black_hole_astrophysics/` territory, nor the numerical-relativity recoil
@@ -174,7 +176,7 @@ fits that models otherwise rely on.
 
 Estellés, H., Buonanno, A., Enficiaud, R., Foo, C. and Pompili, L. (2026). "Adding
 equatorial-asymmetric effects for spin-precessing binaries into the SEOBNRv5PHM waveform
-model." arXiv:2506.19911v2. **Open access.**
+model." arXiv:2506.19911v2. Open access.
 
 Albanesi, S. (2025). "Real modes and null memory contributions in effective-one-body
-models." arXiv:2411.04024v2. **Open access.** See `references/sources.md`.
+models." arXiv:2411.04024v2. Open access. See `references/sources.md`.

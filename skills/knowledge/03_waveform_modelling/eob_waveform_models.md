@@ -13,19 +13,20 @@ checks: scripts/check_eob.py
 
 ## Purpose
 
-[[effective-one-body-foundations]] gives the 1999 construction. This file is what
-became of it: two independently developed production families, what each was
-tuned against, and the numbers that let you choose between them.
+[[effective-one-body-foundations]] gives the 1999 construction. Its two production
+families, SEOBNR and TEOBResumS, are calibrated to 442 and 611 NR simulations;
+`SEOBNRv5PHM` is below 3% unfaithfulness in 99.8% of 1543 precessing cases, without
+precessing calibration.
 
 ## Two lineages
 
-| | **SEOBNR** | **TEOBResumS** |
+| | SEOBNR | TEOBResumS |
 |---|---|---|
 | Current model here | `SEOBNRv5PHM` | multipolar `TEOBResumS` |
 | Reference | Ramos-Buades et al. (2023) | Riemenschneider et al. (2021) |
 | Scope | inspiral, merger, ringdown; multipolar; precessing spin | multipolar, modes to `l = m = 8` |
-| Speed strategy | efficiency gains over `v4PHM` | **post-adiabatic iteration** of the EOB equations |
-| NR calibration | **442** NR simulations | **611** NR simulations |
+| Speed strategy | efficiency gains over `v4PHM` | post-adiabatic iteration of the EOB equations |
+| NR calibration | 442 NR simulations | 611 NR simulations |
 
 Both solve the same EOB dynamics. They differ in resummation choices, in what they
 calibrate, and in how they get fast enough to use.
@@ -34,88 +35,86 @@ calibrate, and in how they get fast enough to use.
 
 The non-precessing limit, `SEOBNRv5HM`, is calibrated to
 
-- **442 numerical-relativity simulations**,
-- **13 waveforms from black hole perturbation theory**, and
-- **non-spinning energy flux from second-order gravitational self-force theory**.
+- 442 numerical-relativity simulations,
+- 13 waveforms from black hole perturbation theory, and
+- non-spinning energy flux from second-order gravitational self-force theory.
 
-That third ingredient is worth pausing on: it is layer 04's formalism feeding
-directly into a production inspiral model, and it is the same self-force theory
+The third ingredient is layer 04's formalism feeding directly into a production
+inspiral model, and it is the same self-force theory
 that independently validated dimensional regularization in
 `skills/knowledge/02_binary_dynamics/first_law_and_self_force_comparison.md`.
 
-**But `SEOBNRv5PHM` is explicitly not calibrated to precessing-spin NR waveforms.**
-Ramos-Buades et al. state it directly. The precessing sector is built by rotating a
-calibrated non-precessing model, and its accuracy is **validated** against 1543
-precessing NR waveforms rather than **tuned** to them.
+`SEOBNRv5PHM` is not calibrated to precessing-spin NR waveforms, as Ramos-Buades et
+al. state. The precessing sector is built by rotating a calibrated non-precessing
+model, and its accuracy is validated against 1543 precessing NR waveforms rather than
+tuned to them.
 
-That distinction is the one [[modelling-approach-domains]] warns about in
-general: a calibrated model is accurate where it was calibrated, and elsewhere it
-is extrapolating. Here the extrapolation is validated and performs well, which is
-the good case, but it is still not calibration.
+Per [[modelling-approach-domains]], a calibrated model is accurate where it was
+calibrated and extrapolates elsewhere. Here the extrapolation is validated and
+performs well, but it is not calibration.
 
-## The numbers
+## Unfaithfulness
 
-Unfaithfulness against **1543 precessing-spin NR waveforms**, `M = 20` to
+Unfaithfulness against 1543 precessing-spin NR waveforms, `M = 20` to
 `300 M_sun`, fraction of cases below each threshold:
 
 | Model | below 3% | below 1% |
 |---|---|---|
-| **SEOBNRv5PHM** | **99.8%** | **84.4%** |
+| SEOBNRv5PHM | 99.8% | 84.4% |
 | SEOBNRv4PHM | 95.3% | 60.8% |
 | IMRPhenomXPHM | 78.2% | 38.3% |
 
-Read as failure rates above 3%, which is the more useful way round:
-**[verified]** `0.2%`, `4.7%`, `21.8%`. So v5PHM fails **23 times less often** than
-v4PHM and **109 times less often** than the phenomenological XPHM.
+As failure rates above 3%: `0.2%`, `4.7%`, `21.8%`. v5PHM fails 23 times less often
+than v4PHM and 109 times less often than the phenomenological XPHM.
 
-TEOBResumS, against **611 NR simulations**, `M = 10` to `200 M_sun` with Advanced
-LIGO noise: unfaithfulness "well below 0.01", with **78.5% of cases below 0.001**.
+TEOBResumS, against 611 NR simulations, `M = 10` to `200 M_sun` with Advanced
+LIGO noise: unfaithfulness "well below 0.01", with 78.5% of cases below 0.001.
 
-**The two sets are not directly comparable.** Different NR catalogues, different
-mass ranges, different noise curves, and TEOBResumS's quoted comparison is
-non-precessing. Quoting one family's percentage against the other's is a category
-error.
+The two sets are not directly comparable: different NR catalogues, different mass
+ranges, different noise curves, and TEOBResumS's quoted comparison is non-precessing.
 
-## What those numbers buy you
+Checked in `scripts/check_eob.py`: `check_model_ranking_and_failure_rates`.
+
+## Usable SNR
 
 Applying the single-source criterion `1 - M <~ 1/SNR^2` from
-[[waveform-accuracy-requirements]]: **[verified]**
+[[waveform-accuracy-requirements]]:
 
 | Mismatch | Usable to SNR |
 |---|---|
-| `3e-2` | **5.8** |
-| `1e-2` | **10** |
-| `1e-3` | **32** |
+| `3e-2` | 5.8 |
+| `1e-2` | 10 |
+| `1e-3` | 32 |
 
-**So a model at 1% unfaithfulness is systematics-limited above SNR 10.** The
-84.4% of `v5PHM` cases below 1% are good to SNR 10; the 15.6% that are not, are not.
-And TEOBResumS's best 78.5% at `1e-3` reach SNR 32.
+A model at 1% unfaithfulness is systematics-limited above SNR 10. The 84.4% of
+`v5PHM` cases below 1% are good to SNR 10; the other 15.6% are not. TEOBResumS's best
+78.5% at `1e-3` reach SNR 32.
 
 None of these reach the `1e-7` an MBHB population analysis would want, per
-[[waveform-accuracy-requirements]]. **Current production models are four to five
-orders of magnitude away from the strictest stated requirement**, which is the
-honest framing of where waveform systematics sit.
+[[waveform-accuracy-requirements]]: current production models are four to five
+orders of magnitude away from the strictest stated requirement.
 
-## Two ingredients worth naming
+Checked in `scripts/check_eob.py`: `check_snr_ceilings_from_faithfulness`.
+
+## Next-to-quasicircular corrections and post-adiabatic iteration
 
 **Next-to-quasicircular corrections (NQC).** TEOBResumS applies NR-informed
-multiplicative corrections that **depend on the radial momentum**, correcting the
-factorized quasicircular waveform near merger. Riemenschneider et al.'s point is
-that they must be applied **consistently to both the waveform and the radiation
-reaction**, and that doing so removes the need for iterative procedures.
+multiplicative corrections that depend on the radial momentum, correcting the
+factorized quasicircular waveform near merger. Riemenschneider et al. show that they
+must be applied consistently to both the waveform and the radiation reaction, and
+that doing so removes the need for iterative procedures.
 
 **Post-adiabatic iteration.** A method for approximating the solution of the EOB
 Hamiltonian equations quickly, instead of integrating them.
 
-**Beware the name collision.** "Post-adiabatic" here means *a fast solver for the
-EOB equations of motion*. In
-`skills/knowledge/02_binary_dynamics/post_adiabatic_hereditary_integrals.md` it means *an
-asymptotic expansion for evaluating post-Newtonian tail integrals*. Same words,
-unrelated procedures, and both are standard usage.
+Name collision. "Post-adiabatic" here means a fast solver for the EOB equations of
+motion. In `skills/knowledge/02_binary_dynamics/post_adiabatic_hereditary_integrals.md`
+it means an asymptotic expansion for evaluating post-Newtonian tail integrals. Both
+are standard usage.
 
-## A LALSuite trap, verified
+## LALSuite approximant lookup
 
-In **lalsimulation 6.2.0**, the model names in this file do not all resolve:
+In lalsimulation 6.2.0, the model names above do not all resolve:
 
 ```
 GetApproximantFromString("SEOBNRv5PHM")  ->  36, which is "EOBNR"
@@ -125,30 +124,31 @@ GetApproximantFromString("SEOBNRv99")    ->  36, which is "EOBNR"
 GetApproximantFromString("NOTAMODEL")    ->  raises RuntimeError
 ```
 
-**[verified]** The lookup does **substring matching**. Any unregistered name that
-happens to contain a registered one silently resolves to that one. `SEOBNRv5HM` and
-`SEOBNRv5PHM` are not registered in this build, both contain `EOBNR`, and both
-therefore return the 2007-era non-spinning `EOBNR` model **with no error**.
+The lookup does substring matching. Any unregistered name that contains a registered
+one resolves to that one, with no warning. `SEOBNRv5HM` and `SEOBNRv5PHM` are not
+registered in this build, both contain `EOBNR`, and both therefore return the
+2007-era non-spinning `EOBNR` model with no error.
 
-Worse, id 36 reports **not implemented** in either the time or frequency domain
-here, so the failure surfaces later and somewhere else.
+Id 36 also reports not implemented in either the time or frequency domain here, so
+the failure surfaces later and elsewhere.
 
-**Always round-trip an approximant name**:
+Always round-trip an approximant name:
 
 ```python
 i = lalsim.GetApproximantFromString(name)
 assert lalsim.GetStringFromApproximant(i) == name
 ```
 
-**[verified]** that `SEOBNRv4PHM`, `SEOBNRv5_ROM` and `TEOBResumS` round-trip
-correctly in this build and `SEOBNRv5PHM` does not. This is version dependent:
-newer LALSuite registers the v5 family. The **substring behaviour** is the durable
-part.
+`SEOBNRv4PHM`, `SEOBNRv5_ROM` and `TEOBResumS` round-trip correctly in this build
+and `SEOBNRv5PHM` does not. This is version dependent: newer LALSuite registers the
+v5 family. The substring behaviour is the durable part.
+
+Checked in `scripts/check_eob.py`: `check_lal_approximant_lookup_is_substring_matching`.
 
 ## Failure modes
 
 1. **Trusting `GetApproximantFromString` without round-tripping.** It substring
-   matches and fails silently.
+   matches and raises no error.
 2. **Reading "calibrated to 442 NR simulations" as covering precession.**
    `SEOBNRv5PHM` is not calibrated to precessing NR.
 3. **Comparing SEOBNR and TEOBResumS percentages directly.** Different catalogues,
@@ -166,7 +166,7 @@ part.
 Both papers are model-description papers and their numbers are tied to the NR
 catalogues, mass ranges and detector noise of their time. The EOB dynamics itself,
 the resummations, the flux, and the ringdown attachment are in the underlying model
-papers, not here. This file carries the comparison and the traps.
+papers, not here.
 
 ## Source
 

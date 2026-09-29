@@ -20,9 +20,10 @@ checks:
 
 `eccentric_eob_and_generic_orbits.md`, `eccentric_phenom_models.md` and
 `eccentric_surrogates_and_the_radial_phase.md` cover three routes to an eccentric waveform.
-**This is the fourth, and it is the one that buys the merger for free.** ENIGMA and its
-successor ESIGMA evolve an eccentric inspiral analytically and then **attach a
-quasi-circular merger**, on the argument that the binary has circularised by then.
+In a fourth route, ENIGMA and its successor ESIGMA evolve an eccentric inspiral analytically and
+attach a quasi-circular merger, on the argument that the binary has circularised by then.
+`P25`'s `10%` SNR loss and `25%` rate loss for `q >= 4` are one statement under the
+`F^3` law.
 
 ## The construction
 
@@ -30,34 +31,30 @@ quasi-circular merger**, on the argument that the binary has circularised by the
 |---|---|---|
 | Inspiral | PN + self-force + black hole perturbation theory, eccentric | the same, plus spin |
 | Spins | none | included in the eccentric dynamics |
-| Modes | dominant | **sub-dominant harmonics included** |
-| Merger | quasi-circular, machine learning trained on NR | quasi-circular **NR surrogate** |
+| Modes | dominant | sub-dominant harmonics included |
+| Merger | quasi-circular, machine learning trained on NR | quasi-circular NR surrogate |
 | Matching | smooth, at circularisation | seamless, same idea |
 
-**The merger model is quasi-circular in both.** That is the whole design: the expensive,
-NR-calibrated part of the waveform is taken unchanged from the quasi-circular literature,
-and only the inspiral carries eccentricity.
+The merger model is quasi-circular in both: the NR-calibrated part of the waveform is
+taken unchanged from the quasi-circular literature, and only the inspiral carries
+eccentricity.
 
-## The load-bearing assumption
+## The circularisation assumption
 
-**"Assuming eccentric binaries that circularize prior to coalescence."** Both papers state
-it. Everything rests on it.
+Both papers state it: "Assuming eccentric binaries that circularize prior to coalescence."
 
-It is a good assumption for the systems studied and **it is an assumption, not a result**.
-Radiation reaction circularises, which is Peters' classical result, but circularisation is
-a *rate*, and whether a binary arrives at merger circular depends on where it started and
-how much time it had. **A binary that forms at small separation with high eccentricity
-merges before radiation reaction finishes the job**, and for those systems a quasi-circular
-merger is the wrong merger. `H18` bounds its own validity at `e0 <~ 0.2` ten orbits before
-merger, and that bound is where the assumption is being protected.
+It holds for the systems studied but is an assumption, not a result. Radiation reaction
+circularises (Peters), but circularisation is a rate, and whether a binary arrives at
+merger circular depends on where it started and how much time it had. A binary that forms
+at small separation with high eccentricity merges before it circularises, and for those
+systems a quasi-circular merger is the wrong merger. `H18` bounds its own validity at
+`e0 <~ 0.2` ten orbits before merger.
 
 ## What ENIGMA established about eccentricity and spin
 
 `H18` validated against `Einstein Toolkit` eccentric simulations, `1 <= q <= 5.5`,
-`e0 <~ 0.2`. Its result about existing detections is the one worth carrying:
-
-**GW150914, GW151226, GW170104, GW170814 and GW170608 are all effectively recovered by
-spinning quasi-circular templates** provided their eccentricity at `10 Hz` satisfies
+`e0 <~ 0.2`. GW150914, GW151226, GW170104, GW170814 and GW170608 are all effectively
+recovered by spinning quasi-circular templates provided their eccentricity at `10 Hz` satisfies
 
 | event | `e0` bound |
 |---|---|
@@ -67,70 +64,75 @@ spinning quasi-circular templates** provided their eccentricity at `10 Hz` satis
 | GW170814 | `0.175` |
 | GW170608 | `0.125` |
 
-**The reading is not "these events are not eccentric".** It is that **the search could not
-have told**, up to those values. `H18` states the mechanism: at `e0 ~ 0.1` a binary
-**can be misclassified as quasi-circular through a degeneracy between eccentricity and spin
-corrections**. Two effects entering the phase in similar ways are not separable by a
-template bank built to be insensitive to one of them.
+The reading is not "these events are not eccentric": these are the eccentricities below
+which the search could not distinguish an eccentric signal. `H18` states the mechanism: at `e0 ~ 0.1` a binary can be
+misclassified as quasi-circular through a degeneracy between eccentricity and spin
+corrections.
 
-**The two smaller bounds are the two lower-mass events**, which is the direction the
-physics predicts: a lower-mass binary spends more cycles in band, so a given eccentricity
+The two smaller bounds are the two lower-mass events, as expected: a lower-mass binary spends more cycles in band, so a given eccentricity
 accumulates more phase difference and is easier to notice.
 
-## What ESIGMAHM costs the searches
+Checked in `scripts/check_esigma.py`: `check_the_lower_mass_events_carry_the_tighter_bounds`,
+`check_the_degeneracy_sits_below_every_bound`.
 
-`P25` extends to spin and higher modes and reports accuracy first:
+## ESIGMAHM accuracy and search losses
+
+`P25` extends to spin and higher modes. Accuracy:
 
 | regime | match |
 |---|---|
-| quasi-circular, spin-aligned, `q <= 8` | **`> 99%`** |
-| non-spinning and spinning eccentric, small or positively aligned spins | **`> 97%`** |
+| quasi-circular, spin-aligned, `q <= 8` | `> 99%` |
+| non-spinning and spinning eccentric, small or positively aligned spins | `> 97%` |
 
-**`97%` is a mismatch of `3e-2`.** Against `1 - M <~ 1/SNR^2` from
-`waveform_accuracy_requirements.md` that is adequate to `SNR 5.8`, so **this is a detection
-statement, not a parameter-estimation statement**, and the paper frames it as one.
+`97%` is a mismatch of `3e-2`. Against `1 - M <~ 1/SNR^2` from
+`waveform_accuracy_requirements.md` that is adequate to `SNR 5.8`, a detection statement,
+and the paper frames it as one.
 
-Then the cost of ignoring eccentricity:
+Checked in `scripts/check_esigma.py`: `check_ninety_seven_percent_match_is_a_detection_statement`.
 
-- Current templated LVK searches lose **more than `10%` of optimal SNR for about `20%` of
-  all eccentric sources**.
-- For eccentric sources with `q >= 4`, that becomes a **`25%` loss in detection rate**.
-- Next-generation detectors will see eccentric sources **up to `10%` louder** than
+Cost of ignoring eccentricity:
+
+- Current templated LVK searches lose more than `10%` of optimal SNR for about `20%` of
+  all eccentric sources.
+- For eccentric sources with `q >= 4`, that becomes a `25%` loss in detection rate.
+- Next-generation detectors will see eccentric sources up to `10%` louder than
   quasi-circular ones.
 
 ## The two loss figures are the same statement
 
 `fitting_factor_and_detection_rate.md` derives that detection rate scales as `F^3`, because
-range scales as the fitting factor and volume as its cube. **[verified]** that `P25`'s two
-independently quoted numbers are that law:
+range scales as the fitting factor and volume as its cube. `P25`'s two independently
+quoted numbers follow that law:
 
 ```
 F = 0.90   ->   F^3 = 0.729   ->   27.1 % rate loss     (against 25 % reported)
 inverting 25 % rate loss  ->  F = 0.75^(1/3) = 0.909   ->   9.1 % SNR loss
 ```
 
-**A `10%` SNR loss and a `25%` detection-rate loss are one number, quoted twice**, and they
-agree to two percentage points. Nothing in either paper says this; it follows from the cube
-law and confirms the internal consistency of the abstract.
+A `10%` SNR loss and a `25%` detection-rate loss are one number, quoted twice, and they
+agree to two percentage points. Derived here, not in `P25`.
 
-**The `q >= 4` restriction is the informative part.** The rate penalty is worse at
-asymmetric mass ratio because that is where the sub-dominant harmonics `P25` adds carry
-more of the signal, so a bank missing both eccentricity and higher modes loses twice.
+Checked in `scripts/check_esigma.py`: `check_the_two_loss_figures_are_one_statement`,
+`check_the_rate_penalty_is_three_times_the_snr_penalty`.
+
+The rate penalty is worse at asymmetric mass ratio, `q >= 4`, because there the
+sub-dominant harmonics `P25` adds carry more of the signal, so a bank missing both
+eccentricity and higher modes loses on both counts.
 
 ## Assumptions and domain of validity
 
-1. **Circularisation before merger.** Stated above; it is the design.
-2. **Moderate eccentricity.** `H18` validates to `e0 <~ 0.2` ten orbits before merger.
+1. Circularisation before merger.
+2. Moderate eccentricity. `H18` validates to `e0 <~ 0.2` ten orbits before merger.
    Nothing here extends to the `e ~ 0.9` LISA massive-binary regime that
    `skills/ideas/waveform_modelling/eccentric_precessing_binaries.md` records.
-3. **No precession.** `P25` adds spin, and reports its eccentric matches for **small or
-   positively aligned** spins. Precessing eccentric binaries are not covered.
-4. **`H18`'s merger is machine learning trained on quasi-circular NR**, so it inherits the
+3. No precession. `P25` adds spin, and reports its eccentric matches for small or
+   positively aligned spins. Precessing eccentric binaries are not covered.
+4. `H18`'s merger is machine learning trained on quasi-circular NR, so it inherits the
    quasi-circular training set's coverage, and
    `the_dimensionality_wall_in_surrogate_training.md` applies to it.
-5. **The `e0` bounds are quoted at `10 Hz`.** An eccentricity without its reference
+5. The `e0` bounds are quoted at `10 Hz`. An eccentricity without its reference
    frequency is not a number; see `eccentric_surrogates_and_the_radial_phase.md`.
-6. **The cube law assumes a range-limited, uniform-density population.**
+6. The cube law assumes a range-limited, uniform-density population.
    `fitting_factor_and_detection_rate.md` records where it does not apply, and the
    agreement above is evidence the paper's population is in that regime, not proof.
 
@@ -153,7 +155,7 @@ more of the signal, so a bank missing both eccentricity and higher modes loses t
 
 ## Boundary of this source
 
-This file takes the model architecture, the circularisation assumption, the event
+Used here: the model architecture, the circularisation assumption, the event
 eccentricity bounds and the degeneracy statement from `H18`, and the accuracy figures and
 search-loss figures from `P25`. Not used: the PN, self-force and perturbation-theory
 ingredient list in detail, the `Einstein Toolkit` simulation catalogue itself, the
@@ -165,12 +167,12 @@ limit, and the higher-multipole search discussion in `H18`'s appendix.
 `H18`: Huerta, E. A., Moore, C. J., Kumar, P., George, D., Chua, A. J. K. *et al.* (2018).
 "Eccentric, nonspinning, inspiral, Gaussian-process merger approximant for the detection
 and characterization of eccentric binary black hole mergers." *Physical Review D* **97**,
-024031. arXiv:1711.06276v2. **Open access preprint.**
+024031. arXiv:1711.06276v2. Open access preprint.
 
 `P25`: Paul, K., Maurya, A., Henry, Q., Sharma, K., Satheesh, P. *et al.* (2025).
 "ESIGMAHM: An Eccentric, Spinning inspiral-merger-ringdown waveform model with Higher Modes
 for the detection and characterization of binary black holes." *Physical Review D* **111**,
-084074. arXiv:2409.13866v2. **Open access preprint.**
+084074. arXiv:2409.13866v2. Open access preprint.
 
 The cube law is `fitting_factor_and_detection_rate.md`, sourced there independently.
 

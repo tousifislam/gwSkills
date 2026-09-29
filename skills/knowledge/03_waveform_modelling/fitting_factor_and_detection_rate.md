@@ -14,8 +14,9 @@ checks: scripts/check_accuracy_requirements.py
 
 ## Purpose
 
-Quantify what an imperfect waveform model costs in detections, as opposed to what
-it costs in parameter bias.
+An imperfect waveform model with fitting factor `F` loses a fraction `1 - F^3` of
+detections for a range-limited population, roughly three times the SNR loss; this is
+separate from the parameter bias it causes.
 
 ## Core equation
 
@@ -25,16 +26,16 @@ F = max over lambda of
       / sqrt( <h_true|h_true> <h_model(lambda)|h_model(lambda)> )   [LWG Eq. (6)]
 ```
 
-The maximization runs over the model's **full parameter vector** `lambda`, not
-only over time and phase. That is what separates the fitting factor from the match
-of [[waveform-accuracy-requirements]]: a model may be a poor match at the true
+The maximization runs over the model's full parameter vector `lambda`, not only
+over time and phase, which separates the fitting factor from the match of
+[[waveform-accuracy-requirements]]: a model may be a poor match at the true
 parameters and still have a high fitting factor, because it recovers the signal at
-*biased* parameters. **A high fitting factor is therefore compatible with a large
-parameter bias, and often causes it.**
+biased parameters. A high fitting factor is therefore compatible with a large
+parameter bias, and often causes it.
 
 ## The cube law
 
-The fitting factor is the fractional loss in recovered SNR. So
+The fitting factor sets the fractional loss in recovered SNR, so
 
 ```
 range     scales as  F
@@ -42,55 +43,54 @@ volume    scales as  F^3
 detection rate scales as F^3
 ```
 
-for sources distributed uniformly through a spatially flat universe.
-[`LWG` Sec. 3.2.1] **[verified]**
+for sources distributed uniformly through a spatially flat universe
+[`LWG` Sec. 3.2.1].
 
 | `F` | SNR loss | Rate loss |
 |---|---|---|
-| 0.99 | 1% | **3.0%** |
-| 0.97 | 3% | **8.7%** |
-| 0.90 | 10% | **27.1%** |
+| 0.99 | 1% | 3.0% |
+| 0.97 | 3% | 8.7% |
+| 0.90 | 10% | 27.1% |
 
-**The rate penalty is roughly three times the SNR penalty**, which is the number
-worth carrying: a model that looks acceptable at the 3 percent level in overlap is
-losing nearly a tenth of the events.
+The rate penalty is roughly three times the SNR penalty: a model acceptable at the
+3 percent level in overlap loses nearly a tenth of the events.
 
-## When it does not matter
+Checked in `scripts/check_accuracy_requirements.py`: `check_rate_scales_as_the_cube_of_the_fitting_factor`.
 
-`LWG` is careful here, and the caveat is the useful part. **Whether a poor fitting
-factor costs anything depends on whether the source class is range limited.**
+## Source classes that are not range limited
 
-- **MBHBs in the higher-mass-seed scenario are so loud that even the earliest and
-  furthest events are easily detectable.** For those, the fitting factor has
-  little or no effect on the detection rate, and the cube law is irrelevant.
-- **EMRIs, SOBHBs and Galactic binaries are range limited**, so for them the
+In `LWG`, whether a poor fitting factor costs detections depends on whether the
+source class is range limited.
+
+- MBHBs in the higher-mass-seed scenario are so loud that even the earliest and
+  furthest events are easily detectable. For those, the fitting factor has
+  little or no effect on the detection rate, and the cube law does not apply.
+- EMRIs, SOBHBs and Galactic binaries are range limited, so for them the
   `F^3` penalty applies directly.
 
-So the same model deficiency can be free for one source class and expensive for
-another. The cube law is not a universal tax.
-
-A secondary consequence: increasing the number of *unresolved* sources can
+Increasing the number of *unresolved* sources can
 adversely affect searches for cosmological backgrounds, since unresolved sources
 are confusion noise. [`LWG` Sec. 3.2.1]
 
-## Two practical corrections
+## Template banks and semi-coherent searches
 
 **Template bank discretization.** The expression above is the idealized continuous
-case. A real search uses a discrete bank, so the **effective** fitting factor is
+case. A real search uses a discrete bank, so the effective fitting factor is
 worse than `F` by the bank's spacing loss. Quoting a continuous fitting factor as
 the search's performance is optimistic.
 
 **Semi-coherent searches.** A fully coherent search of LISA data appears
 infeasible. [`LWG` Sec. 3.1] Semi-coherent searches partition template and data
-into short segments and maximize per segment, so **waveforms need only stay phase
-coherent over a segment, not over the whole observation.** `LWG` quotes the
-concrete result that templates with greater than 97 percent overlap accuracy over
+into short segments and maximize per segment, so waveforms need only stay phase
+coherent over a segment, not over the whole observation. `LWG` quotes the result
+that templates with greater than 97 percent overlap accuracy over
 `>~ 1e6 s` still detect more than 50 percent of the EMRIs that fully coherent,
 precise templates would find. [`LWG` Sec. 3.2.1]
 
-**That relaxes the accuracy requirement for detection by orders of magnitude
-relative to the parameter-estimation requirement**, and the two must not be
-conflated. Detection is cheap; unbiased inference is expensive.
+This relaxes the accuracy requirement for detection by orders of magnitude
+relative to the parameter-estimation requirement.
+
+Checked in `scripts/check_accuracy_requirements.py`: `check_semi_coherent_segment_length`.
 
 ## Assumptions and domain of validity
 
@@ -124,5 +124,5 @@ be attributed to this paper.
 
 ## Source
 
-LISA Consortium Waveform Working Group, arXiv:2311.01300**v3**, Sec. 3.2.1 and
+LISA Consortium Waveform Working Group, arXiv:2311.01300 (v3), Sec. 3.2.1 and
 Eq. (6). The fitting factor definition is attributed there to Apostolatos.
