@@ -1,11 +1,7 @@
-# sxs — Code Map
+# sxs: code map
 
-> **Provenance.** Mapped against sxs 2026.0.2.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against sxs 2026.0.2. Paths are relative to the repository root (or, for pip-only packages, to the installed package root). Where the code disagrees with this map, the code wins.
+Read the `Falling back to exploration` section of `SKILL.md` before relying on anything here.
 
 ## Overview
 

@@ -65,9 +65,9 @@ t, hp, hc = EOB.EOBRunPy(pars)
 ## Conventions and traps
 
 - **The parameter dictionary is the API.** Keys are strings, many are integer flags, and
-  an unrecognised key is often ignored rather than rejected. A typo in a flag name gives
-  you a valid waveform computed with the default. The `Python/Examples/` scripts are the
-  authoritative list of working key combinations, more so than any documentation.
+  an unrecognised key is often ignored rather than rejected, so a typo in a flag name
+  returns a valid waveform computed with the default. The `Python/Examples/` scripts are
+  the authoritative list of working key combinations.
 - Which branch is installed decides the physics: eccentric and hyperbolic orbits are
   Dali; quasi-circular precessing with higher modes is GIOTTO. Asking a GIOTTO build for
   an eccentric waveform does not produce an eccentric waveform.
@@ -75,7 +75,7 @@ t, hp, hc = EOB.EOBRunPy(pars)
   Do not equate it with `e_t` from a PN paper or with the SEOBNRv5EHM Keplerian `e`
   without an explicit conversion.
 - The post-adiabatic mode is an approximation applied to the early inspiral for speed. It
-  is on by default in some configurations; know which you used before quoting accuracy.
+  is on by default in some configurations; check which you used before quoting accuracy.
 - The C extension is compiled at install. A compiler and Python development headers are
   required, and an import failure is usually a build failure.
 
@@ -86,8 +86,8 @@ and the utilities.
 
 ## Falling back to exploration
 
-Mapped against the **Dali branch** (repository state of 2026-07-10). Being a branch, not
-a release, this is among the less stable maps here.
+Mapped against the Dali branch (repository state of 2026-07-10), a branch rather than a
+release.
 
 ```python
 import EOBRun_module
@@ -97,5 +97,4 @@ print(EOBRun_module.__file__)
 There is no reliable `__version__` on the extension module. Determine the version from
 the checkout (`git describe`) or the installed distribution metadata, then go to
 [`../EXPLORATION.md`](../EXPLORATION.md). For key names, read
-`C/src/TEOBResumSPars.c` in the source: that file is the real specification of the
-parameter dictionary.
+`C/src/TEOBResumSPars.c`, the specification of the parameter dictionary.

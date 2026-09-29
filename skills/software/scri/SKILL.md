@@ -21,10 +21,10 @@ related: [sxs, qnmfits, pyseobnr, gw-polarizations-and-modes]
 
 # scri
 
-The BMS machinery. Where `sxs` gives you mode data, `scri` gives you the transformation
-group acting on it, and the asymptotic charges that make the transformations meaningful.
-`AsymptoticBondiData` holds psi0 through psi4 plus sigma in one object, which is what
-makes constraint checking and charge computation possible.
+The BMS machinery. Where `sxs` provides mode data, `scri` provides the transformation
+group acting on it and the asymptotic charges. `AsymptoticBondiData` holds psi0 through
+psi4 plus sigma in one object, which makes constraint checking and charge computation
+possible.
 
 ## Links
 
@@ -62,17 +62,15 @@ from scri.asymptotic_bondi_data.map_to_superrest_frame import map_to_superrest_f
 ## Conventions and traps
 
 - **A waveform without a stated BMS frame is ambiguous.** Supertranslation freedom means
-  two correct codes can produce different-looking strain for the same spacetime. Fixing
-  to the superrest frame is what makes a comparison meaningful, and it is a step people
-  skip.
+  two correct codes can produce different-looking strain for the same spacetime. A
+  meaningful comparison requires fixing both to the superrest frame.
 - `WaveformBase` tracks `dataType`, `frameType`, and scaling flags in metadata, and the
   library uses them. Constructing a `WaveformModes` by hand with the wrong flags produces
-  transformations that run and are wrong.
+  wrong transformations without error.
 - Memory shows up as a non-zero `(2,0)` mode and interacts with frame fixing; the two
   cannot be treated independently.
-- The dependency stack is heavy and version-sensitive: `numba`, `quaternion`,
-  `spherical_functions`, `spinsfast`. `spinsfast` in particular is the usual install
-  failure. `pyseobnr` and `qnmfits` both depend on `scri`, so its constraints propagate.
+- The dependency stack is version-sensitive: `numba`, `quaternion`,
+  `spherical_functions`, `spinsfast`. `spinsfast` is the usual install failure. `pyseobnr` and `qnmfits` both depend on `scri`, so its constraints propagate.
 - Extrapolation order is a choice here as it is in `sxs`, and the two packages must agree
   on it when used together.
 
@@ -83,13 +81,13 @@ subpackage, the BMS transformations, and the SpEC and LVC I/O layers.
 
 ## Falling back to exploration
 
-Mapped against **scri 2024.0.13**.
+Mapped against scri 2024.0.13.
 
 ```python
 import scri
 print(scri.__version__, scri.__file__)
 ```
 
-Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
-signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+Go to [`../EXPLORATION.md`](../EXPLORATION.md) when a name here does not exist, a
+signature disagrees, the installed version differs, or before saying this package cannot
+do something.

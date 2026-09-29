@@ -1,8 +1,6 @@
 # soapcw: module guide
 
-**Provenance.** Read at commit `c08dff8`, 2025-12-19, on 2026-09-02. **If the code in front
-of you disagrees with this map, the code wins.** Note the unmaintained LIGO-hosted copy this
-map does not describe.
+**Provenance.** Read at commit `c08dff8`, 2025-12-19, on 2026-09-02. Where the code disagrees with this map, the code wins. The unmaintained LIGO-hosted copy is not mapped.
 
 ## Layout
 
@@ -18,8 +16,8 @@ map does not describe.
 
 | Path | Role |
 |---|---|
-| `soap.pyx` | **The Viterbi recursion**, in Cython |
-| `line_aware_stat/` | **The two-detector line-aware statistic** |
+| `soap.pyx` | The Viterbi recursion, in Cython |
+| `line_aware_stat/` | The two-detector line-aware statistic |
 | `cw/` | SFT handling and data generation |
 | `cnn/` | Convolutional follow-up on Viterbi maps |
 | `tools/` | Utilities |
@@ -43,12 +41,12 @@ map does not describe.
 |---|---|
 | `train_model.py` | Training |
 | `generate_train_data.py` | From real data |
-| `generate_gaussian_train_data.py` | **From Gaussian noise, so no instrumental lines** |
+| `generate_gaussian_train_data.py` | From Gaussian noise, so no instrumental lines |
 | `generate_test_data.py` | |
 | `narrowband_sfts.py` | Narrowbanding for input |
 | `cnn_data_gen.py`, `cnn_data_dag_gen.py` | Dataset construction, serial and DAG |
 | `benchmark_model.py` | |
-| `keras/`, `pytorch/` | **Two backends** |
+| `keras/`, `pytorch/` | Two backends |
 | `init_files/` | Initial configurations |
 
 ## `src/soapcw_pipeline/`
@@ -56,7 +54,7 @@ map does not describe.
 | File | Role |
 |---|---|
 | `make_dag_files_astro.py` | Astrophysical search DAGs |
-| `make_dag_files_lines.py` | **Line study DAGs** |
+| `make_dag_files_lines.py` | Line study DAGs |
 | `html/`, `css/`, `images/` | Results pages |
 
 ## Reading order

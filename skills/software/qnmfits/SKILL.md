@@ -21,9 +21,8 @@ related: [scri, sxs, gwtails, gw_remnant]
 
 # qnmfits
 
-Ringdown fitting with the mixing handled properly: a spheroidal QNM does not equal a
-spherical harmonic mode, and `qnmfits` carries the mixing coefficients rather than
-assuming the identification. Fits can include several angular modes and several overtones
+Ringdown fitting with spherical-spheroidal mixing: a spheroidal QNM is not a spherical
+harmonic mode, and `qnmfits` carries the mixing coefficients. Fits can include several angular modes and several overtones
 simultaneously.
 
 ## Links
@@ -58,9 +57,8 @@ result = qnmfits.multimode_ringdown_fit(time, h_dict, t0, chi_f, modes)
 
 ## Conventions and traps
 
-- **Adding overtones improves a fit generically.** That is a property of least squares
-  with more free parameters, not evidence that an overtone is present. A better fit is
-  not a detection.
+- **Adding overtones improves a fit generically.** Least squares with more free parameters
+  always lowers the residual, so a better fit is not evidence that an overtone is present.
 - **QNMs are not a complete set.** A mode decaying in time blows up in space, so QNMs are
   not normalisable and an N-overtone fit is not a projection onto a basis. There is no
   "the" coefficient of an overtone independent of the fitting window.
@@ -79,13 +77,13 @@ interface.
 
 ## Falling back to exploration
 
-Mapped against **qnmfits 2025.3.1** (repository state of 2026-01-20).
+Mapped against qnmfits 2025.3.1 (repository state of 2026-01-20).
 
 ```python
 import qnmfits
 print(getattr(qnmfits, "__version__", "?"), qnmfits.__file__)
 ```
 
-Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
-signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+Go to [`../EXPLORATION.md`](../EXPLORATION.md) when a name here does not exist, a
+signature disagrees, the installed version differs, or before saying this package cannot
+do something.

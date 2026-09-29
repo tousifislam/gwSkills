@@ -70,23 +70,21 @@ hlm = wf.generate_td_modes()
 
 ## Conventions and traps
 
-- **The available modes differ between models.** `VALID_MODES` and `VALID_MODES_ECC` are
-  different lists; requesting a mode the eccentric model does not carry is an error at
-  best and a silently dropped mode at worst.
+- The available modes differ between models: `VALID_MODES` and `VALID_MODES_ECC` are
+  different lists. Requesting a mode the eccentric model does not carry is either an error
+  or a mode dropped without warning.
 - `f22_start` is the starting frequency of the `(2,2)` mode, not the orbital frequency
-  and not a general `f_lower`. Getting this wrong shifts the whole waveform in a way that
+  and not a general `f_lower`. Misreading it shifts the whole waveform in a way that
   looks like a calibration disagreement.
 - Masses are in solar masses here, unlike the raw LALSimulation interface, which takes
-  kilograms. Mixing the two conventions is a common and silent error when moving code
-  between the two.
+  kilograms. Mixing the two raises no warning.
 - The precessing model integrates quasi-precessing dynamics and rotates from a
   coprecessing frame. Comparing modes against another precessing model requires the frame
   and the spin reference frequency to match.
 - `lal` and `lalsimulation` are hard dependencies, as are `pygsl_lite`, `numba`, `qnm`,
-  `quaternion` and `scri`. This is a heavy environment, and `scri` in particular pulls
-  `spinsfast` and `spherical_functions`.
+  `quaternion` and `scri`; `scri` in turn pulls `spinsfast` and `spherical_functions`.
 - The eccentric model is newer and its calibration region is smaller than the aligned-spin
-  model's. Its validity range is a physics question, not a code question.
+  model's.
 
 ## Structure
 
@@ -95,7 +93,7 @@ dynamics, waveform, fits), and the plugins, noting which pieces are Cython.
 
 ## Falling back to exploration
 
-Mapped against **pyseobnr 0.3.6**.
+Mapped against pyseobnr 0.3.6.
 
 ```python
 import pyseobnr
@@ -104,6 +102,5 @@ from pyseobnr.models.common import VALID_MODES, VALID_MODES_ECC
 print(VALID_MODES, VALID_MODES_ECC)
 ```
 
-The Cython boundary matters when exploring: `grep` over `.py` files will not find what
-lives in a `.so`. Use `dir()` on the imported extension modules and read the `.pyx`
+`grep` over `.py` files will not find what lives in a `.so`. Use `dir()` on the imported extension modules and read the `.pyx`
 sources in a checkout. Then go to [`../EXPLORATION.md`](../EXPLORATION.md).

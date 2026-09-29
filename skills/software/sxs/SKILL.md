@@ -62,13 +62,12 @@ h22 = h[:, h.index(2, 2)]
 ## Conventions and traps
 
 - **Pin the version in the ID.** `"SXS:BBH:0305"` resolves to whatever is current;
-  `"SXS:BBH:0305v2.0"` is reproducible. A paper that names a simulation without a version
-  has not named a simulation.
+  `"SXS:BBH:0305v2.0"` is reproducible.
 - **The extrapolation order is a physics choice.** `N=2`, `N=3` and `N=4` differ, most in
   the early inspiral and the ringdown, and outermost-extraction is different again. State
   which you used.
-- Resolution level (`Lev`) is not a detail either. The difference between `Lev` values is
-  the standard NR error estimate, and using only the highest available discards it.
+- The difference between resolution levels (`Lev`) is the standard NR error estimate;
+  using only the highest available discards it.
 - Loading downloads and caches, so first use is slow and offline use fails. Cache
   location is managed by `utilities/sxs_directories.py`.
 - The strain from the catalog does not include memory. `add_memory` supplies it, and the
@@ -85,14 +84,13 @@ waveforms and utilities subpackages, including the format handler list.
 
 ## Falling back to exploration
 
-Mapped against **sxs 2026.0.2**.
+Mapped against sxs 2026.0.2.
 
 ```python
 import sxs
 print(sxs.__version__, sxs.__file__)
 ```
 
-This package versions by date and moves quickly; a map more than a few releases old
-should be assumed stale on names, though the concepts hold. Go to
-[`../EXPLORATION.md`](../EXPLORATION.md). Its Read the Docs site is current and is a good
-second stop.
+This package versions by date and moves quickly; assume a map more than a few releases old
+is stale on names. Go to [`../EXPLORATION.md`](../EXPLORATION.md), then the Read the Docs
+site.

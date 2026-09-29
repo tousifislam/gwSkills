@@ -1,11 +1,7 @@
-# pysr: Code Map
+# pysr: code map
 
-> **Provenance.** Mapped against pysr 1.5.10 with SymbolicRegression.jl ~1.11, installed
-> package state of 2026-09-14. Every path below is relative to the installed package root.
-> No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against pysr 1.5.10 with SymbolicRegression.jl ~1.11, installed package state of 2026-09-14. Paths are relative to the installed package root. Where the code disagrees with this map, the code wins.
+Read the `Falling back to exploration` section of `SKILL.md` before relying on anything here.
 
 ## Directory structure
 
@@ -47,7 +43,7 @@ Imports `julia_import` before anything else, so importing `pysr` starts Julia. E
 
 ### `sr.py`: `PySRRegressor`
 A scikit-learn estimator (`MultiOutputMixin`, `RegressorMixin`, `BaseEstimator`) with 95
-constructor arguments. The methods that matter:
+constructor arguments. Main methods:
 
 | method | does |
 |---|---|
@@ -79,7 +75,7 @@ The determinism rule lives in `_run`: `deterministic=True` without
 fallback from `julia_registry_helpers.py`. `julia_helpers.py` converts arrays and loads the
 backend.
 
-### `export_*.py`: getting an expression out
+### `export_*.py`: expression export
 `export_sympy.py` parses equation strings with the operator mappings (extend with
 `extra_sympy_mappings` for custom operators), `export_numpy.py` builds the `lambda_format`
 callables used by `predict`, `export_jax.py` and `export_torch.py` convert sympy trees for
@@ -88,7 +84,7 @@ differentiable use, `export_latex.py` writes LaTeX and tables.
 ### `expression_specs.py`: structured searches
 `TemplateExpressionSpec` fixes an outer functional form and searches only for sub-expressions;
 `ParametricExpressionSpec` adds per-category parameters, used with `predict(..., category=)`.
-This is the route to imposing a physics skeleton on the search.
+`TemplateExpressionSpec` imposes a physics skeleton on the search.
 
 ### `deprecated.py`: old names
 `DEPRECATED_KWARGS` maps camelCase and old arguments to current ones, including

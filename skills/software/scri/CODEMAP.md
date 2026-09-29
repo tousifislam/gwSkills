@@ -1,11 +1,7 @@
-# scri -- Code Map
+# scri: code map
 
-> **Provenance.** Mapped against scri 2024.0.13.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against scri 2024.0.13. Paths are relative to the repository root (or, for pip-only packages, to the installed package root). Where the code disagrees with this map, the code wins.
+Read the `Falling back to exploration` section of `SKILL.md` before relying on anything here.
 
 ## Overview
 
@@ -51,15 +47,15 @@ scri/
 
 ## Module guide
 
-- **`waveform_base.py`** — `WaveformBase`: core container holding `t`, `frame` (quaternion array), `data` (complex mode array), and metadata (dataType, frameType, ell_min/max, scaling flags). Tracks transformation history.
-- **`waveform_modes.py`** — `WaveformModes(WaveformBase)`: main user class for SWSH mode time-series. Provides `LM` index array, inner product, norm, angular velocity, corotating/coprecessing frame finding.
-- **`modes_time_series.py`** — `ModesTimeSeries(Modes)`: subclass of `spherical_functions.Modes` with time tracking, CubicSpline interpolation, `dot`/`ddot` (time derivatives), `int`/`iint` (time integrals), `eth`/`ethbar` (angular derivatives).
-- **`asymptotic_bondi_data/`** — `AsymptoticBondiData`: stores psi0 through psi4 plus sigma as `ModesTimeSeries`. Methods for Bondi mass, four-momentum, angular momentum, supermomentum, BMS charge computation, Bianchi identity constraint checking, and superrest frame mapping.
-- **`flux.py`** — Energy, angular momentum, and linear momentum flux from Psi4 or strain modes using Clebsch-Gordan coefficients. Sparse matrix approach via `swsh_indices_to_matrix_indices`.
-- **`bms_transformations.py`** — Full BMS group transformations on mode data: supertranslations, Lorentz boosts, rotations. Uses spinsfast for angular grid transforms and conformal factor computation.
-- **`extrapolation.py`** — Polynomial extrapolation of finite-radius waveform data to null infinity. `pick_Ch_mass` for Christodoulou mass, `monotonic_indices` for time cleaning.
-- **`SpEC/`** — SpEC-specific utilities: center-of-mass drift detection and correction across catalog simulations.
-- **`LVC/`** — I/O for LIGO-Virgo Collaboration NR injection HDF5 format.
+- **`waveform_base.py`**: `WaveformBase`: core container holding `t`, `frame` (quaternion array), `data` (complex mode array), and metadata (dataType, frameType, ell_min/max, scaling flags). Tracks transformation history.
+- **`waveform_modes.py`**: `WaveformModes(WaveformBase)`: main user class for SWSH mode time-series. Provides `LM` index array, inner product, norm, angular velocity, corotating/coprecessing frame finding.
+- **`modes_time_series.py`**: `ModesTimeSeries(Modes)`: subclass of `spherical_functions.Modes` with time tracking, CubicSpline interpolation, `dot`/`ddot` (time derivatives), `int`/`iint` (time integrals), `eth`/`ethbar` (angular derivatives).
+- **`asymptotic_bondi_data/`**: `AsymptoticBondiData`: stores psi0 through psi4 plus sigma as `ModesTimeSeries`. Methods for Bondi mass, four-momentum, angular momentum, supermomentum, BMS charge computation, Bianchi identity constraint checking, and superrest frame mapping.
+- **`flux.py`**: Energy, angular momentum, and linear momentum flux from Psi4 or strain modes using Clebsch-Gordan coefficients. Sparse matrix approach via `swsh_indices_to_matrix_indices`.
+- **`bms_transformations.py`**: Full BMS group transformations on mode data: supertranslations, Lorentz boosts, rotations. Uses spinsfast for angular grid transforms and conformal factor computation.
+- **`extrapolation.py`**: Polynomial extrapolation of finite-radius waveform data to null infinity. `pick_Ch_mass` for Christodoulou mass, `monotonic_indices` for time cleaning.
+- **`SpEC/`**: SpEC-specific utilities: center-of-mass drift detection and correction across catalog simulations.
+- **`LVC/`**: I/O for LIGO-Virgo Collaboration NR injection HDF5 format.
 
 ## Dependencies
 

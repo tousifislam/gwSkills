@@ -25,12 +25,11 @@ knowledge:
 
 # ripple
 
-Wong and collaborators' `ripple` reimplements frequency-domain waveform models in **JAX**,
-so that a likelihood built on them is **differentiable and `jit`-compilable**. It ships
+Wong and collaborators' `ripple` reimplements frequency-domain waveform models in JAX,
+so that a likelihood built on them is differentiable and `jit`-compilable. It ships
 `TaylorF2`, `IMRPhenomD` and `IMRPhenomPv2`.
 
-**Differentiability is the whole point and it is not a performance feature.** It is what
-allows gradient-based samplers ([`../flowMC/SKILL.md`](../flowMC/SKILL.md)), analytic Fisher
+Differentiability, not performance, is the purpose. It makes possible gradient-based samplers ([`../flowMC/SKILL.md`](../flowMC/SKILL.md)), analytic Fisher
 matrices, and optimisation over waveform parameters. A LALSuite waveform cannot supply a
 gradient without finite differences, and
 `skills/ideas/data_analysis/high_snr_parameter_estimation.md` derives why finite differences
@@ -62,42 +61,38 @@ from jax import config; config.update("jax_enable_x64", True)
 ```
 JAX defaults to `float32`. A compact-binary phase accumulated over thousands of cycles in
 single precision will not agree with LALSuite and will not support a mismatch claim.
-**This is the single most common way to get quietly wrong answers from any JAX waveform
-package**, and it applies equally to `JaxNRSur`, `jim` and `jaxqualin`.
+The same applies to `JaxNRSur`, `jim` and `jaxqualin`.
 
-**Reimplementation means the reference is LALSuite, and agreement is a claim to check.**
-These are independent implementations of published models, so **verify against
-`lalsimulation` at the parameters you care about** rather than assuming. That comparison is
-also the honest way to establish how much double precision matters for your case.
+**The reference is LALSuite.** These are independent implementations of published models,
+so verify against `lalsimulation` at the parameters you use. The same comparison shows how
+much double precision matters for your case.
 
-**The model coverage is deliberately small.** Three models against LALSuite's dozens, and no
+**The model coverage is small.** Three models against LALSuite's dozens, and no
 eccentricity, no numerical-relativity surrogate, no higher modes beyond what the models
-carry. **Differentiability was bought by rewriting, so coverage grows one model at a
-time.** [`../JaxNRSur/SKILL.md`](../JaxNRSur/SKILL.md) is the surrogate counterpart.
+carry. Each model is rewritten by hand, so coverage grows one model at a time.
+[`../JaxNRSur/SKILL.md`](../JaxNRSur/SKILL.md) is the surrogate counterpart.
 
 **`IMRPhenomD_QNMdata.py` carries the ringdown fits.** Those are the same
-final-mass-and-spin and quasinormal fits layer 04 covers, embedded as coefficients. If a
-remnant convention question arises, it is answered there rather than in the waveform module.
+final-mass-and-spin and quasinormal fits layer 04 covers, embedded as coefficients. Remnant
+conventions are set there rather than in the waveform module.
 
-**The reference frequency is a parameter and it is a convention.** `f_ref` sets where the
+**The reference frequency is a convention.** `f_ref` sets where the
 spins and the phase are defined; mixing conventions between packages is the trap the
 `surfinBH` and `jax-nrsur7dq4-nn` maps record for the precessing case.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `waveforms/` holds one module per model
+See [`CODEMAP.md`](CODEMAP.md). In brief: `waveforms/` holds one module per model
 with `_utils` companions, `noise.py` the noise curves, `constants.py` the units, and
 `typing.py` the array types.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `41a64d4`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
+Mapped against commit `41a64d4`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
 `src/ripple/waveforms/IMRPhenomD.py` alongside
 `skills/knowledge/03_waveform_modelling/phenomenological_construction.md`, since the code is
 the ansatz that file describes.
 
-A good probe: generate `IMRPhenomD` here and in `lalsimulation` at the same parameters and
-compute the mismatch, **first in single precision and then in double**. The difference
-between those two numbers is the argument for the `x64` flag, and it is more persuasive than
-being told.
+Probe: generate `IMRPhenomD` here and in `lalsimulation` at the same parameters and
+compute the mismatch, first in single precision and then in double. The difference
+between those two numbers measures the effect of the `x64` flag.

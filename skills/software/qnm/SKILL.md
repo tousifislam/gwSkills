@@ -27,9 +27,8 @@ knowledge:
 # qnm
 
 Stein's `qnm` computes Kerr quasinormal mode frequencies by Leaver's continued
-fraction, following spin sequences from the Schwarzschild limit. **It is the package
-this repository's own checks use**: `skills/knowledge/04_black_holes/scripts/check_light_ring.py`
-calls it to test the eikonal correspondence against exact frequencies.
+fraction, following spin sequences from the Schwarzschild limit.
+`skills/knowledge/04_black_holes/scripts/check_light_ring.py` calls it to test the eikonal correspondence against exact frequencies.
 
 A member of the [Black Hole Perturbation Toolkit](../bhptoolkit/SKILL.md).
 
@@ -53,7 +52,7 @@ seq = qnm.modes_cache(s=-2, l=2, m=2, n=0)     # a KerrSpinSeq, not a number
 omega, A, C = seq(a=0.7)                        # evaluate at dimensionless spin
 ```
 
-`modes_cache(s, l, m, n)` returns a **spin sequence object**, not a frequency.
+`modes_cache(s, l, m, n)` returns a spin sequence object, not a frequency.
 Calling it at a spin returns three things:
 
 | | |
@@ -74,7 +73,7 @@ or divide by `G M/c^3` in seconds. For `30 M_sun`, `G M/c^3 = 1.48e-4 s`.
 **The mixing array `C` is indexed from `l_min`, not from `l`.** For `s = -2, m = 2`,
 `l_min = 2`, so `C[0]` is the `l = 2` coefficient; for other `(s, m)` the offset
 changes. `qnm.angular.l_min(s, m)` gives it. Indexing `C` by `l` directly is wrong
-whenever `l_min != 0`, and it fails silently.
+whenever `l_min != 0`, and raises no error.
 
 **First use downloads and caches data.** `qnm.download_data()` fetches precomputed
 spin sequences; `modes_cache` then loads from `qnm.cached.get_cachedir()`. A first
@@ -82,7 +81,7 @@ call in a fresh environment may block on network. In an offline or sandboxed
 environment, download once beforehand.
 
 **The cache is keyed on `(s, l, m, n)`.** Repeated calls at different spins reuse one
-sequence, which is why looping over spin is cheap and looping over `(l, m, n)` is not.
+sequence, so looping over spin is cheap and looping over `(l, m, n)` is not.
 
 **`n` is the overtone index**, `n = 0` the fundamental. Overtone ordering follows
 `skills/knowledge/04_black_holes/quasinormal_mode_definition.md`; do not assume a package's
@@ -90,16 +89,15 @@ sequence, which is why looping over spin is cheap and looping over `(l, m, n)` i
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `radial.py` and `angular.py` hold
+See [`CODEMAP.md`](CODEMAP.md). In brief: `radial.py` and `angular.py` hold
 the Leaver machinery, `contfrac.py` the Lentz continued-fraction evaluator,
 `spinsequence.py` follows a mode from `a = 0` upward, `cached.py` manages the on-disk
 cache, and `schwarzschild/` holds the `a = 0` starting points.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map
-describes `qnm 0.4.4`. Follow the protocol in
+Mapped against `qnm 0.4.4`. Follow the protocol in
 [`../EXPLORATION.md`](../EXPLORATION.md): read `__init__.py` for the exported surface,
 then the module named above for the behaviour you need, then verify with a call whose
 answer you already know. For this package the Schwarzschild `l = 2, n = 0` frequency
-`M omega = 0.3737 - 0.0890i` is a good probe.
+`M omega = 0.3737 - 0.0890i` is the probe.

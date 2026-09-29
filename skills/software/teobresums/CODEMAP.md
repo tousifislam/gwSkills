@@ -1,11 +1,7 @@
-# teobresums (TEOBResumS) — Code Map
+# teobresums (TEOBResumS): code map
 
-> **Provenance.** Mapped against TEOBResumS Dali branch, repository state of 2026-07-10.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against TEOBResumS Dali branch, repository state of 2026-07-10. Paths are relative to the repository root (or, for pip-only packages, to the installed package root). Where the code disagrees with this map, the code wins.
+Read the `Falling back to exploration` section of `SKILL.md` before relying on anything here.
 
 ## Directory structure
 
@@ -53,16 +49,16 @@ teobresums/
 
 ## Module guide
 
-### `C/src/` — core EOB engine
+### `C/src/`: core EOB engine
 Full C implementation of the TEOBResumS effective-one-body model. Handles BBH, BNS, and BHNS systems with quasi-circular or generic (eccentric/hyperbolic) orbits, precessing and non-precessing spins, and higher multipolar modes.
 
-### `Python/` — Python bindings
+### `Python/`: Python bindings
 CPython extension module (`EOBRun_module`) wrapping the C core. Built via `setup.py` which compiles all C sources into a shared library. Installed from the Dali branch.
 
-### `PyCBC/` — PyCBC integration
+### `PyCBC/`: PyCBC integration
 Plugin for using TEOBResumS waveforms within the PyCBC framework.
 
-### `Utils/` — analysis utilities
+### `Utils/`: analysis utilities
 Python utilities for parameter file handling, batch runs, EOB analysis, and NQC coefficient iteration.
 
 ## Dependencies

@@ -31,9 +31,9 @@ search. The Python package is a front end: the search itself runs in Julia, in
 `SymbolicRegression.jl`, reached through `juliacall`. The method paper is Cranmer 2023,
 arXiv:2305.01582.
 
-**What it returns is a Pareto front, not an answer.** Every fit produces one best equation
-per complexity, and which of them a downstream call uses is a selection rule with a default
-that surprises (first trap below).
+A fit returns a Pareto front: one best equation per complexity. Which of them a downstream
+call uses is set by a selection rule whose default is not the most accurate row (first trap
+below).
 
 ## Links
 
@@ -76,49 +76,43 @@ model.predict(X, index=3) # evaluate a specific row
 
 ## Conventions and traps
 
-**`predict`, `sympy` and `get_best` use `model_selection`, and its default is not the most
-accurate equation.** With `model_selection="best"` (the default) PySR keeps the equations
+**`predict`, `sympy` and `get_best` use `model_selection`.** With `model_selection="best"` (the default) PySR keeps the equations
 whose loss is within a factor `1.5` of the minimum and takes the one with the highest
 `score`, the negated slope of log-loss against complexity. In a verified run the default
 selected row 7 (loss `0.327`) over row 9 (loss `0.221`), and the two rows' predictions
-differed by up to `0.88` on the training data. For accuracy, set
+differed by up to `0.88` on the training data. For the lowest-loss row, set
 `model_selection="accuracy"` or pass `index=` explicitly, and say which rule chose any
 expression you quote.
 
 **A seed alone does not make a run reproducible.** `random_state=0` with the default
 parallelism gave different fronts on two identical runs. Reproducibility needs
 `deterministic=True`, `parallelism="serial"` and `random_state` together;
-`deterministic=True` without serial parallelism raises `ValueError`. Serial runs are slower,
-so decide per run whether reproducibility or throughput matters.
+`deterministic=True` without serial parallelism raises `ValueError`. Serial runs are slower.
 
 **`loss=` is the old name.** It still works and emits a `FutureWarning`: "`loss` has been
 renamed to `elementwise_loss`". The full-objective argument moved in the same way,
 `full_objective` to `loss_function`, and `npop` to `population_size`
-(`deprecated.py`, `DEPRECATED_KWARGS`). Code copied from older examples runs but is on
-borrowed time.
+(`deprecated.py`, `DEPRECATED_KWARGS`).
 
 **The loss string is Julia.** `elementwise_loss` is Julia source evaluated per sample, so
 `^` is power and `abs`, `max` are Julia's. A relative loss such as
 `abs(prediction - target) / (abs(target) + 1e-10)` weights points where the target passes
-through zero enormously, which for an oscillating waveform is most of them; fit an amplitude
+through zero heavily, which for an oscillating waveform is most of them; fit an amplitude
 or a phase rather than the oscillating real part if you want a relative loss.
 
 **Variable names must be valid sympy symbols that are not sympy functions.** `E`, `S` and
 `N` are refused with `ValueError: Variable name E is already a function name`; so is any
-name with characters outside letters, digits, underscores and subscript digits. `E` is an
-easy name to reach for when a variable is an energy.
+name with characters outside letters, digits, underscores and subscript digits.
 
 **Defaults are small and unpenalised.** `niterations=100`, `populations=31`,
 `population_size=27`, `maxsize=30`, `parsimony=0.0`, with complexity controlled through
 `adaptive_parsimony_scaling=1040.0` and `maxsize`. Population sizes below
-`tournament_selection_n` raise `ValueError`, which is a common failure when shrinking a run
-for a quick test.
+`tournament_selection_n` raise `ValueError`, typically when shrinking a run for a quick test.
 
-**Complexity is a node count, not a physics measure.** Every operator, variable and
+**Complexity is a node count.** Every operator, variable and
 constant counts `1` unless `complexity_of_operators`, `complexity_of_constants` or
 `complexity_of_variables` say otherwise. An equation of complexity `12` can contain
-nested `exp` and `log` that no post-Newtonian expression would; complexity says nothing
-about whether the structure is physical. See the knowledge pairing for what symbolic
+nested `exp` and `log` that no post-Newtonian expression would. See the knowledge pairing for what symbolic
 regression has and has not delivered on waveform fits.
 
 **Constants are float32 by default.** `precision=32` governs the search; in a verified run a
@@ -147,13 +141,12 @@ coexisted reliably in one environment. Keep them in separate environments, or di
 package's Julia requirements, and check `import pysr` still resolves after installing
 anything else that uses `juliapkg`.
 
-**The repository has moved past this version.** This map describes `pysr 1.5.10`; the
-upstream repository is on the `2.x` series (`v2.4.0` at the time of mapping). Treat every
-name below as a hypothesis on `2.x` and check it.
+**Upstream is on `2.x`.** Mapped version: `pysr 1.5.10`; the upstream repository is on the
+`2.x` series (`v2.4.0` at the time of mapping). Check every name here against `2.x` before use.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `sr.py` holds `PySRRegressor` and the
+See [`CODEMAP.md`](CODEMAP.md). In brief: `sr.py` holds `PySRRegressor` and the
 model-selection rule, `julia_import.py` and `julia_helpers.py` start Julia, `export_*.py`
 turn equations into sympy, numpy, JAX, PyTorch and LaTeX, `expression_specs.py` defines
 template and parametric expressions, `denoising.py` and `feature_selection.py` are optional
@@ -161,8 +154,7 @@ preprocessing, and `deprecated.py` maps old argument names to new ones.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-`pysr 1.5.10`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): check
+Mapped against `pysr 1.5.10`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): check
 `pysr.__version__`, read `inspect.signature(pysr.PySRRegressor.__init__)` for the arguments
 that exist, then `sr.py` for the behaviour you need. A cheap probe of both the Julia
 installation and the selection rule is a serial deterministic fit to

@@ -1,11 +1,7 @@
-# qnm — Code Map
+# qnm: code map
 
-> **Provenance.** Mapped against qnm 0.4.4, installed package state of 2026-09-01.
-> Every path below is relative to the installed package root. No path here is tied
-> to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against qnm 0.4.4, installed package state of 2026-09-01. Paths are relative to the installed package root. Where the code disagrees with this map, the code wins.
+Read the `Falling back to exploration` section of `SKILL.md` before relying on anything here.
 
 ## Directory structure
 
@@ -28,12 +24,12 @@ qnm/
 
 ## Module guide
 
-### `__init__.py` — the public surface
+### `__init__.py`: the public surface
 Exports `modes_cache`, `download_data`, and the submodules `angular`, `radial`,
-`contfrac`, `nearby`, `cached`, `spinsequence`, `schwarzschild`. **`modes_cache` is
-the only entry point most callers need.**
+`contfrac`, `nearby`, `cached`, `spinsequence`, `schwarzschild`. Most callers need only
+`modes_cache`.
 
-### `spinsequence.py` — `KerrSpinSeq`
+### `spinsequence.py`: `KerrSpinSeq`
 The object `modes_cache` returns. Follows a single `(s, l, m, n)` mode as a function
 of spin, starting from the Schwarzschild value and stepping upward, using the previous
 solution to seed the next. Calling the object at a spin interpolates the sequence and
@@ -42,7 +38,7 @@ returns `(omega, A, C)`.
 Key names: `Schw_QNM_estimate`, `NearbyRootFinder`, `swsphericalh_A`,
 `C_and_sep_const_closest`, `l_min`.
 
-### `radial.py` — the Leaver radial problem
+### `radial.py`: the Leaver radial problem
 The radial continued fraction whose roots are the quasinormal frequencies. Holds the
 recursion coefficients and the singular-point exponents that set the boundary
 conditions of
@@ -51,34 +47,34 @@ conditions of
 Key names: `lentz`, `sing_pt_char_exps`, `D_coeffs`, `leaver_cf_trunc_inversion`,
 `rad_a`, `rad_b`.
 
-### `angular.py` — the spheroidal problem
+### `angular.py`: the spheroidal problem
 The angular separation constant and the spherical-spheroidal mixing coefficients, by
-matrix diagonalization in the spherical basis. **This is where the `C` array comes
-from**, and `l_min(s, m)` here is what indexes it.
+matrix diagonalization in the spherical basis. The `C` array is computed here, and
+`l_min(s, m)` here indexes it.
 
 Key names: `swsphericalh_A`, `M_matrix_elem`, `give_M_matrix_elem_ufunc`, `l_min`,
 `ells`.
 
-### `contfrac.py` — continued fractions
+### `contfrac.py`: continued fractions
 Lentz's algorithm, used by both the radial and angular solvers.
 
 Key names: `lentz`, `lentz_gen`.
 
-### `nearby.py` — root finding
-`NearbyRootFinder`, which locates a root given a nearby starting guess. This is what
-makes sequence following work: each spin step reuses the previous root.
+### `nearby.py`: root finding
+`NearbyRootFinder`, which locates a root given a nearby starting guess. Sequence following
+uses it: each spin step reuses the previous root.
 
 Key names: `sep_const_closest`, `C_and_sep_const_closest`, `NearbyRootFinder`.
 
-### `cached.py` — the on-disk cache
+### `cached.py`: the on-disk cache
 `QNMDict` and the cache-path helpers. `get_cachedir()` names the directory,
-`mode_pickle_path` the per-mode file. **`qnm.download_data()` populates it**, and a
-first call without it may block on network.
+`mode_pickle_path` the per-mode file. `qnm.download_data()` populates it; a first call
+without it may block on network.
 
 Key names: `KerrSpinSeq`, `QNMDict`, `get_home`, `get_cachedir`, `mode_pickle_path`,
 `l_min`.
 
-### `schwarzschild/` — the `a = 0` starting points
+### `schwarzschild/`: the `a = 0` starting points
 `approx.py` holds analytic estimates used as seeds, `tabulated.py` stored values, and
 `overtonesequence.py` follows overtones at zero spin. Sequence following in
 `spinsequence.py` starts here.
@@ -95,5 +91,4 @@ Established by direct call against `qnm 0.4.4`:
 | `modes_cache` return type | `KerrSpinSeq`, not a scalar |
 
 `skills/knowledge/04_black_holes/scripts/check_light_ring.py` uses the first of these as
-part of the eikonal-correspondence test, so a change in `qnm`'s convention would fail
-that check rather than propagate silently.
+part of the eikonal-correspondence test, so a change in `qnm`'s convention fails that check.

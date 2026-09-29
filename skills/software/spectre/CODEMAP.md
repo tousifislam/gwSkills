@@ -1,18 +1,16 @@
 # spectre: module guide
 
-**Provenance.** Read at commit `f6c47d1`, 2026-09-02, on 2026-09-02. C++20, CMake, Charm++.
-**If the code in front of you disagrees with this map, the code wins**, and this code is
-under active development with dated releases.
+**Provenance.** Read at commit `f6c47d1`, 2026-09-02, on 2026-09-02. C++20, CMake, Charm++, under active development with dated releases. Where the code disagrees with this map, the code wins.
 
 ## Layout
 
 | Path | Role |
 |---|---|
-| `src/Evolution/` | **Time evolution, and the systems** |
+| `src/Evolution/` | Time evolution, and the systems |
 | `src/Elliptic/` | Elliptic solves, including initial data |
 | `src/Domain/` | Coordinate maps, blocks, element structure |
-| `src/ControlSystem/` | **Feedback keeping excision surfaces on the holes** |
-| `src/Parallel/`, `src/ParallelAlgorithms/` | **Task-based parallelism over Charm++** |
+| `src/ControlSystem/` | Feedback keeping excision surfaces on the holes |
+| `src/Parallel/`, `src/ParallelAlgorithms/` | Task-based parallelism over Charm++ |
 | `src/NumericalAlgorithms/` | Discontinuous Galerkin machinery, interpolation, time steppers |
 | `src/PointwiseFunctions/` | Analytic solutions, equations of state, GR quantities |
 | `src/DataStructures/` | Tensors, DataVector, variables |
@@ -20,7 +18,7 @@ under active development with dated releases.
 | `src/Executables/` | The programs |
 | `src/Options/`, `src/Informer/` | Input parsing and run metadata |
 | `docs/`, `containers/`, `external/`, `cmake/` | |
-| `AGENTS.md`, `CLAUDE.md` | **Expectations for automated contributors** |
+| `AGENTS.md`, `CLAUDE.md` | Expectations for automated contributors |
 
 ## `src/Evolution/Systems/`
 
@@ -28,16 +26,16 @@ under active development with dated releases.
 |---|---|
 | `GeneralizedHarmonic` | Vacuum GR, generalized harmonic formulation |
 | `Ccz4` | Vacuum GR, CCZ4 formulation |
-| `Cce` | **Cauchy Characteristic Extraction**, waveform at future null infinity |
+| `Cce` | Cauchy Characteristic Extraction, waveform at future null infinity |
 | `GrMhd` | General relativistic magnetohydrodynamics |
 | `RadiationTransport` | |
 | `ForceFree` | Force-free electrodynamics |
 | `NewtonianEuler` | Newtonian hydrodynamics |
 | `CurvedScalarWave` | Scalar field on a curved background |
-| `ScalarAdvection`, `Burgers` | **Test systems**, the smallest complete examples |
+| `ScalarAdvection`, `Burgers` | Test systems, the smallest complete examples |
 | `Python` | Python bindings for the systems |
 
-**Read `ScalarAdvection` before anything else.** It is the pattern with none of the physics.
+Read `ScalarAdvection` first: it shows the system pattern with none of the physics.
 
 ## Citation
 
