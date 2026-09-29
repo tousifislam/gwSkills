@@ -21,9 +21,8 @@ related: [gwBenchmarks, gwModeller, gwMiner, teobresums]
 
 # gwAgent
 
-The demonstration half of the pair whose measurement half is `gwBenchmarks`: it shows an
-agentic workflow doing GW modelling rather than scoring one. Two independent pieces live
-here.
+The demonstration half of the pair whose measurement half is `gwBenchmarks`: an agentic
+workflow doing GW modelling rather than scoring one. It holds two independent pieces.
 
 `modulation_learning/` drives an LLM to search for interpretable closed-form expressions
 approximating eccentric waveform modulations, with Pareto analysis over accuracy against
@@ -54,13 +53,11 @@ construction.
 
 ## Conventions and traps
 
-- **This is a project repository.** There is no installable package, no stable API, and
-  no promise that a script runs unchanged outside its original environment. Treat every
-  path in it as a research artifact.
+- Project repository: no installable package, no stable API, and no guarantee that a
+  script runs unchanged outside its original environment.
 - The `modulation_learning` workflow calls a paid LLM API and its results depend on the
-  model version used. A rerun with a different model is a different experiment.
-- Numba compilation dominates first-call time in `dynamics_implementation`. A slow first
-  evaluation is expected, not a bug.
+  model version used, so a rerun with a different model is a different experiment.
+- Numba compilation dominates first-call time in `dynamics_implementation`.
 - Reference material under `context/` includes Mathematica supplements from published
   papers. Check licensing before redistributing anything from there.
 
@@ -70,9 +67,8 @@ construction.
 
 ## Falling back to exploration
 
-Mapped against an **unversioned** checkout (repository state of 2026-05-13). Research
-repositories drift faster than packages, and this one has no version to check against.
+Mapped against an unversioned checkout (repository state of 2026-05-13), with no version
+to check against.
 
 Read `global_workflow.md` and the comparison scripts before running anything; then go to
-[`../EXPLORATION.md`](../EXPLORATION.md). This map lists what was found; it never proves
-what is absent.
+[`../EXPLORATION.md`](../EXPLORATION.md).

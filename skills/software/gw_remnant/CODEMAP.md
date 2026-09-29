@@ -1,11 +1,6 @@
-# gw_remnant — Code Map
+# gw_remnant: code map
 
-> **Provenance.** Mapped against gw_remnant 0.4.0, repository state of 2026-08-19.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gw_remnant 0.4.0, repository state of 2026-08-19. Where the installed code disagrees with this map, the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -44,14 +39,14 @@ gw_remnant/
 
 ## Module guide
 
-### `gw_remnant_calculator.py` — main entry point
-`GWRemnantCalculator` inherits from all calculator classes via diamond MRO. Instantiating it with `(time, h_dict, q)` computes everything: energy, mass, momentum, spin, kick, trajectory. Key methods: `get_remnant_properties()` returns a flat dict, `print_remnants()` prints a summary.
+### `gw_remnant_calculator.py`: main entry point
+`GWRemnantCalculator` inherits from all calculator classes via diamond MRO; instantiating it with `(time, h_dict, q)` computes energy, mass, momentum, spin, kick and trajectory. Key methods: `get_remnant_properties()` returns a flat dict, `print_remnants()` prints a summary.
 
-### `remnant_calculators/initial_energy_momenta.py` — base class
+### `remnant_calculators/initial_energy_momenta.py`: base class
 `InitialEnergyMomenta` validates inputs and computes initial orbital binding energy and angular momentum from PN expressions. Supports circular (to 5PN with NR-calibrated pseudo-5PN), aligned-spin (to 3PN), and eccentric (to 3PN) binaries. Uses orbit-averaged SEOBNRv5EHM expressions (arXiv:2412.12823) plus 4PN analytic (arXiv:2303.18143) and 5PN NR-calibrated (arXiv:1111.5378) terms.
 
 ### `remnant_calculators/remnant_mass_calculator.py`
-`RemnantMassCalculator` computes dh/dt for all modes, energy flux dE/dt (Eq. 2 of arXiv:1802.04276), cumulative radiated energy, Bondi mass M(t), and remnant mass. Optional spline filtering for noisy data. This is the base for all other calculators.
+`RemnantMassCalculator` computes dh/dt for all modes, energy flux dE/dt (Eq. 2 of arXiv:1802.04276), cumulative radiated energy, Bondi mass M(t), and remnant mass. Optional spline filtering for noisy data. Base class for all other calculators.
 
 ### `remnant_calculators/kick_velocity_calculator.py`
 `LinearMomentumCalculator` computes 3D linear momentum flux (dPx/dt, dPy/dt, dPz/dt) from multipole formulas (arXiv:0707.4654, arXiv:1802.04276), integrates to get P(t), divides by M(t) for velocity, and reports final/peak kick in both c and km/s.
@@ -66,7 +61,7 @@ gw_remnant/
 `PeakLuminosityCalculator` finds peak of energy flux using 4th-order spline interpolation around the discrete maximum.
 
 ### `gw_utils/waveform_generator.py`
-Standalone functions to generate waveforms from surrogate models. The user passes the loaded module (dependency injection). Functions: `generate_nrhybsur3dq8()`, `generate_bhptnrsur1dq1e4()`, `generate_bhptnrsur2dq1e3()`, `generate_nrsur7dq4()`, `compute_nrsur3dq8_remnant()`, `compute_nrsur7dq4_remnant()`. All align t=0 to peak of (2,2) amplitude and interpolate to requested time grid.
+Standalone functions generating waveforms from surrogate models; the user passes the loaded module (dependency injection). Functions: `generate_nrhybsur3dq8()`, `generate_bhptnrsur1dq1e4()`, `generate_bhptnrsur2dq1e3()`, `generate_nrsur7dq4()`, `compute_nrsur3dq8_remnant()`, `compute_nrsur7dq4_remnant()`. All align t=0 to peak of (2,2) amplitude and interpolate to requested time grid.
 
 ### `gw_utils/gw_plotter.py`
 `GWPlotter` provides diagnostic plots: `plot_mass_energy()`, `plot_linear_momentum()`, `plot_angular_momentum()`, `plot_kick_velocity()`, `plot_spin_vector()`, `plot_trajectory()`. All use a pre-merger / post-merger split layout (t <= -500M | t > -500M).
@@ -86,9 +81,9 @@ InitialEnergyMomenta
 
 ## Dependencies
 
-**Hard:** numpy (>=1.20), scipy (>=1.7), matplotlib (>=3.3), gwtools
+Hard: numpy (>=1.20), scipy (>=1.7), matplotlib (>=3.3), gwtools
 
-**Optional:**
+Optional:
 - `surrogates`: gwsurrogate, surfinBH
 - `nr`: sxs, mayawaves
 - `eob`: pyseobnr

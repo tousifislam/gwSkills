@@ -1,11 +1,6 @@
-# gwAgent — Code Map
+# gwAgent: code map
 
-> **Provenance.** Mapped against unversioned, repository state of 2026-05-13.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against unversioned, repository state of 2026-05-13. Paths are relative to the repository root (or, for pip-only packages, to the installed package root). Where the installed code disagrees with this map, the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -49,17 +44,17 @@ gwAgent/
 
 ## Module guide
 
-### `modulation_learning/` — LLM-driven analytic surrogates
-Workflow for using LLMs to discover interpretable analytic expressions that approximate eccentric BBH waveform modulations. Includes data generation, fitting, interpretability analysis, and Pareto-optimal complexity/accuracy tradeoffs. Achieves LIGO mismatch ~6.9e-4.
+### `modulation_learning/`: LLM-driven analytic surrogates
+LLMs search for interpretable analytic expressions approximating eccentric BBH waveform modulations: data generation, fitting, interpretability analysis, and Pareto-optimal complexity/accuracy tradeoffs. LIGO mismatch ~6.9e-4.
 
-### `dynamics_implementation/` — fast eccentric EOB
-Numba-based implementation of eccentric EOB dynamics. Includes Hamiltonian, flux, evolution equations, eccentricity corrections, and waveform mode construction. Comparison scripts validate against reference implementations.
+### `dynamics_implementation/`: fast eccentric EOB
+Numba implementation of eccentric EOB dynamics: Hamiltonian, flux, evolution equations, eccentricity corrections, and waveform mode construction. Comparison scripts validate against reference implementations.
 
 ## Dependencies
 
-**Hard:** numpy, scipy, numba
+Hard: numpy, scipy, numba
 
-**Research deps:** matplotlib, anthropic (for LLM interaction)
+Research: matplotlib, anthropic (for LLM interaction)
 
 ## Entry points
 

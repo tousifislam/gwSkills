@@ -21,8 +21,8 @@ related: [gwModeller, gwModels, teobresums, pyseobnr, gwAgent]
 # gwMiner
 
 Eccentric waveforms carry modulation on the orbital timescale on top of the secular
-inspiral. `gwMiner` separates the two, three different ways, so the decomposition can be
-checked against itself rather than trusted.
+inspiral. `gwMiner` separates the two in three different ways, so each decomposition can
+be checked against the others.
 
 ## Links
 
@@ -55,16 +55,15 @@ from gwMiner.teob.waveform_generation import *
 
 ## Conventions and traps
 
-- **`import gwMiner` does real work at import time.** The package reads a `.env` file and
+- **Import side effects.** `import gwMiner` reads a `.env` file and
   puts TEOBResumS, `gwModeller` and `gwModels` on `sys.path` from paths named there. With
-  no `.env`, or with stale paths in it, the import fails or, worse, silently binds to the
-  wrong checkout. Check what got imported:
+  no `.env`, or with stale paths in it, the import fails or binds to the wrong checkout
+  with no warning raised. Check what got imported:
   `print(gwModeller.__file__, gwModels.__file__)` after importing `gwMiner`.
-- The `.env` requirement means this package is configured per machine by design. The
-  variables (`TEOBRESUMS_PYTHON`, `GWMODELLER`, `GWMODEL`) are paths on the machine
-  running it, and nothing in this skill can supply them.
-- SVD and filter decompositions do not agree in general, and neither is ground truth. The
-  comparison module exists because the disagreement is the result.
+- The `.env` variables (`TEOBRESUMS_PYTHON`, `GWMODELLER`, `GWMODEL`) are paths on the
+  machine running the package and must be set per machine.
+- SVD and filter decompositions do not agree in general, and neither is ground truth; the
+  comparison module quantifies the disagreement.
 
 ## Structure
 
@@ -73,7 +72,7 @@ model-specific subpackages.
 
 ## Falling back to exploration
 
-Mapped against an **unversioned** checkout (repository state of 2025-07-28).
+Mapped against an unversioned checkout (repository state of 2025-07-28).
 
 ```python
 import gwMiner

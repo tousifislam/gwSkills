@@ -61,18 +61,17 @@ from gwModels.remnants.HBR_mass_spin import *
 from gwModels.ecc_measures.ecc_from_omega import *
 ```
 
-The remnant and eccentricity subpackages are written as free functions in flat modules,
-so `from ... import *` is the idiom the tutorials use. Import the specific names once
-you know them.
+The remnant and eccentricity subpackages are free functions in flat modules, so the
+tutorials use `from ... import *`. Import the specific names once you know them.
 
 ## Conventions and traps
 
 - Mass ratio is `q >= 1` throughout, body 1 the more massive. Several external models
-  this package wraps use the opposite convention internally; the wrapper layer is where
-  that is reconciled, so do not hand a `q < 1` straight to a `gwModels` function.
+  this package wraps use the opposite convention internally and the wrapper layer
+  reconciles it, so do not hand a `q < 1` straight to a `gwModels` function.
 - The remnant subpackage carries several independent fitting formulas that disagree with
-  each other by more than their quoted errors in parts of parameter space. Which one you
-  pick is a physics choice, not an implementation detail. State it.
+  each other by more than their quoted errors in parts of parameter space. The choice is a
+  physics choice; state it.
 - The kick models split precessing from non-precessing at the module level. Calling the
   non-precessing model on a precessing system returns a number rather than an error.
 - Optional dependency groups gate large parts of the package: `lal`, `surrogates`,
@@ -83,12 +82,12 @@ you know them.
 
 ## Structure
 
-`CODEMAP.md` in this directory maps the seven subpackages (`frameworks`, `waveforms`,
+`CODEMAP.md` in this directory maps the six subpackages (`frameworks`, `waveforms`,
 `dynamics`, `remnants`, `ecc_measures`, `utils`) and their dependency extras.
 
 ## Falling back to exploration
 
-Mapped against **gwModels 0.2.0** (repository state of 2026-08-03).
+Mapped against gwModels 0.2.0 (repository state of 2026-08-03).
 
 ```python
 import gwModels
@@ -97,4 +96,4 @@ print(getattr(gwModels, "__version__", "?"), gwModels.__file__)
 
 Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
 signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+cannot do something.

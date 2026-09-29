@@ -1,14 +1,12 @@
 # gwcelery: module guide
 
-**Provenance.** Read at commit `ef971a8`, 2026-09-01, on 2026-09-02. A Celery application:
-workers, a broker, beat schedules. **If the code in front of you disagrees with this map,
-the code wins**, and this package changes materially between observing runs.
+**Provenance.** Read at commit `ef971a8`, 2026-09-01, on 2026-09-02. A Celery application: workers, a broker, beat schedules. The package changes materially between observing runs; where the installed code disagrees with this map, the code wins.
 
 ## Layout
 
 | Path | Role |
 |---|---|
-| `src/gwcelery/tasks/` | **The pipeline**, one module per stage |
+| `src/gwcelery/tasks/` | The pipeline, one module per stage |
 | `src/gwcelery/conf/` | Per-environment configuration |
 | `src/gwcelery/kafka/`, `igwn_alert/` | Alert transport |
 | `src/gwcelery/tools/`, `util/` | |
@@ -24,7 +22,7 @@ the code wins**, and this package changes materially between observing runs.
 | Module | Role |
 |---|---|
 | `gracedb.py` | The GraceDB client tasks |
-| `superevents.py` | **Cluster pipeline triggers into one superevent** |
+| `superevents.py` | Cluster pipeline triggers into one superevent |
 | `core.py` | Task base classes and orchestration primitives |
 
 ### Annotation
@@ -44,24 +42,24 @@ the code wins**, and this package changes materially between observing runs.
 | Module | Role |
 |---|---|
 | `external_triggers.py` | Ingest GRB and neutrino alerts |
-| `raven.py` | **Joint significance with an external trigger** |
+| `raven.py` | Joint significance with an external trigger |
 | `external_skymaps.py` | External instrument localizations |
 
 ### Output
 
 | Module | Role |
 |---|---|
-| `orchestrator.py` | **The sequence** |
+| `orchestrator.py` | The sequence |
 | `circulars.py` | Draft GCN circular text |
 | `alerts.py` | Send alerts |
 | `rrt_utils.py` | Rapid response team support |
-| `inference.py` | **Full parameter estimation**, later than the alert |
+| `inference.py` | Full parameter estimation, later than the alert |
 
 ### Testing and infrastructure
 
 | Module | Role |
 |---|---|
-| `first2years.py`, `first2years_external.py` | **Replay historical events** |
+| `first2years.py`, `first2years_external.py` | Replay historical events |
 | `igwn_alert.py` | IGWN alert listener |
 | `condor.py` | HTCondor submission |
 

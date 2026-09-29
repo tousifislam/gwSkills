@@ -22,13 +22,11 @@ related: [gwModels, BHPTutils, gwtools, gwMiner, teobresums, pyseobnr]
 
 # gwModeller
 
-The largest map in this tree, and the one organised most explicitly around papers. Its
-`eccentricity/` subpackage is a module-per-paper library: `Moore2016_*`, `KG2006_*`,
+The `eccentricity/` subpackage is a module-per-paper library: `Moore2016_*`, `KG2006_*`,
 `Gamboa2024_*`, `Laxman2026_*`, `Sridhar2024_*`, `Tiec2011_*`, `Mora2002_*`,
-`Islam2023_*`, each function carrying the equation number it implements. That structure
-is what makes the package usable as a reference rather than only as a library: when two
-papers define eccentricity differently, both definitions are present under their own
-names instead of one silently winning.
+`Islam2023_*`, each function carrying the equation number it implements. When two papers
+define eccentricity differently, both definitions are present under their own names, so
+the package also serves as a reference.
 
 ## Links
 
@@ -67,12 +65,12 @@ from gwModeller.eccentricity.Moore2016_ecc_ano_evolution import pn_et_of_x
 ## Conventions and traps
 
 - `q >= 1`, `(l, m)` tuple keys, geometric units, consistently across the package.
-- **Eccentricity is not one quantity.** `e_t` (time eccentricity, gauge-dependent, MH
+- **Eccentricity definitions.** `e_t` (time eccentricity, gauge-dependent, MH
   gauge in KG2006), Keplerian `e` in EOB coordinates (Gamboa 2024), Darwin `e_b` (BHPT),
   and modulation-based estimates are different numbers for the same binary. The module
-  naming keeps them apart; mixing them across module boundaries is the failure this
-  layout exists to prevent. `Gamboa2024_qk_transformations` and
-  `Laxman2026_bhp_pn_conversion` are the explicit bridges.
+  naming keeps them apart; do not mix them across module boundaries.
+  `Gamboa2024_qk_transformations` and `Laxman2026_bhp_pn_conversion` are the explicit
+  bridges.
 - PN functions take an `order` argument. The default is not always the highest available,
   and the highest available is not always the most accurate near merger.
 - The NR loaders download. `sxs_nr` needs the `sxs` package, `maya_nr` queries need
@@ -86,12 +84,12 @@ from gwModeller.eccentricity.Moore2016_ecc_ano_evolution import pn_et_of_x
 ## Structure
 
 `CODEMAP.md` in this directory is a full symbol index: every public class and function
-with its signature, plus the import graph and the end-to-end data flow. It is long
-because it is meant to be searched, not read start to finish.
+with its signature, plus the import graph and the end-to-end data flow. Search it rather
+than reading it start to finish.
 
 ## Falling back to exploration
 
-Mapped against **gwModeller 0.2.0** (repository state of 2026-08-19).
+Mapped against gwModeller 0.2.0 (repository state of 2026-08-19).
 
 ```python
 import gwModeller
@@ -104,4 +102,4 @@ looks stale.
 
 Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
 signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+cannot do something.

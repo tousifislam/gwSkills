@@ -24,11 +24,9 @@ related: [gwModels, Rapster, cBHBd, fastcluster_open, gw_remnant]
 
 A layered population code: `utils` (math primitives), then `binaries` (BBH objects and
 remnant physics), `stellar` (the first-generation BH pool) and `hosts` (environments and
-escape speeds), then `core`, which is the science: hierarchical mergers in a cluster,
-Monte Carlo seed growth, and retention probability grids.
-
-The through-line is that a merger remnant receives a recoil kick, and whether that kick
-exceeds the host escape velocity decides everything downstream.
+escape speeds), then `core`: hierarchical mergers in a cluster, Monte Carlo seed growth,
+and retention probability grids. Whether a merger remnant's recoil kick exceeds the host
+escape velocity decides everything downstream.
 
 ## Links
 
@@ -67,7 +65,7 @@ sim.plot_generations(data)
 
 ## Conventions and traps
 
-- **The kick model choice dominates the answer.** `BBHRemnant` accepts several
+- **Kick model.** The choice dominates the answer. `BBHRemnant` accepts several
   (`gwmodel` IW2025 flow, `hlz`, `sur7dq4remnant`) and they differ enough to move
   retention fractions by factors. Never report a retention number without naming the
   kick model and the spin distribution, since retention is far more sensitive to
@@ -81,8 +79,8 @@ sim.plot_generations(data)
   explicit `m_pool`, then `(m_min, m_max, imf)`, then `Z` via stellar collapse.
 - The GWTC population sampler ships its own hyperparameter data under
   `binaries/data/`, and `mode` selects between the posterior predictive distribution,
-  the hyperparameter mean, and a single draw. These are different objects; `ppd` is the
-  default and is usually what a population plot should show.
+  the hyperparameter mean, and a single draw. `ppd` is the default and is usually what a
+  population plot should show.
 - Cosmology is fixed: Planck 2018 flat LambdaCDM, `H0 = 67.4`, `Om0 = 0.315`.
 
 ## Structure
@@ -93,7 +91,7 @@ growth.
 
 ## Falling back to exploration
 
-Mapped against **gwGenealogy 0.1.0** (repository state of 2026-06-13).
+Mapped against gwGenealogy 0.1.0 (repository state of 2026-06-13).
 
 ```python
 import gwGenealogy
@@ -102,4 +100,4 @@ print(getattr(gwGenealogy, "__version__", "?"), gwGenealogy.__file__)
 
 Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
 signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+cannot do something.

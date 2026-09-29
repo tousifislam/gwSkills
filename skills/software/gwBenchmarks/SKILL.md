@@ -24,12 +24,12 @@ related: [gwAgent, gwModels, gw_remnant, qnmfits]
 Eight benchmark tasks, each a `BaseBenchmark` subclass with an `evaluate()` method, run
 against LLM backends through a small model registry. The metrics are numeric and
 physics-motivated (waveform mismatch, relative error on remnant properties, frequency
-accuracy), which is what separates this from a prose-graded evaluation.
+accuracy), not prose grading.
 
-**This repository is the benchmark, and `gwSkills` is a companion to it.** The
-`CONTRIBUTING.md` firewall at the root of `gwSkills` exists because of that relationship:
-skills carry task-general knowledge and must never carry benchmark-specific recipes. If
-you are writing a skill, read this map to know what to stay away from, not what to teach.
+`gwSkills` is a companion to this benchmark, hence the `CONTRIBUTING.md` firewall at the
+root of `gwSkills`: skills carry task-general knowledge and must never carry
+benchmark-specific recipes. When writing a skill, use this map to know what to stay away
+from.
 
 ## Links
 
@@ -42,8 +42,7 @@ you are writing a skill, read this map to know what to stay away from, not what 
 | Documentation | https://tousifislam.com/gwBenchmarks/ |
 | Key papers | [2605.11269](https://arxiv.org/abs/2605.11269), [2602.08833](https://arxiv.org/abs/2602.08833) |
 
-Note the mismatch between repository name (`gwBenchmarks`) and import name
-(`gwbenchmarks`).
+Repository name `gwBenchmarks`, import name `gwbenchmarks`.
 
 ## What it is for
 
@@ -73,8 +72,8 @@ results = runner.run()
 - A score is meaningful only against a stated model version and a stated dataset split.
   Model endpoints move under fixed names; record what you actually called.
 - Contaminating the benchmark is easy and irreversible: anything published that teaches
-  a specific task raises scores without raising competence. This is the reason for the
-  firewall rule in `../../CONTRIBUTING.md`.
+  a specific task raises scores without raising competence, hence the firewall rule in
+  `../../../CONTRIBUTING.md`.
 - The installed package has been observed to be missing a `gemini` model module present
   in the registry. Check `models/registry.py` against the files on disk before assuming
   a backend exists.
@@ -86,7 +85,7 @@ dataset curation scripts, and the agent-evaluation area.
 
 ## Falling back to exploration
 
-Mapped against **gwbenchmarks 0.1.0** (repository state of 2026-08-19).
+Mapped against gwbenchmarks 0.1.0 (repository state of 2026-08-19).
 
 ```python
 import gwbenchmarks
@@ -95,4 +94,4 @@ print(getattr(gwbenchmarks, "__version__", "?"), gwbenchmarks.__file__)
 
 Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
 signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+cannot do something.

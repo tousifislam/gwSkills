@@ -1,11 +1,6 @@
-# gwbench — Code Map
+# gwbench: code map
 
-> **Provenance.** Mapped against gwbench at commit `4a591ba`, dated 2026-07-09, read
-> 2026-09-02. Every path below is relative to the repository root. No path here is tied to
-> any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gwbench at commit `4a591ba`, dated 2026-07-09, read 2026-09-02. Paths are relative to the repository root. Where the installed code disagrees with this map, the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -36,8 +31,8 @@ example_scripts/                    # the authors' own runs
 
 ## Module guide
 
-### `network.py` — `Network`
-The workflow object. The method families and what they mean:
+### `network.py`: `Network`
+The workflow object. Method families:
 
 | family | does |
 |---|---|
@@ -47,15 +42,15 @@ The workflow object. The method families and what they mean:
 | `calc_wf_polarizations_derivs_*` | waveform derivatives |
 | `calc_det_responses_derivs_*` | through the detector response |
 | `calc_snrs`, `calc_errors` | the outputs |
-| `reset_*` | **clear sticky state before reconfiguring** |
+| `reset_*` | clear sticky state before reconfiguring |
 | `reset_cutler_vallisneri_bias` | the systematic-bias calculation |
 
-The `reset_*` family is the tell that this object accumulates rather than recomputes.
+The `reset_*` family shows that this object accumulates state rather than recomputing.
 
 ### The three antenna-pattern modules
 `antenna_pattern_np.py`, `_sp.py` and `_jx.py`, at 311, 285 and 321 lines. Same physics,
-three array libraries. **The sympy version exists so the response can be differentiated
-symbolically**, which is what `wf_derivatives_sym.py` consumes.
+three array libraries. The sympy version lets the response be differentiated
+symbolically, which `wf_derivatives_sym.py` consumes.
 
 ### The three derivative modules
 `wf_derivatives_num.py` (248 lines) does finite differences;
@@ -63,30 +58,29 @@ symbolically**, which is what `wf_derivatives_sym.py` consumes.
 `analytic_derivatives.py` (265 lines) carries closed forms.
 `detector_response_derivatives.py` chains the waveform derivative through the response.
 
-**Three routes to one quantity is a feature.** Their disagreement is the honest uncertainty
-on a Fisher forecast, and no single route reports it.
+Their disagreement measures the derivative uncertainty on a Fisher forecast, which no
+single route reports.
 
 ### `fisher_analysis_tools.py`
-Inversion, covariance, and the conditioning diagnostics. Read before believing any error
+Inversion, covariance, and the conditioning diagnostics. Read before trusting any error
 bar, for the reason the [`../gwfast/SKILL.md`](../gwfast/SKILL.md) map gives: a
 near-degenerate Fisher matrix inverts to a meaningless matrix rather than to an error.
 
 ### `err_deriv_handling.py`
-Propagating errors through the `conv_cos` and `conv_log` parameter conversions. **This is
-where a forecast in one coordinate system becomes a statement in another**, and it is
-easy to skip and get a plausible wrong number.
+Propagating errors through the `conv_cos` and `conv_log` parameter conversions, where a
+forecast in one coordinate system becomes a statement in another. Skipping it gives a
+plausible wrong number.
 
 ### `injections.py` and `simulator.py`
 Draw a population and run the forecast over it. `example_scripts/use_simualtor.py`
 (spelled as in the source) shows the intended sequence.
 
 ### `basic_relations.py`
-Mass, spin and frequency conversions. Worth reading for the conventions before comparing
-against another code.
+Mass, spin and frequency conversions. Read for the conventions before comparing against
+another code.
 
 ## Dependencies
 
 `numpy`, `scipy`, `sympy` for the symbolic path, `astropy`, `dill`, and `lalsuite` for
-waveforms. `jax` is optional and only needed for the `_jx` response. **`sympy` being a hard
-dependency is unusual among Fisher codes** and is the price of the analytic derivative
-route.
+waveforms. `jax` is optional and only needed for the `_jx` response. `sympy` as a hard
+dependency is unusual among Fisher codes and comes with the analytic derivative route.

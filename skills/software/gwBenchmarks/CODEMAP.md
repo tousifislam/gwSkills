@@ -1,11 +1,6 @@
-# gwBenchmarks — Code Map
+# gwBenchmarks: code map
 
-> **Provenance.** Mapped against gwbenchmarks 0.1.0, repository state of 2026-08-19.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gwbenchmarks 0.1.0, repository state of 2026-08-19. Where the installed code disagrees with this map, the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -51,23 +46,23 @@ gwBenchmarks/
 
 ## Module guide
 
-### `benchmarks/` — 8 benchmark tasks
-Each inherits from `BaseBenchmark` and implements `evaluate()`. Benchmarks cover: waveform generation, remnant kicks, orbital dynamics, ringdown QNMs, analytic waveforms, model validity, template banks, and new-physics implementations. All use fully numeric, physics-motivated metrics.
+### `benchmarks/`: 8 benchmark tasks
+Each inherits from `BaseBenchmark` and implements `evaluate()`. Tasks: waveform generation, remnant kicks, orbital dynamics, ringdown QNMs, analytic waveforms, model validity, template banks, and new-physics implementations, all scored by numeric, physics-motivated metrics.
 
-### `models/` — LLM interfaces
+### `models/`: LLM interfaces
 Abstract `LLMModel` base with concrete `ClaudeModel` and `OpenAIModel`. Registry pattern via `get_model(name)`.
 
-### `runner.py` — orchestration
+### `runner.py`: orchestration
 `BenchmarkRunner` runs selected benchmarks against selected models, collects results, and generates reports.
 
-### `metrics.py` — evaluation metrics
+### `metrics.py`: evaluation metrics
 Physics-specific metrics: waveform mismatch, relative error on remnant properties, frequency accuracy, etc.
 
 ## Dependencies
 
-**Hard:** numpy, scipy, matplotlib, anthropic, openai
+Hard: numpy, scipy, matplotlib, anthropic, openai
 
-**Optional:** huggingface_hub (dataset download)
+Optional: huggingface_hub (dataset download)
 
 ## Entry points
 

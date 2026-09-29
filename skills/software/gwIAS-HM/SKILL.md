@@ -27,18 +27,17 @@ knowledge:
 # gwIAS-HM
 
 Wadekar and collaborators' `IAS-HM` is a compact-binary search whose template bank
-**includes higher modes**. Almost no production search does, and the README states the two
-reasons plainly: the computational cost rises sharply, and **the search can lose sensitivity
-if the new degrees of freedom are not added properly**.
+includes higher modes, which almost no production search does. The README gives two
+reasons: the computational cost rises sharply, and the search can lose sensitivity if the
+new degrees of freedom are not added properly.
 
-That second point is the one worth holding onto. **Adding harmonics is not free**: extra
-template dimensions raise the number of independent trials, so the threshold rises, and a
-bank that gains signal-to-noise on a few systems while raising the threshold for all of
-them can be a net loss. The pipeline's answer is **mode-by-mode filtering**, and
+Extra template dimensions raise the number of independent trials, so the threshold rises,
+and a bank that gains signal-to-noise on a few systems while raising the threshold for all
+of them can be a net loss. The pipeline's answer is mode-by-mode filtering;
 `skills/knowledge/07_detection_and_inference/higher_mode_searches.md` covers the physics.
 
-This is the code behind papers already anchoring layer 07: arXiv:2405.17400 on mode-by-mode
-filtering and arXiv:2310.15233 on higher-harmonic template banks.
+The code implements arXiv:2405.17400 on mode-by-mode filtering and arXiv:2310.15233 on
+higher-harmonic template banks.
 
 ## Links
 
@@ -50,60 +49,54 @@ filtering and arXiv:2310.15233 on higher-harmonic template banks.
 
 ## Entry point
 
-**Start with the notebooks**, which are numbered as a sequence:
+Start with the notebooks, which are numbered in pipeline order:
 `1.Template_banks.ipynb`, `2.Astrophysical_prior.ipynb`,
 `3.Trig_Coin_test_with_injection.ipynb`, `4.Trig_Coin_on_cluster.ipynb`,
-`5.Ranking_candidates.ipynb`. That ordering is the pipeline.
+`5.Ranking_candidates.ipynb`.
 
 ## Conventions and traps
 
-**An event list is a property of a pipeline.**
+**Event lists.** An event list is a property of a pipeline.
 `skills/knowledge/07_detection_and_inference/search_pipeline_architecture.md` makes the
 general point and this package is a direct instance: IAS-HM finds candidates other pipelines
-do not, and the difference is the bank and the ranking rather than the data. **Treating any
-one pipeline's list as the list is a category error.**
+do not, and the difference is the bank and the ranking rather than the data.
 
-**The ranking statistic is where significance is decided.** `ranking_HM.py` and
-`coherent_score_hm_search.py` combine the per-detector filtering into a coherent score with
-an astrophysical prior. **Two searches with identical matched filters disagree on
-significance because they rank differently**, so a false-alarm rate is not portable between
-pipelines.
+**Ranking statistic.** `ranking_HM.py` and `coherent_score_hm_search.py` combine the
+per-detector filtering into a coherent score with an astrophysical prior. Two searches with
+identical matched filters disagree on significance because they rank differently, so a
+false-alarm rate is not portable between pipelines.
 
-**The astrophysical prior is inside the search, not applied afterwards.** Notebook 2 exists
-because IAS pipelines fold a prior over masses and spins into the ranking. That improves
-sensitivity where the prior is right and **is an assumption inside a detection claim**,
-which is worth stating when comparing to a pipeline that does not do it.
+**Astrophysical prior.** The prior is inside the search, not applied afterwards: IAS
+pipelines fold a prior over masses and spins into the ranking (notebook 2). That improves
+sensitivity where the prior is right and places an assumption inside a detection claim;
+state it when comparing to a pipeline that does not do it.
 
-**Mode-by-mode filtering is the idea, and it is what makes the cost bearable.** Rather than
-filtering against full higher-mode templates, the pipeline filters each harmonic separately
-and combines. **The combination step is where sensitivity is won or lost**, and it is the
-part to read.
+**Mode-by-mode filtering.** Rather than filtering against full higher-mode templates, the
+pipeline filters each harmonic separately and combines, which keeps the cost bearable.
+Sensitivity is won or lost in the combination step; read that part.
 
-**Machine-learning components ship.** `ML_modules.py` is part of the pipeline. The caution
+**Machine-learning components.** `ML_modules.py` is part of the pipeline. The caution
 in `skills/knowledge/12_machine_learning/learned_classifiers_and_the_likelihood_ratio.md`
 applies: a converged classifier reproduces the likelihood ratio, so a learned stage helps
 where the Gaussian-noise assumption fails, which in a search means glitches, and it must be
 validated on real noise rather than simulated.
 
-**It is a research pipeline run on a cluster.** `triggering_on_cluster.py` and
-`download_data.py` assume that shape. The notebooks reproduce results on public LVK strain
-data, which is the accessible path.
+**Cluster execution.** `triggering_on_cluster.py` and `download_data.py` assume a research
+pipeline run on a cluster. The notebooks reproduce results on public LVK strain data.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `Pipeline/template_bank_generator_HM.py`
-builds the bank, `gw_detect_file.py` and `triggering_on_cluster.py` do the filtering,
-`coincidence_HM.py` the coincidence, `coherent_score_hm_search.py` and `ranking_HM.py` the
-ranking, and `params.py` and `template_bank_params_O3a_HM.py` the configuration.
+See [`CODEMAP.md`](CODEMAP.md). `Pipeline/template_bank_generator_HM.py` builds the bank,
+`gw_detect_file.py` and `triggering_on_cluster.py` do the filtering, `coincidence_HM.py` the
+coincidence, `coherent_score_hm_search.py` and `ranking_HM.py` the ranking, and `params.py`
+and `template_bank_params_O3a_HM.py` the configuration.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `d044504`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): work the
-tutorial notebooks in order, then read `ranking_HM.py`, because the ranking is the
-scientific content of any search.
+This map describes commit `d044504`. Follow the protocol in
+[`../EXPLORATION.md`](../EXPLORATION.md): work the tutorial notebooks in order, then read
+`ranking_HM.py`, which holds the ranking.
 
-A good probe: run notebook 3 with an injection that has strong higher modes, at a mass
-ratio where the `(3,3)` amplitude is large, and compare recovery against a dominant-mode
-bank. **That comparison is the pipeline's entire reason to exist**, and the sign of the
-difference is what the mode-by-mode construction is defending.
+Probe: run notebook 3 with an injection that has strong higher modes, at a mass ratio where
+the `(3,3)` amplitude is large, and compare recovery against a dominant-mode bank. The sign
+of the difference tests what the mode-by-mode construction is meant to deliver.

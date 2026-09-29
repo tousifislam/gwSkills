@@ -1,11 +1,6 @@
-# gwModels — Code Map
+# gwModels: code map
 
-> **Provenance.** Mapped against gwModels 0.2.0, repository state of 2026-08-03.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gwModels 0.2.0, repository state of 2026-08-03. Where the installed code disagrees with this map, the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -58,29 +53,29 @@ gwModels/
 
 ## Module guide
 
-### `frameworks/` — waveform model frameworks
-Base class and concrete implementations for constructing complete waveform models. `gwnrhme` implements NR higher-mode eccentric waveforms; `gwnrxhme` extends with cross-mode content.
+### `frameworks/`: waveform model frameworks
+Base class and concrete implementations for constructing complete waveform models. `gwnrhme` implements NR higher-mode eccentric waveforms; `gwnrxhme` adds cross-mode content.
 
-### `waveforms/` — waveform generation
+### `waveforms/`: waveform generation
 `eccentric_hm.py` provides the eccentric higher-mode waveform model. `externals/` wraps external packages (BHPT surrogates, LALSuite, NR surrogates, SEOBNR) behind a uniform interface.
 
-### `dynamics/` — orbital dynamics
-Eccentric binary orbital evolution using PN equations. `gwEccEvNS` and `gwEccEvNSv2` handle non-spinning systems; `gwEccEvolve` covers the general case.
+### `dynamics/`: orbital dynamics
+Eccentric binary orbital evolution from PN equations. `gwEccEvNS` and `gwEccEvNSv2` handle non-spinning systems; `gwEccEvolve` covers the general case.
 
-### `remnants/` — remnant property models
-Published fitting formulas for remnant mass, spin, and kick velocity. Includes HBR (Hofmann-Barausse-Rezzolla), HLZ (Hofmann-Lousto-Zlochower), UIB2016, and IW2025 (Islam-Wadekar, GPR-based and precessing kicks).
+### `remnants/`: remnant property models
+Published fitting formulas for remnant mass, spin, and kick velocity: HBR (Hofmann-Barausse-Rezzolla), HLZ (Hofmann-Lousto-Zlochower), UIB2016, and IW2025 (Islam-Wadekar, GPR-based and precessing kicks).
 
-### `ecc_measures/` — eccentricity measurement
-Tools for measuring eccentricity from waveforms: frequency-based, modulation-based, and PN-based estimators.
+### `ecc_measures/`: eccentricity measurement
+Eccentricity from waveforms: frequency-based, modulation-based, and PN-based estimators.
 
-### `utils/` — shared utilities
+### `utils/`: shared utilities
 Waveform alignment, peak finding, physical constants, feature extraction, mismatch metrics, and plot styling.
 
 ## Dependencies
 
-**Hard:** numpy, scipy, matplotlib, gwtools
+Hard: numpy, scipy, matplotlib, gwtools
 
-**Optional:**
+Optional:
 - `lal`: lalsuite
 - `surrogates`: gwsurrogate
 - `seob`: pyseobnr

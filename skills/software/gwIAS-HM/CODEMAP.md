@@ -1,10 +1,6 @@
-# gwIAS-HM — Code Map
+# gwIAS-HM: code map
 
-> **Provenance.** Mapped against gwIAS-HM at commit d044504, dated 2025-08-07, read 2026-09-02. Every path below is relative to the
-> repository root. No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gwIAS-HM at commit d044504, dated 2025-08-07, read 2026-09-02. Paths are relative to the repository root. Where the installed code disagrees with this map, the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -32,25 +28,24 @@ Tutorial_notebooks/
 
 ## Module guide
 
-### `Tutorial_notebooks/` — the pipeline, in order
-Numbered deliberately. The sequence is bank, prior, trigger and coincidence on an injection,
-the same on a cluster, then ranking. **In a script-driven pipeline the notebooks are the
-documentation.**
+### `Tutorial_notebooks/`: the pipeline, in order
+The sequence is bank, prior, trigger and coincidence on an injection, the same on a
+cluster, then ranking. In this script-driven pipeline the notebooks are the documentation.
 
 ### `template_bank_generator_HM.py`
-Builds the bank with higher modes. The README's own framing is the key point: adding
-harmonics raises cost and **can lose sensitivity if the degrees of freedom are not added
-properly**, because more template dimensions means more independent trials and a higher
-threshold. `skills/knowledge/07_detection_and_inference/higher_mode_searches.md` covers it.
+Builds the bank with higher modes. Per the README, adding harmonics raises cost and can
+lose sensitivity if the degrees of freedom are not added properly, because more template
+dimensions means more independent trials and a higher threshold.
+`skills/knowledge/07_detection_and_inference/higher_mode_searches.md` covers it.
 
 ### `ranking_HM.py` and `coherent_score_hm_search.py`
-The coherent score and the ranking statistic. **This is where significance comes from, not
-from the matched-filter signal-to-noise ratio**, which is why two pipelines with identical
-filters disagree on false-alarm rates.
+The coherent score and the ranking statistic. Significance comes from here, not from the
+matched-filter signal-to-noise ratio, which is why two pipelines with identical filters
+disagree on false-alarm rates.
 
 ### `2.Astrophysical_prior.ipynb` and the prior
-IAS pipelines fold a prior over masses and spins **into the ranking**. That improves
-sensitivity where the prior is right and is an assumption sitting inside a detection claim.
+IAS pipelines fold a prior over masses and spins into the ranking. That improves
+sensitivity where the prior is right and places an assumption inside a detection claim.
 
 ### `ML_modules.py`
 Learned components. `skills/knowledge/12_machine_learning/learned_classifiers_and_the_likelihood_ratio.md`
@@ -63,7 +58,7 @@ on real noise.
 `numpy`, `scipy`, `h5py`, `lalsuite`, `matplotlib`, and cluster tooling. Public LVK strain
 is fetched by `download_data.py`.
 
-## Relationship to the papers already in this repository
+## Papers
 
-Layer 07's references cite arXiv:2405.17400 on mode-by-mode filtering and arXiv:2310.15233
-on higher-harmonic template banks. **This is the code behind them.**
+This is the code behind arXiv:2405.17400 on mode-by-mode filtering and arXiv:2310.15233 on
+higher-harmonic template banks.

@@ -24,8 +24,8 @@ related: [gwModels, gwGenealogy, gwsurrogate, sxs, pyseobnr]
 Where `gwModels.remnants` evaluates a published fit at a point in parameter space,
 `gw_remnant` computes remnant properties from the waveform itself: it forms `dh/dt` for
 every mode, builds the energy, linear-momentum and angular-momentum fluxes, and
-integrates them. The answer therefore inherits the accuracy and the systematics of the
-waveform you feed it.
+integrates them. The answer inherits the accuracy and the systematics of the input
+waveform.
 
 ## Links
 
@@ -64,18 +64,18 @@ calc.print_remnants()
 ## Conventions and traps
 
 - `GWRemnantCalculator` inherits from every calculator class through a diamond MRO, so
-  instantiating it runs the whole pipeline. That is convenient and it is also why a
-  single bad mode can poison quantities you did not ask for.
+  instantiating it runs the whole pipeline, and a single bad mode can corrupt quantities
+  you did not ask for.
 - The remnant spin is `chi(t) = (L_initial + S1 + S2 - J_rad) / M(t)^2`, so it is only as
-  good as the **PN initial angular momentum**, which is a separate model with its own
+  good as the PN initial angular momentum, which is a separate model with its own
   validity range (circular to 5PN with an NR-calibrated pseudo-5PN term, aligned-spin to
   3PN, eccentric to 3PN). For a system outside that range the flux integral is fine and
   the initial condition is not.
-- Mode content matters. Kick in particular converges slowly in `l`; a truncated mode set
-  gives a converged-looking number that is wrong.
+- Kick converges slowly in `l`; a truncated mode set gives a converged-looking number
+  that is wrong.
 - Noisy input (BHPT or under-resolved NR) makes `dh/dt` far noisier than `h`. The
-  optional spline filtering exists for this and changes the answer, so report whether it
-  was on.
+  optional spline filtering addresses this and changes the answer; report whether it was
+  on.
 - `t = 0` is the peak of the `(2,2)` amplitude in the bundled waveform generators. Input
   from elsewhere is not automatically shifted.
 - Waveform generation is dependency-injected: you load the surrogate module and pass it
@@ -83,13 +83,12 @@ calc.print_remnants()
 
 ## Structure
 
-`CODEMAP.md` in this directory maps the calculator classes, and gives the class
-hierarchy explicitly, which is the fastest way to see what a given method has already
-computed by the time it runs.
+`CODEMAP.md` in this directory maps the calculator classes and gives the class hierarchy,
+which shows what a given method has already computed by the time it runs.
 
 ## Falling back to exploration
 
-Mapped against **gw_remnant 0.4.0** (repository state of 2026-08-19).
+Mapped against gw_remnant 0.4.0 (repository state of 2026-08-19).
 
 ```python
 import gw_remnant
@@ -98,4 +97,4 @@ print(getattr(gw_remnant, "__version__", "?"), gw_remnant.__file__)
 
 Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
 signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+cannot do something.

@@ -1,11 +1,6 @@
-# gwfast — Code Map
+# gwfast: code map
 
-> **Provenance.** Mapped against gwfast 1.1.2, commit `8488749`, dated 2025-07-09, read
-> 2026-09-02. Every path below is relative to the repository root. No path here is tied
-> to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gwfast 1.1.2, commit `8488749`, dated 2025-07-09, read 2026-09-02. Paths are relative to the repository root. Where the installed code disagrees with this map, the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -35,8 +30,8 @@ gwfast/
 
 ## Module guide
 
-### `signal.py` — `GWSignal`
-One detector, L-shaped or triangular. The core methods:
+### `signal.py`: `GWSignal`
+One detector, L-shaped or triangular. Core methods:
 
 | method | does |
 |---|---|
@@ -51,35 +46,35 @@ One detector, L-shaped or triangular. The core methods:
 
 `_tabulateIntegrals` and `_make_SNRig_interpolator` precompute integrals used by the
 signal-to-noise calculation. `_init_jax` sets up the JAX configuration, including
-double precision, which is not JAX's default and matters here.
+double precision, which is not JAX's default.
 
-### `network.py` — `DetNet`
+### `network.py`: `DetNet`
 A dictionary of `GWSignal` objects. `SNR` and `FisherMatr` combine across detectors,
 `optimal_location` finds the best sky position for a given coalescence time, and
 `WFOverlap` computes the overlap between two waveform models, which is the mismatch
 machinery of `skills/knowledge/07_detection_and_inference/mismatch_in_practice.md`
 in network form.
 
-### `waveforms.py` — the models
+### `waveforms.py`: the models
 `WaveFormModel` is the abstract base, closely related to the one in
 [`../WF4Py/CODEMAP.md`](../WF4Py/CODEMAP.md). Concrete models: `NewtInspiral`,
 `TaylorF2_RestrictedPN`, `IMRPhenomD`, `IMRPhenomD_NRTidalv2`, `IMRPhenomHM`,
-`IMRPhenomNSBH`. Two wrappers reach outside: **`LAL_WF` wraps LALSuite approximants**
-and **`TEOBResumSPA_WF` wraps TEOBResumS**, so a forecast can use a model this package
-does not implement, at the cost of losing automatic differentiation for it.
+`IMRPhenomNSBH`. Two wrappers reach outside: `LAL_WF` wraps LALSuite approximants and
+`TEOBResumSPA_WF` wraps TEOBResumS, so a forecast can use a model this package does not
+implement, at the cost of losing automatic differentiation for it.
 
-### `fisherTools.py` — do not skip this
-Covariance from Fisher, **inversion error and condition number**, marginalisation over
+### `fisherTools.py`: covariance and conditioning
+Covariance from Fisher, inversion error and condition number, marginalisation over
 nuisance parameters, localisation area, and plotting. `RegularGridInterpolator_JAX` is
-here too. The reason this module is large is that inverting a Fisher matrix is the step
-where a forecast quietly stops being meaningful.
+here too. Inverting a Fisher matrix is the step where a forecast can stop being meaningful
+with no warning raised.
 
-### `gwfastGlobals.py` — geometry and data paths
+### `gwfastGlobals.py`: geometry and data paths
 The `detectors` dictionary with latitude, longitude, arm azimuth and shape for each
-site, plus the resolved paths to `psds/` and `WFfiles/`. **This is the file to read
-before comparing a network response against `lal`.**
+site, plus the resolved paths to `psds/` and `WFfiles/`. Read it before comparing a
+network response against `lal`.
 
-### `population/` — hyperparameter forecasts
+### `population/`: hyperparameter forecasts
 `POPmodels.py` and `popdistributions/` define mass, spin and rate distributions;
 `POPFisher.py` computes the Fisher matrix for the population hyperparameters;
 `generate_pdraw/` draws catalogues. This is the forecasting counterpart of
