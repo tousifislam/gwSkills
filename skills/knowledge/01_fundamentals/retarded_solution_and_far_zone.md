@@ -13,10 +13,9 @@ checks: null
 
 ## Purpose
 
-Solve the sourced linearized Einstein equation for the metric perturbation
-produced by an arbitrary stress-energy distribution, then reduce the exact
-retarded integral to its leading term using two separate approximations that are
-routinely conflated.
+The retarded solution Eq. (4.6) reduces to `hbar_ij = (4/r) INT d^3x' T^ij(t - r, x')`
+(Eq. 4.9) through two separate approximations: far zone, error `~ L/r`, and slow
+motion, error `~ v`.
 
 ## Core equations
 
@@ -49,8 +48,8 @@ using `|x - x'| = r - n_i x'^i + O(1/r)` with `n = x/r`:
 
 ## Output
 
-`hbar_ij(t, x)` in Lorenz gauge. This is the **first term of a multipolar
-expansion**, not the expansion itself.
+`hbar_ij(t, x)` in Lorenz gauge: the first term of a multipolar expansion, not
+the expansion itself.
 
 ## Assumptions and domain of validity
 
@@ -71,13 +70,12 @@ used freely when raising indices on `T^ij` in Eq. (4.7). See
 ## Failure modes
 
 1. **Treating the far-zone and slow-motion approximations as one.** They have
-   different error scalings and a source can satisfy one superbly while violating
-   the other. A binary neutron star merging at 100 Mpc has `L/r ~ 1e-20` and
-   `v ~ 0.3`. The expansion that fails is the second one, and it fails at the
-   30 percent level, which is why post-Newtonian theory exists.
+   different error scalings. A binary neutron star merging at 100 Mpc has
+   `L/r ~ 1e-20` and `v ~ 0.3`, so slow motion fails at the 30 percent level;
+   post-Newtonian theory corrects it.
 2. **Calling Eq. (4.9) "the multipole expansion".** It is one term. The higher
-   terms come from expanding the retarded time argument, which is exactly the
-   approximation labelled slow motion above.
+   terms come from expanding the retarded time argument, the slow-motion
+   approximation above.
 3. **Choosing the advanced Green's function** by a sign slip in Eq. (4.5), giving
    a solution that converges on the source rather than propagating from it. The
    retarded choice is a boundary condition imposed by hand, not a consequence of

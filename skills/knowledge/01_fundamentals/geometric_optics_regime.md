@@ -13,9 +13,10 @@ checks: null
 
 ## Purpose
 
-Supply the missing ingredient: a *unique*, locally measurable split of a metric
-into background plus gravitational wave. This is the only circumstance in which
-`FH` regards a gravitational wave as being defined at all.
+When `lambda << L`, averaging over scales between `lambda` and `L` gives a
+*unique*, locally measurable split of a metric into background plus gravitational
+wave (Eqs. 5.19-5.20). `FH` regards a gravitational wave as defined only in this
+regime.
 
 ## The definition
 
@@ -28,8 +29,8 @@ g^B_ab = < g_ab >                                             [FH Eq. (5.19)]
 eps h_ab = g_ab - g^B_ab                                      [FH Eq. (5.20)]
 ```
 
-The angular brackets denote an average over lengthscales **large compared to
-`lambda` and small compared to `L`**. A covariant definition of such averaging is
+The angular brackets denote an average over lengthscales large compared to
+`lambda` and small compared to `L`. A covariant definition of such averaging is
 due to Brill and Hartle. [`FH` Eq. (5.19) and Ref. 53]
 
 `FH` offers the analogy of an orange: an overall roughly spherical curvature,
@@ -48,9 +49,8 @@ eps h <~ lambda / L                                           [FH Eq. (5.21)]
 ```
 
 Since `lambda << L`, the perturbation is automatically small compared to the
-background, which is what licenses using the linear formalism of
-[[curved-background-perturbations]]. **The smallness of `h` is a consequence of
-the scale separation, not an independent assumption.**
+background, so the linear formalism of [[curved-background-perturbations]]
+applies. The smallness of `h` follows from the scale separation.
 
 ## The GW Riemann tensor
 
@@ -62,7 +62,7 @@ on scales `>~ L`,
 eps delta R_abcd = R_abcd - < R_abcd >                        [FH Eq. (5.24)]
 ```
 
-This is the **GW Riemann tensor**, obtained by the same unique and local procedure
+This is the GW Riemann tensor, obtained by the same unique and local procedure
 as the metric perturbation itself.
 
 Its operational meaning follows from the equivalence principle. At a point `P`,
@@ -73,26 +73,24 @@ g_ab = eta_ab + O(x^2 / L^2) + eps h_ab + O(eps^2)            [FH Eq. (5.25)]
 ```
 
 so within a region `x << L` the flat-space analysis of Secs. 2 and 3 applies
-directly. **The waveform an observer measures is just the components of the GW
-Riemann tensor in that observer's local proper reference frame.** [`FH` Sec. 5.2]
-That is what connects this section to
-[[geodesic-deviation-and-detector-response]].
+directly. The waveform an observer measures is the components of the GW Riemann
+tensor in that observer's local proper reference frame [`FH` Sec. 5.2], the
+quantity of [[geodesic-deviation-and-detector-response]].
 
 ## When `lambda ~ L`
 
 The split can still be uniquely defined in some cases, for instance when the
 background is static, as for perturbations of a star, or homogeneous, as for FRW.
-**But the perturbations are then not gravitational waves**, even though their
+The perturbations are then not gravitational waves, even though their
 evolution is computed with the same linearized Einstein equation. [`FH` Sec. 5.2]
 
-`FH` gives the inflationary example, and it is the sharpest statement in the
-section:
+`FH` gives the inflationary example:
 
 - Early in inflation a mode has `lambda` smaller than the Hubble scale `L`. It is
-  inside the horizon, excitations are locally measurable, and it **is** a
+  inside the horizon, excitations are locally measurable, and it is a
   gravitational wave.
 - As inflation proceeds the wavelength redshifts past `L`. The mode is outside the
-  horizon, excitations are **not** locally measurable, and it is **not** a
+  horizon, excitations are not locally measurable, and it is not a
   gravitational wave.
 - After inflation the mode re-enters the horizon and becomes a gravitational wave
   again.
@@ -100,7 +98,7 @@ section:
 ## Relation to the flat-space definition
 
 For perturbations of flat spacetime, this definition and the TT-piece definition of
-[[gauge-invariant-metric-decomposition]] do **not** always coincide. Far from
+[[gauge-invariant-metric-decomposition]] do not always coincide. Far from
 sources they do. [`FH` Sec. 5.2] The reason is that the TT piece varies on the
 scale `lambda`, which is short compared with the scale `~ r` on which the other
 pieces vary, apart from other dynamic pieces that are smaller by `lambda^2/r^2` or
@@ -108,20 +106,18 @@ more.
 
 ## Failure modes
 
-1. **Calling a super-horizon cosmological mode a gravitational wave.** It is not,
-   by the only definition available.
+1. **Calling a super-horizon cosmological mode a gravitational wave.** It is not
+   one under the `lambda << L` definition.
 2. **Assuming the background-plus-perturbation split is always physical.** Outside
    `lambda << L` it is a choice, not a measurement.
 3. **Averaging on the wrong scale.** The averaging scale must lie between
-   `lambda` and `L`. There is no such scale when `lambda ~ L`, which is precisely
-   why the definition fails there.
+   `lambda` and `L`; none exists when `lambda ~ L`, so the definition fails there.
 4. **Treating `eps h <~ lambda/L` as an assumption to be checked separately.** It
    follows from the scale separation.
 5. **Applying the flat-space TT-piece definition close to a source**, where it does
    not coincide with this one.
 6. **Assuming geometric optics holds everywhere.** It holds sufficiently far from
-   all radiating sources, which is a statement about where, not a universal
-   licence.
+   all radiating sources.
 
 ## Boundary of this source
 

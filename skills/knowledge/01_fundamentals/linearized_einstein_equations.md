@@ -13,8 +13,8 @@ checks: scripts/check_linearized_theory.py
 
 ## Purpose
 
-Reduce the linearized Einstein tensor to a wave operator and write down the
-homogeneous solutions.
+In Lorenz gauge the linearized Einstein equation is `box hbar_ab = -16 pi T_ab`
+(Eq. 2.15), with vacuum solutions plane waves obeying `omega = |k|`.
 
 ## Core equations
 
@@ -39,21 +39,20 @@ omega = |k|,   k^a = (omega, k),   k^a A_ab = 0
 The constraint `k^a A_ab = 0` follows from the Lorenz condition. `A_ab(k)` is
 otherwise arbitrary and independent of `x` and `t`.
 
-## Consequences to hold on to
+## Consequences
 
-- **`omega = |k|` exactly.** Gravitational waves propagate at `c` with no
+- `omega = |k|` exactly. Gravitational waves propagate at `c` with no
   dispersion in linearized general relativity. Any dispersive propagation, from a
   graviton mass or a modified theory, is outside this framework.
-- **Equation (2.14) holds only in Lorenz gauge.** Outside it the other three terms
+- Equation (2.14) holds only in Lorenz gauge. Outside it the other three terms
   of Eq. (2.7) survive.
-- **All ten components of `hbar_ab` obey wave equations here.** This is the single
-  most misleading feature of the Lorenz-gauge formulation, and it is a gauge
-  artifact. Only the transverse-traceless part is radiative in every gauge. See
-  [[poisson-vs-wave-equations]], which is the file that settles it.
+- All ten components of `hbar_ab` obey wave equations here. This is a gauge
+  artifact: only the transverse-traceless part is radiative in every gauge. See
+  [[poisson-vs-wave-equations]].
 - The Lorenz condition removes 4 of the 10 components of `A_ab`, leaving 6. TT
   gauge cuts that to 2. See [[transverse-traceless-gauge]].
 - Consistency of Eq. (2.10) with Eq. (2.15) requires `d^a T_ab = 0`, the flat-space
-  conservation law, which is what forbids self-gravitating sources. See
+  conservation law, which forbids self-gravitating sources. See
   [[self-gravitating-sources]].
 
 ## Inputs and output
@@ -72,15 +71,17 @@ Input: `T_ab`, or vacuum. Output: `hbar_ab` in Lorenz gauge, from which
 ## Failure modes
 
 1. **Using `G_ab = -(1/2) box hbar_ab` outside Lorenz gauge.**
-2. **Concluding from Eq. (2.15) that every metric component radiates.** The
-   central error this layer exists to prevent. See
-   [[poisson-vs-wave-equations]].
+2. **Concluding from Eq. (2.15) that every metric component radiates.** Only the
+   TT part does. See [[poisson-vs-wave-equations]].
 3. **Sign errors in `-16 pi`** from an opposite metric signature or an opposite
    sign convention for `box`.
-4. **Forgetting `d^a T_ab = 0` is required, not optional.** It is a consistency
-   condition on the source, not a physical input one may relax.
+4. **Treating `d^a T_ab = 0` as optional.** It is a consistency condition on the
+   source.
 5. **Assuming a dispersion relation other than `omega = |k|`** while still using
    these equations.
+
+Checked in `scripts/check_linearized_theory.py`: `check_dispersion_relation`,
+`check_wave_operator_sign`, `check_tt_wave_is_a_vacuum_solution`.
 
 ## Boundary of this source
 

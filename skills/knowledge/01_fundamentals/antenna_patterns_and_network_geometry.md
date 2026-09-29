@@ -15,11 +15,10 @@ checks:
 
 ## Purpose
 
-`geodesic_deviation_and_detector_response.md` establishes *why* `R_itjt` is the
-measured quantity. This file supplies the **geometry** that turns it into a number:
-the detector tensor, the antenna patterns, their sky averages, and the network timing
-that follows. It exists because two of these results are routinely quoted in a form
-that is wrong for detectors now being built.
+The sky- and polarization-averaged response is `<F+^2> = (1/5) sin^2(zeta)`, which is
+`3/20`, not `1/5`, for Einstein Telescope's 60-degree arms. The detector tensor,
+antenna patterns and network delays below turn the `R_itjt` of
+`geodesic_deviation_and_detector_response.md` into a number.
 
 ## Core equations
 
@@ -37,48 +36,47 @@ F+ = D_ij e+_ij          Fx = D_ij ex_ij
 ```
 
 `ABCF` Eqs. (B11)-(B17) build `nx`, `ny` from the site's geodetic position and arm
-azimuths, and everything below is **[verified]** by reconstructing `lal`'s stored
-`detector.response` from site geometry alone.
+azimuths. Everything below reconstructs `lal`'s stored `detector.response` from site
+geometry alone.
 
 ## Sky averaging: the `1/5` is conditional
 
-Averaging over sky **and** polarization angle,
+Averaging over sky and polarization angle,
 
 ```
 < F+^2 >  =  < Fx^2 >  =  (1/5) sin^2(zeta)
 ```
 
-with `zeta` the **opening angle between the arms**. For a 90-degree interferometer
+with `zeta` the opening angle between the arms. For a 90-degree interferometer
 this is the familiar `1/5`.
 
-This result is standard but is **not** in `ABCF`, so rather than cite a closed
-textbook it is established here by direct numerical averaging over a `150 x 300` sky
-grid with the `psi` average done analytically. **[verified]**:
+This result is standard but is not in `ABCF`. It is established here by direct
+numerical averaging over a `150 x 300` sky grid with the `psi` average done
+analytically:
 
 | Detector | opening angle | `<F+^2>` |
 |---|---|---|
 | H1 | 90.0000 deg | 0.200000 |
 | V1 | 90.0000 deg | 0.199999 |
 | K1 | 90.0005 deg | 0.200001 |
-| **E1 (Einstein Telescope)** | **60.0000 deg** | **0.150000** |
+| E1 (Einstein Telescope) | 60.0000 deg | 0.150000 |
 
-**Einstein Telescope's arms open at 60 degrees, so its sky average is `3/20`, not
-`1/5`**, and `sin^2(60 deg)/5 = 0.150000` reproduces it exactly. **Using `1/5` for ET
-overestimates the single-interferometer response by 33 percent**, and the same applies
-to any triangular geometry.
+Einstein Telescope's arms open at 60 degrees, so its sky average is `3/20`, and
+`sin^2(60 deg)/5 = 0.150000` reproduces it exactly. Using `1/5` for ET overestimates
+the single-interferometer response by 33 percent, and the same applies to any
+triangular geometry.
 
-**The `psi` average is not optional.** At fixed `psi` the sky averages of `F+^2` and
-`Fx^2` genuinely differ; only after averaging over `psi` do they agree.
+At fixed `psi` the sky averages of `F+^2` and `Fx^2` differ; they agree only after
+averaging over `psi`.
 
 ## Blind spots are real, and polarization-independent
 
 Minimizing `F+^2 + Fx^2` over 50,000 random sky positions for H1 reaches below `1e-4`,
-which is zero to sampling resolution. **[verified]**
+which is zero to sampling resolution.
 
-Because **`F+^2 + Fx^2` is independent of `psi`**, a source at a null is invisible to
-that detector **at every polarization angle**. **This cannot be averaged away.** It is
-the concrete reason a single detector cannot localize, and why a two-detector network
-has degenerate sky regions.
+Because `F+^2 + Fx^2` is independent of `psi`, a source at a null is invisible to
+that detector at every polarization angle. This is why a single detector cannot
+localize, and why a two-detector network has degenerate sky regions.
 
 ## Network timing
 
@@ -89,8 +87,8 @@ direction `s`:
 dt  =  -( d . s ) / c
 ```
 
-**[verified]** to `1e-15 s` against `lal.TimeDelayFromEarthCenter`. Maximum
-inter-detector delays, **[verified]**:
+agrees to `1e-15 s` with `lal.TimeDelayFromEarthCenter`. Maximum inter-detector
+delays:
 
 | pair | baseline | max delay | baseline light time |
 |---|---|---|---|
@@ -98,10 +96,10 @@ inter-detector delays, **[verified]**:
 | H1-V1 | 8180.7 km | 27.282 ms | 27.288 ms |
 | L1-V1 | 7929.0 km | 26.445 ms | 26.448 ms |
 
-The maximum tracks the baseline light-travel time to better than 0.03 percent, as it
-must, the extremum occurring for a source along the baseline. **Use this as a sanity
-check: a recovered delay exceeding the baseline light time is unphysical**, and is a
-common symptom of a sign error in the Greenwich hour angle.
+The maximum tracks the baseline light-travel time to better than 0.03 percent, the
+extremum occurring for a source along the baseline. A recovered delay exceeding the
+baseline light time is unphysical, and is a common symptom of a sign error in the
+Greenwich hour angle.
 
 ## Inputs and output
 
@@ -111,16 +109,20 @@ tensor; a sky direction `(ra, dec)`, a polarization angle `psi`, and a GPS time.
 
 `lal.CachedDetectors` holds 20 entries indexed by `lal.LALDetectorIndex*`, including
 current instruments, historical ones, resonant bars and four Einstein Telescope
-entries. **Select by `frDetector.prefix`, not by index**, for code that survives a
+entries. Select by `frDetector.prefix`, not by index, for code that survives a
 LALSuite update.
 
 ## Conventions
 
 `ABCF` Eq. (B17) writes the arm direction with `cos(psi_x)` on the East basis vector,
 so its azimuth is measured North of East, while `LAL` stores compass azimuths from
-North towards East: `azimuth_LAL = pi/2 - psi_ABCF`. **[verified]** by reconstruction.
-The polarization angle agrees exactly, `psi_LAL = +psi_ABCF`, **[verified]** to
-`4.4e-16`.
+North towards East: `azimuth_LAL = pi/2 - psi_ABCF`. The polarization angle agrees,
+`psi_LAL = +psi_ABCF`, to `4.4e-16`.
+
+Checked in `scripts/check_antenna_patterns.py`: `check_tensor_reconstruction`,
+`check_arm_opening_angles`, `check_sky_average_depends_on_opening_angle`,
+`check_psi_independence_of_power`, `check_nulls_exist`, `check_network_delay_bound`,
+`check_lal_uses_the_abcf_polarization_angle`, `check_lal_azimuth_is_measured_from_north`.
 
 ## Failure modes
 
@@ -139,7 +141,7 @@ The polarization angle agrees exactly, `psi_LAL = +psi_ABCF`, **[verified]** to
 
 ## Boundary of this source
 
-Everything here is the **long-wavelength limit**, valid while the arm length is much
+Everything here is the long-wavelength limit, valid while the arm length is much
 shorter than the gravitational wavelength; the transfer function that rolls off as
 `L` approaches `lambda`, needed for LISA and for kHz analysis, is not covered.
 `ABCF` treats interferometers only, so resonant-bar detector tensors are outside it,
@@ -149,8 +151,8 @@ as is time-delay interferometry for space-based detectors.
 
 Anderson, W. G., Brady, P. R., Creighton, J. D. E. and Flanagan, E. E. (2001). "An
 excess power statistic for detection of burst sources of gravitational radiation."
-*Phys. Rev. D* **63**, 042003. arXiv:gr-qc/0008066. **Open access.** Appendix B.
+*Phys. Rev. D* **63**, 042003. arXiv:gr-qc/0008066. Open access. Appendix B.
 
-This is the reference `lal/DetResponse.h` names for its detector response algorithm.
+`lal/DetResponse.h` names this reference for its detector response algorithm.
 All `LAL` claims are established by numerical experiment in
 `scripts/check_antenna_patterns.py`, against LALSuite 7.26.

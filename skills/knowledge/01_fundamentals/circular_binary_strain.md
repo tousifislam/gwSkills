@@ -13,9 +13,9 @@ checks: scripts/check_circular_binary.py
 
 ## Purpose
 
-Evaluate the quadrupole formula for the canonical source: two point masses on a
-circular Newtonian orbit. This is the first quantitative waveform in the theory
-and the bridge to layer 02.
+The quadrupole formula for two point masses on a circular Newtonian orbit gives
+`h = 4 M_chirp^(5/3) Omega^(2/3) / r` on the orbital axis, at `f_GW = 2 f_orb`.
+This is the bridge to layer 02.
 
 ## Core equations
 
@@ -36,7 +36,7 @@ d^2 Ibar_ij/dt^2 = -2 Omega^2 mu R^2  [  cos(2 Omega t)   sin(2 Omega t)  0 ]
                                                              [FH Eq. (4.42)]
 ```
 
-Evaluated **on the `z` axis**, where the projection operators only remove the `zj`
+Evaluated on the `z` axis, where the projection operators only remove the `zj`
 components:
 
 ```
@@ -56,15 +56,14 @@ h ~ 1e-21 (M / 2 M_sun)^(5/3)   (1 hour / P)^(2/3)  (1 kpc / r)
 h ~ 1e-22 (M / 2.8 M_sun)^(5/3) (0.01 s / P)^(2/3)  (100 Mpc / r)
 ```
 
-with `P = 2 pi / Omega` the **orbital** period.
+with `P = 2 pi / Omega` the orbital period.
 
 ## Two facts the paper leaves implicit
 
 **1. The GW frequency is twice the orbital frequency.** `Ibar_ij` is quadratic in
 the coordinates, so its second derivative oscillates at `2 Omega`, visible
-directly in Eq. (4.42). Therefore `f_GW = 2 f_orb`. **[verified]** This is the
-factor of 2 that catches readers moving between sources, and it is the
-single most common source of a factor of 4 in a PN expansion parameter.
+directly in Eq. (4.42). Therefore `f_GW = 2 f_orb`. This factor of 2 is a common
+source of a factor of 4 in a PN expansion parameter.
 
 **2. Equation (4.43) already contains the chirp mass.** With
 `M_chirp = (m1 m2)^(3/5) / M^(1/5) = mu^(3/5) M^(2/5)`,
@@ -74,27 +73,30 @@ mu M^(2/3) = M_chirp^(5/3)      exactly                      **[verified]**
 ```
 
 so Eq. (4.43) is `h = 4 M_chirp^(5/3) Omega^(2/3) / r`. The paper never names the
-chirp mass, but this is the combination, and it is why the amplitude depends on
-only one mass parameter at leading order. Layer 02 attaches here.
+chirp mass, but this combination is why the amplitude depends on only one mass
+parameter at leading order.
 
 ## Two typographical errors in v3
 
-Both are demonstrable from the paper's own definitions, and both survive into the
-corrected v3.
+Both can be demonstrated from the paper's own definitions, and both survive into the corrected v3.
 
 **Eq. (4.41), the `(2,2)` entry** is printed as `cos^2(Omega t) - 1/3`. It must be
 `sin^2(Omega t) - 1/3`. As printed the tensor has trace
 `mu R^2 (2 cos^2(Omega t) - 1)`, which is non-zero, contradicting Eq. (4.19) which
-defines this object to be trace free. **[verified]** The printed Eq. (4.42) is the
-second derivative of the **corrected** Eq. (4.41), which confirms the error is in
-typesetting rather than in the physics.
+defines this object to be trace free. The printed Eq. (4.42) is the second
+derivative of the corrected Eq. (4.41), so the error is in typesetting.
 
 **Eq. (4.42), the `(2,1)` entry** is printed as `-sin(2 Omega t)`. It must be
 `+sin(2 Omega t)`. As printed the matrix is not symmetric, which is impossible for
-a second moment of a mass distribution built from Eq. (4.17). **[verified]**
+a second moment of a mass distribution built from Eq. (4.17).
 
 Neither error propagates into Eq. (4.43), because that quotes the magnitude of a
 typical non-zero component and the diagonal entries are correct.
+
+Checked in `scripts/check_circular_binary.py`: `check_gw_frequency_is_twice_orbital`,
+`check_chirp_mass_identity`, `check_printed_4_41_has_nonzero_trace`,
+`check_corrected_4_41_is_trace_free`, `check_printed_4_42_is_asymmetric`,
+`check_corrected_4_42_follows_from_4_39`.
 
 ## Inputs
 
@@ -102,31 +104,31 @@ typical non-zero component and the diagonal entries are correct.
 |---|---|
 | `m1`, `m2` | component masses, giving `M = m1 + m2` and `mu = m1 m2 / M` |
 | `R` | orbital separation, or equivalently `Omega` via Kepler |
-| `Omega` | orbital angular frequency, **not** the GW angular frequency |
+| `Omega` | orbital angular frequency, not the GW angular frequency |
 | `r` | distance to the observer |
 
 ## Output
 
 `h`, the magnitude of a typical non-zero component of `h^TT_ij`, dimensionless,
-for an observer **on the orbital angular momentum axis**.
+for an observer on the orbital angular momentum axis.
 
 ## Assumptions and domain of validity
 
 1. Everything inherited from [[quadrupole-formula]]: weak field, slow motion,
    radiation zone, leading multipole.
-2. **Circular orbit.** No eccentricity.
-3. **Newtonian orbital dynamics**, via Kepler's third law. The orbit is treated as
+2. Circular orbit. No eccentricity.
+3. Newtonian orbital dynamics, via Kepler's third law. The orbit is treated as
    fixed; there is no radiation reaction here, so no inspiral and no chirp.
-4. **Point masses.** No tides, no spins, no finite-size effects.
-5. **Observer on the `z` axis.** This is the critical one. See below.
+4. Point masses. No tides, no spins, no finite-size effects.
+5. Observer on the `z` axis. See failure mode 1.
 
 ## Failure modes
 
 1. **Quoting Eq. (4.43) as a sky-averaged or inclination-averaged amplitude.** It
-   is evaluated on the orbital angular momentum axis, that is face-on, which is
-   the **optimal** orientation. An edge-on binary at the same distance is weaker,
-   and the sky-and-inclination average is smaller still. Using Eq. (4.43) for a
-   population estimate overestimates it.
+   is evaluated on the orbital angular momentum axis, that is face-on, the optimal
+   orientation. An edge-on binary at the same distance is weaker, and the
+   sky-and-inclination average is smaller still. Using Eq. (4.43) for a population
+   estimate overestimates it.
 2. **Reading `P` in Eq. (4.45) as the GW period.** It is the orbital period,
    `P = 2 pi / Omega`. The GW period is `P/2`.
 3. **Reading `M^(5/3)` in Eq. (4.44) as the chirp mass scaling in general.** That
@@ -140,9 +142,9 @@ for an observer **on the orbital angular momentum axis**.
 
 ## Boundary of this source
 
-`FH` gives the amplitude only. There is **no** inclination dependence, **no**
-`(1 + cos^2 iota)/2` and `cos iota` polarization factors, **no** energy loss,
-**no** `dOmega/dt`, and **no** chirp. Those are Peters & Mathews (1963) and
+`FH` gives the amplitude only. There is no inclination dependence, no
+`(1 + cos^2 iota)/2` and `cos iota` polarization factors, no energy loss,
+no `dOmega/dt`, and no chirp. Those are Peters & Mathews (1963) and
 Peters (1964) for the leading order, and Blanchet's *Living Reviews* for the
 series. Layer 02.
 

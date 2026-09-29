@@ -15,7 +15,7 @@ issue edited by Richard Price and Jorge Pullin.
 |---|---|---|
 | v1 | 12 Jan 2005 | Eq. (4.23) wrong |
 | v2 | 30 Apr 2005 | Eq. (4.23) wrong |
-| **v3** | **5 Oct 2005** | **corrected, use this** |
+| v3 | 5 Oct 2005 | corrected, use this |
 | New J. Phys. 7, 204 | 2005 | Eq. (4.23) wrong; erratum published separately |
 
 The arXiv comment field for v3 reads: *"49 pages, 3 figures. For special issue of
@@ -28,15 +28,13 @@ v1, v2, published:  h^TT_ij = (2/r) Ibar_kl'' P_ik P_jl
 v3:                 h^TT_ij = (2/r) Ibar_kl'' [P_ik P_jl - (1/2) P_kl P_ij]
 ```
 
-**The DOI resolves to the uncorrected version.** Anyone following the citation to
-the journal, including any agent doing retrieval, gets a quadrupole formula that
-is transverse but not traceless. This is documented in
-`../tt_projection_operator.md` and reproduced by
-`../scripts/check_quadrupole_erratum.py`.
+The DOI resolves to the uncorrected version, whose quadrupole formula is
+transverse but not traceless. Documented in `../tt_projection_operator.md` and
+reproduced by `../scripts/check_quadrupole_erratum.py`.
 
 ### Two further typographical errors, still present in v3
 
-Both are demonstrable from the paper's own definitions and are reproduced by
+Both can be demonstrated from the paper's own definitions and are reproduced by
 `../scripts/check_circular_binary.py`.
 
 - **Eq. (4.41)**, the `(2,2)` entry, prints `cos^2(Omega t) - 1/3` where it must be
@@ -64,8 +62,8 @@ component.
 
 ## Cross-checking references, not sources
 
-These were consulted to confirm that a result is standard. No content in this
-layer is constructed from them, and they are not redistributed.
+Consulted to confirm that a result is standard; no content is constructed from
+them, and they are not redistributed.
 
 - Misner, Thorne & Wheeler (1973), *Gravitation*, Ch. 35, for the second-order
   Einstein tensor and the Isaacson construction. `FH` cites Eq. (35.58b).
@@ -84,9 +82,7 @@ layer is constructed from them, and they are not redistributed.
 
 ## Supplied elsewhere in this repository
 
-`FH` stops where it stops. These were named as absences when this layer was
-written and have since been covered; the pointers are here so a reader following a
-boundary section is not sent looking for something that already exists.
+Results named as absent from `FH` in boundary sections, and where they are now covered.
 
 | Named as missing | Now in |
 |---|---|
@@ -104,7 +100,7 @@ names it; `chirp_mass.md` verifies the identity and names it.
 ## `ABCF`
 
 Anderson, W. G., Brady, P. R., Creighton, J. D. E. and Flanagan, E. E. (2001).
-*Phys. Rev. D* **63**, 042003. arXiv:gr-qc/0008066. **Open access.** Appendix B only;
+*Phys. Rev. D* **63**, 042003. arXiv:gr-qc/0008066. Open access. Appendix B only;
 the body of the paper is about burst detection statistics and is not used.
 
 | Equation | Content | Knowledge file |
@@ -126,27 +122,25 @@ and must carry squares:
 R(phi) = a^2 / sqrt( a^2 cos^2(phi) + b^2 sin^2(phi) )
 ```
 
-which is the standard WGS-84 normal radius of curvature. **The two agree exactly at
-the equator and at the poles and differ by about 1000 km in between.** The squared
+which is the standard WGS-84 normal radius of curvature. The two agree exactly at
+the equator and at the poles and differ by about 1000 km in between. The squared
 form reproduces `lal` `detector.location` to better than a centimetre for H1, L1 and
 V1; the printed form does not. `scripts/check_antenna_patterns.py` asserts both halves
 of that statement.
 
-**No erratum is known to us.** This is recorded so that a reader following the
-citation is not misled.
+No erratum is known to us.
 
 ### Results stated without a citation
 
 The sky-and-polarization average `<F+^2> = <Fx^2> = sin^2(zeta)/5` is standard but is
-**not** in `ABCF`. Rather than cite a closed textbook it is established by direct
-numerical averaging, including the `sin^2(zeta)` dependence that gives Einstein
+not in `ABCF`. It is established by direct numerical averaging, including the `sin^2(zeta)` dependence that gives Einstein
 Telescope `3/20` rather than `1/5`.
 
 ## Still needed
 
-- **An explicit construction of the pseudotensor `t^ab`** of `FH` Eq. (4.26).
+- An explicit construction of the pseudotensor `t^ab` of `FH` Eq. (4.26).
   Layer 02 records why it is needed, in
   `skills/knowledge/01_fundamentals/self_gravitating_sources.md`, but does not build
   it.
-- **The Teukolsky equation itself**, `FH` Sec. 7 Eq. (7.2). Layer 04 uses its
+- The Teukolsky equation itself, `FH` Sec. 7 Eq. (7.2). Layer 04 uses its
   consequences without deriving it.

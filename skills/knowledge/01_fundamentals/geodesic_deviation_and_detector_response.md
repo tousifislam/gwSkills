@@ -13,8 +13,8 @@ checks: scripts/check_detector_kinematics.py
 
 ## Purpose
 
-Derive the detector response a second time, gauge-invariantly, and identify the
-single quantity a small detector actually measures.
+A small detector measures `R_itjt` only (Eq. 3.10); in TT gauge each arm moves by
+`deltaL^i = (1/2) h^TT_ij L^j_0` and the differential readout recovers `h+`.
 
 ## Core equations
 
@@ -24,7 +24,7 @@ For two nearby geodesics separated by `L^a`, with `L^a u_a = 0`:
 u^b grad_b ( u^c grad_c L^a ) = -R^a_bcd u^b L^c u^d          [FH Eq. (3.7)]
 ```
 
-Evaluate in the **local proper reference frame** of the observer on the first
+Evaluate in the local proper reference frame of the observer on the first
 geodesic, defined by
 
 ```
@@ -53,20 +53,24 @@ deltaL_x / L = + (1/2) h+
 deltaL_y / L = - (1/2) h+                                     [FH Eq. (3.13)]
 ```
 
-**[verified]** The wave acts tidally, squeezing one arm while stretching the
-other, which is why the differential readout of an interferometer is the natural
-observable. In this configuration the detector is sensitive **only to `h+`**; the
-`x` polarization squeezes and stretches along axes rotated by 45 degrees.
+The wave acts tidally, squeezing one arm while stretching the other, so the
+differential readout of an interferometer is the natural observable. In this
+configuration the detector is sensitive only to `h+`; the `x` polarization squeezes
+and stretches along axes rotated by 45 degrees.
 
-**The factor of `1/2` is per arm, not per detector.** Differencing the two arms,
+The factor of `1/2` is per arm, not per detector. Differencing the two arms,
 
 ```
 ( deltaL_x - deltaL_y ) / L = h+
 ```
 
-**[verified]**, so an interferometer recovers the whole of `h+` even though each
-arm moves by `h+/2`. Quoting `h/2` as the detector response double-counts the
-factor.
+so an interferometer recovers the whole of `h+` even though each arm moves by
+`h+/2`. Quoting `h/2` as the detector response double-counts the factor.
+
+Checked in `scripts/check_detector_kinematics.py`:
+`check_geodesic_deviation_gives_the_same_answer`, `check_arms_move_in_opposition`,
+`check_differential_readout_recovers_the_full_strain`,
+`check_cross_polarization_is_at_45_degrees`.
 
 ## The one thing a detector measures
 
@@ -74,23 +78,21 @@ factor.
 theory, so it can be evaluated in whatever coordinates are convenient.
 [`FH` text following Eq. (3.10)]
 
-This has a consequence that no amount of engineering removes. By
-[`FH` Eq. (2.70)],
+By [`FH` Eq. (2.70)],
 
 ```
 R_itjt = -(1/2) hddot^TT_ij + Phi_,ij + Xidot_(i,j) - (1/2) Thetaddot delta_ij
 ```
 
-so `R_itjt` contains time-varying **near-zone** fields alongside the wave. Motions
+so `R_itjt` contains time-varying near-zone fields alongside the wave. Motions
 of bedrock, air, human bodies and, in `FH`'s example, tumbleweeds all contribute
-to the detector output on exactly the same footing as a gravitational wave.
-[`FH` Sec. 3, Refs. 46-48] There is no way for the detector to separate the two
-contributions. This is Newtonian noise. See [[poisson-vs-wave-equations]].
+to the detector output on the same footing as a gravitational wave.
+[`FH` Sec. 3, Refs. 46-48] The detector cannot separate the two contributions:
+this is Newtonian noise. See [[poisson-vs-wave-equations]].
 
 ## Error budget
 
-Two distinct approximations, with different scalings. Both are stated by `FH` and
-both are worth carrying.
+Two distinct approximations, with different scalings, both stated by `FH`.
 
 | Approximation | Fractional error | Origin |
 |---|---|---|
@@ -101,9 +103,13 @@ using `R ~ lambda / sqrt(h)`, so that the wave's curvature scale `R` is much
 larger than the scale `lambda` on which it varies. [`FH` Sec. 3]
 
 For ground-based detectors `L <~ a few km` and `lambda >~ 3000 km`, so both are
-negligible against the fractional distance change `~ h` itself. **For a detector
+negligible against the fractional distance change `~ h` itself. For a detector
 with `L >~ lambda`, LISA among them, this analysis does not apply and other
-techniques are required.** [`FH` Sec. 3]
+techniques are required. [`FH` Sec. 3]
+
+Checked in `scripts/check_detector_kinematics.py`:
+`check_error_budget_is_negligible_for_ground_based`,
+`check_error_budget_fails_for_a_space_based_arm`, `check_curvature_scale_relation`.
 
 ## Assumptions and domain of validity
 
@@ -115,10 +121,10 @@ techniques are required.** [`FH` Sec. 3]
 
 ## Failure modes
 
-1. **Applying Eq. (3.12) to a detector with `L >~ lambda`.** The error is not
-   small and the formula is simply the wrong tool.
+1. **Applying Eq. (3.12) to a detector with `L >~ lambda`.** The error is then
+   not small; other techniques are required.
 2. **Assuming a detector can distinguish a gravitational wave from a nearby mass
-   moving.** It cannot. Both are `R_itjt`.
+   moving.** Both enter as `R_itjt`.
 3. **Forgetting that Eq. (3.13) gives sensitivity to `h+` only** for that specific
    arm orientation. A real detector sees a weighted combination of `h+` and `hx`
    set by the source's sky position and orientation, which is the antenna pattern.
@@ -133,8 +139,8 @@ techniques are required.** [`FH` Sec. 3]
 
 No antenna patterns, no polarization angle, no detector network, no noise curves,
 no time-delay interferometry. `FH` states the physics of a single small detector
-and points elsewhere for the rest. Layer 06, and `antenna-patterns-and-network-geometry` in this
-repository, which is anchored on Anderson, Brady, Creighton & Flanagan (2001).
+and points elsewhere for the rest. Layer 06, and `antenna-patterns-and-network-geometry`,
+which is anchored on Anderson, Brady, Creighton & Flanagan (2001).
 
 ## Source
 

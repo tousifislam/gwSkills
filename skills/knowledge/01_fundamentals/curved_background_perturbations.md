@@ -13,8 +13,9 @@ checks: null
 
 ## Purpose
 
-Redo the linearization of Sec. 2 about an arbitrary vacuum background rather than
-about flat space, and find out which flat-space results survive.
+Redoing the linearization of Sec. 2 about an arbitrary vacuum background gives
+the wave equation Eq. (5.16) in the gauge `grad^B,a h_ab = h = 0` (Eq. 5.15), but
+`h_0a = 0` cannot additionally be imposed.
 
 ## Core equations
 
@@ -60,10 +61,9 @@ grad^B,a h_ab = h = 0                                         [FH Eq. (5.15)]
 can be chosen so that this quantity and its normal derivative vanish, whereupon it
 vanishes everywhere.
 
-**But `h_0a = 0` cannot additionally be imposed.** `FH` states this explicitly in
-a parenthetical following Eq. (5.16). **Transverse-traceless gauge in the
-flat-space sense of [[transverse-traceless-gauge]] does not exist on a curved
-background.**
+`h_0a = 0` cannot additionally be imposed, as `FH` states in a parenthetical
+following Eq. (5.16). Transverse-traceless gauge in the flat-space sense of
+[[transverse-traceless-gauge]] does not exist on a curved background.
 
 ## The wave equation
 
@@ -80,17 +80,17 @@ Eq. (5.16)]:
 2. a coupling to the background curvature hidden in the connection coefficients
    inside `box_B`.
 
-**When `lambda << L`**, these couplings only cause gradual evolution of the wave's
-amplitude and polarization, and the wave travels on null geodesics. That is the
-geometric-optics limit; see [[geometric-optics-regime]].
+When `lambda << L`, these couplings only cause gradual evolution of the wave's
+amplitude and polarization, and the wave travels on null geodesics: the
+geometric-optics limit of [[geometric-optics-regime]].
 
-**Outside that limit** the couplings can be strong, and the perturbation's
+Outside that limit the couplings can be strong, and the perturbation's
 dynamics become strongly coupled to the background's. `FH` gives parametric
 amplification of metric perturbations during inflation as the example.
 
 ## Assumptions and domain of validity
 
-- The background is a **vacuum** solution. `FH` restricts to vacuum regions
+- The background is a vacuum solution. `FH` restricts to vacuum regions
   throughout Sec. 5.
 - The expansion Eq. (5.1) is formal. A given physical situation is one metric
   `g_ab(eps_0)`, not a family, so the split into background plus perturbation is
@@ -110,7 +110,7 @@ amplification of metric perturbations during inflation as the example.
 4. **Using `eta_ab` to raise and lower indices.** Here it is `g^B_ab`, and the
    spatial-index freedom of [[conventions-and-units]] is gone.
 5. **Commuting covariant derivatives.** Their commutator is the background Riemann
-   tensor, which is exactly the term that makes Eq. (5.16) different. It may be
+   tensor, the term that makes Eq. (5.16) different. It may be
    dropped only up to `O(lambda^2/L^2)`; see [[effective-stress-energy-tensor]].
 6. **Calling an inflationary super-horizon mode a gravitational wave.** See
    [[geometric-optics-regime]].

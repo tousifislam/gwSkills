@@ -13,10 +13,9 @@ checks: null
 
 ## Purpose
 
-Establish, without doing the integral, that gravitational radiation begins at
-quadrupole order. The argument is dimensional analysis plus three conservation
-laws, and it is the reason there is no gravitational analogue of electromagnetic
-dipole radiation.
+Dimensional analysis plus conservation of mass-energy, linear momentum and
+angular momentum put the leading radiative strain at
+`h ~ (G/c^4) d^2(M_2)/dt^2 / r` (Eq. 4.38), with no gravitational dipole radiation.
 
 ## Core equations
 
@@ -37,16 +36,14 @@ Each is combined with `r`, `G` and `c` to build a dimensionless strain falling a
 | `M_0` | `h ~ G M_0 / (c^2 r)` [FH Eq. (4.33)] | mass-energy is conserved, so `M_0` cannot vary. This is a Newtonian potential, not a wave |
 | `M_1` | `h ~ (G/c^3) d(M_1)/dt / r` [FH Eq. (4.34)] | `dM_1/dt = P`, the total momentum [FH Eq. (4.35)]. Conserved, and can be set to zero by a boost. Any such term is a gauge artifact [FH Eq. (4.36)] |
 | `S_1` | `h ~ (G/c^4) d(S_1)/dt / r` [FH Eq. (4.37)] | total angular momentum of an isolated system is conserved |
-| `M_2` | `h ~ (G/c^4) d^2(M_2)/dt^2 / r` [FH Eq. (4.38)] | **nothing rejects it** |
+| `M_2` | `h ~ (G/c^4) d^2(M_2)/dt^2 / r` [FH Eq. (4.38)] | nothing rejects it |
 
-Equation (4.38) matches [`FH` Eq. (4.23)] up to numerical factors, which is the
-consistency check on the whole argument.
+Equation (4.38) matches [`FH` Eq. (4.23)] up to numerical factors.
 
-## The point that gets misremembered
+## No dipole radiation: conservation laws
 
-There is no gravitational dipole radiation **because of conservation laws**, not
-because of a symmetry accident and not because gravity is spin-2 in some
-hand-waved sense. Specifically:
+There is no gravitational dipole radiation because of conservation laws, not
+because of a symmetry accident or a loose appeal to spin 2:
 
 - Mass monopole is silenced by conservation of mass-energy.
 - Mass dipole is silenced by conservation of linear momentum. The would-be dipole
@@ -55,15 +52,15 @@ hand-waved sense. Specifically:
   after Eq. (4.36)]
 - Current dipole, that is spin, is silenced by conservation of angular momentum.
 
-The electromagnetic contrast is exact and instructive: the electric dipole
+In electromagnetism the electric dipole
 `INT rho_q x d^3x` has no conservation law forbidding its second derivative,
 because charge can be separated while mass cannot be separated from momentum.
 
 ## Why the prefactor is small
 
 In normal units the prefactor of Eq. (4.38) is `G/c^4`, a small number over a very
-large one. `G/c^4 = 8.26e-45 s^2 / (kg m)`. Interesting sources therefore require
-very large masses in very rapid variation, which is why every realistic source is
+large one. `G/c^4 = 8.26e-45 s^2 / (kg m)`. Detectable sources therefore require
+very large masses in very rapid variation, so every realistic source is
 astrophysical.
 
 ## Assumptions and domain of validity
@@ -76,10 +73,10 @@ astrophysical.
 
 ## Failure modes
 
-1. **Invoking gravitational dipole radiation.** It vanishes, for the reason above.
-   This is among the most common errors in generated GW text.
+1. **Invoking gravitational dipole radiation.** It vanishes by momentum and
+   angular-momentum conservation.
 2. **Concluding that mass-dipole terms are absent from the metric.** They are
-   present. They are not radiative. [`FH` Eq. (4.36) and remark]
+   present but not radiative. [`FH` Eq. (4.36) and remark]
 3. **Using dimensional analysis for a coefficient.** It gives `h ~ G M_2''/(c^4 r)`
    and cannot give the `2` in Eq. (4.18) or the `Lambda` structure of Eq. (4.23).
 4. **Extending the argument to non-isolated systems**, for example a body in an

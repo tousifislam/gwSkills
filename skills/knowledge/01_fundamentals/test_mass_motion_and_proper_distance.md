@@ -13,8 +13,8 @@ checks: scripts/check_detector_kinematics.py
 
 ## Purpose
 
-Answer the question that TT gauge immediately provokes: if free test masses do not
-move in TT coordinates, does a gravitational wave do anything?
+Free test masses stay at fixed TT coordinates, but the proper distance between
+them changes by `deltaL / L ~ (1/2) h^TT_xx` (Eq. 3.6).
 
 ## Core equations
 
@@ -38,13 +38,12 @@ because `h^TT_at = 0` by Eq. (2.18). Hence
 d^2 x^i / dt^2 = 0
 ```
 
-**[verified]** A test mass at rest in TT coordinates stays at rest.
+A test mass at rest in TT coordinates stays at rest.
 
 ## What that does and does not mean
 
-It does **not** mean the wave has no effect. It means the TT coordinates comove
-with the test masses. **In essence the coordinates move with the waves.**
-[`FH` Sec. 3]
+The TT coordinates comove with the test masses; in essence the coordinates move
+with the waves. [`FH` Sec. 3]
 
 The physical quantity is proper distance. For two masses at `z = 0` separated by
 coordinate distance `L_c` along `x`:
@@ -56,9 +55,12 @@ L = INT_0^Lc dx sqrt(g_xx) = INT_0^Lc dx sqrt(1 + h^TT_xx)
 deltaL / L ~ (1/2) h^TT_xx(t, z=0)                            [FH Eq. (3.6)]
 ```
 
-**[verified]** to first order in `h`. The **factor of `1/2`** comes from expanding
-the square root, and it is the reason `h` is called the strain while the fractional
-length change is `h/2`.
+to first order in `h`. The factor of `1/2` comes from expanding the square root:
+`h` is called the strain while the fractional length change is `h/2`.
+
+Checked in `scripts/check_detector_kinematics.py`: `check_gamma_i_tt_vanishes`,
+`check_a_non_tt_gauge_does_move_the_masses`, `check_proper_distance_expansion`,
+`check_strain_is_half_the_metric_perturbation`.
 
 The calculation uses the fact that the coordinate positions are fixed, so the
 limits of integration are constant. In a gauge where the masses move relative to
@@ -74,7 +76,7 @@ The extra phase accumulated by a photon travelling down and back an arm is
 delta_phase = 4 pi deltaL / lambda_photon
 ```
 
-with `lambda_photon` the **light** wavelength, not the gravitational wavelength.
+with `lambda_photon` the light wavelength, not the gravitational wavelength.
 [`FH` Sec. 3]
 
 This holds only if `L << lambda_GW`, so that the metric perturbation does not
@@ -85,9 +87,9 @@ careful analysis is needed.
 ## Assumptions and domain of validity
 
 - TT gauge, hence everything in [[transverse-traceless-gauge]].
-- **Non-relativistic test masses**, `v^i << 1`, used to drop the velocity terms of
+- Non-relativistic test masses, `v^i << 1`, used to drop the velocity terms of
   Eq. (3.2). A relativistic body does not follow Eq. (3.3).
-- **Freely falling**, that is on geodesics. A suspended mirror is free only above
+- Freely falling, that is on geodesics. A suspended mirror is free only above
   its pendulum resonance.
 - First order in `h` throughout, both in Eq. (3.5) and in the phase.
 - `L << lambda_GW` for the phase expression.
@@ -95,9 +97,8 @@ careful analysis is needed.
 ## Failure modes
 
 1. **Concluding that gravitational waves have no effect** because coordinate
-   positions are constant. The classic misreading of TT gauge, and `FH` calls it
-   out explicitly as an illustration of why coordinate-invariant observables
-   matter.
+   positions are constant. Proper distance changes; `FH` uses this misreading to
+   illustrate why observables must be coordinate invariant.
 2. **Dropping the factor of `1/2` in `deltaL/L = h/2`.**
 3. **Computing Eq. (3.5) in a non-TT gauge with fixed integration limits.** The
    limits are constant only because TT coordinates comove with the masses.

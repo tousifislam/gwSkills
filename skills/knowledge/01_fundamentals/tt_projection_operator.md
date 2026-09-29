@@ -13,10 +13,9 @@ checks: scripts/check_tt_projector.py
 
 ## Purpose
 
-Project a symmetric spatial tensor onto the transverse-traceless subspace defined
-by a propagation direction `n`. This is the algebraic operation that turns the
-retarded solution into a physical waveform, and it is where the most consequential
-published error in this paper lives.
+`Lambda_ij,kl(n) = P_ik P_jl - (1/2) P_ij P_kl` projects the retarded solution onto
+the transverse-traceless waveform. The published Eq. (4.23) omits the trace term,
+an error fixed in arXiv v3.
 
 ## Core equations
 
@@ -37,7 +36,7 @@ h^TT_ij = Lambda_ij,kl hbar_kl
 
 ## Algebraic properties
 
-All of these are reproduced by `scripts/check_tt_projector.py`. **[verified]**
+All of these are reproduced by `scripts/check_tt_projector.py`.
 
 ```
 P_ij n_j = 0                    P is transverse
@@ -49,17 +48,22 @@ n_i Lambda_ij,kl = 0            the output is transverse
 Lambda_ij,mn Lambda_mn,kl = Lambda_ij,kl    Lambda is idempotent
 ```
 
-`P_kk = 2` is the fact that makes the `1/2` in Eq. (4.22) the right coefficient,
-and it is the fact people get wrong when they reconstruct the operator from
-memory. The trace subtraction must be `(1/2) P_ij P_kl`, not `(1/3) delta_ij
+`P_kk = 2` makes `1/2` the right coefficient in Eq. (4.22), and is commonly missed
+when the operator is reconstructed from memory. The trace subtraction must be `(1/2) P_ij P_kl`, not `(1/3) delta_ij
 delta_kl`, because the projection lives in the two-dimensional transverse plane,
 not in three-space.
 
-**Consequence worth stating explicitly.** Because `Lambda` annihilates
+Because `Lambda` annihilates
 `delta_kl`, substituting the raw second moment `I_ij` [`FH` Eq. (4.17)] or the
 trace-free quadrupole `Ibar_ij` [`FH` Eq. (4.19)] into the quadrupole formula
-gives **identical** `h^TT_ij`. The trace removal in Eq. (4.19) is bookkeeping. It
-is not what makes the waveform traceless; the projection is.
+gives identical `h^TT_ij`. The trace removal in Eq. (4.19) is bookkeeping; the
+projection makes the waveform traceless.
+
+Checked in `scripts/check_tt_projector.py`: `check_projector_is_transverse`,
+`check_projector_is_idempotent`, `check_projector_trace_is_two`,
+`check_lambda_annihilates_pure_trace`, `check_lambda_output_is_traceless`,
+`check_lambda_output_is_transverse`, `check_lambda_is_idempotent`,
+`check_wrong_trace_coefficient_fails`.
 
 ## The published Eq. (4.23) is wrong
 
@@ -70,15 +74,15 @@ arXiv v1 (12 Jan 2005), v2 (30 Apr 2005), and the published *New J. Phys.* **7**
 h^TT_ij = (2/r) d^2 Ibar_kl(t-r)/dt^2  P_ik P_jl             WRONG
 ```
 
-which is Eq. (4.21), the transverse projection alone. arXiv **v3** (5 Oct 2005)
+which is Eq. (4.21), the transverse projection alone. arXiv v3 (5 Oct 2005)
 corrects it to the full `Lambda`. The arXiv comment field for v3 reads: *"This
 version corrects an important error in Eq. (4.23); an erratum is in press"*.
 
-The consequence is not cosmetic. The wrong form produces an `h^TT_ij` whose trace
+The wrong form produces an `h^TT_ij` whose trace
 is `P_kl Ibar_kl`, which is generally non-zero, so the result is not a TT metric
 perturbation and does not correspond to two polarization states.
 
-**The error is invisible in the paper's own worked example.** For a circular
+The error does not show in the paper's own worked example. For a circular
 binary viewed along the orbital angular momentum axis, `n = z`, the source
 `Ibar_kl` is already traceless and has no `z` components, so
 
@@ -93,13 +97,16 @@ leaves a spurious trace
 tr h^TT(v1) = (2/r) P_kl Ibar_kl'' = 4 mu Omega^2 R^2 cos(2 Omega t) / r
 ```
 
-whose amplitude is `4 mu Omega^2 R^2 / r`, which is **exactly `h` of
-[`FH` Eq. (4.43)]**. **[verified]** The error is not a small correction; the
-unphysical part is the same size as the waveform. This is also why it survived two
-arXiv versions and refereeing: Sec. 4.4 evaluates only on the `z` axis.
+whose amplitude is `4 mu Omega^2 R^2 / r`, exactly `h` of [`FH` Eq. (4.43)]: the
+unphysical part is the same size as the waveform. It survived two arXiv versions
+and refereeing because Sec. 4.4 evaluates only on the `z` axis. The DOI resolves
+to the wrong equation.
 
-Any agent or reader that retrieves this paper through its DOI gets the wrong
-equation.
+Checked in `scripts/check_quadrupole_erratum.py`: `check_v3_is_traceless`,
+`check_v3_is_transverse`, `check_v1_is_not_traceless`,
+`check_forms_agree_on_the_orbital_axis`, `check_forms_differ_off_axis`,
+`check_spurious_trace_is_the_size_of_the_signal`,
+`check_trace_free_input_does_not_rescue_the_v1_form`.
 
 ## Inputs
 
@@ -123,14 +130,14 @@ equation.
 
 ## Conventions
 
-`n` is the direction of **propagation**, from source to observer, not the sky
+`n` is the direction of propagation, from source to observer, not the sky
 direction of the source. These differ by a sign and the confusion is a documented
 failure mode.
 
 ## Failure modes
 
-1. **Using the published or v1/v2 Eq. (4.23).** Transverse but not traceless.
-   Silent on axis, wrong off axis.
+1. **Using the published or v1/v2 Eq. (4.23).** Transverse but not traceless;
+   correct on axis, wrong off axis.
 2. **Reconstructing the trace term as `(1/3) delta_ij delta_kl`.** The correct
    coefficient is `1/2` and the correct tensor is `P_ij P_kl`, because `P_kk = 2`.
 3. **Removing the trace of `I_ij` and assuming that is the TT projection.**
@@ -144,7 +151,7 @@ failure mode.
 
 `FH` uses `Lambda` only in flat space at leading order in `1/r`. The projection
 onto spin-weighted spherical harmonic modes, which is how waveform models
-actually represent the same information, is not in this paper. See
+represent the same information, is not in this paper. See
 [[spherical-harmonic-modes]].
 
 ## Source

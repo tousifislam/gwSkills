@@ -13,20 +13,21 @@ checks: scripts/check_isaacson.py
 
 ## Purpose
 
-Give gravitational waves an energy and momentum content, so that they can curve
-the spacetime they propagate through and be treated like any other matter source.
+The Isaacson tensor `T^GW,eff_ab = (1/32 pi) < grad^B_a h_cd grad^B_b h^cd >`
+(Eq. 5.38) gives gravitational waves an averaged energy-momentum that sources
+background curvature; a plane wave carries `1.5 mW m^-2 (h_0/1e-22)^2 (f/1 kHz)^2`.
 
 ## Why second order is unavoidable
 
 The first-order contribution vanishes on averaging, because the waves oscillate.
-[`FH` Sec. 5.3] So the calculation must go to second order in `eps`. Expanding the
+[`FH` Sec. 5.3] The calculation must go to second order in `eps`. Expanding the
 vacuum Einstein equation with Eq. (5.1) gives, order by order
 [`FH` Eqs. (5.26)-(5.29)], the background equation, the linearized equation, and an
 equation for the second-order perturbation `j_ab`.
 
 Splitting `j_ab` into a slowly varying part `<j_ab>` and a rapidly varying part
 `Delta j_ab` [`FH` Eq. (5.30)], and averaging the second-order equation
-[`FH` Eq. (5.32)], gives an **effective Einstein equation** for the slowly varying
+[`FH` Eq. (5.32)], gives an effective Einstein equation for the slowly varying
 metric:
 
 ```
@@ -57,28 +58,29 @@ T^tt = T^tz = h_0^2 omega^2 <cos^2(omega t - omega z)> / (16 pi)
             = h_0^2 omega^2 / (32 pi)                         [FH Eq. (5.40)]
 ```
 
-**[verified]** Restoring `G` and `c`:
+Restoring `G` and `c`:
 
 ```
 T^tz = 1.5 mW m^-2 ( h_0 / 1e-22 )^2 ( f / 1 kHz )^2          [FH Eq. (5.41)]
 ```
 
-**[verified]** with `f = omega / 2 pi`.
+with `f = omega / 2 pi`. This is a large flux by astronomical standards, despite the tiny `h_0`; `FH` notes it is comparable to the flux of reflected
+sunlight from a full moon. The waves are hard to detect because matter couples to
+them weakly.
 
-**That is a large flux by astronomical standards**, despite the tiny `h_0`. `FH`
-notes it is comparable to the flux of reflected sunlight from a full moon. The
-waves are hard to detect because matter couples to them weakly, not because they
-carry little energy.
+Checked in `scripts/check_isaacson.py`: `check_cos_squared_average`,
+`check_energy_density`, `check_energy_flux_equals_energy_density`,
+`check_flux_in_si_units`, `check_flux_is_astronomically_large`,
+`check_first_order_average_vanishes`.
 
 ## Assumptions and domain of validity
 
-1. **Geometric optics, `lambda << L`.** Everything here presupposes it. See
-   [[geometric-optics-regime]].
-2. **The average is essential.** The angular brackets in Eqs. (5.35), (5.37) and
-   (5.38) are not decoration.
-3. **The averaging scale is `sqrt(lambda L)`**, the geometric mean, which is what
-   makes averaged total derivatives vanish. [`FH` Sec. 5.3]
-4. **Corrections of order `lambda^2/L^2`** are dropped when commuting covariant
+1. Geometric optics, `lambda << L`. See [[geometric-optics-regime]].
+2. The angular brackets in Eqs. (5.35), (5.37) and (5.38) are required; only
+   the averaged quantities are meaningful.
+3. The averaging scale is `sqrt(lambda L)`, the geometric mean, so that averaged
+   total derivatives vanish. [`FH` Sec. 5.3]
+4. Corrections of order `lambda^2/L^2` are dropped when commuting covariant
    derivatives.
 5. Equation (5.38) additionally requires the transverse-traceless conditions
    Eq. (5.15). Equation (5.37) does not.
@@ -89,11 +91,10 @@ carry little energy.
 ## Failure modes
 
 1. **Quoting a local gravitational-wave energy density.** There is none. Only the
-   averaged quantity is meaningful, and the averaging is over many wavelengths.
-   This is the single most common error about gravitational-wave energy.
+   averaged quantity, over many wavelengths, is meaningful.
 2. **Confusing `T^GW,eff_ab` with the pseudotensor `t^ab`** of
    [[self-gravitating-sources]]. `t^ab` is coordinate dependent and not a tensor.
-   `T^GW,eff_ab` is a genuine tensor on the background, at the price of requiring
+   `T^GW,eff_ab` is a tensor on the background, at the price of requiring
    an average and a scale separation.
 3. **Using Eq. (5.38) outside a transverse-traceless gauge.** Use Eq. (5.37).
 4. **Applying any of this when `lambda ~ L`.** There is then no valid averaging
@@ -101,14 +102,14 @@ carry little energy.
 5. **Working to first order.** The first-order average vanishes; the energy is a
    second-order effect.
 6. **Concluding from the small strain that gravitational waves carry little
-   energy.** Equation (5.41) says the opposite.
+   energy.** Equation (5.41) gives `1.5 mW m^-2` at `h_0 = 1e-22`, `f = 1 kHz`.
 7. **Forgetting the factor `<cos^2> = 1/2`** when going from Eq. (5.39) to
    Eq. (5.40).
 
 ## Boundary of this source
 
 `FH` derives the effective stress tensor and evaluates it for a plane wave. It
-does **not** derive the quadrupole luminosity formula for a source, and does not
+does not derive the quadrupole luminosity formula for a source, and does not
 compute the energy radiated by a binary. Those require combining this tensor with
 the quadrupole formula, and belong to layer 02 via Peters & Mathews (1963).
 

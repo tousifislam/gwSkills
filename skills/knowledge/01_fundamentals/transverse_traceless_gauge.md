@@ -13,12 +13,13 @@ checks: scripts/check_linearized_theory.py
 
 ## Purpose
 
-Spend the residual gauge freedom left by Lorenz gauge, reducing the metric
-perturbation to the two physical radiative components.
+In a globally vacuum, asymptotically flat spacetime the residual Lorenz-gauge
+freedom reaches `h_tt = h_ti = h = d_i h_ij = 0`, leaving two radiative components
+with `R_itjt = -(1/2) d_t^2 h^TT_ij` (Eq. 2.21) and no gauge freedom.
 
 ## Core equations
 
-Specialize to a **globally vacuum, asymptotically flat** spacetime. On top of
+Specialize to a globally vacuum, asymptotically flat spacetime. On top of
 Lorenz gauge one can further impose that the perturbation is purely spatial and
 traceless:
 
@@ -34,24 +35,28 @@ d_i h_ij = 0                                                  [FH Eq. (2.20)]
 ```
 
 A perturbation satisfying all three is written `h^TT_ab`. Since it is traceless,
-`h^TT_ab` and `hbar^TT_ab` are the same object. **[verified]**
+`h^TT_ab` and `hbar^TT_ab` are the same object.
 
-The physical payoff is that curvature is now algebraically related to the metric:
+Curvature is then algebraically related to the metric:
 
 ```
 R_itjt = -(1/2) d_t^2 h^TT_ij                                 [FH Eq. (2.21)]
 ```
 
-**[verified]** In a globally vacuum spacetime every non-zero component of the
+In a globally vacuum spacetime every non-zero component of the
 Riemann tensor follows from `R_itjt` by the Riemann symmetries and the Bianchi
 identity. [`FH` text following Eq. (2.21)]
 
+Checked in `scripts/check_linearized_theory.py`:
+`check_tt_wave_satisfies_the_gauge_conditions`, `check_riemann_from_tt_metric`,
+`check_trace_reversal_is_trivial_for_tt`.
+
 ## Why the counting works
 
-Equations (2.18) and (2.19) are **5 constraints**, while the residual freedom left
-by Lorenz gauge is only **4 functions** satisfying `box xi^a = 0`. Naively this
-over-determines the problem. It is nevertheless satisfiable, and only because the
-perturbation obeys the linearized **vacuum** Einstein equation. [`FH` text
+Equations (2.18) and (2.19) are 5 constraints, while the residual freedom left
+by Lorenz gauge is only 4 functions satisfying `box xi^a = 0`. The system is
+satisfiable only because the perturbation obeys the linearized vacuum Einstein
+equation. [`FH` text
 following Eq. (2.19)]
 
 `FH` gives the construction explicitly. Under a residual transformation
@@ -72,9 +77,8 @@ C_a = (3 A_bc l^b l^c / (8 i omega^4)) k_a
 
 where `k^a = (omega, k)` and `l^a = (omega, -k)`.
 
-**When the TT conditions are satisfied, the gauge is completely fixed.** There is
-no residual freedom left. That is the reason to want TT gauge: `h^TT_ab` carries
-only physical, non-gauge information about the radiation. [`FH` text following
+When the TT conditions are satisfied, the gauge is completely fixed, so `h^TT_ab`
+carries only physical, non-gauge information about the radiation. [`FH` text following
 Eq. (2.20)]
 
 ## Inputs and output
@@ -84,30 +88,30 @@ independent components, and no remaining gauge freedom.
 
 ## Assumptions and domain of validity
 
-1. **Globally vacuum**, `T_ab = 0` everywhere. This is the assumption that fails
-   in every realistic setting, and Sec. 2.2 exists because of it. See
-   [[gauge-invariant-metric-decomposition]].
-2. **Asymptotically flat**, `h_ab -> 0` as `r -> infinity`. This boundary
-   condition is used directly: it is what forces the integration constant in
-   `h^TT_zj = constant` to be zero. [`FH` Sec. 2.1]
-3. Linearized theory about flat space. TT gauge **does not exist** on a curved
+1. Globally vacuum, `T_ab = 0` everywhere. This fails in every realistic setting;
+   Sec. 2.2 handles the general case. See [[gauge-invariant-metric-decomposition]].
+2. Asymptotically flat, `h_ab -> 0` as `r -> infinity`. This boundary condition
+   forces the integration constant in `h^TT_zj = constant` to be zero.
+   [`FH` Sec. 2.1]
+3. Linearized theory about flat space. TT gauge does not exist on a curved
    background; there one can reach transverse and traceless but not
    `h_0a = 0`. See [[curved-background-perturbations]].
 4. The construction is global. Within a finite region the TT conditions can always
-   be met, which makes "TT" a much weaker statement there. See
+   be met, so "TT" is a much weaker statement there. See
    [[local-definition-of-gws]].
 
 ## Failure modes
 
-1. **Imposing TT gauge where `T_ab` is non-zero.** It is not reachable. The
+1. **Imposing TT gauge where `T_ab` is non-zero.** It is not reachable; the
    correct object inside matter is the TT *piece* of the decomposition in
    [[gauge-invariant-metric-decomposition]], which is not the same as a TT gauge.
-2. **Assuming TT gauge exists on a curved background.** It does not.
+2. **Assuming TT gauge exists on a curved background.** Only transverse and
+   traceless are reachable there, not `h_0a = 0`.
 3. **Concluding that a locally TT perturbation is radiation.** In a finite vacuum
    region a static Coulomb-type field can be put in TT form. See
    [[local-definition-of-gws]].
-4. **Expecting residual gauge freedom after TT.** There is none, which is exactly
-   why TT-gauge quantities can be quoted as physical.
+4. **Expecting residual gauge freedom after TT.** There is none, so TT-gauge
+   quantities can be quoted as physical.
 5. **Forgetting that TT gauge coordinates comove with free test masses**, so that
    coordinate positions do not change under a passing wave. See
    [[test-mass-motion-and-proper-distance]].

@@ -13,9 +13,9 @@ checks: null
 
 ## Purpose
 
-Enforce the Einstein equation on the decomposition and read off which degrees of
-freedom obey wave equations. The answer is: exactly one, the transverse-traceless
-part.
+Imposing the Einstein equation on the gauge-invariant decomposition gives three
+Poisson equations and one wave equation, `box h^TT_ij = -16 pi sigma_ij`
+(Eq. 2.65): only the TT part radiates.
 
 ## Decomposing the source
 
@@ -52,7 +52,7 @@ grad^2 Xi_i  = -16 pi S_i                                     [FH Eq. (2.64)]
 box h^TT_ij  = -16 pi sigma_ij                                [FH Eq. (2.65)]
 ```
 
-**Three Poisson-type equations and one wave equation.** In vacuum this is five
+Three Poisson-type equations and one wave equation. In vacuum this is five
 Laplace equations and a wave equation [`FH` Eqs. (2.66)-(2.69)]:
 
 ```
@@ -62,29 +62,29 @@ box h^TT_ij = 0
 
 `Theta` is 1 equation, `Phi` is 1, `Xi_i` is 3, giving the five.
 
-## What this settles
+## Which fields radiate
 
-**Only `h^TT_ij` is radiative.** The other gauge-invariant fields are determined
+Only `h^TT_ij` is radiative. The other gauge-invariant fields are determined
 instantaneously by the matter distribution, with no propagation. One *can* choose
 a gauge, Lorenz gauge for instance, in which every component appears to obey a
-wave equation, but that appearance is a gauge artifact. [`FH` Sec. 2.2]
+wave equation, but that is a gauge artifact. [`FH` Sec. 2.2]
 
 This is the content of Eddington's 1922 remark that the spurious modes propagate
 at "the speed of thought". `FH` quotes it at length and warns that it is
 frequently misread by skeptics as applying to all gravitational perturbations,
 when Eddington showed the opposite. [`FH` Sec. 2.2]
 
-**At large distances `h^TT_ij` dominates the time dependence.** Expanding the
+At large distances `h^TT_ij` dominates the time dependence. Expanding the
 gauge invariants in powers of `1/r`, the `O(1/r)` coefficients of `Theta`, `Phi`
 and `Xi_i` are the conserved mass `INT d^3x rho` and the conserved linear momentum
-`-INT d^3x S_i`. Being conserved, they do not vary in time. The only time-varying
-physical degree of freedom at `O(1/r)` is therefore the TT piece.
+`-INT d^3x S_i`. Being conserved, they do not vary in time. The only time-varying physical degree
+of freedom at `O(1/r)` is therefore the TT piece.
 [`FH` text following Eq. (2.69)]
 
 ## The observable
 
 The gauge invariants are non-local, which obscures the fact that the non-radiative
-degrees of freedom are causal. But detectors measure the Riemann tensor at a
+degrees of freedom are causal. Detectors measure the Riemann tensor at a
 point, and that combination is local:
 
 ```
@@ -95,31 +95,31 @@ R_itjt = -(1/2) hddot^TT_ij + Phi_,ij + Xidot_(i,j)
 Compare Eq. (2.21), which is the vacuum, TT-gauge special case where only the
 first term survives.
 
-**A detector cannot separate the four terms.** This is not an engineering
-limitation, it is the physics: time-varying near-zone gravitational fields from
+A detector cannot separate the four terms. Time-varying near-zone gravitational
+fields from
 seismic motion, atmospheric density fluctuations, human activity and passing
 vehicles enter `R_itjt` on the same footing as the wave. [`FH` Sec. 3, and Refs.
-46-48 there] This is Newtonian noise, and it is the reason a low-frequency floor
-exists for ground-based detectors that no amount of isolation removes.
+46-48 there] This is Newtonian noise, and it sets a low-frequency floor for
+ground-based detectors that isolation cannot remove.
 
 ## Assumptions and domain of validity
 
 Everything inherited from [[gauge-invariant-metric-decomposition]]: linearized
 equations valid throughout spacetime, asymptotic flatness, and global knowledge of
-`h_ab`. None of these hold exactly in the real universe, which is why
-[[local-definition-of-gws]] and [[geometric-optics-regime]] exist.
+`h_ab`. None of these hold exactly in the real universe; see
+[[local-definition-of-gws]] and [[geometric-optics-regime]].
 
 ## Failure modes
 
-1. **Concluding from Lorenz gauge that all metric components radiate.** They do
-   not. This is the error the whole section exists to prevent.
+1. **Concluding from Lorenz gauge that all metric components radiate.** Only
+   `h^TT_ij` obeys a wave equation in every gauge.
 2. **Quoting Eddington's "speed of thought" as a claim that gravitational waves
    are unphysical.** He showed the transverse-transverse waves are physical and
    propagate at `c`; only the other Weyl types are spurious.
 3. **Using Eq. (2.21) instead of Eq. (2.70) near a source or a noise field.**
    Equation (2.21) drops the three near-zone terms.
-4. **Assuming Newtonian noise can be shielded.** It cannot. It is a genuine
-   contribution to `R_itjt`.
+4. **Assuming Newtonian noise can be shielded.** It is a contribution to `R_itjt`
+   itself.
 5. **Treating `sigma_ij` as if it were `T_ij`.** It is the transverse-traceless
    part of the spatial stress, and it alone sources radiation.
 6. **Expecting `Phi` and `Theta` to be independent.** In the Newtonian limit

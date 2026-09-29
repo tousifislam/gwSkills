@@ -13,9 +13,8 @@ checks: scripts/check_frequency_bands.py
 
 ## Purpose
 
-Explain how gravitational waves with wavelengths comparable to the observable
-universe are generated, why they encode the energy scale of inflation, and how a
-parity argument turns CMB polarization into a gravitational-wave detector.
+Inflation amplifies tensor vacuum fluctuations to `h_rms ~ (E_infl / m_P)^2`, and
+a parity argument makes curl-type (B-mode) CMB polarization a detector of them.
 
 ## The amplitude carries the inflation energy scale
 
@@ -29,9 +28,8 @@ h_rms  ~  ( E_infl / m_P )^2                                  [FH Eq. (6.9)]
 
 with `m_P` the Planck mass.
 
-**This is why the ultra-low-frequency band matters.** The inflation energy scale is
-currently unknown to within many orders of magnitude, and a measurement of `h_rms`
-determines it directly. The quadratic dependence cuts both ways: a factor of 10 in
+The inflation energy scale is currently unknown to within many orders of
+magnitude, and a measurement of `h_rms` determines it directly. A factor of 10 in
 `E_infl` is a factor of 100 in amplitude, so the measurement is sensitive, but a
 low-scale inflation model is correspondingly invisible.
 
@@ -41,8 +39,8 @@ These waves have been described as the smoking-gun signature of inflation.
 ## How amplification works
 
 During inflation both the inflaton `phi` and the metric fluctuate. There are
-**scalar** perturbations, coupled fluctuations of the inflaton and of the metric,
-and **tensor** perturbations, which are gravitational waves. The Fourier modes of
+scalar perturbations, coupled fluctuations of the inflaton and of the metric,
+and tensor perturbations, which are gravitational waves. The Fourier modes of
 both behave as harmonic oscillators in an expanding universe, and each undergoes
 zero-point oscillation. The potential itself evolves as the universe expands, and
 that evolution parametrically amplifies the zero-point oscillations, creating
@@ -58,9 +56,9 @@ lambda > H^-1   outside the horizon   not locally measurable, not a GW
 re-entry        inside again          a GW once more
 ```
 
-**For gravitational perturbations the number of quanta generated in a mode is
+For gravitational perturbations the number of quanta generated in a mode is
 proportional to the factor by which the universe expands between the two horizon
-crossings.** That is the amplification, stated without a calculation.
+crossings.
 
 Scalar fluctuations seed density perturbations,
 `delta_rho(r) = delta_phi(r) (dV/dphi)`. Tensor fluctuations are the gravitational
@@ -68,15 +66,12 @@ waves.
 
 ## Why temperature anisotropy is not enough
 
-Both contributions imprint on the CMB temperature anisotropy, but **a perfectly
+Both contributions imprint on the CMB temperature anisotropy, but a perfectly
 measured temperature map still cannot determine the gravitational-wave
-contribution**, because of cosmic variance: there is only one universe, so the
+contribution, because of cosmic variance: there is only one universe, so the
 number of statistically independent modes is finite. The limitation is worst at
-large angular scales, and those are exactly the scales on which gravitational waves
-most strongly affect the CMB. [`FH` Sec. 6.4]
-
-**This is a fundamental limit, not a measurement limit.** More sensitive
-thermometers do not help.
+large angular scales, the scales on which gravitational waves most strongly
+affect the CMB. [`FH` Sec. 6.4] More sensitive thermometers do not remove it.
 
 ## The parity argument
 
@@ -89,27 +84,26 @@ behaviour under `n -> -n`:
 | `Y^E_(lm)ab` | E-modes, gradient type | `(-1)^l` |
 | `Y^B_(lm)ab` | B-modes, curl type | `(-1)^(l+1)` |
 
-**[verified]** the two parities are opposite for every `l`.
+The two parities are opposite for every `l`.
 
-The argument is then one sentence:
-
-> **Scalar perturbations have no handedness, so they induce only gradient-type
+> Scalar perturbations have no handedness, so they induce only gradient-type
 > polarization. Gravitational waves induce both. Therefore an unambiguous
 > detection of curl-type polarization confirms the production of gravitational
-> waves by inflation.** [`FH` Sec. 6.4]
+> waves by inflation. [`FH` Sec. 6.4]
 
-The decomposition is **model independent**, which is what makes this a clean
-separation rather than a fit.
+The decomposition is model independent, so the separation is clean rather than fitted.
+
+Checked in `scripts/check_frequency_bands.py`: `check_e_and_b_modes_have_opposite_parity`,
+`check_inflation_amplitude_is_quadratic_in_the_energy_scale`.
 
 ## The caveat that limits it
 
-**Gravitational lensing converts E-modes into B-modes.** This cosmic shear is a
-genuine B-mode signal of non-primordial origin, and it ultimately limits the
+Gravitational lensing converts E-modes into B-modes. This cosmic shear is a
+B-mode signal of non-primordial origin, and it ultimately limits the
 sensitivity of CMB polarization to gravitational waves. [`FH` Sec. 6.4, Ref. 110]
 
-A B-mode detection is therefore not automatically a detection of primordial
-gravitational waves. It must first be separated from the lensing contribution, and
-from any foreground that mimics it.
+A B-mode signal must be separated from the lensing contribution, and from any
+foreground that mimics it, before it counts as primordial gravitational waves.
 
 ## Assumptions and domain of validity
 
@@ -129,8 +123,7 @@ from any foreground that mimics it.
 2. **Expecting temperature anisotropy alone to measure the tensor contribution.**
    Cosmic variance forbids it at the relevant angular scales, irreducibly.
 3. **Calling a super-horizon mode a gravitational wave.** See
-   [[geometric-optics-regime]]; this band is precisely where the distinction
-   bites.
+   [[geometric-optics-regime]]; in this band the distinction applies.
 4. **Treating Eq. (6.9) as linear in the energy scale.** It is quadratic.
 5. **Assuming scalar perturbations contribute no polarization.** They contribute
    E-modes; what they cannot contribute is B-modes.

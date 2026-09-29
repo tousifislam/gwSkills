@@ -13,8 +13,8 @@ checks: scripts/check_linearized_theory.py
 
 ## Purpose
 
-Establish what part of `h_ab` is physical, and reach the gauge in which the field
-equations are simplest.
+Any `h_ab` can be put into Lorenz gauge `d^a hbar_ab = 0` by solving
+`box xi_b = d^a hbar_ab` (Eq. 2.13), leaving 4 residual functions with `box xi^b = 0`.
 
 ## Core equations
 
@@ -46,29 +46,30 @@ Solutions to Eq. (2.13) always exist, so any `h_ab` can be put into Lorenz gauge
 
 ## What remains after Lorenz gauge
 
-**Lorenz gauge is not fully fixed.** The gauge freedom is reduced from 4 freely
+Lorenz gauge is not fully fixed. The gauge freedom is reduced from 4 freely
 specifiable functions of 4 variables to 4 functions satisfying the *homogeneous*
 wave equation `box xi^b = 0`, equivalently 8 freely specifiable functions of 3
 variables on an initial data hypersurface. [`FH` text following Eq. (2.13)]
 
-That residual freedom is exactly what [[transverse-traceless-gauge]] spends. The
-counting matters: TT gauge imposes 5 further conditions against 4 residual
-functions, and it works only because the vacuum field equation supplies the
-difference.
+[[transverse-traceless-gauge]] uses this residual freedom. TT gauge imposes 5
+further conditions against 4 residual functions, and works only because the vacuum
+field equation supplies the difference.
 
 ## Gauge invariance
 
 The linearized Riemann tensor `R^a_bcd` of [`FH` Eq. (2.3)] is invariant under
-Eq. (2.8). **[verified]** Everything measurable in this layer is built from it;
-see [[geodesic-deviation-and-detector-response]].
+Eq. (2.8). Every measurable quantity in linearized theory is built from it; see
+[[geodesic-deviation-and-detector-response]].
+
+Checked in `scripts/check_linearized_theory.py`: `check_riemann_is_gauge_invariant`,
+`check_lorenz_gauge_divergence_shift`.
 
 ## The spelling
 
-The gauge is due to **Ludvig Lorenz**, not Hendrik Lorentz. `FH` states this in a
+The gauge is due to Ludvig Lorenz, not Hendrik Lorentz. `FH` states this in a
 footnote and then deliberately writes "Lorentz gauge" anyway, following
 historical usage and Griffiths. [`FH` footnote to Eq. (2.10)] Both spellings are
-in wide use and a literature search on one will miss papers using the other. This
-file writes Lorenz.
+in wide use and a literature search on one will miss papers using the other.
 
 ## Inputs and output
 

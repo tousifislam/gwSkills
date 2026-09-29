@@ -13,8 +13,9 @@ checks: scripts/check_quadrupole_erratum.py
 
 ## Purpose
 
-Compute the leading-order gravitational radiation emitted by a slowly moving,
-weakly self-gravitating source, as seen by a distant observer.
+A slowly moving, weakly self-gravitating source radiates
+`h^TT_ij = (2/r) Lambda_ij,kl d^2 Ibar_kl(t-r)/dt^2` (Eq. 4.23, arXiv v3) at a
+distant observer.
 
 ## Core equations
 
@@ -54,9 +55,9 @@ h^TT_ij(t,x) = (2/r) d^2 Ibar_kl(t-r)/dt^2
 
 In normal units the prefactor is `2G/(c^4 r)`.
 
-**Use arXiv v3.** The published and v1/v2 forms of Eq. (4.23) omit the
+Use arXiv v3. The published and v1/v2 forms of Eq. (4.23) omit the
 `-(1/2) P_kl P_ij` term. See [[tt-projection-operator]] for the full account and
-for why the error is invisible in this paper's own worked example.
+for why the error does not show in this paper's own worked example.
 
 ## Inputs
 
@@ -74,50 +75,48 @@ independent components once decomposed in a transverse basis. See
 
 ## Assumptions and domain of validity
 
-1. **Weak field.** `||h_ab|| << 1`. See [[metric-perturbation-and-linearization]].
-2. **Slow motion.** `v << c`, from the retarded-time approximation in
+1. Weak field. `||h_ab|| << 1`. See [[metric-perturbation-and-linearization]].
+2. Slow motion. `v << c`, from the retarded-time approximation in
    [[retarded-solution-and-far-zone]].
-3. **Radiation zone.** `r >> L`, source size.
-4. **Leading multipole order.** Higher multipoles are neglected, not shown to be
+3. Radiation zone. `r >> L`, source size.
+4. Leading multipole order. Higher multipoles are neglected, not shown to be
    small.
-5. **Negligible self-gravity**, or the extension of
-   [[self-gravitating-sources]]. The bare linearized derivation given here does
-   not apply to a binary star system. This is not a technicality; it is a hole
-   that Eq. (4.28) exists to close.
+5. Negligible self-gravity, or the extension of [[self-gravitating-sources]]. The
+   bare linearized derivation does not apply to a binary star system; Eq. (4.28)
+   extends the result to self-gravitating sources.
 
 ## Conventions
 
-- `I_ij` here is the **second moment of the mass distribution**, Eq. (4.17), not
-  the moment of inertia tensor. They differ: the moment of inertia is
-  `INT rho (r^2 delta_ij - x_i x_j)`. Sign and trace both differ.
-- `FH` writes the trace-free quadrupole in a script font. This file writes
-  `Ibar_ij`.
+- `I_ij` here is the second moment of the mass distribution, Eq. (4.17), not
+  the moment of inertia tensor `INT rho (r^2 delta_ij - x_i x_j)`. Sign and trace
+  both differ.
+- `FH` writes the trace-free quadrupole in a script font; here it is `Ibar_ij`.
 - `G = c = 1` unless restored explicitly.
 
 ## Failure modes
 
-1. **Applying it to a merger.** Strong field and `v ~ c` both fail. The formula
-   returns a number, and the number is wrong by order unity.
+1. **Applying it to a merger.** Strong field and `v ~ c` both fail, and the result
+   is wrong by order unity.
 2. **Using the published Eq. (4.23).** Transverse but not traceless. See
    [[tt-projection-operator]].
 3. **Confusing `I_ij` with the moment of inertia tensor.** Different object, and
    the substitution changes both sign and trace.
 4. **Forgetting the retarded time.** The argument is `t - r`, not `t`. For a
    source whose dynamics change on a timescale comparable to `r`, using `t` is a
-   large error, and for a periodic source it is a phase offset that is silent
-   until two detectors are combined.
+   large error, and for a periodic source it is a phase offset that shows only
+   when two detectors are combined.
 5. **Evaluating in the near zone**, where the `1/r` reduction of the projection
    is invalid.
-6. **Reporting `hbar_ij` from Eq. (4.18) as the waveform.** It is not transverse,
-   not traceless, and not gauge-fixed. Only the projected Eq. (4.23) is.
-7. **Assuming trace removal via Eq. (4.19) is what makes the answer TT.** It is
-   not, and `I_ij` gives the same answer.
+6. **Reporting `hbar_ij` from Eq. (4.18) as the waveform.** Only the projected
+   Eq. (4.23) is transverse, traceless and gauge-fixed.
+7. **Assuming trace removal via Eq. (4.19) makes the answer TT.** The projection
+   does; `I_ij` gives the same answer.
 
 ## Boundary of this source
 
-`FH` gives the waveform and stops. This paper contains **no** quadrupole
-luminosity formula `dE/dt`, **no** radiated angular momentum, **no** orbital
-decay, and **no** chirp mass. Those follow from Peters & Mathews (1963) and
+`FH` gives the waveform and stops. This paper contains no quadrupole
+luminosity formula `dE/dt`, no radiated angular momentum, no orbital
+decay, and no chirp mass. Those follow from Peters & Mathews (1963) and
 Peters (1964), and their systematic extension is Blanchet's *Living Reviews*.
 They belong to layer 02 and must not be attributed to this source.
 
