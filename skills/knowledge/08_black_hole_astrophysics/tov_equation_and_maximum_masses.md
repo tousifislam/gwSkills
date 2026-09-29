@@ -16,10 +16,10 @@ checks:
 
 ## Purpose
 
-`chandrasekhar_limit_and_degenerate_stars.md` gets a maximum mass from Newtonian
-gravity. This file explains why the neutron star case cannot be done that way, and
-the reason is a single structural feature of general relativity that has no
-Newtonian analogue: **pressure is itself a source of gravity.**
+In general relativity pressure is itself a source of gravity: every correction factor
+in the TOV equation [`EvdM` Eq. (4.1.20)] increases `|dp/dr|`, so a maximum mass
+exists for every equation of state, and at neutron star compactness `0.21` the
+Newtonian treatment of `chandrasekhar_limit_and_degenerate_stars.md` fails.
 
 ## The TOV equation
 
@@ -32,34 +32,36 @@ dp/dr = - (G M(r) rho(r) / r^2)
         x [ 1 - 2 G M(r) / (r c^2) ]^-1
 ```
 
-The first factor alone is the Newtonian equation. **All three corrections make
-`|dp/dr|` larger** **[verified]**: each bracket exceeds one for `p > 0` inside the
-horizon condition. So
+The first factor alone is the Newtonian equation. All three corrections make
+`|dp/dr|` larger: each bracket exceeds one for `p > 0` inside the
+horizon condition. Adding pressure therefore makes the star harder to support.
 
-**adding pressure makes the star harder to support, not easier.**
+In Newtonian gravity, stiffening the equation of state always helps, so a
+sufficiently stiff fluid supports any mass. In general relativity the added pressure
+appears on the right-hand side as a source, and beyond some point it increases the
+required support more than it supplies. A maximum mass then exists for every equation
+of state, however stiff, and the Chandrasekhar mechanism of drifting to `gamma = 4/3`
+is no longer required.
 
-That single sentence is the whole difference. In Newtonian gravity, stiffening the
-equation of state always helps, so a sufficiently stiff fluid supports any mass.
-**In general relativity the pressure you add appears on the right-hand side as a
-source, and beyond some point it costs more than it buys.** A maximum mass then
-exists for *every* equation of state, however stiff, and the Chandrasekhar mechanism
-of drifting to `gamma = 4/3` is no longer required.
+Checked in `scripts/check_stellar_limits.py`: `check_tov_corrections_all_strengthen_gravity`.
 
 ## Why neutron stars need this and white dwarfs do not
 
-Compactness decides, **[verified]**:
+Compactness decides:
 
 | | `M` | `R` | `G M / (c^2 R)` |
 |---|---|---|---|
 | white dwarf | `1.4 M_sun` | 1000 km | `2.1e-3` |
-| neutron star | `1.4 M_sun` | 10 km | **`0.21`** |
+| neutron star | `1.4 M_sun` | 10 km | `0.21` |
 
-**A factor of 100.** At `2e-3` the relativistic brackets are corrections; at `0.21`
+The ratio is 100. At `2e-3` the relativistic brackets are corrections; at `0.21`
 the last one alone is a factor of about `1.3` at the surface and grows inward.
 `EvdM`'s image: a white dwarf is the Sun in the volume of the Earth, a neutron star
 is the Sun in the area of a city.
 
-## The route from one to the other
+Checked in `scripts/check_stellar_limits.py`: `check_compactness_separates_the_two_regimes`.
+
+## Neutronization
 
 As density rises past the white dwarf regime the composition changes, and `EvdM`
 tracks the thresholds:
@@ -68,42 +70,45 @@ tracks the thresholds:
 |---|---|
 | `~1e4` | free electrons and nuclei: white dwarf matter |
 | `~1e6` | electrons become relativistic, `m_e c^2 = 0.5 MeV` |
-| above | **inverse beta decay** `e^- + p^+ -> n + nu_e` becomes favourable |
+| above | inverse beta decay `e^- + p^+ -> n + nu_e` becomes favourable |
 | `~4e11` | neutron drip: the most energetic neutrons leave nuclei |
 | higher | free neutron fluid: neutron star matter |
 
-The neutronization threshold is set by `m_n c^2 - m_p c^2 = 1.293 MeV`
-**[verified]** from the particle masses. **The white dwarf branch does not end
-because degeneracy fails; it ends because the electrons are converted away**, which
-removes the very pressure holding the star up.
+The neutronization threshold is set by `m_n c^2 - m_p c^2 = 1.293 MeV`, from the
+particle masses. The white dwarf branch ends because inverse beta decay converts the
+electrons away, removing the pressure that supports the star, not because degeneracy
+fails.
 
-**And the gravitating mass changes character too.** In a white dwarf the electrons
+The gravitating mass also changes character. In a white dwarf the electrons
 supply pressure and the protons supply weight, which is why the Chandrasekhar limit
-contains `m_p`. **In a neutron star the same particles do both.**
+contains `m_p`. In a neutron star the neutrons do both.
 
-## The numbers, and their honesty
+Checked in `scripts/check_stellar_limits.py`: `check_neutronization_threshold`.
 
-`EvdM` is careful here in a way worth preserving. Tolman and Oppenheimer-Volkoff set
-the first limit; **much** later work including nuclear interactions gives
+## Quoted maximum masses
+
+Tolman and Oppenheimer-Volkoff set the first limit; later work including nuclear
+interactions gives
 
 ```
 ~2 M_sun   non-rotating          ~3 M_sun   rapidly rotating
 ```
 
-**These are not derived, they are quoted**, and the reason is stated plainly: at
-neutron star densities the nuclear equation of state is unknown, and determining it
-is an active field. **The maximum neutron star mass is a measurement, not a
-calculation** - which is exactly why a gravitational-wave measurement of tidal
-deformability constrains it, and why the mass gap between neutron stars and black
-holes is an observational question.
+These are quoted, not derived: at neutron star densities the nuclear equation of
+state is unknown, and determining it is an active field. The maximum neutron star
+mass is therefore a measurement, which is why a gravitational-wave measurement of
+tidal deformability constrains it, and why the mass gap between neutron stars and
+black holes is an observational question.
 
-## How a maximum mass is actually found
+## Finding the maximum mass
 
 Given an equation of state `p = p(rho)`, integrate the TOV equation from a chosen
 central density `rho_c` outward to `p = 0`, which defines `R`, and read off `M`.
-Sweeping `rho_c` over all values traces a curve `M(rho_c)`, and **the maximum of
-that curve is the limit** **[verified]** on a polytrope. Configurations beyond the
-maximum exist as solutions but are unstable.
+Sweeping `rho_c` traces a curve `M(rho_c)` whose maximum is the limit.
+Configurations beyond the maximum exist as solutions but are unstable.
+
+Checked in `scripts/check_stellar_limits.py`: `check_tov_mass_curve_has_a_maximum`,
+on a polytrope, and `check_rotation_raises_the_limit`.
 
 ## Assumptions and domain of validity
 
@@ -117,12 +122,13 @@ maximum exist as solutions but are unstable.
 5. **The stability criterion `dM/drho_c > 0` is necessary, not sufficient**; a full
    analysis requires radial perturbation modes.
 6. **`EvdM` writes the TOV factors with `c` restored**, so the correction terms are
-   `p/(rho c^2)` and not `p/rho`; dropping the `c^2` misjudges their size enormously.
+   `p/(rho c^2)` and not `p/rho`; dropping the `c^2` misjudges their size by orders
+   of magnitude.
 
 ## Failure modes
 
 1. **Assuming a stiffer equation of state can support any mass.** In general
-   relativity it cannot: pressure gravitates.
+   relativity pressure gravitates, so it cannot.
 2. **Applying the Newtonian hydrostatic equation to a neutron star.** The
    compactness is `0.21`, not `2e-3`.
 3. **Quoting the TOV limit as a derived number.** It depends on unknown nuclear
@@ -133,8 +139,8 @@ maximum exist as solutions but are unstable.
 6. **Reading every point on the `M(rho_c)` curve as a star.** Beyond the maximum the
    branch is unstable.
 7. **Expecting a sharp neutron star / black hole boundary.** The maximum mass is
-   uncertain, which is what makes the lower mass gap an open observational question
-   feeding directly into `formation_channels.md`.
+   uncertain, which makes the lower mass gap an open observational question
+   feeding into `formation_channels.md`.
 
 ## Boundary of this source
 

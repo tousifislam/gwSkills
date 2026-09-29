@@ -15,54 +15,50 @@ checks:
 
 ## Purpose
 
-"Testing general relativity with gravitational waves" names two research programmes
-that share almost nothing methodologically. **Confusing them is the commonest error
-in reading the literature**, because a constraint from one does not mean what a
-constraint from the other means. This file separates them, and records the criteria
-that decide which theories are worth testing at all.
+"Testing general relativity with gravitational waves" covers two programmes. Direct tests bound one named theory's coupling; generic tests bound a meta-parameter
+that maps to no theory. The two constraints are not commensurate. `YSY` Sec. 2.1 gives
+the criteria a modified theory must meet, and no known theory meets all of them, with
+the possible exception of scalar-tensor theories with spontaneous scalarization.
 
 ## Two programmes
 
-| | **Direct tests** | **Generic tests** |
+| | Direct tests | Generic tests |
 |---|---|---|
 | direction | top-down | bottom-up |
 | start from | a specific action | a feature of GR |
 | method | derive field equations, solve for a binary | ask what its absence would look like |
 | output | a bound on that theory's coupling | a bound on a meta-parameter |
-| weakness | **you must pick a theory** | **a deviation maps to no theory** |
+| weakness | you must pick a theory | a deviation maps to no theory |
 
-**Direct tests were the traditional approach**, the prototype being Jordan-Fierz-
+**Direct tests** were the traditional approach, the prototype being Jordan-Fierz-
 Brans-Dicke theory: solve the modified field equations in the post-Newtonian
 approximation, predict the waveform, compare.
 
-**Their advantage is their disadvantage.** You get well-defined field equations, and
-you learn about exactly one theory. `YSY` is blunt about the consequence: going from
-an action to a gravitational-wave observable is "incredibly difficult, time and
-computationally consuming", so **doing this for every candidate theory is
-unfeasible**, and there is no compelling theory to single out.
+They give well-defined field equations but constrain exactly one theory. `YSY`: going
+from an action to a gravitational-wave observable is "incredibly difficult, time and
+computationally consuming", so doing this for every candidate theory is unfeasible,
+and there is no compelling theory to single out.
 
-**Generic tests** ask instead how the *absence* of a feature of GR would show up: a
+Generic tests ask instead how the absence of a feature of GR would show up: a
 massive graviton, Lorentz or parity violation, extra dimensions. One builds a
-**meta-observable** that interpolates over the known possibilities, which is the
-parametrized post-Einsteinian framework of
-`parametrized_post_einsteinian_framework.md`, built in analogy with the parametrized
-post-Newtonian scheme used in the solar system.
+meta-observable that interpolates over the known possibilities, the parametrized
+post-Einsteinian framework of `parametrized_post_einsteinian_framework.md`, built in
+analogy with the parametrized post-Newtonian scheme used in the solar system.
 
-**The cost is interpretive.** `YSY`: if a deviation is found, **there is no
-one-to-one mapping between it and a particular theory.** A generic test can say
-"not GR"; it cannot say what instead.
+The cost is interpretive. `YSY`: if a deviation is found, there is no
+one-to-one mapping between it and a particular theory. A generic test can say
+"not GR" but not what replaces it.
 
-## The second axis: generation against propagation
+## Generation against propagation
 
-Independently of direct versus generic, a modification acts either on **how the waves
-are made** or on **how they travel**. The distinction matters observationally because
-**propagation effects accumulate with distance while generation effects do not**, so
-the two scale differently across a catalogue and are separable in principle even when
-degenerate in a single event.
+Independently of direct versus generic, a modification acts either on how the waves
+are made or on how they travel. Propagation effects accumulate with distance while
+generation effects do not, so the two scale differently across a catalogue and are
+separable in principle even when degenerate in a single event.
 
-## What makes a theory worth testing
+## Criteria for a testable theory
 
-`YSY` Sec. 2.1 sets out the criteria, and they are a usable filter:
+`YSY` Sec. 2.1 sets out the criteria:
 
 **1. Precision tests.** The theory must pass all existing solar-system, binary-pulsar,
 cosmological and laboratory tests. This subdivides:
@@ -74,24 +70,23 @@ cosmological and laboratory tests. This subdivides:
 - **1c. Those solutions are stable** to small perturbations on timescales shorter
   than the age of the Universe.
 
-**These are not independent, and the implications run one way only.** A weak-field
-limit usually implies known solutions; **the existence of solutions does not imply
-they are stable.** `YSY` makes that point explicitly, and it is where several
-otherwise viable theories fail.
+These are not independent, and the implications run one way. A weak-field
+limit usually implies known solutions; the existence of solutions does not imply
+they are stable. `YSY` notes that several otherwise viable theories fail here.
 
-**2. Well motivated from fundamental physics** - derived from some deeper theory
+**2. Well motivated from fundamental physics**: derived from some deeper theory
 addressing a real problem, such as late-time acceleration or the incompatibility of
 quantum mechanics with GR.
 
-**3. A well-posed initial-value formulation** - a wide class of freely specifiable
-initial data yielding a unique solution depending **continuously** on that data.
-**Continuity is the operative word**: without it the theory loses predictive power,
-since initial conditions are only ever known to finite accuracy, and causality
-requires solutions to stay inside the causal future of the data.
+**3. A well-posed initial-value formulation**: a wide class of freely specifiable
+initial data yielding a unique solution depending continuously on that data.
+Without continuity the theory loses predictive power, since initial conditions are
+only ever known to finite accuracy, and causality requires solutions to stay inside
+the causal future of the data.
 
-**`YSY`'s verdict: no known theory possesses all of these**, with the possible
-exception of scalar-tensor theories with spontaneous scalarization. **That absence is
-precisely why generic tests dominate the field.**
+According to `YSY`, no known theory possesses all of these, with the possible
+exception of scalar-tensor theories with spontaneous scalarization. This is why
+generic tests dominate the field.
 
 ## Assumptions and domain of validity
 
@@ -113,25 +108,25 @@ precisely why generic tests dominate the field.**
    theory's coupling and says nothing about the rest of theory space.
 3. **Comparing a direct and a generic bound as if commensurate.**
 4. **Assuming a theory with a GR limit is viable.** It must also have stable
-   solutions, which is a separate and stronger requirement.
+   solutions, a separate and stronger requirement.
 5. **Ignoring well-posedness.** A theory without it cannot be evolved numerically,
-   so it cannot be tested with merger waveforms at all.
+   so it cannot be tested with merger waveforms.
 6. **Conflating generation and propagation modifications.** They scale differently
-   with distance, which is what makes them separable.
+   with distance, which makes them separable.
 7. **Treating "no compelling alternative theory" as a reason not to test.** It is
-   `YSY`'s reason to prefer generic tests, not to stop.
+   `YSY`'s reason to prefer generic tests.
 
 ## Boundary of this source
 
-`YSY` is a Living Review of roughly two hundred pages; this file takes only the
-methodological framing of Secs. 1 and 2.1 and the taxonomy of Sec. 4.1. The catalogue
-of explored theories in Sec. 2.3, the well-posedness discussion in Sec. 2.2, the
-detector descriptions in Sec. 3, and the pulsar-timing results in Sec. 5 are not used
-here.
+`YSY` is a Living Review of roughly two hundred pages; only the
+methodological framing of Secs. 1 and 2.1 and the taxonomy of Sec. 4.1 are used. The
+catalogue of explored theories in Sec. 2.3, the well-posedness discussion in Sec. 2.2,
+the detector descriptions in Sec. 3, and the pulsar-timing results in Sec. 5 are not
+used.
 
 ## Source
 
 Yunes, N., Siemens, X. and Yagi, K. (2024). "Gravitational-Wave Tests of General
 Relativity with Ground-Based Detectors and Pulsar-Timing Arrays." arXiv:2408.05240v1.
-**Open access.** An update to *Living Reviews in Relativity* **16**, 9 (2013),
+Open access. An update to *Living Reviews in Relativity* **16**, 9 (2013),
 arXiv:1304.3473. Secs. 1, 2.1, 4.1.

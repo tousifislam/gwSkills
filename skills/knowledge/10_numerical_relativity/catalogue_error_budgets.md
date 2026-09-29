@@ -16,31 +16,30 @@ checks:
 
 ## Purpose
 
-`waveform_extraction_and_the_error_budget.md` gives the **structure** of numerical
-error and deliberately quotes no magnitudes. **This file quotes them**, from the
-catalogue papers themselves, because a user comparing a model against numerical
-relativity needs to know what the reference's own uncertainty is.
+The three public catalogues use different numerical methods (spectral SXS, finite
+difference RIT and MAYA), so their errors differ in kind. The SXS truncation mismatch
+`~1e-4` lies below the `1.7e-3` default floor of `pycbc.filter.match`, and above
+`rho = 71` it becomes the error floor of any model comparison. The magnitudes are the
+catalogue papers' own; `waveform_extraction_and_the_error_budget.md` gives the
+structure of the error.
 
-The headline is not a number. **It is that the three public catalogues use different
-numerical methods, so their errors are not the same kind of thing.**
+## The three catalogues
 
-## The three, side by side
-
-| | **SXS** | **RIT** | **MAYA** |
+| | SXS | RIT | MAYA |
 |---|---|---|---|
 | code | SpEC | LazEv | Maya, an Einstein Toolkit fork |
-| method | **spectral** | finite differencing | finite differencing |
+| method | spectral | finite differencing | finite differencing |
 | infrastructure | own | Cactus / Carpet | Cactus / Carpet |
-| convergence | **exponential** | ~4th order | **measured 2.12 to 2.94** |
+| convergence | exponential | ~4th order | measured 2.12 to 2.94 |
 | simulations | 2018 | 1881 | second catalogue |
 
-**Spectral methods converge exponentially; finite differencing converges at the
-scheme's order.** **[verified]** as a qualitative difference: at any refinement factor
-an exponential scheme eventually beats a polynomial one by an unbounded margin.
+Spectral methods converge exponentially; finite differencing converges at the
+scheme's order. At any refinement factor an exponential scheme eventually beats a
+polynomial one by an unbounded margin, so an accuracy statement calibrated on SXS does
+not transfer to a finite-differencing catalogue.
 
-**So "numerical relativity error" is not one quantity.** A statement calibrated on SXS
-accuracy does not transfer to a finite-differencing catalogue, and the difference is
-in the method rather than in the effort.
+Checked in `scripts/check_catalogues.py`: `check_spectral_convergence_eventually_beats_any_polynomial_order`,
+`check_the_three_catalogues_are_not_interchangeable`.
 
 ## SXS
 
@@ -49,87 +48,88 @@ spins to 0.998:
 
 | Quantity | Uncertainty |
 |---|---|
-| **truncation error, as a waveform mismatch** | **`~1e-4`** |
-| remnant mass | **0.03%** (90th percentile) |
-| remnant spin | **0.1%** (90th percentile) |
+| truncation error, as a waveform mismatch | `~1e-4` |
+| remnant mass | 0.03% (90th percentile) |
+| remnant spin | 0.1% (90th percentile) |
 
-**Spin is quoted about three times less precisely than mass** **[verified]**, which is
-the usual ordering: the remnant spin is harder to measure from a horizon than the mass.
+Spin is quoted about three times less precisely than mass, the usual ordering: the
+remnant spin is harder to measure from a horizon than the mass.
 
-`Boyle` notes the remnant figures are **about an order of magnitude better than
-analytical models** for remnant properties, which is the quantitative justification
-for `skills/knowledge/04_black_holes/final_mass_and_spin.md` fitting numerical relativity
+`Boyle` notes the remnant figures are about an order of magnitude better than
+analytical models for remnant properties, which justifies
+`skills/knowledge/04_black_holes/final_mass_and_spin.md` fitting numerical relativity
 rather than the reverse.
 
-Waveform length: median **39 cycles** of the `(2,2)` mode, from **7.0** to **351.3**.
-**[verified]** as a range spanning a factor of 50, which matters because a short
-waveform cannot be hybridized as far down in frequency.
+Waveform length: median 39 cycles of the `(2,2)` mode, from 7.0 to 351.3, a range
+spanning a factor of 50. A short waveform cannot be hybridized as far down in frequency.
 
-`Boyle` is explicit that applications **should use the waveforms extrapolated to future
-null infinity**, the `waveform_extraction_and_the_error_budget.md` distinction, and
+`Boyle` states that applications should use the waveforms extrapolated to future
+null infinity, the `waveform_extraction_and_the_error_budget.md` distinction, and
 that gauge effects remain even after extrapolation.
 
-## The trap this creates
+Checked in `scripts/check_catalogues.py`: `check_waveform_length_spans_a_factor_of_fifty`.
 
-**`1e-4` is below the default mismatch floor of the standard tool.**
+## SXS error against the mismatch floor
 
 `skills/knowledge/07_detection_and_inference/mismatch_in_practice.md` establishes that
 `pycbc.filter.match` has a discrete time-grid floor of about `1.7e-3` at default
-settings. **[verified]**: that floor is **17 times larger** than the SXS truncation
-error it would be used to measure.
+settings, 17 times the SXS truncation error of `1e-4`.
 
-**So a mismatch computed against SXS at default settings cannot see the catalogue's
-own numerical error at all**, it is measuring the time grid. Sub-sample interpolation
-lowers the floor to `~2.3e-5`, which is below `1e-4` and can resolve it.
+A mismatch computed against SXS at default settings therefore measures the time grid,
+not the catalogue's numerical error. Sub-sample interpolation lowers the floor to
+`~2.3e-5`, below `1e-4`.
 
-**[verified]** further: the indistinguishability criterion `mismatch < 1/(2 rho^2)`
-reaches `1e-4` at `rho = 71`. **Below that signal-to-noise, SXS truncation error is
-irrelevant; above it, the catalogue is the limiting factor rather than the model being
-tested.**
+The indistinguishability criterion `mismatch < 1/(2 rho^2)` reaches `1e-4` at
+`rho = 71`. Below that signal-to-noise, SXS truncation error is irrelevant; above it,
+the catalogue rather than the model being tested limits the comparison.
+
+Checked in `scripts/check_catalogues.py`: `check_sxs_truncation_is_below_the_default_measurement_floor`,
+`check_indistinguishability_reaches_the_catalogue_floor_at_high_snr`.
 
 ## RIT
 
 From `Healy & Lousto`, 1881 simulations including 446 precessing, mass ratios to
-`1/128`, spins to 0.95, and **824 eccentric**:
+`1/128`, spins to 0.95, and 824 eccentric:
 
 | Quantity | Uncertainty |
 |---|---|
 | horizon quantities (remnant mass, spin) | fourth-order convergent |
-| **radiatively computed quantities** (recoil velocity, peak luminosity) | **typical error 5%** |
+| radiatively computed quantities (recoil velocity, peak luminosity) | typical error 5% |
 
-**That gap is the point.** Horizon-evaluated quantities are local and clean; quantities
-obtained from the radiation must survive extraction, and their error is two orders of
-magnitude larger. **[verified]** as a contrast: 5% against SXS's 0.03% remnant mass is a
-factor of 170.
+Horizon-evaluated quantities are local; quantities obtained from the radiation must
+survive extraction, and their error is two orders of magnitude larger: 5% against
+SXS's 0.03% remnant mass is a factor of 170.
 
-**Waveforms are extrapolated to future null infinity and corrected for centre-of-mass
-drift**, the same two corrections SXS applies.
+Waveforms are extrapolated to future null infinity and corrected for centre-of-mass
+drift, the same two corrections SXS applies.
 
 `Healy & Lousto` also report direct comparison against SXS, finding "excellent
 agreement, convergence towards each others results and matching of individual modes up
-to `l = 5`." **That cross-catalogue agreement is worth more than either catalogue's
-internal error estimate**, for the reason
-`the_2005_breakthrough.md` gives about independent methods.
+to `l = 5`." This cross-catalogue agreement is stronger evidence than either
+catalogue's internal error estimate, for the reason `the_2005_breakthrough.md` gives
+about independent methods.
+
+Checked in `scripts/check_catalogues.py`: `check_horizon_quantities_beat_radiative_ones`.
 
 ## MAYA
 
 From `Ferguson`, filling gaps deliberately: 55 high mass ratio (`q >= 4`), 48
 precessing, 92 eccentric, seven both.
 
-**Measured convergence order: 2.12 to 2.94.** Not assumed, measured, and **it is not
-the formal order of the scheme**, which is the honest way to report a
-finite-differencing code.
+Measured convergence order: 2.12 to 2.94. This is measured, not assumed, and differs
+from the formal order of the scheme.
 
-And a systematic that is easy to miss: `Ferguson` finds that **windowing and tapering
-choices change mismatches by up to `~1e-3`**.
-
-**[verified]**: that is **ten times** SXS's truncation error. **The convention used to
-compute a mismatch dominates the numerical error of the waveform being compared.**
+`Ferguson` also finds that windowing and tapering choices change mismatches by up to
+`~1e-3`, ten times SXS's truncation error. The convention used to compute a mismatch
+dominates the numerical error of the waveform being compared.
 `mismatch_in_practice.md` makes the same point for `f_low` and the power spectral
 density; here it appears as the tapering window.
 
-MAYA quotes mismatches at `M_total = 100 M_sun` from `30 Hz`, **stated, as they must
-be**, since a mismatch without its band is not a number.
+MAYA quotes mismatches at `M_total = 100 M_sun` from `30 Hz`; a mismatch without its
+band is not a number.
+
+Checked in `scripts/check_catalogues.py`: `check_measured_order_need_not_be_the_formal_order`,
+`check_tapering_systematic_exceeds_the_truncation_error`.
 
 ## How to use this
 
@@ -138,8 +138,8 @@ be**, since a mismatch without its band is not a number.
 2. **Use sub-sample interpolation** for any mismatch near `1e-4`.
 3. **Quote the band and window.** They move the answer by more than the numerical
    error does.
-4. **Distinguish horizon from radiative quantities.** RIT's 5% on recoil is not a
-   defect; it is a different measurement.
+4. **Distinguish horizon from radiative quantities.** RIT's 5% on recoil is a
+   different measurement, not a defect.
 5. **Above `rho ~ 70` the catalogue is your error floor**, not the model.
 
 ## Assumptions and domain of validity
@@ -149,7 +149,7 @@ be**, since a mismatch without its band is not a number.
    values.
 2. **"Typical" and "90th percentile" are distribution statements.** Individual
    simulations, especially at high spin or extreme mass ratio, are worse.
-3. **The SXS `1e-4` is a truncation mismatch**, which is the convergence term only. The
+3. **The SXS `1e-4` is a truncation mismatch**, the convergence term only. The
    other three sources in `waveform_extraction_and_the_error_budget.md` are additional.
 4. **Convergence orders are measured over a specific refinement range** and need not
    hold outside it.
@@ -167,7 +167,7 @@ be**, since a mismatch without its band is not a number.
    radiative quantities; horizon quantities are far better.
 5. **Assuming a formal convergence order.** MAYA measures 2.12 to 2.94 for a scheme
    whose formal order is higher.
-6. **Using raw rather than extrapolated waveforms.** `Boyle` says explicitly not to.
+6. **Using raw rather than extrapolated waveforms.** `Boyle` says not to.
 7. **Ignoring the catalogue error floor at high signal-to-noise.** Above `rho ~ 70` it
    dominates the comparison.
 8. **Assuming a short waveform can be hybridized like a long one.** The catalogue
@@ -178,18 +178,18 @@ be**, since a mismatch without its band is not a number.
 These are the error summaries the catalogue papers state, not independent
 verification. Not used: the simulation tables, parameter coverage plots, the specific
 convergence studies in the cited appendices, remnant fitting formulae, or the
-applications each paper presents. Per-simulation metadata, which is what an actual
-comparison needs, lives in the catalogues themselves.
+applications each paper presents. Per-simulation metadata, which a comparison needs,
+lives in the catalogues themselves.
 
 ## Source
 
 Boyle, M. *et al.* (SXS Collaboration) (2019). "The SXS Collaboration catalog of binary
 black hole simulations." *Class. Quantum Grav.* **36**, 195006. arXiv:1904.04831v2.
-**Open access.** https://www.black-holes.org/waveforms
+Open access. https://www.black-holes.org/waveforms
 
 Healy, J. and Lousto, C. O. (2022). "Fourth RIT binary black hole simulations catalog:
 Extension to eccentric orbits." *Phys. Rev. D* **105**, 124010. arXiv:2202.00018.
-**Open access.** http://ccrg.rit.edu/~RITCatalog
+Open access. http://ccrg.rit.edu/~RITCatalog
 
 Ferguson, D. *et al.* (2023). "Second MAYA Catalog of Binary Black Hole Numerical
-Relativity Waveforms." arXiv:2309.00262. **Open access.**
+Relativity Waveforms." arXiv:2309.00262. Open access.

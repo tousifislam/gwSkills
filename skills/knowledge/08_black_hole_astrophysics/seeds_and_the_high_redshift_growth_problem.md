@@ -16,12 +16,10 @@ checks:
 
 ## Purpose
 
-`massive_black_hole_growth.md` establishes that Eddington-limited growth is
-exponential with a mass-independent e-folding time set by the radiative efficiency
-`epsilon`. This file asks what that permits in the **time actually available**, and
-finds that the answer is decided by the black hole's spin. It supplies the seed
-masses the growth calculation needs as initial conditions, and the reason the
-highest-redshift quasars are the hardest fact in the subject to accommodate.
+Eddington-limited growth has e-folding time `tau = (epsilon/(1-epsilon)) t_Edd / f_Edd`,
+set by the spin through the ISCO efficiency `epsilon` (`massive_black_hole_growth.md`).
+At `z = 7.54` a quasar with `M ~ 1e9 M_sun` needs a seed of `0.009 M_sun` at `a = 0`
+but `6.6e5 M_sun` at `a = 0.93`, above the `1e5 M_sun` ceiling of direct collapse.
 
 ## The e-folding time is a function of spin alone
 
@@ -32,7 +30,7 @@ M(t) = M_0 exp[ f_Edd ((1-epsilon)/epsilon) (t - t_0) / t_Edd ]
 ```
 
 so the e-folding time is `tau = (epsilon/(1-epsilon)) t_Edd / f_Edd`, with
-`t_Edd = sigma_T c / (4 pi G m_p) = 0.450 Gyr` **[verified]**. At `f_Edd = 1` the
+`t_Edd = sigma_T c / (4 pi G m_p) = 0.450 Gyr`. At `f_Edd = 1` the
 only free parameter is `epsilon`, and `epsilon` is fixed by the ISCO binding
 energy, hence by the spin:
 
@@ -43,45 +41,48 @@ energy, hence by the spin:
 | 0.998 | 1.237 | 0.3210 | 213 Myr |
 | 1 (limit) | 1 | 0.4226 | 329 Myr |
 
-**[verified]** from the Kerr ISCO, not transcribed. **A maximal accretor grows an
-order of magnitude more slowly than a non-rotating one**, because it converts a
+The table is computed from the Kerr ISCO, not transcribed. A maximal accretor grows an
+order of magnitude more slowly than a non-rotating one, because it converts a
 third of the rest mass it swallows into light instead of into mass.
 
 ### The extremal limit is a cusp
 
-Approaching extremality, **[derived here, not in `COSM`]**
+Approaching extremality,
 
 ```
 epsilon(a)  ->  1 - 1/sqrt(3) - (2^(2/3)/sqrt(3)) (1 - a)^(1/3)
 ```
 
-**[verified]** to one percent over three decades in `1 - a`. The exponent is
-`1/3`, so `depsilon/da` **diverges** at `a = 1`. This is the quantitative content
-of `COSM`'s remark that `epsilon` "has a steep dependence on `a` for `a -> 1`", and
-it is why `a = 0.998` and `a = 1` give visibly different efficiencies, 0.321 against
-0.423, though the spins differ by 0.2 percent. **Near-extremal spin cannot be
-treated as a small correction to extremal spin**, and quoting one for the other is
-an error of a third in the growth rate.
+to one percent over three decades in `1 - a`. Derived here, not in `COSM`. The
+exponent is `1/3`, so `depsilon/da` diverges at `a = 1`. This quantifies `COSM`'s
+remark that `epsilon` "has a steep dependence on `a` for `a -> 1`", and it is why
+`a = 0.998` and `a = 1` give efficiencies of 0.321 and 0.423 though the spins differ
+by 0.2 percent. Quoting one for the other is an error of a third in the growth rate.
 
-**And this is a trap, not a parameter.** Prolonged prograde accretion spins a black
-hole up within roughly one e-fold in mass. The very process that grows the hole
-drives `epsilon` up and `tau` with it, so the growth rate degrades as the growth
-proceeds. Spin cannot be assumed small for a hole that grew by accretion.
+Prolonged prograde accretion spins a black hole up within roughly one e-fold in mass,
+so growth drives `epsilon` and `tau` up as it proceeds. Spin cannot be assumed small
+for a hole that grew by accretion.
+
+Checked in `scripts/check_bh_astrophysics.py`: `check_eddington_time`,
+`check_efficiency_table`, `check_extremal_efficiency_is_the_quoted_value`,
+`check_the_extremal_limit_is_a_cube_root_cusp`, `check_spin_dominates_the_efolding_time`.
 
 ## The budget at z = 7.54
 
 The record holder in `COSM` is ULAS J1342+0928, `M ~ 1e9 M_sun` at `z = 7.54`, when
-the Universe was **0.693 Gyr** old **[verified]** in flat LCDM. Dividing:
+the Universe was 0.693 Gyr old in flat LCDM. Dividing:
 
-| `a` | e-folds available in 0.693 Gyr | growth factor | **seed mass required for 1e9** |
+| `a` | e-folds available in 0.693 Gyr | growth factor | seed mass required for 1e9 |
 |---|---|---|---|
 | 0 | 25.4 | `1e11` | `0.009 M_sun` |
 | 0.93 | 7.3 | `1.5e3` | `6.6e5 M_sun` |
 | 0.998 | 3.3 | 27 | `3.9e7 M_sun` |
 
-**[verified]**. Read the last column: it is the whole problem in one number. A
-Schwarzschild accretor needs no seed worth the name. A spinning one needs a seed
+A Schwarzschild accretor needs essentially no seed. A spinning one needs a seed
 larger than any proposed seeding mechanism produces.
+
+Checked in `scripts/check_bh_astrophysics.py`: `check_age_at_the_record_quasar`,
+`check_efolds_available`, `check_required_seed_mass`.
 
 ## Seeding mechanisms
 
@@ -96,26 +97,23 @@ larger than any proposed seeding mechanism produces.
 `COSM` records two problems with the popIII channel: fragmentation occurs even at
 primordial metallicity, so the first stars may be less massive than assumed; and a
 `~100 M_sun` remnant is too light to sink to the halo centre by dynamical friction,
-so it wanders in the outskirts where there is no gas to accrete. **The seed's mass
-controls not only where growth starts but whether it starts at all** - a connection
-to `star_cluster_dynamics.md`, where the same segregation argument appears.
+so it wanders in the outskirts where there is no gas to accrete. The seed's mass
+therefore controls whether growth starts at all; the same segregation argument
+appears in `star_cluster_dynamics.md`.
 
 ## The two requirements do not meet
 
-The comparison is the point:
+- Direct collapse supplies at most `1e5 M_sun`.
+- Spin at the magnetohydrodynamic equilibrium `a = 0.93` demands `6.6e5 M_sun`.
 
-- **Direct collapse supplies at most `1e5 M_sun`.**
-- **Spin at the magnetohydrodynamic equilibrium `a = 0.93` demands `6.6e5 M_sun`.**
+They miss by a factor of about seven, reproducing `COSM`'s verdict of
+"marginally insufficient" from the ISCO and the cosmology. The gap is a factor, not
+an order of magnitude, so the question is unsettled rather than closed.
 
-They miss by a factor of about seven, which is `COSM`'s own verdict of
-**"marginally insufficient"**, reproduced here **[verified]** from the ISCO and the
-cosmology rather than taken on the paper's word. The gap is a factor, not an order
-of magnitude, which is why the subject is unsettled rather than closed.
-
-`COSM` offers four mitigations, and they are all attacks on the same quantity:
+`COSM` offers four mitigations:
 
 1. **These quasars are rare.** The peak of quasar activity is `z ~ 2`, when the
-   Universe is 3.3 Gyr old **[verified]**, nearly five times the budget above.
+   Universe is 3.3 Gyr old, nearly five times the budget above.
    The `z > 7` objects need not be typical.
 2. **The equilibrium spin may be lower.** `a = 0.998` is the Thorne value from a
    thin disk. Fully relativistic magnetohydrodynamic accretion from a thick disk
@@ -126,19 +124,18 @@ of magnitude, which is why the subject is unsettled rather than closed.
    the viscous time, photons are advected inward with the flow, and the escaping
    `epsilon` falls below the thin-disk value.
 
-**Every one of them lowers `epsilon`.** Items 2 and 3 do it by lowering the spin,
-item 4 by breaking the assumption that the radiated energy escapes at all, item 1
-by buying time instead. There is no proposal here that raises the seed mass. **The
-literature treats the efficiency, not the seed, as the quantity with room to move.**
+Items 2 and 3 lower `epsilon` by lowering the spin, item 4 by breaking the assumption
+that the radiated energy escapes, and item 1 buys time instead. None raises the seed
+mass: the literature treats the efficiency, not the seed, as the quantity with room
+to move.
 
 ## Why this matters for gravitational waves
 
 LISA measures the masses of merging massive black holes at high redshift directly,
 without the accretion modelling that every electromagnetic mass estimate requires.
 The three seeding channels predict different mass functions at `z > 10`, separated
-by the four orders of magnitude in the table above. **The mass distribution of the
-earliest mergers is the observable that separates them**, which is why seeding is
-in a gravitational-wave knowledge base at all.
+by the four orders of magnitude in the table above, so the mass distribution of the
+earliest mergers separates them.
 
 ## Assumptions and domain of validity
 
@@ -157,21 +154,20 @@ in a gravitational-wave knowledge base at all.
 ## Failure modes
 
 1. **Quoting `epsilon = 0.42` for `a = 0.998`.** That is the extremal `a = 1`
-   value, `1 - 1/sqrt(3)`; the correct value at `a = 0.998` is **0.321**. See
-   `references/sources.md`. The error inflates `tau` from 213 to 329 Myr and
-   understates the available e-folds by a third. It does not change the conclusion.
-2. **Treating the spin as a free parameter.** Accretion sets it, within about one
-   e-fold, and the value it sets is high.
-3. **Assuming a bigger seed solves the problem.** Between direct collapse and the
-   requirement at `a = 0.93` there is a factor of seven, and no channel covers it.
-   The efficiency has to move.
-4. **Applying the budget to typical quasars.** It is a budget for the record
-   holders. At `z = 2` there is five times as much time.
+   value, `1 - 1/sqrt(3)`; the correct value at `a = 0.998` is 0.321 (see
+   `references/sources.md`), and the error inflates `tau` from 213 to 329 Myr and
+   understates the available e-folds by a third without changing the conclusion.
+2. **Treating the spin as a free parameter.** Accretion sets it high within about one
+   e-fold.
+3. **Assuming a bigger seed solves the problem.** No channel covers the factor of seven
+   between direct collapse and the requirement at `a = 0.93`; the efficiency has to move.
+4. **Applying the budget to typical quasars.** It applies to the record holders; at
+   `z = 2` there is five times as much time.
 5. **Reading "0.7 Gyr" as a lookback time.** It is the age of the Universe at that
    redshift, so the elapsed time since the seed formed is shorter still.
 6. **Assuming a popIII remnant sits at the halo centre.** Dynamical friction on a
-   `100 M_sun` body is too weak; this is a mass-segregation statement, and
-   `star_cluster_dynamics.md` gives the timescale.
+   `100 M_sun` body is too weak; `star_cluster_dynamics.md` gives the mass-segregation
+   timescale.
 
 ## Boundary of this source
 
@@ -179,9 +175,8 @@ in a gravitational-wave knowledge base at all.
 reader elsewhere for all three. It does not treat the halo mass function, the
 metallicity threshold for fragmentation, the Lyman-Werner background that direct
 collapse requires, or the spin evolution equation whose fixed point `a = 0.93` is.
-The spin evolution in particular is where the argument is decided and is cited, not
-developed. Predicted seed mass functions at `z > 10`, the LISA observable, are
-outside it entirely.
+The spin evolution, which decides the argument, is cited, not developed. Predicted
+seed mass functions at `z > 10`, the LISA observable, are outside it.
 
 ## Source
 
