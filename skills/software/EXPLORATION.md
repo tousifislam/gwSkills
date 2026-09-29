@@ -1,11 +1,7 @@
 # Falling back to exploration
 
-Every code map in this tree is a **snapshot with a date on it**. The software it
-describes is under active development and will move; the snapshot will not move with
-it. A map is a way to skip the first twenty minutes of reading a repository, not a
-substitute for the repository.
-
-**The installed code is the authority. This tree is a starting point.**
+Every code map is a dated snapshot of software under active development. It saves the
+first twenty minutes of reading a repository; the installed code is the authority.
 
 ## When to stop trusting the map and go look
 
@@ -17,9 +13,8 @@ Any one of these is enough:
 - the map is silent on what you need, and you are about to guess
 - you are about to tell someone that this package cannot do something
 
-The last one matters most. A map is a list of what was found, never a proof of what
-is absent. "It is not in the code map" and "the package cannot do it" are different
-claims, and only the second one needs the repository open.
+"It is not in the code map" and "the package cannot do it" are different claims, and
+only the second one needs the repository open.
 
 ## How to look, cheapest first
 
@@ -43,8 +38,7 @@ print(inspect.signature(<package>.<thing>))
 print(inspect.getsource(<package>.<thing>))
 ```
 
-`inspect.signature` settles keyword-argument questions in one line and is almost
-always faster than reading the file.
+`inspect.signature` settles keyword-argument questions in one line.
 
 **3. Enumerate the real public surface.**
 
@@ -60,20 +54,18 @@ the imported module and read the C sources named in the map.
 
 **4. Read the tests, then the tutorials.**
 
-Tests are the most reliable documentation in a research code, because they are the
-part that is run. `tests/` or `test/` first, `tutorials/` or `examples/` second.
-Both are named in each `CODEMAP.md`.
+Tests are the most reliable documentation in a research code, because they are run.
+`tests/` or `test/` first, `tutorials/` or `examples/` second. Both are named in each
+`CODEMAP.md`.
 
 **5. Only then, the web.** The repository, PyPI page, and documentation site for each
-package are in the `Links` table of its `SKILL.md`. Docs for research software lag
-the code more often than not, so prefer the checkout when the two disagree.
+package are in the `Links` table of its `SKILL.md`. Docs for research software usually
+lag the code, so prefer the checkout when the two disagree.
 
 ## After you explore
 
-Say what you found, in the answer, in one line: which version you actually have and
-where it departed from the map.
+State in one line of the answer which version you have and where it departed from the
+map.
 
-Then **fix the map**. A code map that silently rots is worse than none, because it
-reads as authoritative. If a `CODEMAP.md` here is wrong, correct it and bump the
-`version` and `mapped_against` fields in the sibling `SKILL.md`. Do not repair it
-only in your head for the length of one conversation.
+Then fix the map: correct the `CODEMAP.md` and bump the `version` and `mapped_against`
+fields in the sibling `SKILL.md`. A stale map reads as authoritative.

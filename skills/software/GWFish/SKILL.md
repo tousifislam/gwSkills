@@ -27,15 +27,15 @@ knowledge:
 
 # GWFish
 
-Harms and collaborators' `GWFish` computes **Fisher-matrix forecasts** for detector
-networks. Its distinguishing features against the other two Fisher codes in this tree are
-that **detector motion during long signals is modelled** through an ephemeris, and that
-**sky-localization area is a first-class output** rather than a derived quantity.
+Harms and collaborators' `GWFish` computes Fisher-matrix forecasts for detector networks.
+Against `gwfast` and `gwbench` it models detector motion during long signals through an
+ephemeris, and makes sky-localization area a first-class output rather than a derived
+quantity.
 
 `skills/knowledge/07_detection_and_inference/bayesian_parameter_estimation_and_the_fisher_matrix.md`
 establishes when the approximation holds, and
 `skills/ideas/data_analysis/high_snr_parameter_estimation.md` derives the counterintuitive
-result that it gets **better** at high signal-to-noise ratio.
+result that it gets better at high signal-to-noise ratio.
 
 ## Links
 
@@ -55,58 +55,55 @@ detection.projection(parameters, network, ...)
 errors, network_snr = fishermatrix.compute_network_errors(network, parameters, ...)
 ```
 
-`fishermatrix.analyze_and_save_to_txt` is the batch driver most forecasts actually use.
+`fishermatrix.analyze_and_save_to_txt` is the batch driver most forecasts use.
 
 ## Conventions and traps
 
 **Detectors live in `detectors.yaml`, not in Python.** Each entry carries latitude,
 longitude, `opening_angle`, `azimuth`, a PSD file, `fmin`, `fmax`, a `detector_class` and a
-**`duty_factor`**. Editing the YAML changes every forecast, and reading it is the fastest
-way to see exactly what a published forecast assumed.
+`duty_factor`. Editing the YAML changes every forecast, and reading it shows what a
+published forecast assumed.
 
-**The opening angle is not always ninety degrees.** ET's entry is `np.pi / 3`, sixty
-degrees, which is the triangular geometry.
+**Opening angle.** ET's entry is `np.pi / 3`, sixty degrees, the triangular geometry.
 `skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md` derives that
 this makes the sky-averaged response `sin^2(zeta)/5 = 3/20` rather than `1/5`, a `33 %`
-overestimate if the familiar value is used. **The YAML and the knowledge file agree, and a
-hand-rolled forecast usually does not.**
+overestimate if the familiar value is used. The YAML matches the knowledge file; a hand-rolled forecast usually does not.
 
-**`duty_factor` is in the configuration and is easy to leave at one.** ET's default is
+**`duty_factor` is easy to leave at one.** ET's default is
 `0.85`. A network forecast that assumes perfect uptime overstates the coincident detection
 rate, and the effect compounds across detectors.
 
-**The Fisher matrix is inverted by SVD because it has to be.** `invertSVD` exists in
-`fishermatrix.py` for the reason `gwfast`'s `fisherTools` is large: a near-degenerate
-network gives a Fisher matrix whose naive inverse is meaningless while still being a
-matrix. **Check the inversion diagnostics rather than the covariance.**
+**The Fisher matrix is inverted by SVD.** `invertSVD` in `fishermatrix.py` addresses the
+problem that makes `gwfast`'s `fisherTools` large: a near-degenerate network gives a Fisher
+matrix whose naive inverse is meaningless. Check the inversion diagnostics rather than the
+covariance.
 
-**Sky localization has two functions and they answer different questions.**
-`sky_localization_area` gives an area; `sky_localization_percentile_factor` converts
-between confidence levels. Quoting a `90 %` area against someone else's `50 %` is a factor
-that has nothing to do with the network.
+**Sky localization has two functions.** `sky_localization_area` gives an area;
+`sky_localization_percentile_factor` converts between confidence levels. Comparing a `90 %`
+area to someone else's `50 %` introduces a factor unrelated to the network.
 
 **Derivatives are taken in the frequency domain after an FFT of time-domain derivatives**,
-via `fft_derivs_at_detectors` and the `Derivative` class. **The waveform's own numerical
-noise enters the Fisher matrix through that derivative**, which is the reproducibility
-requirement `skills/ideas/data_analysis/high_snr_parameter_estimation.md` derives.
+via `fft_derivs_at_detectors` and the `Derivative` class. The waveform's own numerical
+noise enters the Fisher matrix through that derivative, the reproducibility requirement
+`skills/ideas/data_analysis/high_snr_parameter_estimation.md` derives.
 
-**The ephemeris matters only for long signals** and is the reason to prefer this code for
-them. For a short binary black hole merger it is an unnecessary cost.
+**The ephemeris matters only for long signals**, where it is the reason to prefer this
+code. For a short binary black hole merger it is an unnecessary cost.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `modules/detection.py` holds the network
+See [`CODEMAP.md`](CODEMAP.md). In brief: `modules/detection.py` holds the network
 and projection, `modules/fishermatrix.py` the derivatives, the inversion and the network
 errors, `modules/waveforms.py` the models, `modules/horizon.py` reach calculations,
 `modules/ephemeris.py` detector motion, and `detectors.yaml` the configuration.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `5a19d3b`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
-`GWFish/detectors.yaml` first, because it is the assumptions, then
+Mapped against commit `5a19d3b`. Follow the protocol in
+[`../EXPLORATION.md`](../EXPLORATION.md): read `GWFish/detectors.yaml` first, since it holds
+the assumptions, then
 `GWFish/modules/fishermatrix.py`.
 
-A good probe: compute the sky-averaged antenna response for ET from the YAML geometry and
+Probe: compute the sky-averaged antenna response for ET from the YAML geometry and
 confirm it is `3/20` rather than `1/5`. The repository's own `tests/test_localization.py`
-and `tests/test_matrix_inversion.py` are the authors' checks and are worth running.
+and `tests/test_matrix_inversion.py` are the authors' checks; run them.

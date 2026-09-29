@@ -1,12 +1,6 @@
-# FastEMRIWaveforms — Code Map
+# FastEMRIWaveforms: code map
 
-> **Provenance.** Mapped against the FastEMRIWaveforms repository, branch `master`,
-> state of 2026-09-01. Built by reading the repository, not by running an installed
-> copy. Every path below is relative to the repository root. No path here is tied to
-> any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against the FastEMRIWaveforms repository, branch `master`, state of 2026-09-01. Built by reading the repository, not by running an installed copy. Paths are relative to the repository root. Where the installed code disagrees with this map, the code wins; see `Falling back to exploration` in `SKILL.md`.
 
 ## Directory structure
 
@@ -66,7 +60,7 @@ FastEMRIWaveforms/
 
 ## Module guide
 
-### `waveform/waveform.py` — the models
+### `waveform/waveform.py`: the models
 `GenerateEMRIWaveform` is a generic wrapper fixing one signature across models. The
 five concrete classes are `FastKerrEccentricEquatorialFlux`,
 `FastSchwarzschildEccentricFlux`, `FastSchwarzschildEccentricFluxBicubic`,
@@ -74,50 +68,47 @@ five concrete classes are `FastKerrEccentricEquatorialFlux`,
 `inspiral_kwargs`, `amplitude_kwargs` and `sum_kwargs`, which is how the four pipeline
 stages are configured.
 
-### `trajectory/` — stage one
+### `trajectory/`: stage one
 `inspiral.py` drives the integration; `integrate.py` and `dopr853.py` supply the
 stepper. The physics is in `ode/`: `ODEBase` is the interface, `flux.py` holds the
 flux-driven right-hand sides (`SchwarzEccFlux`, `KerrEccEqFlux`,
 `KerrEccEqFluxLegacy`) and `pn5.py` the 5PN kludge.
 
-**Swapping the ODE class is how you change the physics** without touching the rest of
-the pipeline.
+Swapping the ODE class changes the physics without touching the rest of the pipeline.
 
-### `amplitude/` — stage two
+### `amplitude/`: stage two
 Two strategies for the same job: `ampinterp2d.py` interpolates tabulated amplitudes,
 `romannet.py` evaluates a trained network. Both satisfy the `base.py` interface, so
 either can be selected through `amplitude_kwargs`.
 
-### `utils/modeselector.py` — stage three
-Discards modes whose power falls below a tolerance. **This is an accuracy control, not
-a performance detail.**
+### `utils/modeselector.py`: stage three
+Discards modes whose power falls below a tolerance; the tolerance controls accuracy.
 
-### `summation/` — stage four
+### `summation/`: stage four
 `directmodesum.py` sums modes explicitly; `interpolatedmodesum.py` interpolates for
 speed; `fdinterp.py` works in the frequency domain; `aakwave.py` assembles the AAK
 waveform. Frequency-domain output matters for LISA analysis, where the response is
 applied in frequency.
 
-### `utils/mappings/` — parameter conversions
+### `utils/mappings/`: parameter conversions
 `kerrecceq.py`, `schwarzecc.py` and `pn.py` map between the parametrizations the
-different models use, with `jacobian.py` supplying the Jacobians. **Any comparison
-between two models must go through these**, since their natural coordinates differ.
+different models use, with `jacobian.py` supplying the Jacobians. Any comparison between
+two models must go through these, since their natural coordinates differ.
 
-### `files/` — data management
+### `files/`: data management
 `registry.py` lists known data files, `manager.py` fetches and caches them. The flux
 and amplitude models depend on this; a first run may download.
 
-### `cutils/wrappers.py` — the compiled backend
-Wraps the CPU or CUDA implementations. **This is why GPU support is a separate wheel**:
-the backend is compiled, not selected at runtime.
+### `cutils/wrappers.py`: the compiled backend
+Wraps the CPU or CUDA implementations. The backend is compiled, not selected at runtime,
+so GPU support is a separate wheel.
 
-### `utils/citations.py`, `cmd/citations.py` — per-module references
-Different modules carry different papers. The CLI exists so a user can extract the
-right set for the configuration actually used.
+### `utils/citations.py`, `cmd/citations.py`: per-module references
+Different modules carry different papers; the CLI extracts the set for the configuration
+used.
 
 ## Verified behaviour
 
-**None.** This map was built by reading the repository, not by executing it, and the
-package is not installed in this repository's environments. It also has compiled and
-optionally CUDA components whose behaviour cannot be determined from source at all.
-Every statement above is a reading of source.
+None. Every statement above is a reading of source, not of execution; the package is not
+installed in the mapping environments, and its compiled and optionally CUDA components
+cannot be characterised from source.

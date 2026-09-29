@@ -26,11 +26,11 @@ knowledge:
 
 # KerrGeoPy
 
-Timelike geodesics in Kerr, bound and plunging, in pure Python. **It is the
-computational counterpart to
-`skills/knowledge/04_black_holes/kerr_geodesics_and_the_carter_constant.md`**: that file
-establishes that Kerr geodesics separate because of a Killing tensor; this package
-does the separated integrals.
+Timelike geodesics in Kerr, bound and plunging, in pure Python. It is the computational
+counterpart to
+`skills/knowledge/04_black_holes/kerr_geodesics_and_the_carter_constant.md`, which
+establishes that Kerr geodesics separate because of a Killing tensor; this package does
+the separated integrals.
 
 A member of the [Black Hole Perturbation Toolkit](../bhptoolkit/SKILL.md), and one of
 its five Python entries.
@@ -67,13 +67,13 @@ Module-level functions mirror the methods: `kg.constants_of_motion(a, p, e, x)`,
 ## Conventions and traps
 
 **Orbits are parametrized by `(a, p, e, x)`**, with `p` the semi-latus rectum, `e` the
-eccentricity, and **`x = cos(inclination)`**, not the inclination itself. `x = 1` is
-prograde equatorial, `x = -1` retrograde equatorial, `x = 0` polar. **A function
-expecting an angle and given `x` will run and be wrong.**
+eccentricity, and `x = cos(inclination)`, not the inclination itself. `x = 1` is
+prograde equatorial, `x = -1` retrograde equatorial, `x = 0` polar. A function expecting
+an angle and given `x` runs and returns a wrong result.
 
 **`Q` is the Carter constant in the `Q = K - (L - aE)^2` convention.** As
-`kerr_geodesics_and_the_carter_constant.md` records, **two different quantities are
-both called "the Carter constant"**, differing by `(L - aE)^2`. Check before combining
+`kerr_geodesics_and_the_carter_constant.md` records, two different quantities are
+both called "the Carter constant", differing by `(L - aE)^2`. Check before combining
 this package's `Q` with a formula from elsewhere.
 
 **Natural units by default.** `trajectory()` and `constants_of_motion()` take a
@@ -82,34 +82,33 @@ is `G = c = M = 1`. The `units` module converts: `time_in_seconds(t, M)`,
 `distance_in_km(d, M)`, and so on, all taking the black hole mass explicitly.
 
 **Stability is the separatrix, not a fixed radius.** `KerrSpacetime.separatrix(e, x)`
-gives the bounding `p`, and `is_stable(p, e, x)` tests against it. **The Schwarzschild
+gives the bounding `p`, and `is_stable(p, e, x)` tests against it. The Schwarzschild
 `6M` ISCO of `skills/knowledge/02_binary_dynamics/innermost_circular_orbit.md` is the
-`a = 0, e = 0` corner of this surface**, not a general answer.
+`a = 0, e = 0` corner of this surface.
 
 **Bound and plunging take different arguments.** `StableOrbit(a, p, e, x)` uses orbital
 elements; `PlungingOrbit(a, E, L, Q)` uses constants of motion. There is also
 `StableOrbit.from_constants(a, E, L, Q)` when you have the constants instead.
 
-**Two frequency sets, and they are not interchangeable.** `mino_frequencies()` returns
+**Two non-interchangeable frequency sets.** `mino_frequencies()` returns
 the Mino-time frequencies `(Upsilon_r, Upsilon_theta, Upsilon_phi, Gamma)`;
 `fundamental_frequencies()` returns the observer-time `(Omega_r, Omega_theta,
-Omega_phi)`. **`Gamma` is the conversion factor between them**, and it is what makes
-the radial and polar motions fully decouple, which is the point
+Omega_phi)`. **`Gamma`** is the conversion factor between them, and it is what makes
+the radial and polar motions fully decouple, a result
 `kerr_geodesics_and_the_carter_constant.md` records as outside its own source.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). Short version: `constants.py` for `(E, L, Q)` and the
+See [`CODEMAP.md`](CODEMAP.md). In brief: `constants.py` for `(E, L, Q)` and the
 roots, `frequencies.py` for both frequency sets, `stable.py` and `plunge.py` for the
 two orbit classes, `spacetime.py` for the metric and separatrix, `units.py` for
 conversions, `initial_conditions.py` to go from a position and velocity to constants.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map was
-built by reading the repository at its `main` branch on 2026-09-01, **not by running
-an installed copy**: no behaviour below is verified by execution. Follow the protocol
-in [`../EXPLORATION.md`](../EXPLORATION.md). A good first probe: `constants_of_motion`
+Mapped by reading the repository at its `main` branch on 2026-09-01, not by running an
+installed copy: no behaviour here is verified by execution. Follow the protocol in
+[`../EXPLORATION.md`](../EXPLORATION.md). First probe: `constants_of_motion`
 at `a = 0, e = 0` should reproduce the Schwarzschild circular-orbit energy
 `E = (1 - 2M/r)/sqrt(1 - 3M/r)` of
 `skills/knowledge/02_binary_dynamics/circular_orbit_energy_and_flux.md`.

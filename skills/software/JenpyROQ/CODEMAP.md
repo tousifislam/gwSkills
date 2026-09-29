@@ -1,7 +1,6 @@
 # JenpyROQ: module guide
 
-**Provenance.** Read at commit `77ecb8d`, 2026-05-09, on 2026-09-02. **If the code in
-front of you disagrees with this map, the code wins.**
+**Provenance.** Read at commit `77ecb8d`, 2026-05-09, on 2026-09-02. Where the installed code disagrees with this map, the code wins.
 
 ## Layout
 
@@ -22,11 +21,11 @@ front of you disagrees with this map, the code wins.**
 | `scalar_product(vec1, vec2, df, weights=1.)` | The inner product; `weights` is where a PSD enters |
 | `normalise_vector(vec, df)` | |
 | `projection(u, v)` | |
-| `gram_schmidt(basis, vec, df)` | **Single-pass**, not iterated |
+| `gram_schmidt(basis, vec, df)` | Single-pass, not iterated |
 
-**Thirty-two lines carry the entire numerical foundation of the package.** Every basis
-element, every error and every mismatch flows through `scalar_product`, so the `df` and
-`weights` arguments are the definition of the norm the tolerances are measured in.
+These thirty-two lines are the numerical foundation of the package. Every basis element,
+every error and every mismatch flows through `scalar_product`, so the `df` and `weights`
+arguments define the norm the tolerances are measured in.
 
 ## `jenpyroq.py`
 
@@ -42,15 +41,15 @@ selection. The stages correspond one to one with the config sections.
 | `test_roq_error` | The main validation sweep, parallelised |
 | `plot_representation_error` | Error across the box |
 | `plot_maximum_empirical_interpolation_error` | The maximum, per iteration |
-| `plot_number_of_outliers` | **The plot to read** |
+| `plot_number_of_outliers` | The plot to read |
 | `plot_preselection_residual_modula` | Pre-basis diagnostics |
 | `histogram_basis_params` | Where in the box the basis elements came from |
 | `histogram_frequencies` | Where the empirical nodes landed |
 
-**`histogram_basis_params` is the most informative diagnostic in the package.** The greedy
-returns training *parameter points*, so this histogram shows which corner of the box the
-model found hard. A basis drawn overwhelmingly from one edge is a warning about the box,
-not about the algorithm.
+`histogram_basis_params` is the most informative diagnostic. The greedy returns training
+*parameter points*, so this histogram shows which corner of the box the model found hard.
+A basis drawn overwhelmingly from one edge signals a problem with the box, not the
+algorithm.
 
 ## `parallel.py`
 

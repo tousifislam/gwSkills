@@ -1,11 +1,6 @@
-# BHPTutils — Code Map
+# BHPTutils: code map
 
-> **Provenance.** Mapped against unversioned, repository state of 2024-11-17.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against an unversioned checkout, repository state of 2024-11-17. Paths are relative to the repository root, or to the installed package root for pip-only packages. Where the installed code disagrees with this map, the code wins; see `Falling back to exploration` in `SKILL.md`.
 
 ## Directory structure
 
@@ -47,24 +42,24 @@ BHPTutils/
 
 ## Module guide
 
-### `core/` — waveform processing
+### `core/`: waveform processing
 Peak alignment, waveform alignment, simulation catalog interface, spin-weighted spherical harmonic decomposition, and diagnostic plotting.
 
-### `data_handling/` — data I/O
+### `data_handling/`: data I/O
 Loaders for BHPT simulation output files, data processing/cleaning, and format conversion between .dat, .npy, and .h5. Handles opposite phase conventions between .dat and .npy files.
 
-### `denoise/` — noise removal
+### `denoise/`: noise removal
 Wiggle detection and removal for point-particle BHPT waveforms using spline and Savitzky-Golay smoothing with mode-dependent parameters.
 
-### `memory/` — gravitational wave memory
+### `memory/`: gravitational wave memory
 Three approaches: kludge (time-domain integration), minimal waveform model (MWM), and PN expressions.
 
-### `nrcalib/` — NR calibration
+### `nrcalib/`: NR calibration
 Alpha-beta scaling fits to calibrate BHPT waveforms against NR data. Includes alpha-only and full alpha-beta optimization with fitting function libraries.
 
 ## Dependencies
 
-**Hard:** numpy, scipy, matplotlib, h5py, gwtools
+**Hard.** numpy, scipy, matplotlib, h5py, gwtools
 
 ## Entry points
 

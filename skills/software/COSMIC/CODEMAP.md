@@ -1,11 +1,6 @@
-# COSMIC — Code Map
+# COSMIC: code map
 
-> **Provenance.** Mapped against COSMIC at commit `ebc3a70`, dated 2026-08-04, read
-> 2026-09-02. Every path below is relative to the repository root. No path here is tied to
-> any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against COSMIC at commit `ebc3a70`, dated 2026-08-04, read 2026-09-02. Paths are relative to the repository root. Where the installed code disagrees with this map, the code wins; see `Falling back to exploration` in `SKILL.md`.
 
 ## Directory structure
 
@@ -31,30 +26,30 @@ docs/
 
 ## Module guide
 
-### `evolve.py` — `Evolve`
+### `evolve.py`: `Evolve`
 The Python side of the Fortran core. `Evolve.evolve(initialbinarytable, BSEDict, ...)`
 returns four tables:
 
 | table | contains |
 |---|---|
-| `bpp` | one row per **evolutionary stage change**: an event log |
-| `bcm` | the state sampled at **fixed times** |
+| `bpp` | one row per evolutionary stage change: an event log |
+| `bcm` | the state sampled at fixed times |
 | `initC` | initial conditions sufficient to reproduce a system |
 | `kick_info` | supernova kick magnitudes and directions |
 
-**`bpp` and `bcm` answer different questions** and mixing them is the common error.
+`bpp` and `bcm` answer different questions; mixing them is the common error.
 
 ### `sample/`
 `InitialBinaryTable` and the samplers, including `independent` and the multidimensional
-options. Returns the population **and** the normalisation: `mass_singles`,
-`mass_binaries`, `n_singles`, `n_binaries`. **Those four are what a rate is divided by**,
-not the number of rows.
+options. Returns the population and the normalisation: `mass_singles`,
+`mass_binaries`, `n_singles`, `n_binaries`. A rate is divided by those four, not by the
+number of rows.
 
-The convergence machinery stops sampling when the distribution of interest is stable, which
-means the row count is a consequence rather than a setting.
+The convergence machinery stops sampling when the distribution of interest is stable, so the
+row count is an outcome rather than a setting.
 
 ### `consts.py`
-Physical constants and, more importantly, the **stellar type codes**. The integers in
+Physical constants and the stellar type codes. The integers in
 `bpp` and `bcm` that label a main-sequence star, a Hertzsprung-gap star, a white dwarf, a
 neutron star or a black hole are defined here, and reading them is a prerequisite to
 reading any output.
@@ -64,12 +59,12 @@ Evolutionary state bookkeeping, including whether a system is in a state the pre
 handle.
 
 ### `utils.py`
-Conversions, table filtering, and the helpers for turning a population into a rate. This
-is where the star-formation-history weighting is applied if it is applied.
+Conversions, table filtering, and the helpers for turning a population into a rate,
+including the star-formation-history weighting when used.
 
 ### `docs/generate_default_bsedict.py` and `docs/create_settings_html.py`
-**These generate the documentation from the code**, so they are the authoritative statement
-of what flags exist and what their defaults are. Read them rather than a paper's appendix.
+These generate the documentation from the code, so they are the authoritative statement of
+what flags exist and what their defaults are. Read them rather than a paper's appendix.
 
 ### `bin/`
 Command-line drivers for running a population without writing Python.
@@ -83,11 +78,11 @@ compiler. The build is `meson` based, declared in `pyproject.toml` and `meson.bu
 
 | | |
 |---|---|
-| **`COSMIC`** | **isolated binary evolution, BSE lineage, metallicity grids** |
+| `COSMIC` | isolated binary evolution, BSE lineage, metallicity grids |
 | [`COMPAS`](../COMPAS/SKILL.md) | isolated binary evolution, independent C++ implementation |
 | [`CMC`](../CMC/SKILL.md) | dense cluster dynamics, uses COSMIC for the stellar evolution |
 | [`Rapster`](../Rapster/SKILL.md) | cluster populations with explicit formation channels |
 | [`McFACTS`](../McFACTS/SKILL.md) | the AGN disc channel |
 
-**`COSMIC` and `COMPAS` are independent implementations of overlapping physics**, which
-makes disagreement between them informative rather than a bug in one.
+`COSMIC` and `COMPAS` are independent implementations of overlapping physics, so
+disagreement between them is informative rather than a bug in one.

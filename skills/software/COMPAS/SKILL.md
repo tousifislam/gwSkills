@@ -27,13 +27,13 @@ knowledge:
 # COMPAS
 
 **C**ompact **O**bject **M**ergers: **P**opulation **A**strophysics and **S**tatistics. A
-rapid binary population synthesis code whose stated design goal is that **evolution
-prescriptions and model parameters are easy to vary**, which makes it the natural tool for
-asking how much a conclusion depends on a prescription rather than on the data.
+rapid binary population synthesis code whose stated design goal is that evolution
+prescriptions and model parameters are easy to vary, suited to asking how much a conclusion
+depends on a prescription rather than on the data.
 
 It is an independent implementation of physics that overlaps [`COSMIC`](../COSMIC/SKILL.md).
-**Disagreement between the two is informative rather than a bug**, and comparing them is
-one of the few available handles on prescription uncertainty.
+Disagreement between the two measures prescription uncertainty, one of the few available
+handles on it.
 
 ## Links
 
@@ -45,7 +45,7 @@ one of the few available handles on prescription uncertainty.
 
 ## Entry point
 
-**The program is a compiled C++ executable, not a Python function.** A run is
+The program is a compiled C++ executable, not a Python function. A run is
 
 ```
 ./COMPAS --number-of-systems 1000000 --metallicity 0.0142 [many flags]
@@ -59,27 +59,25 @@ from compas_python_utils import h5view, h5sample
 
 ## Conventions and traps
 
-**The command-line flags are the model.** Everything, the common-envelope prescription, the
-kick distribution, the mass-transfer stability criterion, the remnant mass prescription, is
-a flag. **A COMPAS result is defined by its command line**, and reproducing one means
-reproducing that, not the version alone.
+**The command-line flags are the model.** The common-envelope prescription, the kick
+distribution, the mass-transfer stability criterion and the remnant mass prescription are
+all flags. Reproducing a COMPAS result means reproducing its command line, not the version
+alone.
 
 **The C++ is the physics; the Python is analysis.** `src/` holds `BaseStar`,
-`BaseBinaryStar`, `BinaryConstituentStar`, `BH`, `HeGB` and the rest. **Looking for the
-evolution prescriptions in the Python tree is looking in the wrong language**, and it is
-the most common way to misread this repository.
+`BaseBinaryStar`, `BinaryConstituentStar`, `BH`, `HeGB` and the rest. The evolution
+prescriptions are not in the Python tree.
 
-**Output is HDF5 and its structure is the analysis.** `h5view.py`, `h5copy.py` and
-`h5sample.py` exist because the files are large and the structure is not obvious.
-**Read `h5view` output before writing any analysis**, since which group a quantity lives in
-determines what it means.
+**Output is HDF5.** `h5view.py`, `h5copy.py` and `h5sample.py` handle large files with a
+non-obvious structure. Read `h5view` output before writing any analysis, since the group a
+quantity lives in determines what it means.
 
-**`cosmic_integration` is where a population becomes a rate.** Convolving a
+**`cosmic_integration` turns a population into a rate.** Convolving a
 metallicity-dependent population with a star-formation history is a separate step with its
 own assumptions, and it usually dominates the uncertainty on a quoted rate.
 `skills/knowledge/08_black_hole_astrophysics/merger_rate_densities.md` covers the
 formalism, and `skills/ideas/astrophysics/massive_black_hole_seeds.md` derives the general
-point that **a rate is a product, so measuring it constrains neither factor.**
+point that a rate is a product, so measuring it constrains neither factor.
 
 **Detailed evolution output is a separate, expensive mode.**
 `detailed_evolution_plotter` consumes it. A population run does not produce it, and turning
@@ -90,17 +88,15 @@ population is a weighted grid.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `src/` is the C++ evolution code,
+See [`CODEMAP.md`](CODEMAP.md). In brief: `src/` is the C++ evolution code,
 `compas_python_utils/` the Python analysis layer including `cosmic_integration` and the
 HDF5 tools, `py_tests/` the tests, and `online-docs/` the documentation source.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `e728869`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
+Mapped against commit `e728869`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
 `src/BaseBinaryStar.h` for the binary evolution interface and `src/BaseStar.h` for the
 single-star one, then the online documentation's options page for the flags.
 
-A good probe: run a small population, then run `h5view` on the output and read the group
-structure before analysing anything. **The structure is the data model**, and assuming it
-is the fastest way to compute the wrong quantity.
+Probe: run a small population, then run `h5view` on the output and read the group
+structure before analysing anything; the structure is the data model.

@@ -31,16 +31,14 @@ knowledge:
 g**R**avitational-wave **A**nalysis. Borghi *et al.* (2024), arXiv:2312.05302, from the
 CosmoStatGW group.
 
-It performs **hierarchical Bayesian inference for standard-siren cosmology**, jointly
+It performs hierarchical Bayesian inference for standard-siren cosmology, jointly
 over cosmological parameters and the compact-binary population, with or without a
 galaxy catalogue. Version 2 is a JAX rewrite built on `equinox` and `numpyro`, which
 the authors report as a `10` to `1000` times speedup over version 1.
 
-`skills/ideas/cosmology/standard_sirens.md` derives what this class of analysis is up
-against: `49` events for a `2 %` measurement of the Hubble constant, which is also the
-count at which a `2 %` systematic common to every event equals the statistical error.
-**This package is the machinery; that file is the error budget it does not compute for
-you.**
+`skills/ideas/cosmology/standard_sirens.md` derives the error budget, which this package
+does not compute: `49` events for a `2 %` measurement of the Hubble constant, which is also
+the count at which a `2 %` systematic common to every event equals the statistical error.
 
 ## Links
 
@@ -54,11 +52,10 @@ you.**
 pip install chimera-gw
 ```
 
-**The distribution is named `chimera-gw`, and the import is `CHIMERA`.** **[verified]**
-2026-09-02: `pip install CHIMERA` installs an unrelated package whose PyPI summary is
-"Simple Image Generation". It will install cleanly and then fail at import in a way
-that looks like a broken environment rather than a wrong package. Install
-`chimera-gw`.
+The distribution is named `chimera-gw`, and the import is `CHIMERA`. As of 2026-09-02,
+`pip install CHIMERA` installs an unrelated package whose PyPI summary is
+"Simple Image Generation". It installs cleanly and then fails at import in a way that
+looks like a broken environment rather than a wrong package.
 
 JAX is installed separately for a GPU backend, before installing this.
 
@@ -71,49 +68,46 @@ like = hyperlikelihood(theta_gw_det=..., population=..., selection_function=...)
 log_like = like.compute_log_hyperlike(**hyper_lambdas)
 ```
 
-`hyperlikelihood` is the object the whole package builds toward. `population` is an
+`hyperlikelihood` is the central object. `population` is an
 `equinox` module assembled from `CHIMERA.population`; `theta_gw_det` carries the
 per-event parameter-estimation samples; `selection_function` supplies the injection
 set that corrects for what the search would have missed.
 
 ## Conventions and traps
 
-**The selection function is not optional and is not a detail.**
+**Selection function.** The constructor argument is optional in Python but required
+statistically.
 `skills/knowledge/07_detection_and_inference/hierarchical_population_inference.md`
 establishes why: without it, the inferred population is the population of *detected*
-sources, and for cosmology that bias points straight along the distance axis. The
-argument is optional in the constructor signature, which is a Python fact rather than a
-statistical one.
+sources, and for cosmology that bias points along the distance axis.
 
-**Effective sample size thresholds decide whether a result is usable.** `pe_neff`
-defaults to `2.0` and `inj_neff` to `5 x nevents`. These guard against a Monte Carlo
-integral dominated by a handful of samples, which is the standard failure of this class
-of estimator. **A run that silently drops events for failing them is telling you the
-posterior is under-sampled**, not that those events are uninteresting. The connection to
-sample efficiency is the same one
+**Effective sample size thresholds.** `pe_neff` defaults to `2.0` and `inj_neff` to
+`5 x nevents`. These guard against a Monte Carlo integral dominated by a handful of
+samples, the standard failure of this class of estimator. Events dropped for failing them
+indicate an under-sampled posterior, not uninteresting events. The connection to sample
+efficiency is the same one
 `skills/knowledge/12_machine_learning/importance_sampling_and_the_sample_efficiency.md`
 makes.
 
-**The KDE choice is a modelling choice.** `kind_kde` selects among
+**KDE.** `kind_kde` selects among
 `single-1d-binned`, `single-1d-fft`, `single-1d-standard`, the `many-1d` variants and
-`3d`; `kernel` is `epan` or `gaussian`; `kde_bw` defaults to Scott's rule **with a
-warning logged**. Different choices give different posteriors, so record them.
+`3d`; `kernel` is `epan` or `gaussian`; `kde_bw` defaults to Scott's rule with a
+warning logged. Different choices give different posteriors, so record them.
 
-**`binning=True` with `num_bins=200` is the default.** The redshift integration grid is
-`z_grids_res=300` unless the analysis is pixelated, in which case the grid comes from
-the galaxy catalogue instead and `z_int_res` is overwritten. **The resolution you set
-may not be the resolution used.**
+**Grids.** `binning=True` with `num_bins=200` is the default. The redshift integration
+grid is `z_grids_res=300` unless the analysis is pixelated, in which case the grid comes
+from the galaxy catalogue instead and `z_int_res` is overwritten.
 
 **Pixelated and non-pixelated are different code paths.** The switch is whether
-`theta_gw_det.pixels_opt_nsides` is set. Sky pixelation is what makes the galaxy
-catalogue tractable, and it is also what
+`theta_gw_det.pixels_opt_nsides` is set. Sky pixelation makes the galaxy catalogue
+tractable, as
 `skills/knowledge/11_multimessenger/counterpart_searches_and_the_galaxy_count.md`
 describes: the number of candidate hosts is set by the localisation volume, not the
 sky area alone.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `likelihood.py` is the hierarchical
+See [`CODEMAP.md`](CODEMAP.md). In brief: `likelihood.py` is the hierarchical
 likelihood, `population/` holds the mass, rate and cosmology models as composable
 `equinox` modules, `catalog/` handles galaxy catalogues and their completeness,
 `selection_function.py` the injections, and `utils/` the KDE, angle and magnitude
@@ -121,16 +115,14 @@ machinery.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map
-describes CHIMERA 2.0.0, which is a rewrite of version 1, so anything written for
-version 1 is likely to be wrong here. Follow the protocol in
-[`../EXPLORATION.md`](../EXPLORATION.md): read `CHIMERA/likelihood.py` first, since
-every other module exists to feed it, then `population/pop_wrapper.py` for how a
+Mapped against CHIMERA 2.0.0, a rewrite of version 1, so code written for version 1 is
+likely to break. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
+`CHIMERA/likelihood.py` first, since every other module feeds it, then `population/pop_wrapper.py` for how a
 population is assembled. Check what is installed with
 
 ```
 pip show chimera-gw
 ```
 
-A good probe: build a population with a known analytic normalisation and confirm the
+Probe: build a population with a known analytic normalisation and confirm the
 likelihood reproduces it before adding a catalogue.

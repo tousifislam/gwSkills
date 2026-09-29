@@ -1,11 +1,6 @@
-# COMPAS — Code Map
+# COMPAS: code map
 
-> **Provenance.** Mapped against COMPAS at commit `e728869`, dated 2026-08-26, read
-> 2026-09-02. Every path below is relative to the repository root. No path here is tied to
-> any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against COMPAS at commit `e728869`, dated 2026-08-26, read 2026-09-02. Paths are relative to the repository root. Where the installed code disagrees with this map, the code wins; see `Falling back to exploration` in `SKILL.md`.
 
 ## Directory structure
 
@@ -32,33 +27,29 @@ misc/
 
 ## Module guide
 
-### `src/` — the physics
+### `src/`: the physics
 One class per stellar type, all deriving from `BaseStar`. `BaseBinaryStar` holds the binary
-evolution loop: mass transfer, common envelope, supernovae and the orbital response. **This
-is where every prescription lives**, and each is selected by a command-line option parsed
-into an enum.
+evolution loop: mass transfer, common envelope, supernovae and the orbital response. Every
+prescription lives here, each selected by a command-line option parsed into an enum.
 
-Reading `BaseBinaryStar.h` gives the structure of one timestep, which is the fastest way to
-see what the code actually does per system.
+`BaseBinaryStar.h` gives the structure of one timestep, the fastest way to see what the code
+does per system.
 
-### `compas_python_utils/h5view.py` — read the output before analysing it
+### `compas_python_utils/h5view.py`: output inspection
 Prints the group and dataset structure of a COMPAS HDF5 file. `h5copy.py` extracts subsets
-and `h5sample.py` samples them, which matter because a population file is large enough that
-loading it whole is often not an option.
+and `h5sample.py` samples them; a population file is often too large to load whole.
 
-### `compas_python_utils/cosmic_integration/` — where a rate is made
+### `compas_python_utils/cosmic_integration/`: rates
 Convolves the metallicity-dependent population with a star-formation history and a
-metallicity distribution to produce a merger rate as a function of redshift. **The
-assumptions here are separate from the evolution's and frequently dominate the quoted
-uncertainty.**
+metallicity distribution to produce a merger rate as a function of redshift. Its assumptions
+are separate from the evolution's and frequently dominate the quoted uncertainty.
 
 ### `compas_python_utils/detailed_evolution_plotter/`
 Consumes the detailed per-timestep output, which is a separate and much larger output mode
 than the population summary.
 
 ### `compas_python_utils/compas_runner.py`
-Drives runs, including grids over parameters. The natural place to see how a prescription
-scan is set up.
+Drives runs, including grids over parameters, and shows how a prescription scan is set up.
 
 ### `py_tests/`
 The Python-side tests. The C++ side is exercised through the runs rather than through unit
@@ -67,8 +58,7 @@ tests, so a physics change is checked by comparing populations.
 ## Build
 
 C++ with a `Makefile` under `src/`, plus a `Dockerfile` for a reproducible environment.
-`setup.py` installs the Python utilities only. **Installing the Python package does not
-give you the simulator.**
+`setup.py` installs the Python utilities only, not the simulator.
 
 ## Dependencies
 
@@ -79,6 +69,6 @@ C++: `boost`, `gsl`, `hdf5`. Python: `numpy`, `scipy`, `pandas`, `h5py`, `astrop
 
 Independent implementations of overlapping physics.
 [`../COSMIC/SKILL.md`](../COSMIC/SKILL.md) is BSE-derived with a Fortran core and a Python
-interface; COMPAS is a fresh C++ implementation driven from the command line. **Where they
-disagree, neither is the reference**, and the disagreement is a measure of prescription
-uncertainty rather than of a bug.
+interface; COMPAS is a fresh C++ implementation driven from the command line. Where they
+disagree, neither is the reference, and the disagreement measures prescription uncertainty
+rather than a bug.

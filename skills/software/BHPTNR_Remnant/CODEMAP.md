@@ -1,11 +1,6 @@
-# BHPTNR_Remnant — Code Map
+# BHPTNR_Remnant: code map
 
-> **Provenance.** Mapped against BHPTNRremnant 0.0.4, repository state of 2026-02-25.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against BHPTNRremnant 0.0.4, repository state of 2026-02-25. Paths are relative to the repository root, or to the installed package root for pip-only packages. Where the installed code disagrees with this map, the code wins; see `Falling back to exploration` in `SKILL.md`.
 
 ## Directory structure
 
@@ -37,7 +32,7 @@ BHPTNR_Remnant/
 
 ## Dependencies
 
-**Hard:** numpy, matplotlib, scipy, scikit-learn
+**Hard.** numpy, matplotlib, scipy, scikit-learn
 
 ## Entry points
 

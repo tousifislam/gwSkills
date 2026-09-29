@@ -1,15 +1,14 @@
 # BBHx: module guide
 
-**Provenance.** Read at commit `a5838ae`, 2025-12-17, on 2026-09-02. Python over CUDA and C,
-built with CMake. **If the code in front of you disagrees with this map, the code wins.**
+**Provenance.** Read at commit `a5838ae`, 2025-12-17, on 2026-09-02. Python over CUDA and C, built with CMake. Where the installed code disagrees with this map, the code wins.
 
 ## Layout
 
 | Path | Role |
 |---|---|
 | `src/bbhx/waveforms/` | Source waveforms |
-| `src/bbhx/response/` | **The LISA response** |
-| `src/bbhx/waveformbuild.py` | **Waveform plus response into an observable** |
+| `src/bbhx/response/` | The LISA response |
+| `src/bbhx/waveformbuild.py` | Waveform plus response into an observable |
 | `src/bbhx/likelihood.py` | Likelihood, including the heterodyned form |
 | `src/bbhx/cutils/` | Compiled kernels, CPU and GPU |
 | `src/bbhx/utils/` | Constants, transforms, interpolation helpers |
@@ -25,7 +24,7 @@ built with CMake. **If the code in front of you disagrees with this map, the cod
 
 ## `response/`
 
-`fastfdresponse.py`, the **fast frequency-domain** LISA response. Contrast the generic
+`fastfdresponse.py`, the fast frequency-domain LISA response. Contrast the generic
 time-domain response in [`../fastlisaresponse/SKILL.md`](../fastlisaresponse/SKILL.md).
 
 ## The four categories the README names
@@ -40,7 +39,7 @@ Each is intended to be replaceable without touching the others.
 
 Each class carries a `citation` attribute, and function docstrings carry the same. The
 package as a whole asks for arXiv:2005.01827, arXiv:2111.01064 and its Zenodo record.
-**Constituent parts have their own.**
+Constituent parts have their own.
 
 ## Reading order
 

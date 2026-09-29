@@ -26,9 +26,8 @@ theory alone gets right. The underlying waveforms are ppBHPT; the NR calibration
 two-parameter rescaling of time and amplitude (`alpha`, `beta`) fitted against NR in the
 comparable-mass regime and extrapolated outward.
 
-The same models are also reachable through `gwsurrogate`, which is usually the more
-convenient route. This repository is the model source and the place to look when the
-calibration itself is the question.
+The same models are also reachable through `gwsurrogate`, usually the more convenient route.
+Use this repository when the calibration itself is the question.
 
 ## Links
 
@@ -62,16 +61,15 @@ t, h = BHPTNRSur2dq1e3.generate_surrogate(q=50, spin1=0.5, calibrated=True)
 
 ## Conventions and traps
 
-- **`calibrated` is the single most consequential flag.** `calibrated=False` gives raw
-  ppBHPT, which is a different waveform, not a slightly worse one. Always state which you
-  used.
+- **`calibrated`.** `calibrated=False` gives raw ppBHPT, a different waveform rather than a
+  slightly worse one. Always state which you used.
 - The NR calibration is fitted in the comparable-mass regime and applied everywhere. Its
-  accuracy at `q = 10000` is an extrapolation argument, not a measurement.
+  accuracy at `q = 10000` rests on extrapolation, not measurement.
 - The two models overlap in `3 <= q <= 1000` and do not agree exactly there. Which one is
   appropriate depends on spin, not just on `q`.
 - Model data are large HDF5 files (order 1 GB for the 1D model, similar for the 2D) that
-  are downloaded, not shipped. `common_utils/filehash.py` exists because truncated
-  downloads are a real failure mode; let it run.
+  are downloaded, not shipped. `common_utils/filehash.py` guards against truncated downloads;
+  let it run.
 - Mode content goes to `l = 10`, far beyond what NR surrogates offer. Requesting all 50
   modes when you need 5 is a large and avoidable cost.
 
@@ -82,7 +80,7 @@ calibration and loading infrastructure, and the `model_utils` evaluation engine.
 
 ## Falling back to exploration
 
-Mapped against **BHPTNRSurrogate 0.1.0** (repository state of 2026-08-19).
+Mapped against BHPTNRSurrogate 0.1.0 (repository state of 2026-08-19).
 
 ```python
 import BHPTNRSurrogate
@@ -91,4 +89,4 @@ print(BHPTNRSurrogate.__file__)
 
 Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
 signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+cannot do something.

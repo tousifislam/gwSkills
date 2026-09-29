@@ -1,8 +1,6 @@
 # Dendro-GR: module guide
 
-**Provenance.** Read at commit `b3261e2`, 2026-05-07, on 2026-09-02. C++ with CUDA, built
-with CMake, and a Python code-generation stage. **If the code in front of you disagrees with
-this map, the code wins.**
+**Provenance.** Read at commit `b3261e2`, 2026-05-07, on 2026-09-02. C++ with CUDA, built with CMake, and a Python code-generation stage. Where the installed code disagrees with this map, the code wins.
 
 ## Top level
 
@@ -15,8 +13,8 @@ this map, the code wins.**
 | `scripts/` | Helpers |
 | `doc/` | Such documentation as exists |
 
-**Dendro itself is a separate repository**, `paralab/Dendro-5.01`, and is the octree,
-wavelet and parallel infrastructure. This repository is the GR application on top of it.
+Dendro itself is a separate repository, `paralab/Dendro-5.01`, holding the octree, wavelet
+and parallel infrastructure; Dendro-GR is the GR application on top of it.
 
 ## `BSSN_GR/`
 
@@ -33,7 +31,7 @@ wavelet and parallel infrastructure. This repository is the GR application on to
 
 | Header | Holds |
 |---|---|
-| `parameters.h` | **Every runtime parameter**; the real documentation |
+| `parameters.h` | Every runtime parameter; the real documentation |
 | `bssnCtx.h`, `rkBSSN.h` | The solver context and Runge-Kutta driver |
 | `rhs.h`, `hadrhs.h`, `derivs.h` | Right-hand sides and finite differencing |
 | `bssn_constraints.h` | Hamiltonian and momentum constraints |
@@ -56,8 +54,8 @@ wavelet and parallel infrastructure. This repository is the GR application on to
 | `bssneqs_CAHD_noSSL.inc.cpp` | CAHD damping without SSL |
 | `bssn_eqns_SSL_HD_HAM_INCLUDED.inc.cpp` | With the Hamiltonian constraint included |
 
-**These are alternative formulations, selected at build time.** Two runs compiled from
-different files are not two runs of the same code.
+These are alternative formulations, selected at build time, so two runs compiled from
+different files solve different equations.
 
 Also in `src/`: `bssnCtx.cpp` (the context), `bssn_constraints.cpp`, `bssnAEH.cpp`, and
 `bssn.par.json` as an in-tree parameter example.
@@ -67,10 +65,10 @@ Also in `src/`: `bssnCtx.cpp` (the context), `bssn_constraints.cpp`, `bssnAEH.cp
 | File | Case | Formats |
 |---|---|---|
 | `q1`, `q2`, `q4`, `q8` | The documented examples | `.par.json` and `.par.toml` |
-| `q12`, `q16`, `q24`, `q32` | High mass ratio configurations | **`.par.toml` only** |
+| `q12`, `q16`, `q24`, `q32` | High mass ratio configurations | `.par.toml` only |
 | `q1.tinytest` | Smoke test | both |
 
-**The README's `pars/scaling/q1_r2.2.par.json` does not exist at this commit**, nor does
+The README's `pars/scaling/q1_r2.2.par.json` does not exist at this commit, nor does
 the `container/` directory it describes.
 
 Parameters to find first in `parameters.h`: `BSSN_IO_OUTPUT_FREQ`, `BSSN_CHECKPT_FREQ`,
@@ -81,7 +79,7 @@ Parameters to find first in `parameters.h`: `BSSN_IO_OUTPUT_FREQ`, `BSSN_CHECKPT
 Python, using `sympy` and `cogapp`, emitting the C++ right-hand sides. Build-time
 dependencies: `sympy numpy numba quaternion spherical_functions cogapp quadpy`.
 
-**If you need to change the equations, this is where you change them**, not `src/`.
+Change the equations here, not in `src/`.
 
 ## Reading order
 
