@@ -26,15 +26,14 @@ knowledge:
 
 # nessai
 
-**Nested Sampling with Artificial Intelligence.** `nessai` keeps the nested sampling
-algorithm and replaces the hard part with a normalizing flow.
+Nested Sampling with Artificial Intelligence. `nessai` keeps the nested sampling algorithm
+and uses a normalizing flow to draw new live points.
 
-**The hard part is drawing a new live point.** Nested sampling must sample from the prior
-restricted to the region above the current likelihood threshold. In low dimension rejection
-sampling works; **in fifteen dimensions with strong degeneracies the acceptance rate
-collapses**, which is the same wall [`../dynesty/SKILL.md`](../dynesty/SKILL.md) attacks with
-better ellipsoids. `nessai` instead **learns the shape of that region with a flow** and
-proposes from the flow.
+Nested sampling must sample from the prior restricted to the region above the current
+likelihood threshold. In low dimension rejection sampling works; in fifteen dimensions with
+strong degeneracies the acceptance rate collapses, the same limit
+[`../dynesty/SKILL.md`](../dynesty/SKILL.md) addresses with better ellipsoids. `nessai`
+instead learns the shape of that region with a flow and proposes from the flow.
 
 ## Links
 
@@ -46,53 +45,50 @@ proposes from the flow.
 
 ## It is a learned proposal, not amortized inference
 
-**This distinction is the one worth carrying.**
 `skills/knowledge/12_machine_learning/amortized_inference_and_the_training_prior.md` covers
 amortized methods, where a network is trained once across many events and then applied to a
-new one in seconds, inheriting the **training prior** as a hard constraint.
+new one in seconds, inheriting the training prior as a hard constraint.
 
-**`nessai` is not that.** The flow is trained **during** the run, on that run's own live
-points, and it is used only as a proposal. **The likelihood is still evaluated exactly, and
-the nested sampling correctness argument is unchanged.** A badly trained flow makes the run
-slow or inefficient; it does not bias the posterior, because proposals are corrected for.
+In `nessai` the flow is trained during the run, on that run's own live points, and used only
+as a proposal. The likelihood is still evaluated in full, and the nested sampling correctness
+argument is unchanged. A badly trained flow makes the run slow or inefficient; it does not
+bias the posterior, because proposals are corrected for.
 
-**So the failure mode is efficiency, not correctness**, and
-`skills/knowledge/12_machine_learning/importance_sampling_and_the_sample_efficiency.md` is
-the file that says how to measure it. Compare with
-[`../flowMC/SKILL.md`](../flowMC/SKILL.md) and [`../jim/SKILL.md`](../jim/SKILL.md), which
-use flows differently again.
+The failure mode is therefore efficiency, not correctness, and
+`skills/knowledge/12_machine_learning/importance_sampling_and_the_sample_efficiency.md` says
+how to measure it. Compare with [`../flowMC/SKILL.md`](../flowMC/SKILL.md) and
+[`../jim/SKILL.md`](../jim/SKILL.md), which use flows differently again.
 
 ## Conventions and traps
 
-**Reparameterisations are the setting that decides whether the flow can learn.**
-`reparameterisations/` maps physical parameters into a space the flow handles well: angles
-become periodic representations, bounded parameters get transformed, distances get rescaled.
-**A flow asked to learn a sharp boundary or a wrapped angle in raw coordinates will do badly**,
-and this is the first place to look when efficiency is poor.
+**Reparameterisations.** They decide whether the flow can learn. `reparameterisations/` maps
+physical parameters into a space the flow handles well: angles become periodic
+representations, bounded parameters get transformed, distances get rescaled. A flow asked to
+learn a sharp boundary or a wrapped angle in raw coordinates does badly, so look here first
+when efficiency is poor.
 
-**Several flow families ship.** `flows/` carries RealNVP, masked autoregressive flows, and
-neural spline flows, `realnvp.py`, `maf.py`, `nsf.py`. **They differ in expressiveness and
-cost**, and the default is not always right for a strongly multimodal posterior.
+**Flow families.** `flows/` carries RealNVP, masked autoregressive flows, and neural spline
+flows, `realnvp.py`, `maf.py`, `nsf.py`. They differ in expressiveness and cost, and the
+default is not always right for a strongly multimodal posterior.
 
-**`proposal/importance.py` and `samplers/` hold a second algorithm.** Alongside the standard
-flow-guided nested sampler there is an importance-nested-sampling variant. **They are
-different algorithms with different diagnostics**; check which one a result came from.
+**Second algorithm.** `proposal/importance.py` and `samplers/` hold an
+importance-nested-sampling variant alongside the standard flow-guided nested sampler. The two
+have different diagnostics; check which one a result came from.
 
-**`experimental/` is what its name says.** Do not build a published analysis on it without
-reading it.
+**`experimental/`.** Do not build a published analysis on it without reading it.
 
-**PyTorch is the backend**, so the usual determinism and device caveats apply. **Set seeds
-explicitly** if a run must be reproducible.
+**PyTorch backend.** The usual determinism and device caveats apply. Set seeds explicitly if a
+run must be reproducible.
 
-**Training happens repeatedly during the run**, so wall-clock time is not dominated by
-likelihood evaluations in the way a classical run is. **On a cheap likelihood `nessai` can be
-slower than `dynesty`**; its advantage appears when the likelihood is expensive and the
-acceptance rate would otherwise be tiny.
+**Cost.** Training happens repeatedly during the run, so wall-clock time is not dominated by
+likelihood evaluations as in a classical run. On a cheap likelihood `nessai` can be slower
+than `dynesty`; its advantage appears when the likelihood is expensive and the acceptance rate
+would otherwise be tiny.
 
-**`stopping_criteria.py` is explicit and separable**, as in `dynesty`. Same caution: a run
-that stopped is not a run that converged.
+**Stopping.** `stopping_criteria.py` is explicit and separable, as in `dynesty`. Same caution:
+a run that stopped is not a run that converged.
 
-**It plugs into bilby as a sampler**, which is how most gravitational-wave users will meet
+**bilby.** It plugs into bilby as a sampler, which is how most gravitational-wave users meet
 it, so [`../bilby/SKILL.md`](../bilby/SKILL.md) governs the priors and likelihood.
 
 ## Module guide
@@ -101,11 +97,10 @@ See [`CODEMAP.md`](CODEMAP.md).
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `fe11c84`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
-`proposal/flowproposal/` first, because the proposal is the whole idea, then
+This map describes commit `fe11c84`. Follow the protocol in
+[`../EXPLORATION.md`](../EXPLORATION.md): read `proposal/flowproposal/` first, then
 `reparameterisations/`.
 
 A good probe: run the same problem with the default reparameterisations and with none, and
-compare the acceptance rate. **The gap is what the reparameterisations are worth**, and it is
-usually larger than the gap between flow architectures.
+compare the acceptance rate. The gap measures what the reparameterisations contribute, and it
+is usually larger than the gap between flow architectures.

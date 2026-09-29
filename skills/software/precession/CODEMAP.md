@@ -1,11 +1,6 @@
-# precession — Code Map
+# precession: code map
 
-> **Provenance.** Mapped against precession 2.1.2, repository state of 2026-06-06.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against precession 2.1.2, repository state of 2026-06-06, paths relative to the repository root. Where the installed code disagrees with this map, the code wins. Read `Falling back to exploration` in `SKILL.md` first.
 
 ## Directory structure
 
@@ -24,7 +19,7 @@ precession/
 
 ## Module guide
 
-### `precession.py` — core library
+### `precession.py`: core library
 Single-file library implementing multi-timescale dynamics of precessing BH binaries. Key capabilities:
 - Closed-form solutions for spin precession on the precession timescale
 - Orbit-averaged inspiral integration on the radiation-reaction timescale
@@ -32,7 +27,7 @@ Single-file library implementing multi-timescale dynamics of precessing BH binar
 - Morphological classification of spin-precession dynamics
 - Effective potentials and spin-orbit resonances
 
-### `eccentricity.py` — eccentricity module
+### `eccentricity.py`: eccentricity module
 v2 extension adding eccentricity to the precession dynamics framework.
 
 ## Dependencies

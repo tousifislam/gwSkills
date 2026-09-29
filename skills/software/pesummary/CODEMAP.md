@@ -1,13 +1,13 @@
 # pesummary: module guide
 
-**Provenance.** Read at commit `3bc32e9`, 2026-07-07, on 2026-09-02. **If the code in front
-of you disagrees with this map, the code wins.**
+**Provenance.** Read at commit `3bc32e9`, 2026-07-07, on 2026-09-02. Where the installed code
+disagrees with this map, the code wins.
 
 ## Layout
 
 | Path | Role |
 |---|---|
-| `pesummary/cli/` | **The command surface**, one module per `summary*` command |
+| `pesummary/cli/` | The command surface, one module per `summary*` command |
 | `pesummary/core/` | Sampler-agnostic machinery |
 | `pesummary/gw/` | Gravitational-wave specifics |
 | `pesummary/io/` | Reading and writing results files |
@@ -20,7 +20,7 @@ of you disagrees with this map, the code wins.**
 
 | Command | Role |
 |---|---|
-| `summarypages` | **The full webpage, plots and tables** |
+| `summarypages` | The full webpage, plots and tables |
 | `summarypageslw` | Lightweight version |
 | `summaryplots` | Plots only |
 | `summarypublication` | Publication-quality figures |
@@ -30,8 +30,8 @@ of you disagrees with this map, the code wins.**
 | Command | Role |
 |---|---|
 | `summarycombine` | Merge results files |
-| `summarycombine_posteriors` | **Mix posteriors**, a model-averaging choice |
-| `summarymodify` | **Edit a results file** |
+| `summarycombine_posteriors` | Mix posteriors, a model-averaging choice |
+| `summarymodify` | Edit a results file |
 | `summarysplit` | Split one file into several |
 | `summaryextract` | Pull out a subset |
 | `summaryclean` | Clean samples |
@@ -41,7 +41,7 @@ of you disagrees with this map, the code wins.**
 | Command | Role |
 |---|---|
 | `summarycompare` | Compare results files |
-| `summaryjscompare` | **Jensen-Shannon divergence between posteriors** |
+| `summaryjscompare` | Jensen-Shannon divergence between posteriors |
 | `summaryclassification` | Source classification, `HasNS` and similar |
 | `summarydetchar` | Data-quality summary |
 
@@ -49,7 +49,7 @@ of you disagrees with this map, the code wins.**
 
 | Command | Role |
 |---|---|
-| `summarypipe` | **Reconstruct configuration from a run directory** |
+| `summarypipe` | Reconstruct configuration from a run directory |
 | `summaryrecreate` | Recreate a run |
 | `summarygracedb` | Pull from GraceDB |
 | `summaryreview`, `summarytest` | LVK review support |
@@ -58,11 +58,11 @@ of you disagrees with this map, the code wins.**
 
 | Path | Role |
 |---|---|
-| `conversions/` | **Mass, spin and frame conversions** |
+| `conversions/` | Mass, spin and frame conversions |
 | `cosmology.py` | Cosmology for source-frame quantities |
 | `classification.py` | `HasNS` and related |
 | `waveform.py` | Waveform generation for reconstruction plots |
-| `reweight.py` | **Prior reweighting** |
+| `reweight.py` | Prior reweighting |
 | `file/`, `plots/`, `cli/`, `notebook/` | |
 | `fetch.py` | Download public results |
 | `gracedb.py`, `pycbc.py` | Interfaces to those systems |
@@ -70,7 +70,7 @@ of you disagrees with this map, the code wins.**
 ## `core/`
 
 `file/`, `plots/`, `webpage/`, `js/`, `css/`, `notebook/`, `fetch.py`, `reweight.py`,
-`finish.py`. **The webpage machinery lives here**, which is why `pesummary` carries its own
+`finish.py`. The webpage machinery lives here, which is why `pesummary` carries its own
 JavaScript and CSS.
 
 ## Reading order

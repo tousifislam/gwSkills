@@ -1,11 +1,6 @@
-# pAGN — Code Map
+# pAGN: code map
 
-> **Provenance.** Mapped against pAGN at commit `9bdd0c0`, dated 2026-04-15, read
-> 2026-09-02. Every path below is relative to the repository root. No path here is tied to
-> any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against pAGN at commit `9bdd0c0`, dated 2026-04-15, read 2026-09-02, paths relative to the repository root. Where the installed code disagrees with this map, the code wins. Read `Falling back to exploration` in `SKILL.md` first.
 
 ## Directory structure
 
@@ -22,22 +17,22 @@ pagn/
 
 ## Module guide
 
-### `Sirko.py` — the Sirko-Goodman disc
+### `Sirko.py`: the Sirko-Goodman disc
 Solves the disc structure with the outer region regulated toward marginal Toomre
 stability, sustained by an internal heat source. Returns the radial profiles: surface
 density, mid-plane density and temperature, aspect ratio, sound speed and the viscous
 timescale.
 
-This is the family most AGN-channel population synthesis has used.
+Most AGN-channel population synthesis has used this family.
 
-### `Thompson.py` — the Thompson disc
+### `Thompson.py`: the Thompson disc
 A star-forming disc supported by radiation pressure from star formation in the outer
-region. **Different physics, different profiles**, and the parallel interface makes
-swapping them a one-line change, which is exactly what a systematic study should do.
+region. The physics and profiles differ from Sirko-Goodman, and the parallel interface makes
+swapping them a one-line change, as a systematic study requires.
 
 ### `opacities.py` and `opacity_tables/`
 Opacity as a function of density and temperature, by interpolation over shipped tables.
-**The opacity closes the temperature structure**, so the tables' coverage bounds where the
+The opacity closes the temperature structure, so the tables' coverage bounds where the
 disc solution is trustworthy. Check for extrapolation at the inner and outer edges.
 
 ### `constants.py`
@@ -46,12 +41,9 @@ the radial coordinate convention is the usual place a factor of `GM/c^2` goes mi
 
 ## Dependencies
 
-`numpy`, `scipy`, `matplotlib`, `astropy`. Small and self-contained, which is appropriate
-for a package whose job is to be a dependency.
+`numpy`, `scipy`, `matplotlib`, `astropy`. Small and self-contained.
 
-## Why it is in this tree
+## Downstream use
 
-Because [`../McFACTS/SKILL.md`](../McFACTS/SKILL.md) depends on it, and because an
-AGN-channel merger rate is a statement about a disc model at least as much as about
-dynamics. **A code map for the dynamics without one for the disc would misrepresent where
-the uncertainty lives.**
+[`../McFACTS/SKILL.md`](../McFACTS/SKILL.md) depends on it. An AGN-channel merger rate
+depends on the disc model at least as much as on the dynamics.

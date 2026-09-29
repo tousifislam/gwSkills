@@ -21,8 +21,8 @@ related: [lalsuite, cogwheel]
 # PyCBC
 
 The analysis-side counterpart to LALSuite: where LAL generates a waveform, PyCBC filters
-it against data. For this tree its most used corner is `pycbc.filter.match`, and the
-behaviour of that one function has consequences that are documented in detail in the
+it against data. Its most used function here is `pycbc.filter.match`, whose behaviour is
+documented in detail in the
 [`mismatch_in_practice`](../../knowledge/07_detection_and_inference/mismatch_in_practice.md) skill.
 Read that skill before quoting a mismatch number.
 
@@ -65,31 +65,29 @@ m, idx = match(hp, hp, psd=psd, low_frequency_cutoff=20.0)
 
 ## Conventions and traps
 
-- **`match` aligns on the discrete sample grid by default.** That leaves a mismatch floor
+- `match` aligns on the discrete sample grid by default. That leaves a mismatch floor
   around `1.7e-3` at half-sample offset. Any accuracy claim below about `1e-3` is
   measuring the time grid unless sub-sample interpolation is enabled, which lowers the
-  floor by a factor of roughly 75. This is the single most consequential trap in the
-  package, and it is covered with numbers in `skills/knowledge/07_detection_and_inference/mismatch_in_practice.md`.
+  floor by a factor of roughly 75. Numbers are in
+  `skills/knowledge/07_detection_and_inference/mismatch_in_practice.md`.
 - Masses are in solar masses and distances in megaparsecs, unlike raw LALSimulation. Both
   interfaces are reachable from the same script.
-- `low_frequency_cutoff` changes the answer. A match without a stated `f_low` and PSD is
-  not a number anyone can reproduce.
+- `low_frequency_cutoff` changes the answer. A match without a stated `f_low` and PSD cannot be
+  reproduced.
 - `TimeSeries` and `FrequencySeries` carry `epoch` and `delta_t`/`delta_f`. Operations
-  between series with different lengths or sample rates raise, which is a feature; the
-  temptation to strip to numpy arrays discards exactly the metadata that makes the result
-  correct.
+  between series with different lengths or sample rates raise; stripping to numpy arrays discards the metadata that makes the
+  result correct.
 - The `Array` type is GPU-transparent through a scheme system. Code that works on CPU can
   behave differently under a CUDA scheme.
 
 ## Structure
 
 `CODEMAP.md` in this directory is an abbreviated map: the submodule table plus the key
-interfaces for waveforms, filtering, and data types. PyCBC has roughly forty submodules
-and the map does not attempt all of them.
+interfaces for waveforms, filtering, and data types. PyCBC has roughly forty submodules.
 
 ## Falling back to exploration
 
-Mapped against **PyCBC 2.11.0**.
+Mapped against PyCBC 2.11.0.
 
 ```python
 import pycbc
@@ -100,5 +98,5 @@ print(td_approximants())     # the authoritative approximant list
 
 Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
 signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. PyCBC's own documentation is good and current; for this package it
-is a reasonable second stop after the source.
+cannot do something. PyCBC's own documentation is current and a reasonable second stop
+after the source.

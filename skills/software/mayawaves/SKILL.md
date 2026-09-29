@@ -60,8 +60,8 @@ cat.get_simulations(Parameter.MASS_RATIO, 4.0)
 
 ## Conventions and traps
 
-- **Psi4 to strain is a double time integration, and it is where the artifacts come
-  from.** Fixed-frequency integration introduces a low-frequency cutoff that has to be
+- Psi4 to strain is a double time integration, and the source of most artifacts.
+  Fixed-frequency integration introduces a low-frequency cutoff that has to be
   chosen; the choice shows up as drift and as a spurious offset in the `(2,0)` mode.
 - Modes exist at several extraction radii. Extrapolation to infinity is a separate step
   with its own order parameter; a result quoted from a finite radius is a different
@@ -80,7 +80,7 @@ classes, and the three utility modules.
 
 ## Falling back to exploration
 
-Mapped against **mayawaves 2025.12**. A newer release exists on PyPI, so check the
+Mapped against mayawaves 2025.12. A newer release exists on PyPI, so check the
 version before relying on any signature here.
 
 ```python
@@ -90,4 +90,4 @@ print(getattr(mayawaves, "__version__", "?"), mayawaves.__file__)
 
 Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
 signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+cannot do something.

@@ -27,14 +27,14 @@ knowledge:
 
 # pyEFPE
 
-`pyEFPE` is a **frequency-domain post-Newtonian waveform model for the inspiral of
-precessing-eccentric compact binaries**, accompanying Morras, Pratten and Schmidt,
+`pyEFPE` is a frequency-domain post-Newtonian waveform model for the inspiral of
+precessing-eccentric compact binaries, accompanying Morras, Pratten and Schmidt,
 *Phys. Rev. D* **111**, 084052, arXiv:2502.03929.
 
-**Precession and eccentricity together is the gap this fills.** The repository's
-`skills/ideas/waveform_modelling/eccentric_precessing_binaries.md` records that gap as an
-open problem. Most eccentric models are aligned-spin, and most precessing models are
-quasi-circular; `pyEFPE` does not separate them.
+Most eccentric models are aligned-spin, and most precessing models are quasi-circular;
+`pyEFPE` models both effects together.
+`skills/ideas/waveform_modelling/eccentric_precessing_binaries.md` records this gap as an
+open problem.
 
 ## Links
 
@@ -46,36 +46,35 @@ quasi-circular; `pyEFPE` does not separate them.
 
 Licensed Apache 2.0.
 
-## What it is not
+## Scope
 
-**The paper is explicit about its own scope, and the omissions are large.** `pyEFPE` lacks
-higher-order PN corrections, **higher-order modes**, mode asymmetries, tidal interactions
-and **the merger-ringdown entirely**. It is an inspiral model.
+The paper states its scope: `pyEFPE` lacks higher-order PN corrections, higher-order modes,
+mode asymmetries, tidal interactions and the merger-ringdown entirely. It is an inspiral
+model.
 
-Consequences worth stating before use:
+Consequences:
 
-- **It cannot be used for a total-mass range where the merger is in band.** For stellar
-  mass binaries in the ground-based band that rules out most of the parameter space where
+- It cannot be used for a total-mass range where the merger is in band. For stellar mass
+  binaries in the ground-based band that rules out most of the parameter space where
   eccentricity is astrophysically interesting.
-- **No higher modes means no asymmetric-binary content.** `skills/knowledge/03_waveform_modelling/`
+- No higher modes means no asymmetric-binary content. `skills/knowledge/03_waveform_modelling/`
   records elsewhere what dropping them costs at high mass ratio.
-- The amplitudes *are* treated **non-perturbatively in eccentricity** at Newtonian order,
-  which is the model's distinctive move and why it holds at `e = 0.7` in the shipped
-  example.
+- The amplitudes are treated non-perturbatively in eccentricity at Newtonian order, which
+  distinguishes the model and is why it holds at `e = 0.7` in the shipped example.
 
 ## The pyEFPE-LISA repository
 
-**`gmorras/pyEFPE-LISA` contains no LISA-specific code.** Checked at commit `64d41cf`,
+`gmorras/pyEFPE-LISA` contains no LISA-specific code. Checked at commit `64d41cf`,
 2025-11-19: no file in the repository mentions LISA, and its package name, version,
-description and README are identical to `pyEFPE`. It is **an older working snapshot** of
-the same package. Against the main repository it is *missing* `plugins.py` and
+description and README are identical to `pyEFPE`. It is an older working snapshot of the
+same package. Against the main repository it is *missing* `plugins.py` and
 `generate_tdomain_waveform`, and it *adds* `Tests/code_profiling/`,
 `Tests/model_validation/SEOBNRv5EHM_vs_pyEFPE.py` and `Tests/test_timedomain_pyEFPE.py`.
 The only library difference is one threshold comparison in `functions.py`, `x <= x_thr`
 against `x < x_thr`.
 
-**Use `gmorras/pyEFPE`.** The LISA-named repository is behind it and offers nothing
-extra except those test scripts. This map covers both.
+Use `gmorras/pyEFPE`. The LISA-named repository is behind it and offers nothing extra except
+those test scripts.
 
 ## Entry point
 
@@ -101,21 +100,21 @@ hp_td, hc_td = wf.generate_tdomain_waveform(times)
 **`e_start` is defined at `f_orbital_start = 0.5 * f22_start`, and nowhere else.**
 `skills/pitfalls/waveform_modeling/` and
 `skills/knowledge/03_waveform_modelling/eccentric_surrogates_and_the_radial_phase.md`
-record that **an eccentricity without its reference frequency is not a number.** Here the
-reference is the orbital frequency at the start, which is half the quoted `f22_start`.
-Quoting `e_start = 0.7` without `f22_start = 10 Hz` loses the meaning.
+record that an eccentricity without its reference frequency is undefined. Here the reference
+is the orbital frequency at the start, half the quoted `f22_start`. Quoting `e_start = 0.7`
+without `f22_start = 10 Hz` loses the meaning.
 
 **`mean_anomaly_start` is the second eccentric parameter and it defaults to zero.**
 Eccentricity alone does not fix the orbit; the anomaly says where in the radial cycle the
-binary begins. Leaving it at the default is a choice, not an absence of one.
+binary begins. Leaving it at the default is a choice.
 
 **The docstring and the code disagree on one default.** The docstring for `Amplitude_tol`
-says `Default: 1e-2`; the defaults dictionary sets `1e-3`. **The code is authoritative**,
-and `1e-3` is the tighter of the two. This controls how many Newtonian amplitude modes are
+says `Default: 1e-2`; the defaults dictionary sets `1e-3`. The code is authoritative, and
+`1e-3` is the tighter of the two. This controls how many Newtonian amplitude modes are
 retained via `Newtonian_orders_needed`, so it trades accuracy against speed directly.
 
 **`f22_end = None` means integrate to ISCO.** Otherwise `f_orbital_end = min(0.5*f22_end,
-f_ISCO)`. There is no merger, so ISCO is where the model stops being a model.
+f_ISCO)`. There is no merger, so the model ends at ISCO.
 
 **`pn_phase_order` and `pn_spin_order` default to `6`, meaning 3PN**, with `-1` selecting
 the maximum available, which is also `6`. Both are *twice* the PN order.
@@ -123,12 +122,12 @@ the maximum available, which is also `6`. Both are *twice* the PN order.
 **Tolerances are vectors, not scalars.** `RR_sol_rtol` and `RR_sol_atol` carry one entry
 per integration variable `[y, e2, l, dl, DJ2, bpsip, phiz0, zeta0]`. Passing a scalar
 applies it to all eight, which is rarely what you want: the tolerance on `e2` and the
-tolerance on the precession phase `bpsip` are not the same problem.
+tolerance on the precession phase `bpsip` are different problems.
 
 **The `~15x` speedup comes from `Interpolate_Amplitudes=True`, which is on by default.**
-`Interp_points_per_prec_cycle=40` sets the sampling of the non-secular Euler angles.
-**If you tighten `Amplitude_tol` and see no cost, check that interpolation has not
-absorbed it**; `Extra_interp_points_amplitudes` controls the interpolant order.
+`Interp_points_per_prec_cycle=40` sets the sampling of the non-secular Euler angles. If you
+tighten `Amplitude_tol` and see no cost, check that interpolation has not absorbed it;
+`Extra_interp_points_amplitudes` controls the interpolant order.
 
 **SUA, not plain SPA.** `SUA_kmax=3` selects the Shifted Uniform Asymptotics correction to
 the stationary phase approximation, following Eqs. (127-128) of arXiv:2106.10291.
@@ -138,12 +137,11 @@ binary is every periastron passage.
 
 **Precession is handled by multiple scale analysis, not by twisting up a non-precessing
 waveform.** `skills/knowledge/03_waveform_modelling/twisting_up_and_its_limits.md` records
-where the twisting-up approximation breaks; this model does not make it, which is the
-point.
+where the twisting-up approximation breaks; this model does not make that approximation.
 
 **`q1` and `q2` are quadrupole parameters, not mass ratios.** They default to `1`, the
-black hole value, and follow arXiv:1801.08542. **This is a name collision with the `q`
-used for mass ratio everywhere else in this tree.**
+black hole value, and follow arXiv:1801.08542. The name collides with the `q` used for mass
+ratio elsewhere.
 
 ## Module guide
 
@@ -151,14 +149,13 @@ See [`CODEMAP.md`](CODEMAP.md).
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `5399e06`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read the
-`pyEFPE.__init__` docstring first, since it is the documentation, then
-`functions.py:initial_conditions_for_RR_eqs`, because setting initial conditions for a
-precessing eccentric binary is the subtle part.
+This map describes commit `5399e06`. Follow the protocol in
+[`../EXPLORATION.md`](../EXPLORATION.md): read the `pyEFPE.__init__` docstring first, since it
+is the documentation, then `functions.py:initial_conditions_for_RR_eqs`, because setting
+initial conditions for a precessing eccentric binary is the subtle part.
 
-A good probe: generate the same binary with `Interpolate_Amplitudes` `True` and `False`
-and compute the mismatch between them. **That number is the systematic error the speedup
-costs**, and it must sit far below the accuracy target in
+A good probe: generate the same binary with `Interpolate_Amplitudes` `True` and `False` and
+compute the mismatch between them. That number is the systematic error of the speedup, and it
+must sit far below the accuracy target in
 `skills/knowledge/03_waveform_modelling/waveform_accuracy_requirements.md` for your SNR,
 which is `1/SNR^2`. `Tests/model_validation/` contains the authors' own comparisons.

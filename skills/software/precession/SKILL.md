@@ -23,8 +23,8 @@ related: [lalsuite, gwGenealogy, gwModels]
 
 The multi-timescale framework: spin precession is fast, radiation reaction is slow, and
 separating the two gives closed-form solutions on the precession timescale that can then
-be evolved secularly. That separation is what makes evolving spins from one frequency to
-another cheap enough to do inside a population study.
+be evolved secularly. The separation makes evolving spins from one frequency to another cheap
+enough to do inside a population study.
 
 The whole library is a single module, `precession.py`, with everything exported at top
 level.
@@ -63,14 +63,14 @@ print([n for n in dir(precession) if not n.startswith("_")])
 
 ## Conventions and traps
 
-- **Version 2 is not backward compatible with version 1.** The v1 API is a separate
+- Version 2 is not backward compatible with version 1. The v1 API is a separate
   branch with separate documentation. Code found online that predates the rewrite will
   not run, and the failure is usually a missing name rather than a wrong answer.
 - Spins evolved between two frequencies are frequency-referenced quantities. A spin
-  reported without the frequency at which it was defined is not a spin.
+  reported without the frequency at which it was defined is ambiguous.
 - The morphological classification (librating about 0, librating about pi, circulating) is
   a discrete label on a continuous system, and near a boundary the label flips under tiny
-  parameter changes. It is a description, not a conserved quantity.
+  parameter changes. It is not a conserved quantity.
 - The multi-timescale approximation assumes a clean separation of timescales. It degrades
   near merger, where the two rates approach each other.
 
@@ -82,7 +82,7 @@ gives the complete public surface in one command and is the fastest reference.
 
 ## Falling back to exploration
 
-Mapped against **precession 2.1.2** (repository state of 2026-06-06).
+Mapped against precession 2.1.2 (repository state of 2026-06-06).
 
 ```python
 import precession

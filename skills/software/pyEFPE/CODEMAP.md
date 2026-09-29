@@ -1,8 +1,8 @@
 # pyEFPE: module guide
 
 **Provenance.** Read at commit `5399e06`, 2026-08-05, on 2026-09-02, with `pyEFPE-LISA` at
-`64d41cf`, 2025-11-19, read for comparison. **If the code in front of you disagrees with
-this map, the code wins.**
+`64d41cf`, 2025-11-19, read for comparison. Where the installed code disagrees with this map,
+the code wins.
 
 ## Layout
 
@@ -31,12 +31,12 @@ this map, the code wins.**
 | `generate_tdomain_waveform(times, delta_t)` | Time domain, absent from the LISA snapshot |
 | `return_start_time`, `return_end_time` | Bounds for building a time array |
 
-**`__init__` does the physics.** Constructing the object integrates the radiation-reaction
-equations; `generate_waveform` is comparatively cheap evaluation. **This is why changing a
-tolerance means rebuilding the object, not re-calling the generator.**
+`__init__` does the physics. Constructing the object integrates the radiation-reaction
+equations; `generate_waveform` is comparatively cheap evaluation. Changing a tolerance
+therefore means rebuilding the object, not re-calling the generator.
 
-Every `*_exact` method has an `*_interpolated` partner. **That pairing is the `~15x`
-speedup**, and it is the first thing to switch off when validating.
+Every `*_exact` method has an `*_interpolated` partner. The interpolated path gives the
+`~15x` speedup; switch it off first when validating.
 
 ## `functions.py`
 
@@ -47,16 +47,16 @@ speedup**, and it is the first thing to switch off when validating.
 | `pyEFPE_PN_derivatives` | Class holding the PN right-hand sides |
 | `derivatives_prec_avg` | Precession-averaged derivatives |
 | `N20_Newtonian`, `N22_Newtonian` | Newtonian eccentric mode amplitudes |
-| `Newtonian_orders_needed(e2, pmax, tol)` | **How many harmonics to keep**, driven by `Amplitude_tol` |
+| `Newtonian_orders_needed(e2, pmax, tol)` | How many harmonics to keep, driven by `Amplitude_tol` |
 | `compute_ak_SUA(kmax)` | SUA constants, Eqs. (127-128) of arXiv:2106.10291 |
 | `basic_prec_quantities`, `prec_avg_quantities_for_Dv` | Precession bookkeeping |
 | `precesion_average_factors_betasigma` | With `_large_m` and `_small_m` branches at `mthreas=0.3` |
 | `precesion_Euler_angles` | The angles the twisting-up approach would instead approximate |
 
-**`Newtonian_orders_needed` is where eccentricity costs time.** At high `e` the number of
+`Newtonian_orders_needed` sets the eccentricity cost. At high `e` the number of
 retained harmonics grows, so runtime is a function of eccentricity through this call.
 
-**The `_large_m` / `_small_m` split at `mthreas=0.3` is a numerical stability branch.** Two
+The `_large_m` / `_small_m` split at `mthreas=0.3` is a numerical stability branch: two
 series expansions of the same quantity, valid in different regimes. `Tests/test_subroutines/`
 contains the checks that they agree at the seam.
 
@@ -72,7 +72,7 @@ contains the checks that they agree at the seam.
 | `sorted_vals_in_intervals`, `power_range`, `my_poly`, `my_where` | Numerical helpers |
 | `mass_params_from_m1_m2`, `spherical_coords_from_vec` | Parameter conversions |
 
-**`series_reversion` is what makes `stationary_times` fast.** Solving `f(t_SPA) = f` per
+`stationary_times` is fast because of `series_reversion`. Solving `f(t_SPA) = f` per
 frequency by root finding would dominate the cost; reverting the series gives it
 analytically to `Series_Reversion_Order`, default `5`.
 
@@ -84,8 +84,8 @@ analytically to `Series_Reversion_Order`, default `5`.
 | `test_subroutines/` | Wigner matrices, elliptic `Pi`, `expix` against `sincos`, interval sorting |
 | `model_validation/` | Comparisons against other models, mismatch and eccentricity scatter plots |
 
-**`Tests/model_validation/compare_waveforms.py` and `utils_compute_mismatches.py` are the
-validation the paper reports.** The LISA snapshot additionally carries
+`Tests/model_validation/compare_waveforms.py` and `utils_compute_mismatches.py` are the
+validation the paper reports. The LISA snapshot additionally carries
 `SEOBNRv5EHM_vs_pyEFPE.py`, a comparison against the eccentric SEOBNR model; see
 [`../pyseobnr/SKILL.md`](../pyseobnr/SKILL.md).
 

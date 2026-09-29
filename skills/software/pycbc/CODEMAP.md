@@ -1,13 +1,8 @@
-# PyCBC — Code Map (abbreviated)
+# PyCBC: code map (abbreviated)
 
-> **Provenance.** Mapped against PyCBC 2.11.0.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against PyCBC 2.11.0, paths relative to the repository root. Where the installed code disagrees with this map, the code wins. Read `Falling back to exploration` in `SKILL.md` first.
 
-This is an abbreviated map covering the modules most relevant to waveform generation, matched filtering, and data analysis. PyCBC is a large package (~40 submodules); only key interfaces are documented here.
+PyCBC has ~40 submodules; below are the key interfaces for waveform generation, matched filtering, and data analysis.
 
 ## Package structure
 
@@ -36,25 +31,25 @@ This is an abbreviated map covering the modules most relevant to waveform genera
 
 ### Waveform generation (`pycbc.waveform.waveform`)
 
-- `get_td_waveform(**kwargs)` — generate time-domain waveform; returns `(hp, hc)` as `TimeSeries`
-- `get_fd_waveform(**kwargs)` — generate frequency-domain waveform; returns `(hp, hc)` as `FrequencySeries`
-- `get_fd_waveform_sequence(**kwargs)` — evaluate FD waveform at arbitrary frequency points
-- `td_approximants()` / `fd_approximants()` — list available approximant names
+- `get_td_waveform(**kwargs)`: generate time-domain waveform; returns `(hp, hc)` as `TimeSeries`
+- `get_fd_waveform(**kwargs)`: generate frequency-domain waveform; returns `(hp, hc)` as `FrequencySeries`
+- `get_fd_waveform_sequence(**kwargs)`: evaluate FD waveform at arbitrary frequency points
+- `td_approximants()` / `fd_approximants()`: list available approximant names
 - Key kwargs: `approximant`, `mass1`, `mass2`, `spin1z`, `spin2z`, `delta_t`/`delta_f`, `f_lower`, `distance`
 
 ### Matched filtering (`pycbc.filter.matchedfilter`)
 
-- `match(vec1, vec2, psd=, low_frequency_cutoff=)` — overlap maximized over time and phase; returns `(match, index, [phase])`
-- `overlap(vec1, vec2, psd=)` — inner product normalized by sigmas (no time maximization)
-- `overlap_cplx(vec1, vec2, psd=)` — complex-valued overlap
-- `matched_filter(template, data, psd=)` — full SNR time series
-- `sigma(htilde, psd=)` — optimal SNR normalization
-- `sigmasq(htilde, psd=)` — squared norm of waveform weighted by PSD
+- `match(vec1, vec2, psd=, low_frequency_cutoff=)`: overlap maximized over time and phase; returns `(match, index, [phase])`
+- `overlap(vec1, vec2, psd=)`: inner product normalized by sigmas (no time maximization)
+- `overlap_cplx(vec1, vec2, psd=)`: complex-valued overlap
+- `matched_filter(template, data, psd=)`: full SNR time series
+- `sigma(htilde, psd=)`: optimal SNR normalization
+- `sigmasq(htilde, psd=)`: squared norm of waveform weighted by PSD
 
 ### Data types (`pycbc.types`)
 
-- `TimeSeries(data, delta_t=, epoch=)` — uniformly sampled time series
-- `FrequencySeries(data, delta_f=, epoch=)` — uniformly sampled frequency series
+- `TimeSeries(data, delta_t=, epoch=)`: uniformly sampled time series
+- `FrequencySeries(data, delta_f=, epoch=)`: uniformly sampled frequency series
 - Both inherit from `Array` (numpy-backed, GPU-transparent via scheme system)
 
 ## Common usage patterns

@@ -1,11 +1,6 @@
-# mayawaves -- Code Map
+# mayawaves: code map
 
-> **Provenance.** Mapped against mayawaves 2025.12.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against mayawaves 2025.12, paths relative to the repository root. Where the installed code disagrees with this map, the code wins. Read `Falling back to exploration` in `SKILL.md` first.
 
 ## Overview
 
@@ -27,12 +22,12 @@ mayawaves/
 
 ## Module guide
 
-- **`coalescence.py`** — `Coalescence` class: loads a Maya HDF5 file, exposes `primary_compact_object`, `secondary_compact_object`, `final_compact_object`, and `radiation_bundle`. Properties for initial parameters (masses, spins, separation, eccentricity), merger time, and remnant quantities.
-- **`compactobject.py`** — `CompactObject` class: time-series data for individual BHs (position, velocity, spin, momentum, horizon shape). Uses `Column` enum for column access.
-- **`radiation.py`** — `RadiationBundle` / `RadiationSphere` / `RadiationMode` hierarchy. Handles Psi4 modes at multiple extraction radii, extrapolation to infinity, COM frame correction, and computation of strain (via FFI), energy flux, angular momentum flux, and linear momentum flux.
-- **`utils/catalogutils.py`** — `Catalog` class: loads `MAYAmetadata.pkl`, supports filtering by parameters (`Parameter` enum), and downloading simulation HDF5 files.
-- **`utils/postnewtonianutils.py`** — `orbital_frequency_from_separation()`: PN orbital frequency at given separation for spinning quasi-circular binaries.
-- **`utils/postprocessingutils.py`** — Pipeline for converting raw Einstein Toolkit output (BH_diagnostics, Ylm_decomp, ShiftTracker, par/rpar files) into the standardized Maya HDF5 format. Abstract handlers per file type.
+- **`coalescence.py`**: `Coalescence` class: loads a Maya HDF5 file, exposes `primary_compact_object`, `secondary_compact_object`, `final_compact_object`, and `radiation_bundle`. Properties for initial parameters (masses, spins, separation, eccentricity), merger time, and remnant quantities.
+- **`compactobject.py`**: `CompactObject` class: time-series data for individual BHs (position, velocity, spin, momentum, horizon shape). Uses `Column` enum for column access.
+- **`radiation.py`**: `RadiationBundle` / `RadiationSphere` / `RadiationMode` hierarchy. Handles Psi4 modes at multiple extraction radii, extrapolation to infinity, COM frame correction, and computation of strain (via FFI), energy flux, angular momentum flux, and linear momentum flux.
+- **`utils/catalogutils.py`**: `Catalog` class: loads `MAYAmetadata.pkl`, supports filtering by parameters (`Parameter` enum), and downloading simulation HDF5 files.
+- **`utils/postnewtonianutils.py`**: `orbital_frequency_from_separation()`: PN orbital frequency at given separation for spinning quasi-circular binaries.
+- **`utils/postprocessingutils.py`**: Pipeline for converting raw Einstein Toolkit output (BH_diagnostics, Ylm_decomp, ShiftTracker, par/rpar files) into the standardized Maya HDF5 format. Abstract handlers per file type.
 
 ## Dependencies
 

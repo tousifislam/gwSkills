@@ -1,16 +1,15 @@
 # nessai: module guide
 
-**Provenance.** Read at commit `fe11c84`, 2026-06-29, on 2026-09-02. PyTorch backend.
-**If the code in front of you disagrees with this map, the code wins.**
+**Provenance.** Read at commit `fe11c84`, 2026-06-29, on 2026-09-02. PyTorch backend. Where the installed code disagrees with this map, the code wins.
 
 ## Layout
 
 | Path | Role |
 |---|---|
-| `src/nessai/proposal/` | **The learned proposal**, the idea of the package |
+| `src/nessai/proposal/` | The learned proposal, the core of the package |
 | `src/nessai/flows/` | Normalizing flow architectures |
 | `src/nessai/flowmodel/` | Training and management of the flow |
-| `src/nessai/reparameterisations/` | **Parameter transformations the flow sees** |
+| `src/nessai/reparameterisations/` | Parameter transformations the flow sees |
 | `src/nessai/samplers/` | The nested samplers |
 | `src/nessai/flowsampler.py` | The user-facing driver |
 | `src/nessai/model.py` | The user's likelihood and prior interface |
@@ -18,7 +17,7 @@
 | `src/nessai/evidence.py` | Evidence accumulation |
 | `src/nessai/posterior.py` | Posterior extraction |
 | `src/nessai/stopping_criteria.py` | When to stop |
-| `src/nessai/experimental/` | **Not for published work without reading it** |
+| `src/nessai/experimental/` | Experimental; read before using in published work |
 | `src/nessai/plot.py`, `config.py`, `utils/` | |
 | `examples/`, `docs/`, `tests/` | |
 
@@ -26,7 +25,7 @@
 
 | File | Role |
 |---|---|
-| `flowproposal/` | **The flow-guided proposal** |
+| `flowproposal/` | The flow-guided proposal |
 | `importance.py` | Importance nested sampling variant |
 | `rejection.py` | Plain rejection, the baseline |
 | `analytic.py` | Analytic proposals, for testing |

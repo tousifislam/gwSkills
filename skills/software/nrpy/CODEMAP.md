@@ -1,21 +1,21 @@
 # nrpy: module guide
 
 **Provenance.** Read at commit `d82c1e3`, 2026-08-31, on 2026-09-02. Python and SymPy,
-emitting C, CUDA and more. **If the code in front of you disagrees with this map,
-the code wins.** This is NRPy version 2, not the notebook-based NRPy+.
+emitting C, CUDA and more. Where the installed code disagrees with this map, the code wins.
+This is NRPy version 2, not the notebook-based NRPy+.
 
 ## Layout
 
 | Path | Role |
 |---|---|
-| `nrpy/equations/` | **The symbolic physics** |
-| `nrpy/infrastructures/` | **Backend-specific emission** |
+| `nrpy/equations/` | The symbolic physics |
+| `nrpy/infrastructures/` | Backend-specific emission |
 | `nrpy/examples/` | Runnable project generators |
 | `nrpy/helpers/` | Shared support, including caching |
 | `nrpy/c_codegen.py`, `c_function.py` | C emission |
 | `nrpy/py_codegen.py` | Python emission |
-| `nrpy/finite_difference.py` | **Stencil generation** |
-| `nrpy/indexedexp.py` | **Tensor algebra: indices and symmetries** |
+| `nrpy/finite_difference.py` | Stencil generation |
+| `nrpy/indexedexp.py` | Tensor algebra: indices and symmetries |
 | `nrpy/grid.py` | Grid and gridfunction registration |
 | `nrpy/params.py` | Parameter registration |
 | `bin/`, `raw/` | |
@@ -25,15 +25,15 @@ the code wins.** This is NRPy version 2, not the notebook-based NRPy+.
 
 | Backend | Emits |
 |---|---|
-| `BHaH` | **BlackHoles@Home**, standalone C, the flagship |
+| `BHaH` | BlackHoles@Home, standalone C, the flagship |
 | `ETLegacy` | Einstein Toolkit thorns |
 | `CarpetX` | CarpetX-based Einstein Toolkit |
 | `superB` | Charm++ projects |
 | `JAX` | JAX and Python workflows |
 
-**One physics module, five emissions.** Test on the backend you will run.
+One physics module feeds five emissions. Test on the backend you will run.
 
-## The separation that defines the design
+## Physics and emission layers
 
 ```
 nrpy/equations/         the physics, symbolic, backend agnostic
@@ -48,8 +48,8 @@ nrpy/infrastructures/   backend-specific project structure
 nrpy/examples/          runnable generators producing whole projects
 ```
 
-**A bug lives on one side of the equations/infrastructures line**, and knowing which halves
-the search.
+A bug lives on one side of the equations/infrastructures line, and knowing which halves the
+search.
 
 ## Reading order
 
