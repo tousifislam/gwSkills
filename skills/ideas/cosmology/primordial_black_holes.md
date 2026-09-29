@@ -54,8 +54,8 @@ competes with population statements.**
 
 ## The structural point
 
-**Two of the three signatures are individually decisive and one is statistical, and the
-field's effort is roughly inverted with respect to that.** A single subsolar detection ends
+**One signature is decisive, one would be but falls in the decihertz gap, and one is
+statistical, and the field's effort is roughly inverted with respect to that.** A single subsolar detection ends
 the argument; a thousand ordinary detections with low spins do not, because the
 astrophysical alternative is not excluded by any of them. **The correct allocation follows
 from the structure of the inference and not from the size of the samples.**
