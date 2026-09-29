@@ -42,7 +42,7 @@ parameter space to the reals, each trained on the same handful of points.
   regression costs `O(m^3)` in training points and is normally ruled out on large data
   sets. Surrogate training sets are at most a few thousand, because **each point is a
   supercomputer simulation**. `1528^3` is under `4e9` operations, while a million-point
-  data set would be `1e8` times worse. **The dimensionality wall and the feasibility of
+  data set would be `(1e6/1528)^3 = 2.8e8` times worse. **The dimensionality wall and the feasibility of
   Gaussian process regression are the same fact seen from two sides.**
 
 ## Where you fit decides whether the error is amplified
