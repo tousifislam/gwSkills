@@ -22,22 +22,21 @@ conclusion   therefore the first overtone is present in the data
 
 ## Why it is wrong
 
-**Two independent reasons, and either alone is fatal.**
+Two independent reasons, either sufficient.
 
 **The improvement is guaranteed.** With the frequencies fixed, fitting amplitudes is
-linear least squares, and adding a mode is adding a column to the design matrix. The
-residual is non-increasing by construction **[verified]**, whatever the data contain.
-An improvement is therefore evidence of nothing at all.
+linear least squares, and adding a mode adds a column to the design matrix. The residual
+is non-increasing by construction, whatever the data contain.
 
 **The basis is not complete.** [[quasinormal-mode-definition]] establishes that a mode
 decaying in time diverges in space, so quasinormal modes are not normalisable and no
-finite sum is a complete representation. **A superb reconstruction can be assembled from
-components none of which was individually excited.**
+finite sum is a complete representation. A close reconstruction can be assembled from
+components none of which was individually excited.
 
 ## The demonstration
 
-Fit a two-mode model to data containing **only** the fundamental plus noise, at a remnant
-spin `a = 0.69`, averaged over `200` noise realisations: **[verified]**
+Fit a two-mode model to data containing only the fundamental plus noise, at a remnant
+spin `a = 0.69`, averaged over `200` noise realisations:
 
 | injected noise | recovered `|A_221|` | ratio |
 |---|---|---|
@@ -45,15 +44,18 @@ spin `a = 0.69`, averaged over `200` noise realisations: **[verified]**
 | `1e-3` | `3.23e-4` | `0.32` |
 | `1e-4` | `3.00e-5` | `0.30` |
 
-**A fit to data with no overtone in it returns an overtone amplitude of `0.3` times the
-noise, at every noise level.** So an overtone amplitude below roughly a third of the noise
-is what the fit returns from nothing.
+With no overtone in the data, the fit returns an overtone amplitude of `0.3` times the
+noise at every noise level. An overtone amplitude below roughly a third of the noise is
+therefore consistent with no overtone.
 
-And the worst case is not a spurious small amplitude but a confident wrong answer: one
-damped sinusoid fitted to a genuine two-mode ringdown reaches a residual of `5.8e-2`,
-**unremarkable at signal-to-noise ratio `17`**, while recovering the frequency to `0.08 %`
-and the damping rate wrong by `34 %` **[verified]**. A remnant mass read off that fit is
-right and a remnant spin is badly wrong, **and the residual gives no hint which.**
+A worse case is a confident wrong answer: one damped sinusoid fitted to a two-mode
+ringdown reaches a residual of `5.8e-2`, unremarkable at signal-to-noise ratio `17`, while
+recovering the frequency to `0.08 %` and the damping rate wrong by `34 %`. A remnant mass
+read off that fit is right and the remnant spin is badly wrong, and the residual does not
+indicate which.
+
+Checked in `scripts/check_ringdown_pitfalls.py`: `check_adding_a_mode_can_never_worsen_the_fit`,
+`check_a_fit_to_data_with_no_overtone_returns_one`, `check_one_mode_mimics_two_with_the_damping_wrong`.
 
 ## Symptoms
 
@@ -70,7 +72,7 @@ right and a remnant spin is badly wrong, **and the residual gives no hint which.
 - **Compare models with the same number of free parameters**, or penalise parameters
   explicitly. A nested comparison against a smaller model measures flexibility.
 - **Vary the start time** and report the stability, not the best value.
-- Run injections: recover a known signal **without** the overtone and confirm the pipeline
+- Run injections: recover a known signal without the overtone and confirm the pipeline
   reports its absence.
 - Quote the amplitude against the noise level, so a reader can apply the `0.3` threshold.
 - Test identifiability directly through the conditioning of the fit, which is computable
@@ -79,10 +81,8 @@ right and a remnant spin is badly wrong, **and the residual gives no hint which.
 ## Related
 
 The mechanism is in [[inverse-problems-and-non-uniqueness]]. The observational status of
-overtone detections is a null test in
-`skills/negative_results/REGISTRY.md`, which is a different statement and should not be
-conflated with this one: **this file is about what a fit can establish, that one is about
-what has been seen.**
+overtone detections is a null test in `skills/negative_results/REGISTRY.md`; that records
+what has been seen, whereas this pitfall concerns what a fit can establish.
 
 ## Sources
 

@@ -21,33 +21,34 @@ conclusion   therefore the model is adequate for the events we will analyse
 
 ## Why it is wrong
 
-**Systematic bias is a property of the model. Statistical uncertainty is a property of the
-noise.** The first does not shrink when the source gets louder and the second does, going
-as `1/rho`. So the bias measured in units of the error bar grows **linearly** with the
-signal-to-noise ratio, and a model validated at one loudness is not validated at another.
+Systematic bias is a property of the model and does not shrink as the source gets louder.
+Statistical uncertainty is a property of the noise and goes as `1/rho`. The bias in units
+of the error bar therefore grows linearly with the signal-to-noise ratio, and validation at
+one loudness does not carry to another.
 
 ## The demonstration
 
-A model whose error is exactly at the threshold of visibility today, `1 sigma` at
-`rho = 25`: **[verified]**
+A model whose error is at the threshold of visibility today, `1 sigma` at `rho = 25`:
 
 | `rho` | bias, in units of `sigma` |
 |---|---|
 | `25` | `1.0` |
 | `100` | `4.0` |
-| `1000` | **`40`** |
+| `1000` | `40` |
 
-**Nothing about the model changed.** The error bar shrank and the bias stayed.
+The model is unchanged; the error bar shrank and the bias stayed.
 
-**Stacking makes it worse, not better.** Combining `N` events shrinks the statistical
-error as `1/sqrt(N)` while a **common** model error, which is what a shared waveform
-family produces, does not shrink at all. At `rho = 1000` and `N = 10` the bias is
-**`126 sigma`** **[verified]**. This is the trap in population analyses specifically:
-averaging over events is normally a defence, and here it is the opposite.
+Stacking makes it worse. Combining `N` events shrinks the statistical error as
+`1/sqrt(N)`, while a common model error, which a shared waveform family produces, does not
+shrink. At `rho = 1000` and `N = 10` the bias is `126 sigma`. In population analyses,
+averaging over events amplifies the relative bias instead of suppressing it.
 
-The crossover is `rho ~ (1 - M)^(-1/2)`, which is **`100`** for the numerical-relativity
-mismatch floor of `1e-4` **[verified]**: above current typical detections, an order of
-magnitude below what next-generation instruments will reach.
+The crossover is `rho ~ (1 - M)^(-1/2)`, which is `100` for the numerical-relativity
+mismatch floor of `1e-4`: above current typical detections, an order of magnitude below
+what next-generation instruments will reach.
+
+Checked in `scripts/check_pe_pitfalls.py`: `check_bias_in_sigma_grows_linearly_with_snr`,
+`check_stacking_makes_a_shared_error_worse`, `check_the_crossover_snr`.
 
 ## Symptoms
 
@@ -61,13 +62,13 @@ magnitude below what next-generation instruments will reach.
 
 ## Correct practice
 
-- **Inject with a model outside the recovery family**, and if none exists, say that the
-  systematic is unbounded rather than absent.
+- Inject with a model outside the recovery family; if none exists, report the systematic
+  as unbounded rather than absent.
 - Scale the validation to the loudest event expected, not the typical one.
-- For population inference, treat the waveform systematic as **correlated across events**
-  and propagate it as such.
+- For population inference, treat the waveform systematic as correlated across events and
+  propagate it as such.
 - Quote the crossover `rho` at which the model's own error equals the statistical
-  uncertainty; it follows from the mismatch and takes one line.
+  uncertainty; it follows from the mismatch in one line.
 
 ## Related
 

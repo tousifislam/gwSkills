@@ -20,49 +20,48 @@ conclusion   therefore the two models are interchangeable for this analysis
                                                        ^ does not follow
 ```
 
-The conclusion is missing two arguments that the premise silently fixed: **at what total
-mass, and against which noise curve.**
+The conclusion is missing two arguments that the premise fixed implicitly: the total mass
+and the noise curve.
 
 ## Why it is wrong
 
 A mismatch is an inner product weighted by `1/S_n(f)`, so it measures the waveform
-difference **where the detector is sensitive and where the signal has power**. Both of
-those move when the total mass moves: a light binary spends thousands of cycles in band
-and its signal-to-noise ratio is dominated by the inspiral, while a heavy one is in band
-for a fraction of a second and its signal-to-noise ratio is dominated by the merger.
-
-**The same physical modelling error therefore lands in a well-measured part of the signal
-for one system and an unmeasured part for another**, and the mismatch reports the
-difference rather than the error.
+difference where the detector is sensitive and the signal has power. Both move with total
+mass: a light binary spends thousands of cycles in band and its signal-to-noise ratio is
+dominated by the inspiral, while a heavy one is in band for a fraction of a second and its
+signal-to-noise ratio is dominated by the merger. The same modelling error lands in a
+well-measured part of the signal for one system and an unmeasured part for another, and the
+mismatch reports the difference rather than the error.
 
 ## The demonstration
 
 One error, held fixed: a phase perturbation of `0.5` radians, tapered with a Hann window
 over the last two gravitational-wave cycles before peak amplitude. Applied to
 `IMRPhenomD` at equal mass, matched against the unperturbed model with the
-`aLIGOZeroDetHighPower` noise curve above `20` Hz: **[verified]**
+`aLIGOZeroDetHighPower` noise curve above `20` Hz:
 
 | total mass | mismatch |
 |---|---|
-| `10` solar masses | **`6.7e-4`** |
+| `10` solar masses | `6.7e-4` |
 | `20` | `2.1e-3` |
 | `40` | `5.6e-3` |
 | `80` | `1.25e-2` |
-| `160` | **`1.25e-2`** |
+| `160` | `1.25e-2` |
 
-**A factor of `18.6` in mismatch, from a factor of `1` in the error**, rising
-monotonically with mass and flattening above `80` solar masses once the merger dominates
-the band entirely.
+A factor of `18.6` in mismatch from a factor of `1` in the error, rising monotonically
+with mass and flattening above `80` solar masses once the merger dominates the band.
 
-Note which end is which. **At low mass the merger error is nearly invisible**, because the
-signal-to-noise ratio lives in the long inspiral; at high mass the merger is essentially
-the whole signal and the same error is exposed. This is the reverse of the folklore that
-merger errors always hide inside an integrated overlap: **they hide at low mass and are
-amplified at high mass.**
+At low mass the merger error is nearly invisible, because the signal-to-noise ratio lives
+in the long inspiral; at high mass the merger is essentially the whole signal and the same
+error is exposed. Merger errors therefore hide in an integrated overlap only at low mass,
+and are amplified at high mass.
 
-The noise curve matters for the same reason and independently: reweighting the same pair
-under different spectral tilts moves the mismatch by a factor of a few, because the tilt
-decides which cycles are being compared.
+The noise curve matters independently: reweighting the same pair under different spectral
+tilts moves the mismatch by a factor of a few, because the tilt decides which cycles are
+compared.
+
+Checked in `scripts/check_waveform_pitfalls.py`: `check_one_error_spans_thirty_times_in_mismatch`,
+`check_the_error_hides_at_low_mass_and_is_exposed_at_high_mass`.
 
 ## Symptoms
 
@@ -75,9 +74,9 @@ decides which cycles are being compared.
 ## Correct practice
 
 - **Quote the mass range and the noise curve with every mismatch.** They are part of the
-  number, not context for it.
-- Compute the mismatch across the mass range the model will actually be used over, and
-  report the **worst** value, not the typical one.
+  number.
+- Compute the mismatch across the mass range the model will be used over, and report the
+  worst value, not the typical one.
 - When comparing against a published figure, reproduce its mass and its PSD before
   concluding anything from a difference.
 - For a requirement stated as a single number, check which mass it was derived at.
@@ -87,10 +86,9 @@ decides which cycles are being compared.
 ## Related
 
 The measurement floor of the tool is in [[mismatch-in-practice]], which establishes a
-discrete-grid floor near `1.7e-3` at default settings. **The lightest row sits below that
-floor** **[verified]**, so the case where the error is best hidden is also the case where
-a default `match` call cannot resolve it, which is a second and independent reason to
-distrust a bare mismatch.
+discrete-grid floor near `1.7e-3` at default settings. The lightest row sits below that
+floor, so the case where the error is best hidden is also the case a default `match` call
+cannot resolve. Checked by `check_most_of_the_table_is_below_the_default_tool_floor`.
 
 ## Sources
 

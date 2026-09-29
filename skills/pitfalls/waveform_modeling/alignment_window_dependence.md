@@ -24,18 +24,16 @@ conclusion   therefore the models disagree by 2.2 radians
 
 Aligning two waveforms means fitting and removing a constant phase offset and a time
 offset, two parameters that are not physical: a gravitational-wave signal is defined up to
-them. **The fit has to be performed over some window, and the residual depends on which
-window**, because the two models' phase difference is not a straight line, so removing a
-straight line fitted early leaves a different residual than one fitted late.
-
-**Neither answer is wrong. The number is simply not unique**, and quoting it without the
-window is quoting one of a family.
+them. The fit is performed over some window, and the residual depends on the window,
+because the two models' phase difference is not a straight line: removing a line fitted
+early leaves a different residual than one fitted late. The number is not unique, and
+quoting it without the window quotes one member of a family.
 
 ## The demonstration
 
 `IMRPhenomD` against `SEOBNRv4`, equal mass `20 + 20` solar masses, non-spinning, from
 `20` Hz. A constant phase and a time shift are fitted on a window and removed, then the
-residual phase difference is evaluated over the whole inspiral: **[verified]**
+residual phase difference is evaluated over the whole inspiral:
 
 | alignment window | max residual `|dphi|` |
 |---|---|
@@ -43,32 +41,33 @@ residual phase difference is evaluated over the whole inspiral: **[verified]**
 | middle | `1.58` rad |
 | near merger | `1.56` rad |
 
-**A spread of `1.4` from a free choice**, on the same two models, the same parameters and
-the same data.
+The choice of window changes the result by a factor of `1.4`, on the same two models, the
+same parameters and the same data.
 
-The spread is modest here **because the alignment removes two parameters honestly.** A
-comparison that removes only a constant phase, which is a common shortcut, produces a far
-larger and far more window-dependent number, and the difference between the two procedures
-is bigger than the difference between the models.
+Checked in `scripts/check_waveform_pitfalls.py`: `check_alignment_window_changes_the_quoted_disagreement`.
+
+The spread is modest here because the alignment removes both parameters. A comparison that
+removes only a constant phase, a common shortcut, produces a far larger and more
+window-dependent number, and the difference between the two procedures exceeds the
+difference between the models.
 
 ## Symptoms
 
 - A phase-difference plot with no statement of the alignment window.
 - Two groups quoting different disagreements between the same two models.
-- A disagreement that grows monotonically from the alignment window outward, which is the
-  signature of the residual being dominated by the fit rather than by the physics.
+- A disagreement that grows monotonically from the alignment window outward, which
+  indicates the residual is dominated by the fit rather than by the physics.
 - An alignment window chosen after seeing the result.
 
 ## Correct practice
 
 - **State the alignment window, and that both a phase and a time offset were removed.**
   Without both, the number is not comparable to anyone else's.
-- Prefer a comparison that needs no alignment at all: a mismatch maximises over exactly
-  these two parameters by construction, which is one of the reasons it is used.
+- Prefer a comparison that needs no alignment: a mismatch maximises over these two
+  parameters by construction.
 - If the phase difference is the quantity of interest, quote it against a stated frequency
   or a stated cycle count, not against a stated time.
-- Check the sensitivity by aligning on two different windows and reporting the spread,
-  which costs nothing and bounds the arbitrariness.
+- Check the sensitivity by aligning on two different windows and reporting the spread.
 
 ## Related
 

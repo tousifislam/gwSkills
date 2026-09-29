@@ -24,9 +24,9 @@ conclusion   therefore I measured the (3,2) quasinormal mode
 ## Why it is wrong
 
 Ringdown modes are spheroidal and the data are spherical, and the two bases are related by
-a spin-dependent mixing that is exactly zero only at zero spin. **A spheroidal `(2,2)`
-mode leaks into the spherical `l = 3` channel**, and because the `(2,2)` is by far the
-loudest mode, a small leakage fraction can exceed the entire genuine `(3,2)` signal.
+a spin-dependent mixing that is exactly zero only at zero spin. A spheroidal `(2,2)` mode
+leaks into the spherical `l = 3` channel, and because the `(2,2)` is by far the loudest
+mode, a small leakage fraction can exceed the entire `(3,2)` signal.
 
 ## The demonstration
 
@@ -38,14 +38,16 @@ A_22 / A_32  =  14.4
 ```
 
 Measured with `IMRPhenomXHM`, that ratio runs from `22` to `49` across the parameter
-space, so **the spherical `(3,2)` channel is between `1.5` and `3.4` times more
-contamination than signal** **[verified]**. It is not a correction to the measurement; it
-is the majority of it.
+space, so the spherical `(3,2)` channel carries between `1.5` and `3.4` times more
+contamination than signal.
 
-Two further facts decide when this bites. **At zero spin the mixing is exactly zero**, so
-a test at low spin will not reveal the problem. And **only modes sharing the same `m` mix**,
-which is why `(3,2)` alone among the commonly modelled modes needs the treatment, and why
-an analysis that handles `(3,3)` correctly can still be wrong about `(3,2)`.
+Two further facts set when this matters. At zero spin the mixing is exactly zero, so a
+test at low spin will not reveal the problem. Only modes sharing the same `m` mix, so
+`(3,2)` alone among the commonly modelled modes needs the treatment, and an analysis that
+handles `(3,3)` correctly can still be wrong about `(3,2)`.
+
+Checked in `scripts/check_ringdown_pitfalls.py`: `check_the_spherical_channel_is_mostly_contamination`,
+`check_the_mixing_vanishes_at_zero_spin`.
 
 ## Symptoms
 
@@ -63,16 +65,16 @@ an analysis that handles `(3,3)` correctly can still be wrong about `(3,2)`.
   are computable; `qnm` returns them alongside the frequencies.
 - Check the mixing coefficient at the actual remnant spin before deciding whether the
   channel is usable.
-- Remember that the array of mixing coefficients is indexed from `l_min`, not from `l`,
-  which is a separate and silent indexing trap the `qnm` code map records.
+- The array of mixing coefficients is indexed from `l_min`, not from `l`, a separate
+  indexing trap recorded in the `qnm` code map.
 - Validate at high spin, not low, since the effect vanishes at `a = 0`.
 
 ## Related
 
 [[spherical-spheroidal-mode-mixing]] gives the formalism, [[ringdown-mode-mixing]] the
-waveform-model consequence. Note also that the time-domain Phenom family does not carry
-`(3,2)` at all, which the `phenomxpy` code map records: **the mode most affected by mixing
-is the one a whole model family omits.**
+waveform-model consequence. The time-domain Phenom family does not carry `(3,2)` at all,
+as the `phenomxpy` code map records, so the mode most affected by mixing is omitted by a
+whole model family.
 
 ## Sources
 
