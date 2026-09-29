@@ -16,13 +16,10 @@ checks:
 
 ## Purpose
 
-Every waveform model in this repository is calibrated against numerical relativity,
-and no file says what numerical relativity **is**. This one starts at the beginning:
-how a theory with no preferred time is turned into something a computer can step
-forward, and why the obvious way of doing it does not work.
-
-The answer to the second question is sharper than "it is hard", and it is the reason
-the field waited thirty years for a merger.
+The ADM `3 + 1` split turns the ten Einstein equations into 6 evolution equations and 4
+constraints, and leaves 4 gauge functions undetermined. The ADM evolution system is only weakly
+hyperbolic, below the necessary condition for well-posedness, and the fix (BSSN) was a
+reformulation rather than a better integrator.
 
 ## The split
 
@@ -32,62 +29,60 @@ groups of different character:
 
 | | count | character |
 |---|---|---|
-| **evolution equations** | 6 | step `gamma_ij` and `K_ij` forward |
-| **constraints** | 4 | **contain no time derivatives** |
+| evolution equations | 6 | step `gamma_ij` and `K_ij` forward |
+| constraints | 4 | contain no time derivatives |
 
 The four constraints are the Hamiltonian constraint, which `Cook` notes most naturally
 constrains the 3-metric, and the three momentum constraints, which constrain the
-extrinsic curvature.
+extrinsic curvature. The counting is `6 + 4 = 10`, and the constraint split is `1 + 3`.
 
-**[verified]** as the counting `6 + 4 = 10`, and that the split is `1 + 3`.
+The constraints are conditions on initial data. Solve them once at `t = 0` and the
+evolution equations preserve them analytically. Numerically they drift, and constraint
+violation is a standard health diagnostic for a running simulation.
 
-**The constraints are conditions on initial data, not equations of motion.** Solve
-them once at `t = 0` and the evolution equations preserve them analytically. **Numerically
-they drift**, and constraint violation is a standard health diagnostic for a running
-simulation.
+Checked in `scripts/check_numerical_relativity.py`: `check_the_ten_equations_split_six_and_four`.
 
 ## Four functions the equations do not determine
 
-`Sperhake` states it plainly: the ADM equations **make no predictions about the lapse
-`alpha` and the shift `beta^i`.** Of the ten functions `(gamma_ij, alpha, beta^i)`,
+`Sperhake` states that the ADM equations make no predictions about the lapse
+`alpha` and the shift `beta^i`. Of the ten functions `(gamma_ij, alpha, beta^i)`,
 four are not evolved by the field equations at all.
 
-**That is not a defect; it is general covariance.** The lapse and shift are the
-coordinate freedom, and they must be **chosen**. **[verified]** that the counting works
-out: 6 metric components evolved, 4 gauge functions free.
+This is general covariance: the lapse and shift are the coordinate freedom, and they
+must be chosen. The counting is 6 metric components evolved, 4 gauge functions free.
 
-**And the choice is not cosmetic.** A bad gauge drives coordinates into the
-singularity; a good one avoids it. **`choosing_coordinates.md` makes this exact**: the
-simplest choice, `alpha = 1`, reaches a coordinate singularity at a computable time
-`t = 3/K_0`, in a spacetime that may be becoming flat.
+The choice matters: a bad gauge drives coordinates into the singularity; a good one
+avoids it. In `choosing_coordinates.md` the simplest choice, `alpha = 1`, reaches a
+coordinate singularity at a computable time `t = 3/K_0`, in a spacetime that may be
+becoming flat.
+
+Checked in `scripts/check_numerical_relativity.py`: `check_four_gauge_functions_are_undetermined`.
 
 ## Why ADM will not run
 
-This is the crisp technical answer. Partial differential equation systems form a
-hierarchy:
+Partial differential equation systems form a hierarchy, each strictly stronger than
+the last:
 
 ```
 weakly hyperbolic  <  strongly hyperbolic  <  symmetric hyperbolic
 ```
 
-each strictly stronger than the last, **[verified]** as a strict ordering. And
-`Sperhake` records the two facts that matter:
+`Sperhake` records two facts:
 
 1. **Strong hyperbolicity is a *necessary* condition** for a well-posed initial
    boundary value problem.
 2. **The ADM evolution equations have been shown to be weakly but not strongly
    hyperbolic** at fixed gauge, and a first-order version only weakly hyperbolic.
 
-**So ADM sits below the threshold for well-posedness.** A well-posed problem is one
+ADM therefore sits below the threshold for well-posedness. A well-posed problem is one
 whose solution depends continuously on the data; without it, small errors need not stay
 small, and a simulation can fail from round-off alone.
 
 `Sperhake` is careful that these results "do not constitute a rigorous proof of the
 unsuitability of the ADM equations", but they explain the empirical fact, and they
-explain why the fix was a **reformulation** rather than a better integrator.
+explain why the fix was a reformulation rather than a better integrator.
 
-**The equations were never wrong. They were written in a form that cannot be
-evolved.**
+Checked in `scripts/check_numerical_relativity.py`: `check_hyperbolicity_hierarchy_is_strict`.
 
 ## BSSN: the same physics, rearranged
 
@@ -100,14 +95,15 @@ moves, `Sperhake` Sec. 3:
 3. **Promoting the contracted Christoffel symbols `Gammatilde^i` to independent
    evolved variables.**
 
-**[verified]**: `chi = gamma^(-1/3)` makes `det(gammatilde) = 1`, and the trace split
-gives `Atilde^i_i = 0`, so the new variables carry the same information as the old
-ones with the trace and determinant separated out.
+`chi = gamma^(-1/3)` makes `det(gammatilde) = 1`, and the trace split gives
+`Atilde^i_i = 0`, so the new variables carry the same information as the old ones with
+the trace and determinant separated out.
 
-**The third move is the one that does the work.** Introducing `Gammatilde^i` as
+The third move lifts the system to strong hyperbolicity: introducing `Gammatilde^i` as
 independent adds evolution equations for quantities that were previously spatial
-derivatives, which changes the principal part and lifts the system to strong
-hyperbolicity.
+derivatives, which changes the principal part.
+
+Checked in `scripts/check_numerical_relativity.py`: `check_bssn_conformal_rescaling_gives_unit_determinant`, `check_bssn_trace_split_is_trace_free`.
 
 ## Assumptions and domain of validity
 
@@ -124,18 +120,13 @@ hyperbolicity.
 
 ## Failure modes
 
-1. **Treating the constraints as evolution equations.** They have no time derivatives
-   and fix initial data.
-2. **Expecting the field equations to determine the lapse and shift.** Four of the ten
-   functions are gauge and must be chosen.
-3. **Reading ADM's failure as a numerical problem.** It is a property of the
-   continuum equations' principal part.
+1. **Treating the constraints as evolution equations.** They have no time derivatives and fix initial data.
+2. **Expecting the field equations to determine the lapse and shift.** Four of the ten functions are gauge and must be chosen.
+3. **Reading ADM's failure as a numerical problem.** It is a property of the continuum equations' principal part.
 4. **Assuming strong hyperbolicity guarantees a working code.** It is necessary only.
 5. **Treating BSSN as different physics.** It is ADM in rearranged variables.
-6. **Ignoring constraint violation in a running simulation.** It is the standard
-   diagnostic that something has gone wrong.
-7. **Choosing gauge and formulation independently.** The hyperbolicity analysis
-   assumes a gauge.
+6. **Ignoring constraint violation in a running simulation.** It is the standard diagnostic that something has gone wrong.
+7. **Choosing gauge and formulation independently.** The hyperbolicity analysis assumes a gauge.
 
 ## Boundary of this source
 
@@ -149,7 +140,7 @@ construction of binary initial data are in
 ## Source
 
 Sperhake, U. (2015). "The numerical relativity breakthrough for binary black holes."
-*Class. Quantum Grav.* **32**, 124011. arXiv:1411.3997. **Open access.** Secs. 2, 3.
+*Class. Quantum Grav.* **32**, 124011. arXiv:1411.3997. Open access. Secs. 2, 3.
 
 Cook, G. B. (2000). "Initial Data for Numerical Relativity." *Living Rev. Rel.* **3**,
-5. arXiv:gr-qc/0007085. **Open access.** Sec. 2, for the constraint structure.
+5. arXiv:gr-qc/0007085. Open access. Sec. 2, for the constraint structure.
