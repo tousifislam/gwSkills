@@ -56,14 +56,14 @@ from cbhbd.cluster import Cluster
 
 ## Conventions and traps
 
-- The tidal field is the point of this code. A run configured with a negligible tidal
-  field is a different physical model, and the cluster mass loss history it produces is
-  not the one the published results use.
+- The tidal field distinguishes this code. A run with a negligible tidal field is a
+  different physical model, and its cluster mass loss history is not the one the
+  published results use.
 - Hierarchical merger chains depend on the escape velocity at the time of each merger,
-  which is evolving. Comparing against a fixed-`v_esc` code (or against `gwGenealogy`'s
-  fixed-escape-velocity mode) is comparing two different setups.
+  which evolves. A fixed-`v_esc` code (or `gwGenealogy`'s fixed-escape-velocity mode) is
+  a different setup.
 - `astro-ssptools` is a hard dependency, alongside astropy and pandas.
-- Note the mismatch between repository name (`cBHBd`) and import name (`cbhbd`).
+- The repository name (`cBHBd`) and import name (`cbhbd`) differ.
 
 ## Structure
 
@@ -72,8 +72,8 @@ and the merger and remnant modules.
 
 ## Falling back to exploration
 
-Mapped against **cbhbd 1.0.1** (repository state of 2026-06-30). A newer release exists
-on PyPI, so a version check is worth doing before relying on any signature here.
+Mapped against cbhbd 1.0.1 (repository state of 2026-06-30). A newer release exists on
+PyPI, so check the version before relying on any signature here.
 
 ```python
 import cbhbd
@@ -82,4 +82,4 @@ print(getattr(cbhbd, "__version__", "?"), cbhbd.__file__)
 
 Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
 signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+cannot do something.

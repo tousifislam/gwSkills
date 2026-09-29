@@ -26,14 +26,13 @@ knowledge:
 
 # bilby_pipe
 
-`bilby_pipe` is the **production wrapper around `bilby`**. It takes one `ini` file and
+`bilby_pipe` is the production wrapper around `bilby`. It takes one `ini` file and
 generates the whole workflow: fetch and condition the data, split the analysis across
 jobs, build an HTCondor DAG, then merge results, run post-processing and produce sky maps.
 
-**The reason it belongs in this tree is the ini file.** For a published `bilby` result,
-the ini is the analysis: the waveform, the priors, the sampler settings, the PSD, the
-segment and the calibration are all in it. **Reading someone's ini is faster and more
-reliable than reading their methods section.**
+For a published `bilby` result, the ini records the waveform, the priors, the sampler
+settings, the PSD, the segment and the calibration. Reading it is faster and more reliable
+than reading the methods section.
 
 ## Links
 
@@ -43,9 +42,9 @@ reliable than reading their methods section.**
 | PyPI | https://pypi.org/project/bilby-pipe/ |
 | Documentation | https://lscsoft.docs.ligo.org/bilby_pipe/master/index.html |
 
-**The GitHub mirror `lscsoft/bilby_pipe` is stale.** **[verified]** 2026-09-02: its head
-commit is from August 2021 while the LIGO GitLab repository is current and PyPI is at
-`1.9.2`. This map was built from the GitLab source.
+The GitHub mirror `lscsoft/bilby_pipe` is stale. On 2026-09-02 its head commit was from
+August 2021, while the LIGO GitLab repository is current and PyPI is at `1.9.2`. This map
+was built from the GitLab source.
 
 ## Entry point
 
@@ -54,7 +53,7 @@ bilby_pipe config.ini
 bilby_pipe config.ini --submit
 ```
 
-Under the hood the workflow splits into two executables that are worth knowing by name:
+The workflow splits into two executables:
 
 | stage | module | does |
 |---|---|---|
@@ -63,56 +62,52 @@ Under the hood the workflow splits into two executables that are worth knowing b
 
 ## Conventions and traps
 
-**Generation and analysis are separate jobs and separate failure modes.** The generation
-step fixes the data, the PSD and the segment; the analysis step only samples. **A rerun of
-the analysis does not re-fetch the data**, so a suspected data problem needs the generation
-step rerun, and a cached pickle will happily be reused.
+**Generation and analysis.** They are separate jobs with separate failure modes. The
+generation step fixes the data, the PSD and the segment; the analysis step only samples. A
+rerun of the analysis does not re-fetch the data, so a suspected data problem needs the
+generation step rerun, and a cached pickle is reused without warning.
 
-**The PSD is estimated in the generation step and then frozen.** Whatever the PSD length,
-method and segment were, they are baked in before the sampler runs. Two analyses of the
-same event with different PSD settings are different analyses, which is the point
-`skills/knowledge/07_detection_and_inference/search_pipeline_architecture.md` makes about
+**PSD.** Estimated in the generation step and then frozen. PSD length, method and segment
+are fixed before the sampler runs. Two analyses of the same event with different PSD
+settings are different analyses, as
+`skills/knowledge/07_detection_and_inference/search_pipeline_architecture.md` notes for
 pipelines generally.
 
-**Defaults in the ini are choices.** The prior file, the waveform approximant, the
-reference frequency, the sampler and its settings, the duration and the minimum frequency
-all have defaults, and every one of them is a scientific decision. **An ini that omits a
-key is not silent about it; it is asserting the default.**
+**Defaults.** The prior file, the waveform approximant, the reference frequency, the
+sampler and its settings, the duration and the minimum frequency all have defaults, and
+each is a scientific decision. An ini that omits a key asserts the default.
 
-**Distance and time markers matter for the sky map.** `ligo_skymap.py` produces the
-localization, and the caution in
+**Sky maps.** `ligo_skymap.py` produces the localization, and the caution in
 `skills/knowledge/11_multimessenger/sky_localization_and_the_informative_non_detection.md`
 applies: a map is conditional on which detectors were included, and a non-detecting
 detector carries information only if it is in the analysis.
 
-**`pp_test.py` is the calibration check and it is not optional for a new configuration.**
-A probability-probability test over injections is what establishes that the posteriors have
-correct coverage; see
-`skills/knowledge/07_detection_and_inference/posterior_sampling_and_calibration.md`.
-**A pipeline that has never been PP-tested has not been validated**, however many events it
-has analysed.
+**PP tests.** `pp_test.py` is required for a new configuration. A probability-probability
+test over injections establishes that the posteriors have correct coverage; see
+`skills/knowledge/07_detection_and_inference/posterior_sampling_and_calibration.md`. A
+pipeline that has never been PP-tested has not been validated, however many events it has
+analysed.
 
-**`gracedb.py` pulls event configuration from GraceDB**, which means an ini can be
-partially generated from an alert. Convenient, and it means the effective configuration is
-not entirely in the file you are reading.
+**GraceDB.** `gracedb.py` pulls event configuration from GraceDB, so an ini can be
+partially generated from an alert and the effective configuration is not entirely in the
+file you are reading.
 
-**Injections are created separately.** `create_injections.py` writes the injection file;
-the ini then points at it. A reproduction needs both.
+**Injections.** `create_injections.py` writes the injection file; the ini then points at
+it. A reproduction needs both.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `main.py` builds the DAG,
+See [`CODEMAP.md`](CODEMAP.md). In short: `main.py` builds the DAG,
 `data_generation.py` and `data_analysis.py` are the two job types, `input.py` and
 `parser.py` define what an ini may contain, `pp_test.py` validates, `ligo_skymap.py` and
 `plot.py` post-process, and `gracedb.py` connects to alerts.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `be6c770`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
-`bilby_pipe/parser.py` first, because it is the authoritative list of every option an ini
-may set and therefore of every choice a published analysis made, then `input.py` for how
-those become the run.
+This map describes commit `be6c770`; where the code disagrees, the code wins. Follow the
+protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read `bilby_pipe/parser.py` first,
+the authoritative list of every option an ini may set, then `input.py` for how those
+become the run.
 
-A good probe: generate a DAG without submitting and read the resulting job arguments. **The
-expanded command lines are the analysis, stated more completely than the ini.**
+Probe: generate a DAG without submitting and read the resulting job arguments. The expanded
+command lines state the analysis more completely than the ini.

@@ -30,8 +30,7 @@ constants, by tournament selection with crossover, subtree, hoist and point muta
 pure Python on numpy and joblib, with scikit-learn estimators: `SymbolicRegressor`,
 `SymbolicTransformer` for feature construction, and `SymbolicClassifier`.
 
-**It is the simpler of the two symbolic-regression maps here.** Compared with
-[`pysr`](../pysr/SKILL.md) it has no Julia dependency and installs anywhere, returns one
+Compared with [`pysr`](../pysr/SKILL.md) it has no Julia dependency and installs anywhere, returns one
 program rather than a Pareto front, and has no numerical optimisation of constants.
 
 ## Links
@@ -69,72 +68,71 @@ est._program.depth_
 
 ## Conventions and traps
 
-**`div`, `log`, `sqrt` and `inv` are protected versions, not the functions their names
-suggest.** From `functions.py`, verified by call:
+**Protected functions.** `div`, `log`, `sqrt` and `inv` are protected versions. From
+`functions.py`, checked by direct call:
 
 | printed | computes |
 |---|---|
-| `div(a, b)` | `a / b` where `abs(b) > 0.001`, otherwise **`1`** |
-| `log(a)` | `log(abs(a))` where `abs(a) > 0.001`, otherwise **`0`** |
+| `div(a, b)` | `a / b` where `abs(b) > 0.001`, otherwise `1` |
+| `log(a)` | `log(abs(a))` where `abs(a) > 0.001`, otherwise `0` |
 | `sqrt(a)` | `sqrt(abs(a))` |
-| `inv(a)` | `1 / a` where `abs(a) > 0.001`, otherwise **`0`** |
+| `inv(a)` | `1 / a` where `abs(a) > 0.001`, otherwise `0` |
 
 A program transcribed literally into sympy or Mathematica is therefore a different function
 wherever an argument is negative or near zero. Before quoting a program as a closed form,
 either check that no argument crosses those regions on the data, or evaluate the
 transcription against `est.predict` on the full input range.
 
-**The parsimony penalty is absolute, in the units of the metric.** Fitness is the raw metric
+**Parsimony penalty.** Absolute, in the units of the metric. Fitness is the raw metric
 plus `parsimony_coefficient` times program length. For a target of order `1e-3` the default
-`0.001` outweighs any achievable error reduction: a verified fit collapsed to the program
+`0.001` outweighs any achievable error reduction: a test fit collapsed to the program
 `sub(X0, X0)`, identically zero, with relative RMS error `1.13`. `parsimony_coefficient="auto"`
-did not rescue it; the program bloated to hundreds of nodes with the same error. **Scale the
-target to order unity before fitting**, and undo the scale in the final expression.
+did not rescue it; the program bloated to hundreds of nodes with the same error. Scale the
+target to order unity before fitting, and undo the scale in the final expression.
 
-**Constants come only from `const_range`, default `(-1, 1)`, and are never optimised.**
-They are drawn at initialisation and changed only by point mutation. A coefficient outside
+**Constants.** They come only from `const_range`, default `(-1, 1)`, and are never
+optimised. They are drawn at initialisation and changed only by point mutation. A coefficient outside
 the range has to be built from operations: fitting `y = 30 x0` returned
 `sub(sub(add(X0, add(X0, mul(-0.708, X0))), div(X0, -0.036)), div(X0, -0.775))`, fifteen nodes
 that are numerically fine and physically unreadable. Widen `const_range`, rescale inputs
 and target, or refit the constants of the final program with `scipy.optimize`.
 
-**The default metric is mean absolute error**, not mean squared error, for
+**Default metric.** Mean absolute error, not mean squared error, for
 `SymbolicRegressor`. `SymbolicTransformer` defaults to `pearson`, a correlation that ignores
 scale and offset. State the metric with any reported fitness.
 
-**There is no exponential or power in the built-in set.** The available names are `add`,
+**No exponential or power.** The available names are `add`,
 `sub`, `mul`, `div`, `sqrt`, `log`, `abs`, `neg`, `inv`, `max`, `min`, `sin`, `cos`, `tan`;
 the default set is only `add`, `sub`, `mul`, `div`. Damped or chirping behaviour needs a
 custom function through `gplearn.functions.make_function`, which rejects any function that
 is not finite at zero and at `-1` in every argument, so an unguarded `exp` of a product can
-be refused and a protected version has to be written.
+be rejected and a protected version has to be written.
 
-**The mutation probabilities must sum to at most one.** `p_crossover`,
+**Mutation probabilities.** They must sum to at most one. `p_crossover`,
 `p_subtree_mutation`, `p_hoist_mutation` and `p_point_mutation` above one raise
 `ValueError`; the remainder is reproduction.
 
-**`stopping_criteria=0.0` by default**, so every generation runs. Set it in metric units to
+**`stopping_criteria`.** `stopping_criteria=0.0` by default, so every generation runs. Set it in metric units to
 stop early.
 
-**There is no sympy export.** The program is a string (`str(est)`) or a graphviz tree
+**No sympy export.** The program is a string (`str(est)`) or a graphviz tree
 (`est._program.export_graphviz()`); `_program` is a private attribute. Converting to sympy is
-a hand transcription, which is where the protected functions above bite.
+a hand transcription, where the protected functions above matter.
 
-**`feature_names` changes only the printed names.** With `feature_names=["q", "t"]` a program
+**`feature_names`.** Changes only the printed names. With `feature_names=["q", "t"]` a program
 prints `q` and `t` in place of `X0` and `X1`; `predict` still takes columns in the training
 order.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `genetic.py` holds the three estimators and
+See [`CODEMAP.md`](CODEMAP.md). In short: `genetic.py` holds the three estimators and
 the evolution loop, `_program.py` the program tree with mutation, execution and fitness,
 `functions.py` the function set and `make_function`, `fitness.py` the metrics and
 `make_fitness`.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-`gplearn 0.4.3`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): check
+This map describes `gplearn 0.4.3`; where the code disagrees, the code wins. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): check
 `gplearn.__version__`, read `functions.py` for the exact protection thresholds, and
 `inspect.signature(SymbolicRegressor.__init__)` for the defaults. A good probe of the
 protection rule is `gplearn.functions._protected_division(np.array([1.0]), np.array([0.0]))`,

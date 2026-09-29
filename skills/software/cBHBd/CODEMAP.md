@@ -1,11 +1,6 @@
-# cBHBd — Code Map
+# cBHBd: code map
 
-> **Provenance.** Mapped against cbhbd 1.0.1, repository state of 2026-06-30.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against cbhbd 1.0.1, repository state of 2026-06-30. Paths are relative to the repository root (or, for pip-only packages, to the installed package root). Where the installed code disagrees with this map, the code wins. See `Falling back to exploration` in `SKILL.md`.
 
 ## Directory structure
 
@@ -28,19 +23,19 @@ cBHBd/
 
 ## Module guide
 
-### `cbhbd.py` — main driver
+### `cbhbd.py`: main driver
 Orchestrates cluster evolution: initializes a star cluster, evolves it in a tidal field, tracks BH population dynamics, forms BBH binaries, and records hierarchical mergers.
 
-### `cluster.py` — cluster physics
+### `cluster.py`: cluster physics
 `Cluster` class representing a star cluster with tidal field, initial mass function, BH mass spectrum, and dynamical properties (half-mass radius, velocity dispersion, escape velocity).
 
-### `cluster_prescriptions.py` — astrophysical prescriptions
+### `cluster_prescriptions.py`: astrophysical prescriptions
 Star formation rates, initial mass functions, metallicity models, and BH mass prescriptions.
 
-### `mergers.py` — merger tracking
+### `mergers.py`: merger tracking
 Tracks BBH mergers, computes GW properties (SNR, detection rates), and manages hierarchical merger chains.
 
-### `remnant.py` — remnant properties
+### `remnant.py`: remnant properties
 Computes remnant mass, spin, and kick velocity from BBH merger products using fitting formulas.
 
 ## Dependencies

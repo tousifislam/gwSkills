@@ -27,12 +27,12 @@ knowledge:
 
 # glworia
 
-Cheung's `glworia` computes the **wave-optics amplification factor** `F(f)` for
+Cheung's `glworia` computes the wave-optics amplification factor `F(f)` for
 gravitational-wave lensing: the full diffraction integral rather than the sum over
 stationary points that geometric optics gives.
 
-**This is the regime that makes gravitational-wave lensing different from the
-electromagnetic case.** `skills/knowledge/06_propagation_and_cosmology/wave_lensing_and_the_morse_phase.md`
+This regime distinguishes gravitational-wave lensing from the electromagnetic case.
+`skills/knowledge/06_propagation_and_cosmology/wave_lensing_and_the_morse_phase.md`
 establishes that geometric optics is contained in the stationary-phase approximation as a
 limit; when the wavelength is comparable to the lens's Schwarzschild scale, that limit
 fails and the amplification factor must be evaluated as the full integral.
@@ -48,7 +48,7 @@ fails and the amplification factor must be evaluated as the full integral.
 
 ## Entry point
 
-Two stages, and the separation is the design:
+Two separate stages:
 
 ```python
 from glworia.amp import amplification_factor, lens_model
@@ -61,48 +61,42 @@ from glworia.amp import amplification_factor, lens_model
 
 ## Conventions and traps
 
-**The diffraction integral is oscillatory and that is the whole difficulty.** `F(f)` is an
-integral of `exp(i f T(x))` over the lens plane, and at high frequency the integrand
-oscillates arbitrarily fast. **A naive quadrature does not converge**, which is why the
-package exists and why the answer is precomputed rather than evaluated inside a sampler.
+**Oscillatory integral.** `F(f)` is an integral of `exp(i f T(x))` over the lens plane, and
+at high frequency the integrand oscillates arbitrarily fast. A naive quadrature does not
+converge, so the answer is precomputed rather than evaluated inside a sampler.
 
-**So the interpolation table is part of the analysis, not a cache.** Its parameter range and
-resolution bound what the inference can recover. **Outside the tabulated range the result is
-an extrapolation**, which is the trap that
-`skills/pitfalls/surrogate_modeling/mean_error_hides_worst_case.md` states in general: a
-smooth extrapolation looks like an answer.
+**Interpolation table.** It is part of the analysis: its parameter range and resolution
+bound what the inference can recover. Outside the tabulated range the result is an
+extrapolation, the trap `skills/pitfalls/surrogate_modeling/mean_error_hides_worst_case.md`
+states in general.
 
-**Wave optics and geometric optics are different regimes, not different accuracies.** In
-the diffraction regime there are no separate images to count, so quantities that
-[`../lensinggw/SKILL.md`](../lensinggw/SKILL.md) returns, image positions, individual time
-delays, per-image Morse phases, **do not exist as such**. Asking this package for them is a
-category error, and asking the geometric code for a low-mass lens gives images that are not
-resolvable in principle.
+**Wave versus geometric optics.** Different regimes. In the diffraction regime there are no
+separate images, so quantities that [`../lensinggw/SKILL.md`](../lensinggw/SKILL.md)
+returns, image positions, individual time delays, per-image Morse phases, do not exist as
+such. Asking this package for them is a category error, and asking the geometric code for a
+low-mass lens gives images that are not resolvable in principle.
 
-**The frequency dependence is the signature.** Because `F` depends on `f`, wave-optics
-lensing imprints a **frequency-dependent** amplitude and phase on the waveform, unlike the
-achromatic magnification of geometric optics. That is what makes it separable from a
-distance rescaling, and it is why the effect is detectable at all.
+**Frequency dependence.** Because `F` depends on `f`, wave-optics lensing imprints a
+frequency-dependent amplitude and phase on the waveform, unlike the achromatic
+magnification of geometric optics. This separates it from a distance rescaling and makes
+the effect detectable.
 
-**Low lens mass is the regime, not low magnification.** The relevant comparison is the
-wave period against the lens's light-crossing time, so it is set by `M_lens f` rather than
-by how strong the lensing is.
+**Low lens mass.** The regime is set by the wave period against the lens's light-crossing
+time, so by `M_lens f`, not by how strong the lensing is.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `amp/amplification_factor.py` computes
-`F`, `amp/lens_model.py` the lens potentials, `amp/frequency_domain.py` the frequency-domain
+See [`CODEMAP.md`](CODEMAP.md). In short: `amp/amplification_factor.py` computes `F`,
+`amp/lens_model.py` the lens potentials, `amp/frequency_domain.py` the frequency-domain
 assembly, `amp/load_interp.py` the tables, and `pe/` the bilby waveform and prior.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `dbedd36`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
+This map describes commit `dbedd36`; where the code disagrees, the code wins. Follow the
+protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
 `glworia/amp/amplification_factor.py` for the integral, then `scripts/do_interpolation.py`
 to see what is tabulated, since that defines the usable parameter space.
 
-A good probe: evaluate `F(f)` at high frequency for a point-mass lens and confirm it
-approaches the geometric-optics result, two images with the analytic magnifications and a
-relative Morse phase. **The high-frequency limit of the wave-optics answer must reproduce
-the geometric one**, and that comparison is the cleanest available check on both packages
-at once.
+Probe: evaluate `F(f)` at high frequency for a point-mass lens and confirm it approaches the
+geometric-optics result, two images with the analytic magnifications and a relative Morse
+phase. This is the cleanest available check on both packages at once.

@@ -1,13 +1,12 @@
 # enterprise: module guide
 
-**Provenance.** Read at commit `b58b0c1`, 2026-07-15, on 2026-09-02. **If the code in front
-of you disagrees with this map, the code wins.**
+**Provenance.** Read at commit `b58b0c1`, 2026-07-15, on 2026-09-02. Where the installed code disagrees with this map, the code wins.
 
 ## Layout
 
 | Path | Role |
 |---|---|
-| `enterprise/signals/` | **The model library** |
+| `enterprise/signals/` | The model library |
 | `enterprise/pulsar.py` | Pulsar objects and the three backends |
 | `enterprise/pulsar_inflate.py` | Memory-efficient pulsar storage |
 | `enterprise/constants.py` | Physical and timing constants |
@@ -22,7 +21,7 @@ of you disagrees with this map, the code wins.**
 | `PintPulsar` | PINT backend |
 | `Tempo2Pulsar` | TEMPO2 backend, needs `libstempo` |
 | `FeatherPulsar` | Serialised fast-load format |
-| `Pulsar(*args, **kwargs)` | **The factory**, dispatches by what is installed and passed |
+| `Pulsar(*args, **kwargs)` | The factory, dispatches by what is installed and passed |
 | `get_maxobs(timfile)` | Reads observation count from a `.tim` file |
 
 The `_has_pint_toas_interface`, `_has_pint_model_interface` and `_has_tempo2_interface`

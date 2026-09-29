@@ -1,7 +1,6 @@
 # cwinpy: module guide
 
-**Provenance.** Read at commit `2cbb5be`, 2026-06-13, on 2026-09-02. **If the code in front
-of you disagrees with this map, the code wins.**
+**Provenance.** Read at commit `2cbb5be`, 2026-06-13, on 2026-09-02. Where the installed code disagrees with this map, the code wins.
 
 ## Layout
 
@@ -13,7 +12,7 @@ of you disagrees with this map, the code wins.**
 | `cwinpy/hierarchical.py` | Population-level inference |
 | `cwinpy/data.py` | Heterodyned data containers |
 | `cwinpy/signal.py` | The signal model |
-| `cwinpy/parfile.py` | **TEMPO-style pulsar parameter files** |
+| `cwinpy/parfile.py` | TEMPO-style pulsar parameter files |
 | `cwinpy/condor/` | HTCondor DAG generation |
 | `cwinpy/iostream/` | IO |
 | `cwinpy/plot.py` | |
@@ -26,7 +25,7 @@ of you disagrees with this map, the code wins.**
 |---|---|
 | `heterodyne.py` | The driver |
 | `base.py` | Core classes |
-| `fastheterodyne.pyx` | **Cython inner loop** |
+| `fastheterodyne.pyx` | Cython inner loop |
 
 ### `pe/`
 
@@ -45,7 +44,7 @@ of you disagrees with this map, the code wins.**
 | File | Role |
 |---|---|
 | `knope.py` | End-to-end pipeline |
-| `skyshift.py` | **Off-source sky positions, for a background distribution** |
+| `skyshift.py` | Off-source sky positions, for a background distribution |
 
 ## Entry points
 

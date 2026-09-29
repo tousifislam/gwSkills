@@ -1,11 +1,6 @@
-# cogwheel — Code Map
+# cogwheel: code map
 
-> **Provenance.** Mapped against cogwheel-pe 1.6.0, repository state of 2026-04-07.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against cogwheel-pe 1.6.0, repository state of 2026-04-07. Paths are relative to the repository root (or, for pip-only packages, to the installed package root). Where the installed code disagrees with this map, the code wins. See `Falling back to exploration` in `SKILL.md`.
 
 ## Directory structure
 
@@ -66,19 +61,19 @@ cogwheel/
 
 ## Module guide
 
-### `likelihood/` — fast likelihood evaluation
+### `likelihood/`: fast likelihood evaluation
 Implements relative binning (heterodyned likelihood) for fast evaluation. Supports distance marginalization, phase marginalization, and full extrinsic marginalization with coherent scores for both quadrupolar (QAS) and higher-mode waveforms.
 
-### `gw_prior/` — parameter priors
+### `gw_prior/`: parameter priors
 Modular prior system: mass, spin, extrinsic, tidal, and PN-inspired priors. Combined prior assembles components for full parameter estimation.
 
-### `posterior.py` — posterior sampling
+### `posterior.py`: posterior sampling
 Posterior class combining likelihood and prior for MCMC and nested sampling. Interfaces with samplers via `sampling.py`.
 
-### `waveform.py` — waveform interface
+### `waveform.py`: waveform interface
 Wraps LALSuite waveform generation behind a clean interface. `waveform_models/xode.py` provides XODE model support.
 
-### `validation/` — injection/recovery
+### `validation/`: injection/recovery
 Pipeline for generating injections, running inference, and analyzing results for validation.
 
 ## Dependencies

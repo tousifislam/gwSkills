@@ -37,7 +37,7 @@ quadrupolar and higher-mode waveforms separately.
 | Documentation | https://cogwheel.readthedocs.io/en/latest/index.html |
 | Key papers | [2207.03508](https://arxiv.org/abs/2207.03508), [2210.16278](https://arxiv.org/abs/2210.16278), [2404.02435](https://arxiv.org/abs/2404.02435) |
 
-Note the mismatch between PyPI name (`cogwheel-pe`) and import name (`cogwheel`).
+The PyPI name (`cogwheel-pe`) and import name (`cogwheel`) differ.
 
 ## What it is for
 
@@ -62,20 +62,18 @@ from cogwheel.gw_prior.combined import CombinedPrior
 
 ## Conventions and traps
 
-- **Relative binning needs a good reference waveform.** If the reference is far from the
-  peak of the likelihood, the approximation degrades quietly: you get a posterior, and it
-  is wrong. `likelihood/reference_waveform_finder.py` exists for this reason and is not
-  optional in practice.
+- **Reference waveform.** Relative binning needs one near the peak of the likelihood;
+  far from it, the approximation degrades with no warning raised and the posterior is
+  wrong. `likelihood/reference_waveform_finder.py` exists for this reason and is required
+  in practice.
 - The marginalization variants are not interchangeable. `_qas` is for quadrupolar
-  aligned-spin waveforms; using it with a higher-mode waveform is a modelling error, not
-  a performance choice.
-- The prior system is modular and the combination is where errors hide. A prior that
-  looks flat in one parametrization is not flat after transformation; check the Jacobian
-  the combined prior applies.
-- This package has been observed to be installed `--no-deps` to avoid pinning conflicts
-  with `numpy`, `scipy`, `lalsuite` and `pycbc`. If it is installed that way in an
-  environment, its dependency set is unverified and an ImportError deep in a submodule is
-  the expected symptom.
+  aligned-spin waveforms; using it with a higher-mode waveform is a modelling error.
+- The prior system is modular, and errors arise in the combination. A prior flat in one
+  parametrization is not flat after transformation; check the Jacobian the combined prior
+  applies.
+- The package has been observed installed `--no-deps` to avoid pinning conflicts with
+  `numpy`, `scipy`, `lalsuite` and `pycbc`. In such an environment its dependency set is
+  unverified, and an ImportError deep in a submodule is the expected symptom.
 
 ## Structure
 
@@ -84,7 +82,7 @@ marginalization internals, and the validation pipeline.
 
 ## Falling back to exploration
 
-Mapped against **cogwheel-pe 1.6.0** (repository state of 2026-04-07).
+Mapped against cogwheel-pe 1.6.0 (repository state of 2026-04-07).
 
 ```python
 import cogwheel
@@ -93,4 +91,4 @@ print(getattr(cogwheel, "__version__", "?"), cogwheel.__file__)
 
 Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
 signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+cannot do something.

@@ -1,11 +1,6 @@
 # gplearn: Code Map
 
-> **Provenance.** Mapped against gplearn 0.4.3 with scikit-learn 1.9, installed package
-> state of 2026-09-14. Every path below is relative to the installed package root. No path
-> here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gplearn 0.4.3 with scikit-learn 1.9, installed package state of 2026-09-14. Paths are relative to the installed package root. Where the installed code disagrees with this map, the code wins. See `Falling back to exploration` in `SKILL.md`.
 
 ## Directory structure
 
@@ -57,7 +52,7 @@ dot tree. There is no constant-optimisation step anywhere in the module.
 
 ### `functions.py`: the function set
 `_Function(function, name, arity)` wraps a numpy callable. `make_function(function, name,
-arity, wrap=True)` checks arity, output shape, and **closure**: the function must return
+arity, wrap=True)` checks arity, output shape, and closure: the function must return
 finite values on all-zero and all-minus-one inputs, otherwise it raises. The protected
 built-ins:
 

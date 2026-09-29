@@ -26,15 +26,15 @@ knowledge:
 
 # games-rapid-pe
 
-The companion repository to **"Robust, Rapid, and Simple Gravitational-wave Parameter
-Estimation"**, arXiv:2410.05190. The method, **GAMES**, does full parameter estimation using
-**metric-based importance sampling**: a proposal built from the same parameter-space metric
+The companion repository to "Robust, Rapid, and Simple Gravitational-wave Parameter
+Estimation", arXiv:2410.05190. The method, GAMES, does full parameter estimation using
+metric-based importance sampling: a proposal built from the same parameter-space metric
 that template banks are laid out with.
 
-**This repository is not the sampler.** The sampler is in
-[`../pycbc/SKILL.md`](../pycbc/SKILL.md), and `example_bns/requirements.txt` pins
-`pycbc @ git+https://github.com/gwastro/pycbc.git@master`. **What is here is the
-configuration, the driver scripts and the recipe for the precalculated mapping.**
+The sampler is in [`../pycbc/SKILL.md`](../pycbc/SKILL.md), and
+`example_bns/requirements.txt` pins `pycbc @ git+https://github.com/gwastro/pycbc.git@master`.
+This repository holds the configuration, the driver scripts and the recipe for the
+precalculated mapping.
 
 ## Links
 
@@ -44,70 +44,63 @@ configuration, the driver scripts and the recipe for the precalculated mapping.*
 | PyPI | not on PyPI |
 | Documentation | none; two `README.txt` files and the paper |
 
-**The licence is Creative Commons Attribution-ShareAlike 3.0 United States**, a content
-licence rather than a software one. **Check with the authors before vendoring code from it**;
-a CC licence on a code repository is usually a sign that reuse terms were not the intent
-being expressed.
+The licence is Creative Commons Attribution-ShareAlike 3.0 United States, a content
+licence rather than a software one. Check with the authors before vendoring code from it.
 
-## The idea, and where the seconds come from
+## Method and sampling efficiency
 
-`skills/knowledge/12_machine_learning/importance_sampling_and_the_sample_efficiency.md` is
-the knowledge file: importance sampling is only as good as the proposal, and **efficiency is
-the number that decides whether it is usable**.
+`skills/knowledge/12_machine_learning/importance_sampling_and_the_sample_efficiency.md`:
+importance sampling is only as good as the proposal, and efficiency decides whether it is
+usable.
 
-GAMES builds its proposal from the **parameter-space metric**, the same object that decides
+GAMES builds its proposal from the parameter-space metric, the same object that sets
 template-bank spacing, so the proposal is dense where the likelihood changes fast. The
-expensive part, mapping the prior volume onto a bank that tiles it, is **precomputed once**
-and reused, which is why an individual event takes seconds.
+expensive part, mapping the prior volume onto a bank that tiles it, is precomputed once and
+reused, so an individual event takes seconds.
 
-**Reported effective sampling efficiencies**, from the paper's abstract:
+Reported effective sampling efficiencies, from the paper's abstract:
 
 | Case | Efficiency |
 |---|---|
-| Aligned-spin binary neutron stars, majority of sources | **`35%`** |
+| Aligned-spin binary neutron stars, majority of sources | `35%` |
 | Binary black holes, full 15-dimensional space, two LIGO detectors | `20%` |
 | Binary black holes, three comparable detectors | `9%` |
 
-**The 15-dimensional result is the surprising one**, and the paper says so. **Efficiency
-falls as detectors are added**, which is the opposite of the usual intuition: more detectors
-mean a tighter, more structured likelihood that a fixed proposal matches less well.
+The paper notes the 15-dimensional result as surprising. Efficiency falls as detectors are
+added: more detectors mean a tighter, more structured likelihood that a fixed proposal
+matches less well.
 
-**Quote the efficiency alongside any speed claim.** A fast sampler at low efficiency is
-producing few independent samples, and
-`importance_sampling_and_the_sample_efficiency.md` derives why the effective sample size,
-not the wall-clock time, is the figure of merit.
+Quote the efficiency alongside any speed claim. A fast sampler at low efficiency produces
+few independent samples, and `importance_sampling_and_the_sample_efficiency.md` derives why
+the effective sample size, not the wall-clock time, is the figure of merit.
 
 ## Conventions and traps
 
-**Two stages, and only the second is fast.** `precalc_mapping/` builds a template bank over
-the prior volume, `bank.sh` and `bank.ini`, then precalculates the mapping, `map.py` and
-`map.sh`. **That is the expensive stage and it is done once per prior volume.** Change the
-prior and the mapping is invalid.
+**Two stages, only the second fast.** `precalc_mapping/` builds a template bank over the
+prior volume, `bank.sh` and `bank.ini`, then precalculates the mapping, `map.py` and
+`map.sh`. This expensive stage is done once per prior volume; changing the prior
+invalidates the mapping.
 
-**The mapping file is downloaded, not built, in the example.** `example_bns/get.sh` fetches
-it via `gdown`, from Google Drive. **A Drive-hosted artefact is not archival**, and the
-example depends on it remaining there.
+**Downloaded mapping.** `example_bns/get.sh` fetches the mapping file via `gdown`, from
+Google Drive, rather than building it. A Drive-hosted artefact is not archival.
 
-**The example analyses a simulated signal, not real data.** `run.sh` calls
-`pycbc_create_injections`, and PyCBC Inference generates simulated data internally.
-**`test1.png` is an injection recovery**, not an event analysis.
+**Simulated signal.** `run.sh` calls `pycbc_create_injections`, and PyCBC Inference
+generates simulated data internally. `test1.png` is an injection recovery, not an event
+analysis.
 
-**Marginalized parameters are reconstructed afterwards.** Step 4 of `run.sh` runs a separate
-script to recover parameters the sampler marginalized over. **Samples straight from the
-sampler are not the full posterior**, and skipping the reconstruction gives a posterior
-missing dimensions.
+**Marginalized parameters.** Step 4 of `run.sh` runs a separate script to recover
+parameters the sampler marginalized over. Samples straight from the sampler are not the
+full posterior; skipping the reconstruction gives a posterior missing dimensions.
 
-**`OMP_NUM_THREADS=1` is set at the top of `run.sh`.** As elsewhere, thread oversubscription
-is a real problem when the parallelism is at a higher level; the paper's claim is that the
-method is trivially parallel.
+**`OMP_NUM_THREADS=1`.** Set at the top of `run.sh` to avoid thread oversubscription when
+the parallelism is at a higher level; the paper claims the method is trivially parallel.
 
-**The PSD is shipped and it is O3.** `o3asd.txt` and `o3psd.txt`. **Efficiencies are
-conditional on the noise curve**, and a different sensitivity changes the likelihood's
-structure and therefore the proposal's match.
+**O3 PSD.** `o3asd.txt` and `o3psd.txt` are shipped. Efficiencies are conditional on the
+noise curve: a different sensitivity changes the likelihood's structure and therefore the
+proposal's match.
 
-**PyCBC is pinned to `master`, not a release.** The repository is from 2024-10-08 and PyCBC's
-master has moved. **Expect to pin a contemporaneous PyCBC commit** rather than the current
-one.
+**PyCBC `master`.** Pinned to `master`, not a release. The repository is from 2024-10-08
+and PyCBC's master has moved, so pin a contemporaneous PyCBC commit.
 
 ## Module guide
 
@@ -115,11 +108,10 @@ See [`CODEMAP.md`](CODEMAP.md).
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `f60badf`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
-`precalc_mapping/map.py`, which is the method's one piece of real code here, then
-`example_bns/run.sh` for the sequence.
+This map describes commit `f60badf`; where the code disagrees, the code wins. Follow the
+protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read `precalc_mapping/map.py`, the
+method's one piece of real code here, then `example_bns/run.sh` for the sequence.
 
-A good probe: run the BNS example and record the **effective** sample size, not the wall
-clock. **Against the paper's `35%` that number is the honest check**, and it is the quantity
-that transfers to your own prior volume while the runtime does not.
+Probe: run the BNS example and record the effective sample size, not the wall clock.
+Compare it against the paper's `35%`; unlike the runtime, it transfers to your own prior
+volume.
