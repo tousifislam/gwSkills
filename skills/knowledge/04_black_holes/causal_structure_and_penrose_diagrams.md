@@ -16,14 +16,14 @@ checks:
 ## Purpose
 
 `definition_of_a_black_hole.md` defines a black hole in terms of `I^+`, future null
-infinity. That definition is unusable without knowing what `I^+` **is**, and it is
-not a place in space: it is a boundary added by a conformal rescaling. This file
-constructs it.
+infinity. `I^+` is not a place in space but a boundary added by a conformal rescaling
+that maps Minkowski space onto a wedge of the Einstein static universe,
+`0 <= rbar < pi`, `-pi + rbar < tbar < pi - rbar`.
 
-## Conformal transformations keep exactly one thing
+## Conformal transformations preserve causal structure
 
 Given `g_mu_nu`, define `gbar_mu_nu = omega(x)^2 g_mu_nu` with `omega > 0` smooth.
-**Angles are preserved, lengths are not** **[verified]**: the angle between two
+Angles are preserved, lengths are not: the angle between two
 vectors,
 
 ```
@@ -31,16 +31,18 @@ cos(alpha) = x^mu y^nu g_(mu nu) / sqrt( (x.x)(y.y) )
 ```
 
 carries `omega^2` once in the numerator and twice under the square root, so it
-cancels exactly. Since the sign of `g_(mu nu) x^mu x^nu` is also unchanged, **timelike,
-null and spacelike are preserved**, and with them every causal relation.
+cancels exactly. Since the sign of `g_(mu nu) x^mu x^nu` is also unchanged, timelike,
+null and spacelike are preserved, and with them every causal relation.
 
-**That is the entire trick.** A conformal transformation destroys all metric
-information and keeps precisely the causal structure, so one can rescale an infinite
-spacetime into a finite one and read off causality from a finite picture.
+A conformal transformation discards all metric information and keeps the causal
+structure, so an infinite spacetime can be rescaled into a finite one and causality
+read off a finite picture.
+
+Checked in `scripts/check_causal_structure.py`: `check_conformal_transformations_preserve_angles`.
 
 ## Minkowski, in four substitutions
 
-`EvdM` Eqs. (1.2.1)-(1.2.8), each step **[verified]** symbolically:
+`EvdM` Eqs. (1.2.1)-(1.2.8), each step checked symbolically:
 
 | step | substitution | result |
 |---|---|---|
@@ -49,16 +51,18 @@ spacetime into a finite one and read off causality from a finite picture.
 | 3 | `omega = 2 cos ubar cos vbar` | strips the factor |
 | 4 | `tbar = ubar + vbar`, `rbar = vbar - ubar` | `-dtbar^2 + drbar^2 + sin^2(rbar) dOmega^2` |
 
-**The result is the Einstein static universe, `R x S^3`.** The metric is not new;
-what is new is the **range**:
+The result is the Einstein static universe, `R x S^3`. The metric is not new; the
+range is:
 
 ```
 0 <= rbar < pi          -pi + rbar < tbar < pi - rbar
 ```
 
-**Minkowski space is conformal to a triangular wedge of the Einstein static
-universe** **[verified]** as a strict subset. All of infinity has been compressed
-onto the wedge's boundary, and that boundary is where `I^+` lives.
+Minkowski space is conformal to a triangular wedge of the Einstein static universe,
+a strict subset. All of infinity has been compressed onto the wedge's boundary, and
+that boundary is where `I^+` lives.
+
+Checked in `scripts/check_causal_structure.py`: `check_lightcone_form_of_minkowski`, `check_compactification_gives_the_einstein_static_universe`, `check_minkowski_is_a_wedge_of_the_einstein_static_universe`.
 
 ## Five distinct infinities
 
@@ -72,32 +76,31 @@ decomposes by which curves reach it:
 | `i^0` | spatial infinity | spacelike geodesics, both ends |
 | `i^-`, `i^+` | past, future timelike infinity | timelike geodesics |
 
-**"Infinity" is not one place.** A light ray and a massive particle sent in the same
-direction end at *different* boundary points, `I^+` and `i^+`. **Which infinity a
-definition refers to therefore matters**, and the definition of a black hole uses
-`I^+` specifically: it is about signals, which travel on null curves.
+A light ray and a massive particle sent in the same direction end at *different*
+boundary points, `I^+` and `i^+`. The definition of a black hole uses `I^+`
+specifically, because it concerns signals, which travel on null curves.
 
 A null geodesic starts at `I^-`, runs inward at 45 degrees, reflects at `rbar = 0`,
-and runs out to `I^+`. **[verified]** that `rbar = 0` is a regular axis and not a
-boundary.
+and runs out to `I^+`; `rbar = 0` is a regular axis, not a boundary.
 
-**A spacetime whose Penrose diagram looks like Minkowski's near infinity is called
-asymptotically flat.** That is a statement about a conformal boundary, not about
-the metric falling off at some rate, and it is the hypothesis every result in this
-layer quietly assumes.
+A spacetime whose Penrose diagram looks like Minkowski's near infinity is called
+**asymptotically flat**. This is a statement about a conformal boundary, not about the
+metric falling off at some rate, and every result in this layer assumes it.
+
+Checked in `scripts/check_causal_structure.py`: `check_radial_null_geodesics_are_at_forty_five_degrees`, `check_the_axis_is_not_a_boundary`.
 
 ## Causal past and future
 
 For an event `p`, `J^-(p)` is the set of events reachable by a future-directed causal
-curve **ending** at `p`, and `J^+(p)` those reachable by one **starting** at `p`. On
-the diagram these are the 45-degree wedges below and above `p`. **These two
-operations are all the machinery the definition of a black hole needs.**
+curve ending at `p`, and `J^+(p)` those reachable by one starting at `p`. On the
+diagram these are the 45-degree wedges below and above `p`. The definition of a black
+hole needs only these two operations.
 
 ## Assumptions and domain of validity
 
 1. **The conformal factor must be smooth and positive on the interior**, and vanish
    suitably at the boundary. It is `omega = 2 cos ubar cos vbar` here, which vanishes
-   exactly where infinity is attached.
+   where infinity is attached.
 2. **The diagram suppresses two dimensions.** Each interior point is a 2-sphere; the
    dashed `rbar = 0` edge is an axis, not a boundary.
 3. **Only radial null geodesics are at 45 degrees.** Non-radial ones are not, and
@@ -126,7 +129,7 @@ operations are all the machinery the definition of a black hole needs.**
 
 ## Boundary of this source
 
-`EvdM` constructs the Minkowski, Schwarzschild and Kerr diagrams and stops. It does
+`EvdM` construct the Minkowski, Schwarzschild and Kerr diagrams and stop. They do
 not define conformal infinity abstractly, prove that the construction is
 well defined, treat asymptotically anti-de Sitter or de Sitter boundaries, or
 develop the conformal field equations. The exercise showing the rescaled metric is

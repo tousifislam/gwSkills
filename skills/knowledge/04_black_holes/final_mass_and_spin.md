@@ -13,23 +13,24 @@ checks: scripts/check_final_state.py
 
 ## Purpose
 
-Map binary parameters onto the remnant. This is the bridge between layer 02 and
-layer 04: the quasinormal spectrum needs `(M_f, a_f)`, and nothing in
+Numerical-relativity fits map binary parameters onto the remnant; an equal-mass
+non-spinning merger gives `a_f = 0.6864` and `M_f / M = 0.9516`. They bridge layer 02
+and layer 04: the quasinormal spectrum needs `(M_f, a_f)`, and nothing in
 post-Newtonian theory supplies them.
 
 ## Where the numbers come from
 
-There is no closed-form answer. `M_f` and `a_f` are obtained from **fits to
-numerical relativity**. `JF` combines **427 aligned-spin simulations from four
-independent codes**: SXS (161), RIT (107), GaTech (114) and BAM (45), after
+There is no closed-form answer. `M_f` and `a_f` are obtained from fits to
+numerical relativity. `JF` combine 427 aligned-spin simulations from four
+independent codes: SXS (161), RIT (107), GaTech (114) and BAM (45), after
 removing 16 cases on data-quality grounds. [`JF` Sec. II A]
 
-**These are data-driven fits, not derivations.** They inherit the calibration
-range and the error budget of the simulations behind them.
+These are data-driven fits, not derivations, and inherit the calibration range and
+the error budget of the simulations behind them.
 
 ## The canonical numbers
 
-Equal mass, non-spinning: **[verified]**
+Equal mass, non-spinning:
 
 ```
 a_f      = 0.6864
@@ -37,16 +38,18 @@ M_f / M  = 0.9516
 E_rad    = 4.84 percent of the total mass
 ```
 
-A worked example, GW150914-like at `36 + 29 M_sun` non-spinning: **[verified]**
+A worked example, GW150914-like at `36 + 29 M_sun` non-spinning:
 `M_f = 61.9 M_sun`, `a_f = 0.680`, `E_rad = 3.08 M_sun`.
 
-**Roughly five percent of the total mass leaves as gravitational waves in the last
-moments.** That is the largest energy release of any known process.
+Roughly five percent of the total mass leaves as gravitational waves in the last
+moments, the largest energy release of any known process.
+
+Checked in `scripts/check_final_state.py`: `check_equal_mass_nonspinning_values`, `check_gw150914_like_case`.
 
 ## Two analytic limits are built in, not fitted
 
-`JF` constrains its ansatz with the extreme-mass-ratio limit rather than fitting
-it, which is why the fits stay sensible far outside the simulated range.
+`JF` constrain the ansatz with the extreme-mass-ratio limit rather than fitting it,
+so the fits stay sensible far outside the simulated range.
 
 **Orbital angular momentum.** As `eta -> 0` the remnant spin is the orbital angular
 momentum of the test particle at the Schwarzschild innermost stable circular orbit:
@@ -55,7 +58,7 @@ momentum of the test particle at the Schwarzschild innermost stable circular orb
 a_f / eta  ->  2 sqrt(3)  =  3.4641                           [JF Eq. (12)]
 ```
 
-**[verified]**: `3.1532` at `q = 10`, `3.4399` at `q = 200`, `3.4591` at
+The ratio is `3.1532` at `q = 10`, `3.4399` at `q = 200`, `3.4591` at
 `q = 1000`.
 
 **Radiated energy.** As `eta -> 0` it is the test-particle binding energy at ISCO,
@@ -65,71 +68,79 @@ from `JF` Eq. (2) with `rho_ISCO = 6`:
 E_rad / eta  ->  1 - sqrt(8/9)  =  0.057191
 ```
 
-**[verified]**: `0.062612` at `q = 100`, `0.057750` at `q = 1000`, `0.057247` at
+The ratio is `0.062612` at `q = 100`, `0.057750` at `q = 1000`, `0.057247` at
 `q = 10000`.
 
-**Both limits are exactly the test-mass results of layer 02.** The Schwarzschild
-ISCO of `innermost_circular_orbit.md` is what fixes them.
+Both limits are the test-mass results of layer 02, fixed by the Schwarzschild ISCO
+of `innermost_circular_orbit.md`.
+
+Checked in `scripts/check_final_state.py`: `check_extreme_mass_ratio_spin_limit`, `check_extreme_mass_ratio_energy_limit`.
 
 ## Do not use the linear estimate at comparable mass
 
-The extreme-mass-ratio limit tempts one to write `a_f ~ 2 sqrt(3) eta`. It is badly
-wrong where it matters: **[verified]**
+The extreme-mass-ratio limit suggests `a_f ~ 2 sqrt(3) eta`, which overestimates the
+spin at comparable mass:
 
 | `q` | `eta` | `a_f` | `2 sqrt(3) eta` | overestimate |
 |---|---|---|---|---|
-| 1 | 0.2500 | 0.6864 | 0.8660 | **26 percent** |
+| 1 | 0.2500 | 0.6864 | 0.8660 | 26 percent |
 | 4 | 0.1600 | 0.4716 | 0.5543 | 18 percent |
 | 100 | 0.0098 | 0.0335 | 0.0340 | 1 percent |
 
 The linear form is a limit, not an approximation.
 
+Checked in `scripts/check_final_state.py`: `check_linear_estimate_fails_at_comparable_mass`.
+
 ## The hang-up effect
 
 Aligned spins resist merger, the binary hangs up at larger separation, and both the
 final spin and the radiated energy rise sharply. Equal mass, `chi_1 = chi_2`:
-**[verified]**
 
 | `chi` | `a_f` | `M_f/M` | `E_rad` |
 |---|---|---|---|
-| -0.80 | 0.4268 | 0.9665 | **3.35 percent** |
+| -0.80 | 0.4268 | 0.9665 | 3.35 percent |
 | 0.00 | 0.6864 | 0.9516 | 4.84 percent |
 | +0.80 | 0.9076 | 0.9112 | 8.88 percent |
-| +0.99 | 0.9491 | 0.8875 | **11.25 percent** |
+| +0.99 | 0.9491 | 0.8875 | 11.25 percent |
 
-**The radiated energy more than triples between strongly anti-aligned and strongly
-aligned spins.** Any estimate of remnant properties that ignores spin is wrong by
-a factor, not a percentage.
+The radiated energy more than triples between strongly anti-aligned and strongly
+aligned spins, so a remnant estimate that ignores spin is off by a factor, not a
+percentage.
 
-The **Kerr bound holds**: **[verified]** over a grid in `q` up to 20 and both spins
+The Kerr bound holds: over a grid in `q` up to 20 and both spins
 up to `0.99`, the maximum `a_f` is `0.989`, always below one. The fits do not
 produce naked singularities.
+
+Checked in `scripts/check_final_state.py`: `check_hangup_effect`, `check_kerr_bound_is_respected`.
 
 ## Why this matters for the ringdown
 
 The quasinormal spectrum of [[kerr-qnm-spectrum]] is a function of `(M_f, a_f)`,
-**not** of the total mass and the initial spins.
+not of the total mass and the initial spins.
 
 - `f ~ 1/M_f`, so using `M` instead of `M_f` biases the frequency by about
-  **5 percent** for a non-spinning equal-mass merger, and more for aligned spins.
+  5 percent for a non-spinning equal-mass merger, and more for aligned spins.
 - `a_f = 0.686` rather than `0` shifts the fundamental `(2,2,0)` frequency by tens
   of percent, from `M omega_R = 0.374` to `0.53`, per the table in
   [[kerr-qnm-spectrum]].
 
-**Both errors act on the ringdown frequency in the same direction and neither is
-small.** A ringdown prediction built from the pre-merger masses is not
-approximately right.
+Both errors shift the ringdown frequency in the same direction and neither is small,
+so a ringdown prediction built from the pre-merger masses fails.
+
+Checked in `scripts/check_final_state.py`: `check_remnant_mass_biases_the_ringdown_frequency`, `check_spin_shifts_the_ringdown_frequency_further`.
 
 ## Accuracy
 
-`JF` reports that under two-dimensional fits, 90 percent of relative errors on the
-final spin are below **3 percent**, with absolute residuals `Delta chi_f <= 0.025`.
+`JF` report that under two-dimensional fits, 90 percent of relative errors on the
+final spin are below 3 percent, with absolute residuals `Delta chi_f <= 0.025`.
 [`JF` Sec. II]
 
-**[verified]** that two independent implementations, the UIB2016 fit and the
-PhenomD final-spin fit, agree with each other to between `5e-5` and `3e-4` across
-mass ratios from 1 to 100. That agreement is much tighter than the fits' accuracy
-against NR, which is the honest error bar.
+Two independent implementations, the UIB2016 fit and the PhenomD final-spin fit,
+agree with each other to between `5e-5` and `3e-4` across mass ratios from 1 to 100.
+That agreement is much tighter than the fits' accuracy against NR, which is the
+relevant error bar.
+
+Checked in `scripts/check_final_state.py`: `check_two_fits_agree`.
 
 ## Assumptions and domain of validity
 
@@ -141,7 +152,7 @@ against NR, which is the honest error bar.
 4. Calibrated within the simulated range in `q` and spin; the extreme-mass-ratio
    behaviour is imposed analytically, but intermediate extrapolation is still
    extrapolation.
-5. The fits give the **final** state, after the transient. They say nothing about
+5. The fits give the final state, after the transient. They say nothing about
    when the remnant becomes a stationary Kerr black hole, which is the ringdown
    start-time problem.
 
@@ -163,9 +174,9 @@ against NR, which is the honest error bar.
 
 ## Boundary of this source
 
-`JF` covers aligned-spin final spin and radiated energy. Precessing remnants,
+`JF` cover aligned-spin final spin and radiated energy. Precessing remnants,
 remnant recoil (the kick), and eccentric or matter-containing systems are all
-outside it. The **excitation amplitudes** of the quasinormal modes, which decide
+outside it. The excitation amplitudes of the quasinormal modes, which decide
 how loud each mode is in the ringdown, are a separate problem and remain the
 largest open item in this layer.
 
