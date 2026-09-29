@@ -51,8 +51,8 @@ def check_the_frequency_lever_arm():
 
 
 def check_the_multiband_span_beats_a_single_band():
-    """A single band spanning three decades gives 100 in x; the combination gives
-    464, and the ends carry independent systematics."""
+    """A single band spanning two decades gives 21.5 in x; the combination gives
+    464, a further factor of 21.5."""
     single = (1e2)**(2.0/3.0)
     multi = (1e4)**(2.0/3.0)
     assert abs(single - 21.5) < 0.1

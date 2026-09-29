@@ -68,8 +68,8 @@ and which one it is depends on where it happened to be when the mission started.
 modified-gravity dipole enter at the same negative post-Newtonian order and are exactly
 degenerate within one band. **Separating them requires measuring the exponent, and the
 power to measure an exponent is the span in frequency, not the signal-to-noise ratio at
-any point in it.** A single band spanning three decades gives a factor of `100` in `x`; the
-multiband combination gives `464`, and more importantly it gives it with the two ends
+any point in it.** A single ground-based band spanning two decades gives a factor of `(1e2)^(2/3) = 21.5` in
+`x`; the multiband combination gives `464`, `21.5` times more, and more importantly it gives it with the two ends
 measured by independent instruments with independent systematics **[verified]**.
 
 **And eccentricity.** [[eccentricity-evolution]] establishes that eccentricity decays as
