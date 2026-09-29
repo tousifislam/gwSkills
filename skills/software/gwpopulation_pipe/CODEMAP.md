@@ -1,11 +1,9 @@
-# gwpopulation_pipe — Code Map
+# gwpopulation_pipe: code map
 
-> **Provenance.** Mapped against gwpopulation_pipe at commit `88c2e29`, dated 2026-07-23,
-> cloned from git.ligo.org, read 2026-09-02. Every path below is relative to the repository
-> root. No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gwpopulation_pipe at commit `88c2e29`, dated 2026-07-23,
+cloned from git.ligo.org, read 2026-09-02; paths are relative to the repository root. Where
+the installed code disagrees with this map, the code wins; see the
+`Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -25,23 +23,21 @@ example/
 
 ## Module guide
 
-### `parser.py` — read this first
+### `parser.py`: read this first
 Every option the pipeline exposes, with defaults. For a population analysis this includes
 the event list, the selection thresholds, the models for mass, spin and redshift, the
-sampler settings and the prior specifications. **It is the authoritative record of what a
-published population analysis chose.**
+sampler settings and the prior specifications. It is the authoritative record of what a
+published population analysis chose.
 
-### `vt_helper.py` — the selection function
-Builds the sensitivity estimate from an injection set. Everything about that set, the
-waveform used, the detector network, the observing run, the detection threshold, is
-inherited by the population result.
-
-**This is the single module where two population papers most often differ**, and it is
-usually the least described.
+### `vt_helper.py`: the selection function
+Builds the sensitivity estimate from an injection set. Everything about that set (the
+waveform used, the detector network, the observing run, the detection threshold) is
+inherited by the population result. Two population papers most often differ here, and it is
+usually the least described step.
 
 ### `data_simulation.py` and `create_injections.py`
-Simulate a population with known hyperparameters, and construct injection sets. **The
-validation tools**, and the population-level analogue of a probability-probability test.
+Simulate a population with known hyperparameters, and construct injection sets. These are
+the validation tools, the population-level analogue of a probability-probability test.
 
 ### `pesumary_plot.py` and `review.py`
 Post-processing through PESummary, and the standard review configurations, which double as

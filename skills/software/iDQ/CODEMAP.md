@@ -1,11 +1,9 @@
-# iDQ — Code Map
+# iDQ: code map
 
-> **Provenance.** Mapped against iDQ at commit `f66ec50`, dated 2026-04-21, cloned from
-> git.ligo.org, read 2026-09-02. Every path below is relative to the repository root. No
-> path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against iDQ at commit `f66ec50`, dated 2026-04-21, cloned from
+git.ligo.org, read 2026-09-02; paths are relative to the repository root. Where the
+installed code disagrees with this map, the code wins; see the `Falling back to exploration`
+section of `SKILL.md`.
 
 ## Directory structure
 
@@ -32,24 +30,21 @@ environment.yml
 
 ## Module guide
 
-### `calibration.py` — read this first
+### `calibration.py`: read this first
 Maps a classifier's raw score onto a calibrated probability that the strain is
-contaminated. **This is what makes the output usable**, and it is the difference between a
-number that can be multiplied into a likelihood and one that cannot.
+contaminated. Only a calibrated number can be multiplied into a likelihood.
 
 ### `features.py`
 Constructs the classifier's inputs from auxiliary channel data, typically from triggers
-produced by [`../pyomicron/SKILL.md`](../pyomicron/SKILL.md). **What the classifier can see
-is defined here**, so a missing feature is a limit on the method rather than on the
-learning.
+produced by [`../pyomicron/SKILL.md`](../pyomicron/SKILL.md). This defines what the
+classifier can see, so a missing feature limits the method, not the learning.
 
 ### `classifiers/`
-Several swappable learned models. The pipeline is built so the classifier is an
-interchangeable component, which is why comparing them is a meaningful diagnostic rather
-than a benchmark exercise.
+Several swappable learned models. Because the classifier is an interchangeable component,
+comparing classifiers is a diagnostic.
 
 ### `series.py`
-Produces the continuous output. **The product is a time series, not a veto**; thresholding
+Produces the continuous output. The product is a time series, not a veto; thresholding
 is a downstream decision with dead-time and efficiency consequences.
 
 ### `stream.py` and `batch.py`
@@ -57,13 +52,12 @@ Low-latency and offline modes. The streaming constraint, that the future is unav
 shapes what methods are admissible.
 
 ### `synthetic.py`
-Synthetic data with known contamination, for validating calibration. **The validation
-tool**, and the analogue of an injection campaign.
+Synthetic data with known contamination, for validating calibration: the analogue of an
+injection campaign.
 
 ### `names.py`
-Channel and product naming conventions. Unglamorous and necessary: a data-quality product
-is identified by name across many systems, and a naming mismatch is a common operational
-failure.
+Channel and product naming conventions. A data-quality product is identified by name
+across many systems, and a naming mismatch is a common operational failure.
 
 ### `reports.py` and `plots.py`
 Monitoring output, since this runs as a continuous service.
@@ -76,6 +70,6 @@ Monitoring output, since this runs as a continuous service.
 ## Where it sits
 
 The detector-characterisation chain: [`../pyomicron/SKILL.md`](../pyomicron/SKILL.md)
-produces triggers, **`iDQ`** turns them into a calibrated statement about the strain, and
+produces triggers, `iDQ` turns them into a calibrated statement about the strain, and
 [`../bayeswave/SKILL.md`](../bayeswave/SKILL.md) reconstructs and subtracts individual
 glitches.

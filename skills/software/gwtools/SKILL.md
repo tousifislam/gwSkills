@@ -22,8 +22,7 @@ related: [gwsurrogate, gwModels, gwModeller, gw_remnant, BHPTutils]
 # gwtools
 
 The shared utility layer under `gwsurrogate`, `gwModels`, `gwModeller`, `gw_remnant` and
-`BHPTutils`. Small, stable, and heavily depended upon, which makes its conventions the de
-facto conventions of that whole family of packages.
+`BHPTutils`. Its conventions are the de facto conventions of that family of packages.
 
 Hosted on Bitbucket, not GitHub.
 
@@ -77,20 +76,20 @@ t_SI, h_SI = gwtools.geo_to_SI(t_geo, h_geo, M_tot=60, dist_mpc=400)
 - `mathcal_E_error_from_mode_dict` implements the multi-mode error of arXiv:1701.00550
   Eq. (21). It is not a mismatch and should not be reported as one.
 - `const.py` cross-checks its constants against `lal` at import time when `lal` is
-  present, so a mismatch there is a real environment problem, not noise.
+  present, so a disagreement there is an environment problem.
 - `rotations.py` requires GWFrames, which is not pip-installable and is frequently
-  absent. Import failures in that module are expected, not broken.
+  absent. Import failures in that module are expected.
 - Mode dictionaries use `(l, m)` tuple keys; `modes_dict_to_list` and `modes_list_to_dict`
   convert to the list form some older code expects.
 
 ## Structure
 
 `CODEMAP.md` in this directory maps the seven modules and groups the functions of the
-main `gwtools.py` module by purpose, which is the only practical way to navigate it.
+main `gwtools.py` module by purpose.
 
 ## Falling back to exploration
 
-Mapped against **gwtools 1.2.0**.
+Mapped against gwtools 1.2.0.
 
 ```python
 import gwtools

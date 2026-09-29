@@ -21,10 +21,9 @@ related: [pycbc, pyseobnr, gwsurrogate, cogwheel]
 
 # LALSuite
 
-The library everything else in gravitational wave data analysis is defined against. For
-this tree its importance is less the code than the conventions: when a paper and a code
-disagree about a sign, a frame, or an angle, "what does LAL do" is usually the question
-that settles what a number means in practice.
+The library the rest of gravitational wave data analysis is defined against. Its
+conventions matter more here than its code: when a paper and a code disagree about a sign, a
+frame, or an angle, "what does LAL do" usually settles what a number means in practice.
 
 Two knowledge files document those conventions in detail:
 [`conventions_and_units`](../../knowledge/01_fundamentals/conventions_and_units.md) and
@@ -86,20 +85,19 @@ hp, hc = ls.SimInspiralChooseTDWaveform(
   reference frequency is incomplete, and changing `f_ref` changes the physical system.
 - The polarization angle follows `ABCF` exactly, `psi_LAL = +psi_ABCF`, verified in
   `skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md`.
-  Other treatments in the literature use the opposite sign. Mixing them is silent,
-  because the observed strain is correct in either convention until you do.
+  Other treatments in the literature use the opposite sign. Mixing them raises no error,
+  since the observed strain is correct within either convention alone.
 - `SimInspiralChooseTDWaveform` returns `REAL8TimeSeries` objects whose epoch carries the
   time offset. Reconstructing the time array from `deltaT` alone loses it.
 
 ## Structure
 
 `CODEMAP.md` in this directory is an abbreviated map covering waveform generation,
-`gwsignal`, the NR remnant fits, and the constants. LALSuite is far larger than the map;
-that is deliberate.
+`gwsignal`, the NR remnant fits, and the constants. LALSuite is far larger than the map.
 
 ## Falling back to exploration
 
-Mapped against **lalsuite 7.26**.
+Mapped against lalsuite 7.26.
 
 ```python
 import lal, lalsimulation as ls

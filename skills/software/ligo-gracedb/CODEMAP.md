@@ -1,8 +1,8 @@
 # ligo-gracedb: module guide
 
-**Provenance.** Read at commit `21b78ed`, 2026-08-17, on 2026-09-02. **If the code in front
-of you disagrees with this map, the code wins**, and note the client is versioned against a
-server API this repository does not contain.
+**Provenance.** Read at commit `21b78ed`, 2026-08-17, on 2026-09-02. Where the installed
+code disagrees with this map, the code wins; the client is versioned against a server API
+this repository does not contain.
 
 ## Layout
 
@@ -10,7 +10,7 @@ server API this repository does not contain.
 |---|---|
 | `ligo/gracedb/` | The client package |
 | `docs/` | readthedocs sources |
-| `KAFKA_USAGE.md` | **The Kafka transport, documented separately** |
+| `KAFKA_USAGE.md` | The Kafka transport, documented separately |
 | `debian/`, `ligo-gracedb.spec` | System packaging |
 | `requirements-*.txt` | Split dev, doc and test requirements |
 
@@ -28,13 +28,13 @@ The public surface is a REST client class exposing, broadly:
 | VOEvents | Create and retrieve alerts |
 | EMObservations | Record follow-up observations |
 
-**`EMObservations` is worth noticing**: the database records what telescopes did in
-response, so the follow-up campaign is part of the event record rather than external to it.
+`EMObservations` records what telescopes did in response, so the follow-up campaign is part
+of the event record.
 
 ## Authentication
 
 X.509 certificates, SciTokens, or basic authentication. Service selection between production,
-playground and test instances is by base URL. **The default is production.**
+playground and test instances is by base URL. The default is production.
 
 ## Reading order
 

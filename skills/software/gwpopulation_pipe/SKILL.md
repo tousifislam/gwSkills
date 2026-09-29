@@ -30,9 +30,8 @@ The workflow layer over [`gwpopulation`](../gwpopulation/SKILL.md), in the same 
 that [`bilby_pipe`](../bilby_pipe/SKILL.md) stands to `bilby`: one configuration file
 produces a complete, submittable population analysis.
 
-**Where it earns its own map is the two steps that are not the inference**: collecting the
-per-event posteriors, and building the selection function from an injection set. Those are
-where a population result's assumptions actually enter.
+Two steps outside the inference carry the result's assumptions: collecting the per-event
+posteriors, and building the selection function from an injection set.
 
 ## Links
 
@@ -54,48 +53,43 @@ post-processing and plotting.
 ## Conventions and traps
 
 **The posterior collection step reweights, and the reweighting is a choice.** Per-event
-posteriors were produced under a **sampling prior**, and the population likelihood needs
-them under a common reference. **Dividing by the wrong prior is a silent error** that
-biases every hyperparameter, and it is the trap layer 07's sources record as the
-sampling-prior division. Read the collection configuration before trusting a result.
+posteriors were produced under a sampling prior, and the population likelihood needs them
+under a common reference. Dividing by the wrong prior raises no error and biases every
+hyperparameter; layer 07's sources record it as the sampling-prior division. Read the
+collection configuration before trusting a result.
 
-**The injection set defines the selection function and therefore the answer.**
-`vt_helper.py` builds the sensitivity estimate from a set of injections, and that set
-carries its own waveform, its own detector network and its own observing run. **A population
-analysis inherits every assumption of its injection campaign**, and the campaign is usually
-described somewhere other than the population paper.
+**The injection set defines the selection function.** `vt_helper.py` builds the sensitivity
+estimate from a set of injections, and that set carries its own waveform, detector network
+and observing run. A population analysis inherits every assumption of its injection
+campaign, which is usually described somewhere other than the population paper.
 
 **The effective sample size of the injection sum is a hard limit.** With too few surviving
 injections at a given hyperparameter point, the selection integral is noise, and the
 posterior drifts toward wherever the noise is smallest. `gwpopulation`'s
-`maximum_uncertainty` machinery is what guards this; **the pipeline needs it switched on,
-not merely available.**
+`maximum_uncertainty` machinery guards this, but the pipeline must have it switched on.
 
 **Which events are included is a scientific choice made in the ini.** A signal-to-noise or
 false-alarm-rate threshold defines the population being inferred, and it must match the
-threshold used to generate the injection set. **A mismatch between the two is a selection
-function for a different experiment.**
+threshold used to generate the injection set; a mismatch gives the selection function of a
+different experiment.
 
-**`data_simulation.py` and `create_injections.py` make the validation possible.** A
-population pipeline that has never recovered a simulated population with known
-hyperparameters has not been validated, which is the population-level analogue of the
-probability-probability test in
+**`data_simulation.py` and `create_injections.py` make validation possible.** A population
+pipeline that has never recovered a simulated population with known hyperparameters has not
+been validated. This is the population-level analogue of the probability-probability test in
 [`../bilby_pipe/SKILL.md`](../bilby_pipe/SKILL.md).
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `parser.py` is the option surface,
-`vt_helper.py` the selection function, `data_simulation.py` and `create_injections.py` the
-validation tools, `pesumary_plot.py` and `review.py` the post-processing.
+See [`CODEMAP.md`](CODEMAP.md). In short: `parser.py` is the option surface, `vt_helper.py`
+the selection function, `data_simulation.py` and `create_injections.py` the validation
+tools, `pesumary_plot.py` and `review.py` the post-processing.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-commit `88c2e29`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
-`gwpopulation_pipe/parser.py` for every option a population analysis can set, then
-`vt_helper.py`, because the selection function is where most of the difference between two
+This map describes commit `88c2e29`. Follow the protocol in
+[`../EXPLORATION.md`](../EXPLORATION.md): read `gwpopulation_pipe/parser.py` for every option
+a population analysis can set, then `vt_helper.py`, where most of the difference between two
 population papers lives.
 
-A good probe: run the pipeline on a simulated population from `data_simulation.py` and
-confirm the known hyperparameters are recovered **with** the selection function and biased
-**without** it. That contrast is the whole subject.
+Probe: run the pipeline on a simulated population from `data_simulation.py` and confirm the
+known hyperparameters are recovered with the selection function and biased without it.

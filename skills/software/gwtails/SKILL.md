@@ -59,14 +59,13 @@ mcmc.run()
 
 ## Conventions and traps
 
-- The tail exponent depends strongly on the fitting window, and the window choice is the
-  dominant systematic. A fit that does not report its start time is not reportable.
+- The tail exponent depends strongly on the fitting window, which is the dominant
+  systematic. Report the start time with every fit.
 - Tails live many orders of magnitude below the peak. Numerical floor, extraction radius,
   and finite-difference noise all reach the tail regime before the tail does; confirm the
   waveform is resolved there before believing an exponent.
-- The overlap with the ringdown is genuinely ambiguous. Both a sum of decaying QNMs and a
-  power law can fit an intermediate window. See `qnmfits` for the other half of the
-  problem.
+- The overlap with the ringdown is ambiguous: both a sum of decaying QNMs and a power law
+  can fit an intermediate window. See `qnmfits` for the QNM side.
 
 ## Structure
 
@@ -74,13 +73,13 @@ mcmc.run()
 
 ## Falling back to exploration
 
-Mapped against **gwtails 0.1.0** (repository state of 2026-02-25).
+Mapped against gwtails 0.1.0 (repository state of 2026-02-25).
 
 ```python
 import gwtails
 print(getattr(gwtails, "__version__", "?"), gwtails.__file__)
 ```
 
-Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
-signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. This map lists what was found; it never proves what is absent.
+Go to [`../EXPLORATION.md`](../EXPLORATION.md) when a name here does not exist, a signature
+disagrees, the installed version differs, or before concluding this package cannot do
+something.

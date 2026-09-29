@@ -1,11 +1,9 @@
-# gwsurrogate — Code Map
+# gwsurrogate: code map
 
-> **Provenance.** Mapped against gwsurrogate 1.1.8, repository state of 2026-06-19.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gwsurrogate 1.1.8, repository state of 2026-06-19; paths are
+relative to the repository root (or, for pip-only packages, to the installed package root).
+Where the installed code disagrees with this map, the code wins; see the
+`Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -42,17 +40,17 @@ gwsurrogate/
 
 ## Module guide
 
-### `catalog.py` — model catalog
+### `catalog.py`: model catalog
 Maintains a catalog of available surrogate models with metadata (parameter ranges, modes, references). Handles downloading and caching of HDF5 model data.
 
-### `new/surrogate.py` — modern evaluator
+### `new/surrogate.py`: modern evaluator
 HDF5-based surrogate evaluator for newer models (NRHybSur3dq8, BHPTNRSur1dq1e4, etc.). Evaluates surrogates by reconstructing waveforms from reduced basis + fits.
 
-### `new/precessing_surrogate.py` — precessing evaluator
-Specialized evaluator for precessing surrogates (NRSur7dq4). Handles co-precessing frame dynamics and Wigner-D rotations to inertial frame.
+### `new/precessing_surrogate.py`: precessing evaluator
+Evaluator for precessing surrogates (NRSur7dq4). Handles co-precessing frame dynamics and Wigner-D rotations to inertial frame.
 
-### `surrogate.py` — legacy evaluator
-Original text-based surrogate evaluator for older models (EOBNRv2, etc.).
+### `surrogate.py`: legacy evaluator
+Text-based surrogate evaluator for older models (EOBNRv2, etc.).
 
 ### C extensions
 `precessing_utils/` provides fast Wigner-D matrix computation. `spline_interp_Cwrapper/` provides fast spline interpolation.

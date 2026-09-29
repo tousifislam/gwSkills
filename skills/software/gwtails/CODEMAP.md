@@ -1,11 +1,9 @@
-# gwtails — Code Map
+# gwtails: code map
 
-> **Provenance.** Mapped against gwtails 0.1.0, repository state of 2026-02-25.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gwtails 0.1.0, repository state of 2026-02-25; paths are
+relative to the repository root (or, for pip-only packages, to the installed package root).
+Where the installed code disagrees with this map, the code wins; see the
+`Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 

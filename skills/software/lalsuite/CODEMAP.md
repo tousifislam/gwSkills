@@ -1,17 +1,13 @@
-# LALSuite — Code Map (abbreviated)
+# LALSuite: code map (abbreviated)
 
-> **Provenance.** Mapped against lalsuite 7.26.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against lalsuite 7.26; paths are relative to the repository root (or,
+for pip-only packages, to the installed package root). Where the installed code disagrees
+with this map, the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Overview
 
 LALSuite (LSC Algorithm Library) is the core GW data analysis library from the LIGO/Virgo/KAGRA collaboration.
-This is an abbreviated map covering waveform generation and related interfaces only.
-Mapped against lalsuite 7.26.
+Scope: waveform generation and related interfaces only, lalsuite 7.26.
 
 ## Package structure
 
@@ -55,24 +51,24 @@ Newer interface via `gwsignal`: `GravitationalWaveGenerator` subclasses with `ge
 
 ## Approximant system
 
-Waveform models are identified by integer enum values. Key functions:
-- `GetApproximantFromString("IMRPhenomXHM")` — string to enum
-- `GetStringFromApproximant(97)` — enum to string
-- `SimInspiralImplementedTDApproximants()` / `SimInspiralImplementedFDApproximants()` — list available
+Waveform models are identified by integer enum values:
+- `GetApproximantFromString("IMRPhenomXHM")`: string to enum
+- `GetStringFromApproximant(97)`: enum to string
+- `SimInspiralImplementedTDApproximants()` / `SimInspiralImplementedFDApproximants()`: list available
 
 Common approximants (enum values may vary by version):
-- `IMRPhenomD` (73), `IMRPhenomXHM` (97), `IMRPhenomTPHM` (106) — Phenom family
-- `SEOBNRv5_ROM` (107), `SEOBNRv5EHM` (36) — SEOBNR family
-- `NRSur7dq4` (93), `NRHybSur3dq8` (95) — NR surrogates
-- `TEOBResumS` (102) — EOB model
+- `IMRPhenomD` (73), `IMRPhenomXHM` (97), `IMRPhenomTPHM` (106): Phenom family
+- `SEOBNRv5_ROM` (107), `SEOBNRv5EHM` (36): SEOBNR family
+- `NRSur7dq4` (93), `NRHybSur3dq8` (95): NR surrogates
+- `TEOBResumS` (102): EOB model
 
 ## Constants and units
 
 All quantities in SI. Key constants in `lal`:
-- `MSUN_SI = 1.988e30` kg — solar mass
-- `MTSUN_SI = 4.925e-6` s — solar mass in seconds (GM/c^3)
-- `MRSUN_SI = 1476.6` m — solar mass in meters (GM/c^2)
-- `PC_SI = 3.086e16` m — parsec
+- `MSUN_SI = 1.988e30` kg: solar mass
+- `MTSUN_SI = 4.925e-6` s: solar mass in seconds (GM/c^3)
+- `MRSUN_SI = 1476.6` m: solar mass in meters (GM/c^2)
+- `PC_SI = 3.086e16` m: parsec
 - `C_SI = 2.998e8` m/s, `G_SI = 6.674e-11` m^3/(kg s^2)
 
 Waveform functions expect: masses in kg, distance in m, spins dimensionless, frequencies in Hz.

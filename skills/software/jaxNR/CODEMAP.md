@@ -1,10 +1,8 @@
-# jaxNR — Code Map
+# jaxNR: code map
 
-> **Provenance.** Mapped against jaxNR at commit 6f7fd32, dated 2024-12-17, read 2026-09-02. Every path below is relative to the
-> repository root. No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against jaxNR at commit 6f7fd32, dated 2024-12-17, read 2026-09-02;
+paths are relative to the repository root. Where the installed code disagrees with this map,
+the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -23,8 +21,8 @@ That is close to the whole package.
 ### `BSSN.py`
 The BSSN evolution equations. `skills/knowledge/10_numerical_relativity/the_3plus1_decomposition_and_hyperbolicity.md`
 establishes why a formulation is needed at all: the equations split into evolution and
-constraint parts, and naive formulations are not stably hyperbolic. **BSSN is one answer to
-that**, and a compact implementation of it is readable in a way a production code is not.
+constraint parts, and naive formulations are not stably hyperbolic. BSSN is one answer, and
+a compact implementation is easier to read than a production code.
 
 ### `initial_condition.py` and `data_structure.py`
 Initial data and the grid. Small.
@@ -38,15 +36,14 @@ mesh refinement, moving punctures or excision, gauge conditions, and waveform ex
 with an error budget
 (`skills/knowledge/10_numerical_relativity/waveform_extraction_and_the_error_budget.md`).
 
-**The gap between a stable BSSN implementation and a code that evolves a binary is where two
-decades of the field went**, which
-`skills/knowledge/10_numerical_relativity/the_2005_breakthrough.md` records.
+Closing the gap between a stable BSSN implementation and a code that evolves a binary took
+two decades, as `skills/knowledge/10_numerical_relativity/the_2005_breakthrough.md` records.
 
 ## Status
 
 The README describes the package as experimental and lists features the author would like to
-implement. **This map's frontmatter carries `maturity: contributed-unreviewed`, the only
-such entry in this tree**, and that is the honest label.
+implement. Frontmatter label: `maturity: contributed-unreviewed`, the only such entry in
+this tree.
 
 ## Dependencies
 

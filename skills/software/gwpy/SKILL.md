@@ -27,11 +27,10 @@ knowledge:
 
 # gwpy
 
-`gwpy` is the general-purpose data library of the field. Almost everything else in this
-tree either uses it or duplicates part of it, and its value is not any single algorithm
-but **the bookkeeping**: a `TimeSeries` carries its sample rate, its epoch in GPS time,
-its units and its channel name, so the operations that silently go wrong elsewhere raise
-here instead.
+`gwpy` is the general-purpose data library of the field; most other packages here use it or
+duplicate part of it. Its value is the bookkeeping: a `TimeSeries` carries its sample rate,
+its epoch in GPS time, its units and its channel name, so operations that go wrong without
+warning elsewhere raise here.
 
 ## Links
 
@@ -58,57 +57,55 @@ reach collaboration data and do.
 ## Conventions and traps
 
 **Times are GPS, and an epoch is attached to the data.** Slicing, resampling and
-concatenating all update it. **A bare `numpy` array extracted with `.value` loses the
-epoch**, and putting it back into a `TimeSeries` with the wrong `t0` shifts the signal
-without any error. This is the single most common way to lose a detection.
+concatenating all update it. A bare `numpy` array extracted with `.value` loses the epoch,
+and putting it back into a `TimeSeries` with the wrong `t0` shifts the signal without any
+error.
 
-**Units are real and they propagate.** `TimeSeries` is an `astropy` `Quantity` subclass, so
-strain is dimensionless and an ASD is `1/sqrt(Hz)`. **An operation that mixes units raises
-rather than returning a plausible number**, which is the reason to keep data in `gwpy`
-types rather than converting early.
+**Units propagate.** `TimeSeries` is an `astropy` `Quantity` subclass, so strain is
+dimensionless and an ASD is `1/sqrt(Hz)`. An operation that mixes units raises rather than
+returning a plausible number, which is the reason to keep data in `gwpy` types rather than
+converting early.
 
 **`whiten` and `bandpass` are analysis choices.** They change the data the next step sees,
-and their parameters, the FFT length and the overlap, set the effective filter. Two
-analyses whitened differently are two analyses. This is the same point
-`skills/knowledge/07_detection_and_inference/search_pipeline_architecture.md` makes about
+and their parameters, the FFT length and the overlap, set the effective filter. Two analyses
+whitened differently are two analyses, as
+`skills/knowledge/07_detection_and_inference/search_pipeline_architecture.md` argues for
 pipelines generally.
 
 **`resample` filters before decimating and the filter has a transient.** The first and last
-samples of a resampled series are not trustworthy, and cropping after resampling rather
-than before is the usual fix.
+samples of a resampled series are not trustworthy; crop after resampling, not before.
 
 **`fetch_open_data` returns a specific data release.** Its sample rate, calibration version
-and the segments available depend on the release, so a result is only reproducible with the
-GPS range **and** the release recorded.
+and available segments depend on the release, so a result is reproducible only with both the
+GPS range and the release recorded.
 
 **Detector geometry is in `gwpy.detector`.** Compare against `lal`'s stored values before
 mixing: `skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md` records
-a `1000` km discrepancy in the published formula for the same quantity, so two libraries
-agreeing is worth checking rather than assuming.
+a `1000` km discrepancy in the published formula for the same quantity, so check rather than
+assume that two libraries agree.
 
-**Plotting is opinionated and useful.** `gwpy.plot` sets GPS-aware axes; a plot made
-outside it will usually have the wrong time axis.
+**Plotting is opinionated.** `gwpy.plot` sets GPS-aware axes; a plot made outside it usually
+has the wrong time axis.
 
 ## Module guide
 
-See [`CODEMAP.md`](CODEMAP.md). The short version: `timeseries/` and `frequencyseries/`
-hold the data types, `types/` the shared `Array` machinery beneath them, `spectrogram/`
-the time-frequency products, `segments/` the data-quality intervals, `table/` event
-tables, `signal/` filtering and spectral estimation, `detector/` geometry and channels,
-`io/` the readers, and `astro/` sensitivity ranges.
+See [`CODEMAP.md`](CODEMAP.md). In short: `timeseries/` and `frequencyseries/` hold the data
+types, `types/` the shared `Array` machinery beneath them, `spectrogram/` the time-frequency
+products, `segments/` the data-quality intervals, `table/` event tables, `signal/` filtering
+and spectral estimation, `detector/` geometry and channels, `io/` the readers, and `astro/`
+sensitivity ranges.
 
 ## Falling back to exploration
 
-**If the code in front of you disagrees with this map, the code wins.** This map describes
-`gwpy 8.1`. Follow the protocol in [`../EXPLORATION.md`](../EXPLORATION.md): read
-`gwpy/types/array.py` for what every data object inherits, then
-`gwpy/timeseries/timeseries.py` for the methods. Check the version with
+This map describes `gwpy 8.1`. Follow the protocol in
+[`../EXPLORATION.md`](../EXPLORATION.md): read `gwpy/types/array.py` for what every data
+object inherits, then `gwpy/timeseries/timeseries.py` for the methods. Check the version with
 
 ```python
 import gwpy
 print(gwpy.__version__)
 ```
 
-A good probe: fetch the GW150914 segment with `fetch_open_data`, take a Q-transform around
-the merger, and confirm the chirp appears at the expected time. If the time axis is wrong,
-the epoch was lost somewhere.
+Probe: fetch the GW150914 segment with `fetch_open_data`, take a Q-transform around the
+merger, and confirm the chirp appears at the expected time. A wrong time axis means the epoch
+was lost somewhere.

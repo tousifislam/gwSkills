@@ -1,11 +1,8 @@
-# jim — Code Map
+# jim: code map
 
-> **Provenance.** Mapped against jim at commit `3d01168`, dated 2025-07-24, read
-> 2026-09-02. Every path below is relative to the repository root. No path here is tied to
-> any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against jim at commit `3d01168`, dated 2025-07-24, read 2026-09-02;
+paths are relative to the repository root. Where the installed code disagrees with this map,
+the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Directory structure
 
@@ -43,17 +40,17 @@ pipeline/                                   # dagster pipelines for catalogs and
 
 ## Module guide
 
-### `core/jim.py` — `Jim`
+### `core/jim.py`: `Jim`
 The master class for interfacing with `flowMC`. Imports
 `RQSpline_MALA_PT_Bundle`, a rational-quadratic spline flow with MALA and parallel
 tempering, which is the default sampling strategy. Key methods: `sample`,
 `get_samples`, `evaluate_prior`, `evaluate_posterior`, `sample_initial_condition`,
 `add_name`.
 
-**`add_name` is the reminder that the sampler works on an unnamed array** and the mapping
-to physical parameter names lives here.
+The sampler works on an unnamed array; `add_name` holds the mapping to physical parameter
+names.
 
-### `core/single_event/likelihood.py` — the choice that defines the run
+### `core/single_event/likelihood.py`: the likelihood family
 | class | what it is |
 |---|---|
 | `SingleEventLikelihood` | base |
@@ -65,14 +62,13 @@ to physical parameter names lives here.
 | `HeterodynedTransientLikelihoodFD` | relative binning around a reference point |
 
 The heterodyned class builds a frequency grid around the reference, with explicit low and
-high masks, and logs `Initializing heterodyned likelihood..` when it does. **The grid
-construction is where the approximation's validity is decided.**
+high masks, and logs `Initializing heterodyned likelihood..` when it does. The grid
+construction decides whether the approximation is valid.
 
 ### `core/prior.py` and `core/transforms.py`
-`Prior` classes, and `BijectiveTransform` and `NtoMTransform`. The bijective transforms are
-what allow sampling in a well-conditioned space while evaluating in a physical one; the
-`NtoM` transform handles the case where the two spaces have different dimensions, which is
-what a marginalized likelihood needs.
+`Prior` classes, and `BijectiveTransform` and `NtoMTransform`. The bijective transforms
+allow sampling in a well-conditioned space while evaluating in a physical one; the `NtoM`
+transform handles spaces of different dimension, as a marginalized likelihood needs.
 
 ### `core/single_event/detector.py` and `data.py`
 Detector responses, strain data and PSDs. Compare conventions against
@@ -90,5 +86,5 @@ many events, not part of the inference itself.
 ## Dependencies
 
 `jax`, `flowmc>=0.4.4`, `jaxtyping`, `numpy`, `scipy`, `astropy`. GPU support is the
-`jax[cuda]` optional extra. **`flowMC` is the sampler and is a separate package**, so a
+`jax[cuda]` optional extra. `flowMC` is the sampler and is a separate package, so a
 sampling question is often a `flowMC` question rather than a `jim` one.

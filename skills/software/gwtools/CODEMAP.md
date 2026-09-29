@@ -1,15 +1,12 @@
-# gwtools — Code Map
+# gwtools: code map
 
-> **Provenance.** Mapped against gwtools 1.2.0.
-> Every path below is relative to the repository root (or, for pip-only packages,
-> to the installed package root). No path here is tied to any one machine.
->
-> **If the code in front of you disagrees with this map, the code wins.** Read the
-> `Falling back to exploration` section of `SKILL.md` before relying on anything here.
+**Provenance.** Mapped against gwtools 1.2.0; paths are relative to the repository root (or,
+for pip-only packages, to the installed package root). Where the installed code disagrees
+with this map, the code wins; see the `Falling back to exploration` section of `SKILL.md`.
 
 ## Overview
 
-Low-level gravitational wave utility library by Scott Field, Chad Galley, and Jonathan Blackman. Provides mass/spin parameter conversions, waveform amplitude/phase extraction, multi-mode alignment and matching, inner products and mismatches, spin-weighted spherical harmonics, quaternion-based frame rotations, and LAL waveform interfaces.
+Low-level gravitational wave utility library by Scott Field, Chad Galley, and Jonathan Blackman: mass/spin parameter conversions, waveform amplitude/phase extraction, multi-mode alignment and matching, inner products and mismatches, spin-weighted spherical harmonics, quaternion-based frame rotations, and LAL waveform interfaces.
 
 ## Directory structure
 
@@ -30,7 +27,7 @@ gwtools/
 Physical constants (CODATA 2018 via LAL 6.21): `G`, `Msun`, `c`, `Msuninsec`, `PCinm`, `gamma_E`. Cross-checks values against `lal` at import time.
 
 ### gwtools.py
-The main module. Key function groups:
+The main module, by function group:
 - **Parameter conversions**: `m1m2_to_Mc`, `q_to_nu`, `nu_to_q`, `Mq_to_m1m2`, `Chi1M1Chi2M2_to_chiE`, `q_to_delta`, etc.
 - **Waveform manipulation**: `amp_phase`, `phase`, `modify_phase`, `coordinate_time_shift`, `remove_amplitude_zero`, `interpolate_h`, `spline_f`
 - **Orbital quantities**: `orbital_phase_from_hlm`, `orbital_frequency_from_hlm`, `fgwisco`
@@ -57,12 +54,12 @@ Spin-weighted spherical harmonics via recursion. Key function: `sYlm(s, ll, mm, 
 
 ### rotations.py
 Quaternion-based frame transformations (requires GWFrames). Key functions:
-- `multiplyQuats`, `quatInv`, `zRotationQuat` — quaternion algebra
-- `coprecessingQuat`, `corotatingQuat` — frame finding via GWFrames
-- `rotateWaveform`, `transformWaveform` — apply frame rotations to mode data
-- `minRotQuat_to_phases`, `phases_to_minRotQuat` — decompose minimal-rotation quaternions
-- `precession_alignment` — align waveform at a reference time (z-direction + phase)
-- `filteredCoprQuat` — coprecessing frame with orbital-timescale oscillations filtered out
+- `multiplyQuats`, `quatInv`, `zRotationQuat`: quaternion algebra
+- `coprecessingQuat`, `corotatingQuat`: frame finding via GWFrames
+- `rotateWaveform`, `transformWaveform`: apply frame rotations to mode data
+- `minRotQuat_to_phases`, `phases_to_minRotQuat`: decompose minimal-rotation quaternions
+- `precession_alignment`: align waveform at a reference time (z-direction + phase)
+- `filteredCoprQuat`: coprecessing frame with orbital-timescale oscillations filtered out
 
 ## Dependencies
 

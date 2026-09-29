@@ -61,9 +61,8 @@ t, h, dyn = sur(q=3.0, chiA=[0, 0, 0.5], chiB=[0, 0, 0], dt=0.1, f_low=0.003)
 - **`f_low=0` is not the same as omitting `f_low`.** For hybridized models it means
   "start at the beginning of the training interval"; for others it is an error. Read the
   model's own docstring, since the semantics are per model.
-- Evaluating outside the training range does not raise in every model. The catalog's
-  stated parameter ranges are the contract, not the evaluator's willingness to return an
-  array.
+- Evaluating outside the training range does not raise in every model. Stay within the
+  catalog's stated parameter ranges even where the evaluator returns an array.
 - Model data are large HDF5 files downloaded on first use (203 MB for NRHybSur3dq8,
   873 MB for BHPTNRSur1dq1e4). They land in `gwsurrogate/surrogate_downloads/`. On a
   machine with several packages needing the same models, symlinking one shared directory
@@ -73,8 +72,8 @@ t, h, dyn = sur(q=3.0, chiA=[0, 0, 0.5], chiB=[0, 0, 0], dt=0.1, f_low=0.003)
   comparing against another code's precessing output, frame and spin reference time are
   the first two things to check.
 - Two C extensions (`precessing_utils`, `spline_interp_Cwrapper`) are compiled at
-  install. A pure-Python fallback is slower by a large factor, so if evaluation is
-  unexpectedly slow, check that the extensions built.
+  install. The pure-Python fallback is much slower, so if evaluation is slow, check that the
+  extensions built.
 - `gwtools` is a hard dependency and supplies the conventions used throughout.
 
 ## Structure
@@ -84,7 +83,7 @@ extensions.
 
 ## Falling back to exploration
 
-Mapped against **gwsurrogate 1.1.8** (repository state of 2026-06-19).
+Mapped against gwsurrogate 1.1.8 (repository state of 2026-06-19).
 
 ```python
 import gwsurrogate
@@ -92,7 +91,6 @@ print(gwsurrogate.__version__, gwsurrogate.__file__)
 print(gwsurrogate.catalog.list())   # confirm the model names actually available
 ```
 
-Go to [`../EXPLORATION.md`](../EXPLORATION.md) the moment a name here does not exist, a
-signature disagrees, the installed version differs, or you are about to say this package
-cannot do something. Model availability in particular changes between releases: ask the
-catalog, do not trust this list.
+Go to [`../EXPLORATION.md`](../EXPLORATION.md) when a name here does not exist, a signature
+disagrees, the installed version differs, or before concluding this package cannot do
+something. Model availability changes between releases; ask the catalog.
