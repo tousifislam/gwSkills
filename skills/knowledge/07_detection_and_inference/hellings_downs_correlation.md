@@ -17,9 +17,10 @@ checks:
 ## Purpose
 
 `stochastic_background_detection.md` records the cross-correlation method for
-ground-based detectors and lists **"the Hellings-Downs correlation that pulsar
-timing arrays use"** as still needed. This file supplies it, and the reason it is
-the only thing that turns a suspicious red signal into a detection.
+ground-based detectors. For pulsar timing arrays the pair correlation is the
+Hellings-Downs curve `Gamma_ij`, fixed by general relativity with no free shape
+parameters, and it is the only feature that turns a common red signal into a
+detection.
 
 ## Core equations
 
@@ -31,66 +32,66 @@ y_ij  =  (3/2) x_ij log x_ij
 Gamma_ij  =  y_ij  -  (1/4) x_ij  +  (1/2)( 1 + delta_ij )
 ```
 
-**The Kronecker delta is not decoration.** It makes the autocorrelation
-`Gamma_ii = 1` while the limit for two *distinct* pulsars at zero separation is
-`1/2`. **[verified]**: the curve jumps by exactly a factor of two at zero
-separation.
+The Kronecker delta makes the autocorrelation `Gamma_ii = 1` while the limit for two
+*distinct* pulsars at zero separation is `1/2`: the curve jumps by exactly a factor
+of two at zero separation.
 
-**That discontinuity is the pulsar term.** Each pulsar's residual contains the wave
+The discontinuity is the pulsar term. Each pulsar's residual contains the wave
 at the Earth and the wave at the pulsar; the Earth terms are common to all pulsars
 and correlate, the pulsar terms are independent and only correlate with themselves.
-**A pulsar correlated against itself gets both; two pulsars share only one.**
+A pulsar correlated against itself gets both; two pulsars share only one.
+
+Checked in `scripts/check_pulsar_timing.py`: `check_autocorrelation_is_twice_the_zero_separation_limit`.
 
 ## The shape, and why it is a fingerprint
 
-**[verified]** by evaluating the curve:
+Evaluating the curve:
 
 | `theta` | `Gamma` |
 |---|---|
 | `0` (distinct) | `+0.500` |
 | `30 deg` | `+0.212` |
-| **`49.3 deg`** | **`0` (zero crossing)** |
-| **`82.5 deg`** | **`-0.152` (minimum)** |
+| `49.3 deg` | `0` (zero crossing) |
+| `82.5 deg` | `-0.152` (minimum) |
 | `120 deg` | `-0.011` |
 | `180 deg` | `+0.250` |
 
-**And the whole curve averages to exactly zero over an isotropic sky**
-**[verified]** symbolically: substituting `x = (1 - cos theta)/2` turns the
+The whole curve averages to exactly zero over an isotropic sky, shown
+symbolically: substituting `x = (1 - cos theta)/2` turns the
 solid-angle average into an integral on `[0,1]` whose three terms give `-3/8`,
 `-1/8` and `+1/2`.
 
-**So the discriminating feature is not a non-zero mean correlation.** A common red
-process and a background both average to about zero across pairs. What separates them
-is that the background's pair correlation is a **deterministic function of
-separation**: binning by angle reveals reproducible structure for one and none for the
-other, **[verified]**. Note also that the curve is **non-monotonic**, so a linear
-correlation of pair value against separation is near zero for a real background too,
-and is the wrong statistic to use.
+The discriminating feature is therefore not a non-zero mean correlation. A common red
+process and a background both average to about zero across pairs. The background's
+pair correlation is a deterministic function of separation: binning by angle reveals
+reproducible structure for one and none for the other. The curve is also
+non-monotonic, so a linear correlation of pair value against separation is near zero
+for a real background too and is the wrong statistic.
 
-**A quadrupolar angular pattern with a specific zero crossing and a specific
-minimum, and no free parameters.** The curve's shape is fixed entirely by general
+The curve is a quadrupolar angular pattern with a specific zero crossing, a specific
+minimum and no free parameters. Its shape is fixed entirely by general
 relativity and the assumption of an isotropic, unpolarized background; only its
 overall amplitude is unknown.
 
 `SKAO` notes it "deviates from a pure quadrupole due to averaging over a large number
 of GW sources uniformly distributed across the sky with random polarization angles."
-**So the shape encodes the averaging, not a single source.**
+The shape encodes the averaging, not a single source.
 
-## Why nothing weaker will do
+Checked in `scripts/check_pulsar_timing.py`: `check_curve_shape`, `check_hellings_downs_averages_to_zero_over_the_sky`, `check_the_discriminator_is_angular_structure_not_mean`, `check_curve_has_no_free_shape_parameters`.
 
-`SKAO` states the structure of the signal precisely, and it is the crux:
+## Why a common red process is not enough
 
-**A background appears in two parts.** First, a **common red noise**: time-correlated
+`SKAO` describes the signal in two parts. First, a **common red noise**: time-correlated
 processes, statistically independent between pulsars but drawn from the same
-distribution. Second, the **same** time correlations but **partially correlated
-between pulsars**, following Hellings-Downs.
+distribution. Second, the same time correlations but partially correlated
+between pulsars, following Hellings-Downs.
 
-**The first part is not evidence.** `SKAO` is explicit that a common red noise is
-expected to be detected first, and that it can be detected **mistakenly**, because
+The first part is not evidence. `SKAO` states that a common red noise is
+expected to be detected first, and that it can be detected mistakenly, because
 other noise sources, pulsar intrinsic red noise among them, produce the same thing.
 
-**Only the angular correlation distinguishes a gravitational-wave background from a
-population of pulsars that happen to be noisy in the same way.** That is why the
+Only the angular correlation distinguishes a gravitational-wave background from a
+population of pulsars that happen to be noisy in the same way. This is why the
 Hellings-Downs curve is called the smoking gun, and why a "common red process" is
 reported as a separate and weaker claim.
 
@@ -104,13 +105,14 @@ Ahat^2_gw  =  sum_(ab)  dtau_a C_a^-1 Stilde_(ab) C_b^-1 dtau_b  /  ( normalizat
 
 with `C_a = N_a + T_a B_a T_a^T` the single-pulsar covariance, and
 `phi_(ab) = Gamma_(ab) P_gw(f)` the cross-covariance carrying the Hellings-Downs
-factor. **The known angular pattern enters as a fixed template**, exactly as a
-waveform does in `matched_filtering_optimality.md`: **this is matched filtering in
-the space of pulsar pairs rather than in time.**
+factor. The known angular pattern enters as a fixed template, as a
+waveform does in `matched_filtering_optimality.md`: this is matched filtering in
+the space of pulsar pairs rather than in time.
 
-**And the number of pairs is what grows.** With `N` pulsars there are `N(N-1)/2`
-pairs, **[verified]** growing quadratically, which is why adding pulsars is the most
-effective way to improve a background measurement.
+With `N` pulsars there are `N(N-1)/2` pairs, growing quadratically, which is why
+adding pulsars is the most effective way to improve a background measurement.
+
+Checked in `scripts/check_pulsar_timing.py`: `check_pair_count_grows_quadratically`.
 
 ## Assumptions and domain of validity
 
@@ -127,20 +129,13 @@ effective way to improve a background measurement.
 
 ## Failure modes
 
-1. **Reporting a common red process as a background detection.** It is the part that
-   other noise can imitate.
-2. **Dropping the `delta_ij`.** The autocorrelation is `1`, not `1/2`, and the factor
-   of two is the pulsar term.
-3. **Fitting the amplitude of the Hellings-Downs curve as if its shape were free.**
-   The shape has no parameters in general relativity.
-4. **Expecting `Gamma` to be monotonic.** It crosses zero near `49 deg`, minimizes
-   near `82 deg`, and rises again to `+1/4` at antipodal separation.
-5. **Assuming more observing time substitutes for more pulsars.** Pairs grow as
-   `N^2`; time does not.
-6. **Applying the isotropic curve to an anisotropic background** or to a single
-   resolved binary.
-7. **Treating scatter about the curve as measurement error.** Part of it is intrinsic
-   to a finite array.
+1. **Reporting a common red process as a background detection.** Other noise can imitate it; only the angular correlation cannot be imitated.
+2. **Dropping the `delta_ij`.** The autocorrelation is `1`, not `1/2`, and the factor of two is the pulsar term.
+3. **Fitting the amplitude of the Hellings-Downs curve as if its shape were free.** The shape has no parameters in general relativity.
+4. **Expecting `Gamma` to be monotonic.** It crosses zero near `49 deg`, minimizes near `82 deg`, and rises again to `+1/4` at antipodal separation.
+5. **Assuming more observing time substitutes for more pulsars.** Pairs grow as `N^2`; time does not.
+6. **Applying the isotropic curve to an anisotropic background** or to a single resolved binary.
+7. **Treating scatter about the curve as measurement error.** Part of it is intrinsic to a finite array.
 
 ## Boundary of this source
 
@@ -159,4 +154,4 @@ stated there cites Lee, Jenet & Price (2008), *ApJ* **684**, 1304, Eq. (A30); th
 result originates with Hellings, R. W. and Downs, G. S. (1983), *ApJ* **265**, L39.
 
 Shannon, R. M. *et al.* (2026). "The SKAO Pulsar Timing Array." arXiv:2607.03059v1,
-in *Advancing Astrophysics with the SKA II*. **Open access.**
+in *Advancing Astrophysics with the SKA II*. Open access.

@@ -16,10 +16,9 @@ checks:
 
 ## Purpose
 
-Every parameter this repository computes, a chirp mass, a spin, a remnant mass, is
-reported with an uncertainty that comes from this machinery. This file records where
-those uncertainties come from, what they scale with, and the one systematic mistake
-that makes them look smaller than they are.
+Parameter uncertainties from a Fisher matrix scale as `sigma ~ 1/rho`, and the
+marginalized error obeys `( Gamma^-1 )_ii  >=  1 / Gamma_ii`, so quoting the
+conditional error underestimates it.
 
 ## From the likelihood to the posterior
 
@@ -31,7 +30,7 @@ Lambda(d|theta) ~ exp[ -(d - h|d - h)/2 ]
                 = exp[ (d|h) - (h|h)/2 - (d|d)/2 ]
 ```
 
-**[verified]** by expanding the inner product bilinearly. The `(d|d)` term does not
+by expanding the inner product bilinearly. The `(d|d)` term does not
 depend on `theta`, so it is absorbed into the normalization, and Bayes' theorem gives
 `EvdM` Eq. (7.2.37):
 
@@ -39,13 +38,14 @@ depend on `theta`, so it is absorbed into the normalization, and Bayes' theorem 
 p(theta|d)  ~  p(theta) exp[ (d|h(theta)) - (h(theta)|h(theta))/2 ]
 ```
 
-**The two surviving terms are exactly the two pieces of a matched filter**: `(d|h)`
-is the filter output, `(h|h)/2` penalizes template power. **Detection and parameter
-estimation are the same calculation read two ways**, one maximizing over a bank, the
-other mapping the whole surface.
+The two surviving terms are the two pieces of a matched filter: `(d|h)`
+is the filter output, `(h|h)/2` penalizes template power. Detection maximizes this
+over a bank; parameter estimation maps the whole surface.
 
 With flat priors the maximum of the posterior is the maximum-likelihood point, at
 `(d_i h|d) - (d_i h|h) = 0`, `EvdM` Eq. (7.2.39).
+
+Checked in `scripts/check_inference.py`: `check_likelihood_expands_into_matched_filter_terms`.
 
 ## The Fisher matrix
 
@@ -58,24 +58,24 @@ Gamma_ij = (d_i d_j h | h - d) + (d_i h | d_j h)  ~  (d_i h | d_j h)
 C = Gamma^-1 = <dtheta_i dtheta_j>          sigma_i^2 = (Gamma^-1)_ii
 ```
 
-The dropped term is proportional to the noise realization `h - d`, so **the
-approximation is the high-signal-to-noise limit**, not an expansion in anything
+The dropped term is proportional to the noise realization `h - d`, so the
+approximation is the high-signal-to-noise limit, not an expansion in anything
 physical.
 
-## Two results worth separating
+## Error scaling and correlations
 
 **Errors fall as `1/rho`.** Since `h` appears twice, `Gamma ~ rho^2`, so
-`C ~ rho^-2` and `sigma ~ 1/rho` **[verified]** across an order of magnitude in
+`C ~ rho^-2` and `sigma ~ 1/rho`, checked across an order of magnitude in
 signal-to-noise. `EvdM`'s toy model `htilde = A e^(i phi)` makes it explicit:
 
 ```
 Gamma = rho^2 [[1, 0], [0, 1]]        =>      sigma_(ln A) = sigma_phi = 1/rho
 ```
 
-**[verified]**, including `Gamma_12 = (h|ih) = 0`: amplitude and phase are exactly
+including `Gamma_12 = (h|ih) = 0`: amplitude and phase are exactly
 uncorrelated because the inner product takes a real part and `Int |htilde|^2/S_n` is
-real. **A fractional amplitude error and a phase error in radians are the same
-number**, which is why a signal-to-noise of 8 gives roughly 12% distance precision
+real. A fractional amplitude error and a phase error in radians are the same
+number, which is why a signal-to-noise of 8 gives roughly 12% distance precision
 before inclination degeneracies are included.
 
 **Correlations always inflate errors, never shrink them.** For any Fisher matrix,
@@ -84,21 +84,22 @@ before inclination degeneracies are included.
 ( Gamma^-1 )_ii  >=  1 / Gamma_ii
 ```
 
-**[verified]** symbolically for the two-parameter case and numerically for larger
-ones, with **equality if and only if the parameter is uncorrelated with all others.**
+checked symbolically for the two-parameter case and numerically for larger
+ones, with equality if and only if the parameter is uncorrelated with all others.
 
-**This is the most common quantitative error in the subject.** `1/sqrt(Gamma_ii)` is
-the error you would have if every other parameter were known exactly, the
-**conditional** error; `sqrt((Gamma^-1)_ii)` is the error when the others are
-unknown and must be marginalized over. They can differ by an order of magnitude for
-strongly correlated pairs, and it is always the marginalized one that is quoted as a
-measurement.
+`1/sqrt(Gamma_ii)` is the error you would have if every other parameter were known
+exactly, the **conditional** error; `sqrt((Gamma^-1)_ii)` is the error when the
+others are unknown and must be marginalized over. They can differ by an order of
+magnitude for strongly correlated pairs, and the marginalized one is quoted as a
+measurement. Confusing the two is a common quantitative error.
+
+Checked in `scripts/check_inference.py`: `check_fisher_toy_model_gives_one_over_snr`, `check_amplitude_and_phase_are_orthogonal`, `check_marginalized_error_never_beats_the_conditional_one`.
 
 ## What a corner plot is
 
 The posterior lives in a high-dimensional space and is displayed as all
-two-dimensional marginals plus the one-dimensional ones. **Every panel of a corner
-plot is an integral, not a slice.** A narrow one-dimensional marginal can hide a long
+two-dimensional marginals plus the one-dimensional ones. Every panel of a corner
+plot is an integral, not a slice. A narrow one-dimensional marginal can hide a long
 thin degeneracy in a pair, and a slice through the same point would look far tighter
 than the marginal does.
 
@@ -111,27 +112,20 @@ than the marginal does.
 3. **A unimodal posterior.** Multimodality, which is common for sky position and for
    spin, is invisible to a quadratic expansion.
 4. **The model is correct.** A Fisher matrix quantifies statistical error only;
-   waveform systematics are not in it, and
-   `skills/knowledge/03_waveform_modelling/waveform_accuracy_requirements.md` is where those
-   live.
+   waveform systematics are treated in
+   `skills/knowledge/03_waveform_modelling/waveform_accuracy_requirements.md`.
 5. **`Gamma` must be invertible.** A degenerate direction makes it singular, and
    numerically it is often near-singular, so the inversion is delicate.
 6. **Stationary Gaussian noise**, inherited from `matched_filtering_optimality.md`.
 
 ## Failure modes
 
-1. **Quoting `1/sqrt(Gamma_ii)` as the measurement error.** That is the conditional
-   error and it is always an underestimate.
-2. **Trusting a Fisher forecast at moderate signal-to-noise.** It is a high-`rho`
-   result, and it is routinely optimistic.
-3. **Inverting a near-singular Fisher matrix without checking its condition number.**
-   The large errors it reports may be numerical.
+1. **Quoting `1/sqrt(Gamma_ii)` as the measurement error.** That is the conditional error and it is always an underestimate.
+2. **Trusting a Fisher forecast at moderate signal-to-noise.** It is a high-`rho` result, and it is routinely optimistic.
+3. **Inverting a near-singular Fisher matrix without checking its condition number.** The large errors it reports may be numerical.
 4. **Reading a corner plot panel as a slice.** Each is a marginal.
-5. **Assuming higher `rho` improves every parameter equally.** It scales the whole
-   matrix, but degeneracies are unaffected: a perfectly degenerate direction stays
-   unmeasured at any signal-to-noise.
-6. **Forgetting that priors matter where the likelihood is flat.** For poorly
-   measured parameters the posterior reports the prior.
+5. **Assuming higher `rho` improves every parameter equally.** It scales the whole matrix, but a perfectly degenerate direction stays unmeasured at any signal-to-noise.
+6. **Forgetting that priors matter where the likelihood is flat.** For poorly measured parameters the posterior reports the prior.
 7. **Treating the Fisher matrix as including waveform error.** It does not.
 
 ## Boundary of this source

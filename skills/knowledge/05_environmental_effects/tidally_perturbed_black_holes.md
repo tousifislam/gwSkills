@@ -17,10 +17,9 @@ checks:
 ## Purpose
 
 `dynamical_friction_and_accretion.md` puts matter on a vacuum background by hand.
-This file does the first thing that is not a fudge: it solves for the **actual
-metric perturbation** a distant companion induces, and reads the light ring off it.
-It also establishes, by a short argument, the range over which the result can
-matter, which turns out to be narrow.
+Here we solve for the metric perturbation a distant companion induces and read the
+light ring off it. The tidal parameter is bounded by `eps < 1 / (8 q^2)`, so the
+result can matter only over a narrow range.
 
 ## The perturbation and its one parameter
 
@@ -38,19 +37,23 @@ with the single dimensionless parameter, `CG` Eq. (4.8.54),
 eps = M^2 M_c / R^3
 ```
 
-**[verified]** as dimensionless in geometric units. The tidal moment follows from
+which is dimensionless in geometric units. The tidal moment follows from
 matching to the Newtonian multipole expansion of the companion's potential,
 `CG` Eqs. (4.8.51)-(4.8.53), giving `|E_2| = (8 pi/5)(M_c/R^3) |sum_m Y*_2m|`.
 
-## The solution is a polynomial, again
+Checked in `scripts/check_strong_field_environments.py`: `check_tidal_parameter_is_dimensionless`.
 
-`r^2 - 2Mr` **vanishes at the horizon** `r = 2M`, which is the regularity condition,
-and it is a **polynomial of degree `l = 2` with no `r^(-l-1)` piece** **[verified]**.
+## The solution is a polynomial
 
-**That is the vanishing tidal Love number, appearing here in the metric sector.**
-`vanishing_tidal_love_numbers.md` makes the argument for the scalar; this is the
-gravitational case, and the structure is identical: horizon regularity selects the
-purely growing solution, so there is a tidal field and **no induced response**.
+`r^2 - 2Mr` vanishes at the horizon `r = 2M`, which is the regularity condition,
+and it is a polynomial of degree `l = 2` with no `r^(-l-1)` piece.
+
+This is the vanishing tidal Love number in the metric sector.
+`vanishing_tidal_love_numbers.md` makes the argument for the scalar; the
+gravitational case has the same structure: horizon regularity selects the
+purely growing solution, so there is a tidal field and no induced response.
+
+Checked in `scripts/check_strong_field_environments.py`: `check_tidal_solution_is_a_polynomial`.
 
 ## What it changes
 
@@ -60,10 +63,9 @@ Orbits pick up a correction, `CG` Eq. (4.8.57):
 Omega^2 = M (1 - 2 eps) / r^3  +  eps / M^2
 ```
 
-The second term is **independent of `r`**, so it dominates beyond
-`r = R (M/M_c)^(1/3)` **[verified]**. For a comparable-mass companion that crossover
-is at `r ~ R`, which is exactly where the expansion in `r/R` breaks down. **The
-correction takes over precisely where it stops being trustworthy**, and `CG` flags
+The second term is independent of `r`, so it dominates beyond
+`r = R (M/M_c)^(1/3)`. For a comparable-mass companion that crossover
+is at `r ~ R`, where the expansion in `r/R` breaks down. `CG` flags
 the same issue in a footnote about the potential growing without bound.
 
 The light ring moves, `CG` Eq. (4.8.58):
@@ -72,19 +74,22 @@ The light ring moves, `CG` Eq. (4.8.58):
 r_LR = 3M (1 + 5 eps)          M Omega_LR = (1 + 5 eps) / (3 sqrt(3))
 ```
 
-Since the ringdown frequency scales as `1/M`, **an unmodelled companion biases the
-inferred remnant mass low by `5 eps`.** This is the ringdown counterpart of the
+Since the ringdown frequency scales as `1/M`, an unmodelled companion biases the
+inferred remnant mass low by `5 eps`. This is the ringdown counterpart of the
 inspiral bias in `environmental_dephasing.md`.
+
+Checked in `scripts/check_strong_field_environments.py`: `check_modified_kepler_crossover`, `check_light_ring_shift_biases_the_mass`.
 
 ## How big can `eps` be
 
-This is the question that decides whether any of the above matters, and `CG` does
-not ask it. Writing `q = M_c / M` gives `eps = q (M/R)^3`. The companion must be
-outside its own horizon, `R > 2 M_c = 2 q M`, hence **[derived]**
+`CG` does not bound `eps`. Writing `q = M_c / M` gives `eps = q (M/R)^3`. The
+companion must be outside its own horizon, `R > 2 M_c = 2 q M`, hence
 
 ```
 eps  <  1 / (8 q^2)
 ```
+
+Derived here, not in `CG`.
 
 | `q = M_c/M` | `eps_max` |
 |---|---|
@@ -93,16 +98,16 @@ eps  <  1 / (8 q^2)
 | 100 | `1.3e-5` |
 | `1e5` | `1.3e-11` |
 
-**[verified]**. **The tidal parameter is appreciable only for comparable masses at
-contact separation, which is a merger, where perturbation theory has already
-failed.** For the hierarchical configuration the formalism is built for, a stellar
-black hole near a supermassive companion, `eps` is smaller than `1e-11`.
-
-**So this is a formalism that is negligible wherever it is valid and invalid
-wherever it would matter.** That is worth knowing before building on it, and it is
-the honest reading of `CG`'s own remark that "we know close to nothing about the
+The tidal parameter is appreciable only for comparable masses at contact
+separation, which is a merger, where perturbation theory has already failed. For
+the hierarchical configuration the formalism is built for, a stellar black hole
+near a supermassive companion, `eps` is smaller than `1e-11`. The formalism is
+therefore negligible wherever it is valid and invalid wherever it would matter.
+This agrees with `CG`'s own remark that "we know close to nothing about the
 wave dynamics of black holes close to compact companions" and that full numerical
 simulations are "urgently needed".
+
+Checked in `scripts/check_strong_field_environments.py`: `check_tidal_parameter_is_bounded`.
 
 ## Assumptions and domain of validity
 
@@ -119,18 +124,12 @@ simulations are "urgently needed".
 
 ## Failure modes
 
-1. **Using the perturbation at `r` comparable to `R`.** It is an expansion in `r/R`
-   and diverges.
+1. **Using the perturbation at `r` comparable to `R`.** It is an expansion in `r/R` and diverges.
 2. **Taking `eps` as a free parameter.** It is bounded by `1/(8 q^2)`.
-3. **Expecting a measurable tidal effect from a supermassive companion.**
-   `eps < 1e-11` for `q = 1e5`.
-4. **Reading `r^2 - 2Mr` as containing an induced response.** It is purely growing;
-   the Love number is zero.
-5. **Treating the light-ring shift as a quasinormal mode calculation.** The modes of
-   this spacetime have not been computed.
-6. **Forgetting the sign convention.** `CG`'s Eqs. (4.8.50), (4.8.53) and (4.8.55)
-   are mutually inconsistent by one sign; see `references/sources.md`. Only the
-   magnitude of `E_2` is used here.
+3. **Expecting a measurable tidal effect from a supermassive companion.** `eps < 1e-11` for `q = 1e5`.
+4. **Reading `r^2 - 2Mr` as containing an induced response.** It is purely growing; the Love number is zero.
+5. **Treating the light-ring shift as a quasinormal mode calculation.** The modes of this spacetime have not been computed.
+6. **Forgetting the sign convention.** `CG`'s Eqs. (4.8.50), (4.8.53) and (4.8.55) are mutually inconsistent by one sign; see `references/sources.md`. Only the magnitude of `E_2` is used here.
 
 ## Boundary of this source
 
@@ -145,4 +144,4 @@ geometry are all named as open.
 
 Cardoso, V., Biswas, S. and Sarkar, S. (2025). "The Physics of Black Holes and
 Their Environments: Consequences for Gravitational Wave Science."
-arXiv:2511.14841. **Open access.** Sec. 4.8.1, Eqs. (4.8.49)-(4.8.58).
+arXiv:2511.14841. Open access. Sec. 4.8.1, Eqs. (4.8.49)-(4.8.58).

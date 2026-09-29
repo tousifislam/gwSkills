@@ -17,10 +17,9 @@ checks:
 ## Purpose
 
 `skills/knowledge/02_binary_dynamics/chirp_mass.md` records that a gravitational-wave
-measurement gives a redshifted mass and points onward for the inference of `z`. This
-file is where that pointer lands. It explains **why** the redshift is invisible, and
-the answer is not vague: it is two exact identities among the exponents of the
-inspiral, and they are the reason standard sirens measure distance but not redshift.
+measurement gives a redshifted mass. The redshift is invisible because of two exact
+identities among the exponents of the inspiral, and they are the reason standard
+sirens measure distance but not redshift.
 
 ## The tensor modes obey a scalar wave equation
 
@@ -32,8 +31,8 @@ obeying, `EvdM` Eqs. (6.2.19), (6.2.20),
 box h_(+,x) = (1/sqrt(-g)) grad_mu ( sqrt(-g) g^(mu nu) grad_nu h_(+,x) ) = 0
 ```
 
-**A tensor propagation problem has become a scalar one**, with no Levi-Civita
-connection to carry, and that is what makes the rest tractable.
+The tensor propagation problem becomes a scalar one, with no Levi-Civita
+connection to carry.
 
 ## Amplitude damping is the conservation law again
 
@@ -45,29 +44,29 @@ to `EvdM` Eq. (6.2.22),
 - f'' + (a''/a) f + d^2f/dr^2 = 0
 ```
 
-**[verified]** by carrying out the reduction symbolically rather than transcribing.
-The `a''/a` term is negligible when `a''/a << omega^2`, **which is the short-wave
-condition again**, applied to the cosmological background rather than a local one. So
+The reduction is carried out symbolically in the check script.
+The `a''/a` term is negligible when `a''/a << omega^2`, which is the short-wave
+condition applied to the cosmological background rather than a local one. Then
 `f_A` is an ordinary outgoing wave and
 
 ```
 h_A ~ f_A(eta - r/c) / (a r)          =>       amplitude ~ 1 / r_physical
 ```
 
-**The `1/r` of `short_wave_expansion.md` becomes `1/(a r)`.** Nothing new is
-assumed; the same conserved current gives a different fall-off on a different
-background.
+The `1/r` of `short_wave_expansion.md` becomes `1/(a r)`: the same conserved
+current gives a different fall-off on a different background.
+
+Checked in `scripts/check_propagation.py`: `check_frw_wave_equation_reduces`, `check_curvature_term_is_the_short_wave_condition`.
 
 ## The two identities
 
-Define the **redshifted** or **detector-frame** mass, `EvdM` Eq. (6.2.17),
+Define the **redshifted** or detector-frame mass, `EvdM` Eq. (6.2.17),
 
 ```
 M_z = (1 + z) M_c
 ```
 
-Now take the two things a detector measures. The inspiral frequency evolution and
-the amplitude are
+The inspiral frequency evolution and the amplitude are
 
 ```
 f  ~  M_c^(-5/8)  tau^(-3/8)                A  ~  M_c^(5/3) f^(2/3) / r
@@ -77,43 +76,41 @@ Substituting `tau_det = (1+z) tau_src`, `f_det = f_src/(1+z)` and `M_z = (1+z)M_
 
 | Quantity | exponents | sum | result |
 |---|---|---|---|
-| frequency | `5/8 + 3/8` | **`1`** | `f_det = f_src/(1+z)` exactly |
-| amplitude | `5/3 - 2/3` | **`1`** | one factor `(1+z)`, absorbed by `d_L` |
+| frequency | `5/8 + 3/8` | `1` | `f_det = f_src/(1+z)` exactly |
+| amplitude | `5/3 - 2/3` | `1` | one factor `(1+z)`, absorbed by `d_L` |
 
-**[verified]** both, by explicit substitution. **Because each sum is exactly one,
-every factor of `(1+z)` can be absorbed into `M_z` and `d_L = (1 + z) a(t_0) r`, and
-the observed waveform is formally identical to the flat-space one.**
+Because each sum is exactly one, every factor of `(1+z)` can be absorbed into `M_z`
+and `d_L = (1 + z) a(t_0) r`, and the observed waveform is formally identical to the
+flat-space one.
 
-This is the whole degeneracy, and it is worth being precise about what it is not. It
-is not that the redshift is small, or hard to measure, or degenerate at some order.
-**It is exact, and it is exact for an arithmetic reason:** the mass and time
-exponents of a Newtonian chirp happen to sum to unity. **Had they not, a
-gravitational wave would measure its own redshift.**
+The degeneracy is exact, not a small or higher-order effect: the mass and time
+exponents of a Newtonian chirp sum to unity. Had they not, a gravitational wave
+would measure its own redshift.
+
+Checked in `scripts/check_propagation.py`: `check_frequency_exponents_sum_to_one`, `check_amplitude_exponents_sum_to_one`, `check_redshift_degeneracy_is_exact`.
 
 ## What survives: the siren
 
-What is left is `d_L`, and it survives because the amplitude carries it *alone*,
-with no calibration:
+The amplitude carries `d_L` alone, with no calibration:
 
 ```
 Abar = (4 / d_L) (G M_z / c^2)^(5/3) (pi f_det / c)^(2/3)
 ```
 
 `M_z` and `f_det` are both measured from the phase, so `d_L` follows from the
-amplitude. **This is an absolute distance, which is rare in astronomy.** `EvdM`
-contrasts it with the alternatives: type Ia supernovae are *standardizable* candles
-needing calibration down the cosmic distance ladder through Cepheids and parallax;
-baryon acoustic oscillations are a standard *ruler* needing the sound horizon.
-**A compact binary needs neither**, because the waveform is known from theory.
+amplitude as an absolute distance. `EvdM` contrasts it with the alternatives: type
+Ia supernovae are *standardizable* candles needing calibration down the cosmic
+distance ladder through Cepheids and parallax; baryon acoustic oscillations are a
+standard *ruler* needing the sound horizon. A compact binary needs neither, because
+the waveform is known from theory.
 
 `EvdM` lists four properties that make this work: binaries merge at cosmological
-distances; the signals are understood from first principles; **gravitational waves
-travel unaltered except for lensing**; and their wavelengths are astrophysical.
+distances; the signals are understood from first principles; gravitational waves
+travel unaltered except for lensing; and their wavelengths are astrophysical.
 
-**But a siren gives `d_L` and not `z`.** Getting a cosmology therefore requires the
-redshift from somewhere else, an electromagnetic counterpart, a host galaxy catalogue,
-or a feature in the source population. **That requirement is not a practical
-inconvenience; it is forced by the two identities above.**
+A siren gives `d_L` and not `z`. A cosmology therefore requires the redshift from
+somewhere else, an electromagnetic counterpart, a host galaxy catalogue, or a
+feature in the source population, as forced by the two identities above.
 
 ## Assumptions and domain of validity
 
@@ -127,26 +124,18 @@ inconvenience; it is forced by the two identities above.**
 5. **No lensing magnification**, which would bias `d_L`. See
    `wave_lensing_and_the_morse_phase.md`.
 6. **General Relativity.** Modified propagation can add a friction term that makes
-   the gravitational-wave `d_L` differ from the electromagnetic one, which is a
-   separate observable this file does not develop.
+   the gravitational-wave `d_L` differ from the electromagnetic one, a separate
+   observable not developed here.
 
 ## Failure modes
 
-1. **Reporting a source-frame mass without a redshift.** A detector measures `M_z`.
-   Every "black hole mass" from a gravitational wave is `(1+z)` times the physical
-   one until a redshift is supplied.
-2. **Assuming high-`z` sources are heavier.** A population that looks heavier at
-   large distance may just be redshifted. This is the leading systematic in mass
-   function measurements.
+1. **Reporting a source-frame mass without a redshift.** A detector measures `M_z`; every "black hole mass" from a gravitational wave is `(1+z)` times the physical one until a redshift is supplied.
+2. **Assuming high-`z` sources are heavier.** A population that looks heavier at large distance may just be redshifted; this is the leading systematic in mass function measurements.
 3. **Claiming a siren measures `H_0` alone.** It measures `d_L`; `H_0` needs `z`.
 4. **Treating the degeneracy as approximate.** It is exact at Newtonian order.
-5. **Using `A ~ 1/r` with comoving `r`.** It is `1/(a r)`, and the observable is
-   `d_L = (1+z) a(t_0) r`, which is neither comoving nor physical distance.
-6. **Forgetting `tau` redshifts too.** Both the mass and the time to coalescence
-   scale, and the cancellation needs both.
-7. **Comparing a gravitational-wave `d_L` to an electromagnetic one and calling
-   agreement a null result** without stating the modified-propagation model being
-   tested.
+5. **Using `A ~ 1/r` with comoving `r`.** It is `1/(a r)`, and the observable is `d_L = (1+z) a(t_0) r`, which is neither comoving nor physical distance.
+6. **Forgetting `tau` redshifts too.** Both the mass and the time to coalescence scale, and the cancellation needs both.
+7. **Comparing a gravitational-wave `d_L` to an electromagnetic one and calling agreement a null result** without stating the modified-propagation model being tested.
 
 ## Boundary of this source
 

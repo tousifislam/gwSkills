@@ -18,63 +18,59 @@ checks:
 
 `bayesian_parameter_estimation_and_the_fisher_matrix.md` establishes that
 correlations inflate errors and that a degenerate direction stays unmeasured at any
-signal-to-noise. That is a diagnosis. **This file is the constructive reply:
-correlations and multimodality are properties of the chosen coordinates, and both can
-be removed.**
+signal-to-noise. Correlations are removed by unit-Jacobian coordinates that
+diagonalize the Fisher matrix, and multimodality by folding over `2^N = 16`
+discrete maps, `Roulet` Eq. (32).
 
 ## Two separate problems, two separate fixes
 
 Of 15 parameters, gravitational-wave observations typically constrain only about
-**10 independent combinations**. `Roulet` separates the resulting difficulty into two
+10 independent combinations. `Roulet` separates the resulting difficulty into two
 things that are usually conflated:
 
 | problem | cause | fix |
 |---|---|---|
-| **correlation** | continuous degeneracy, a ridge in the posterior | change to coordinates that align with the ridge |
-| **multimodality** | **approximate discrete symmetries** | fold the distribution |
+| correlation | continuous degeneracy, a ridge in the posterior | change to coordinates that align with the ridge |
+| multimodality | approximate discrete symmetries | fold the distribution |
 
-**Naming the second cause is the paper's central observation.** Multimodality is not
-generic roughness; it is the posterior being nearly invariant under a known finite
-group of parameter reflections. And a *known* symmetry can be handled exactly rather
+Multimodality here is the posterior being nearly invariant under a known finite
+group of parameter reflections, and a known symmetry can be handled exactly rather
 than sampled through.
 
 ## Coordinates: the connection to the Fisher matrix
 
-A coordinate change with **unit Jacobian** leaves the prior unchanged, `Roulet`
+A coordinate change with unit Jacobian leaves the prior unchanged, `Roulet`
 Eqs. (4), (5), which is why the transformations are built as a chain of simple maps.
 
-The payoff is exactly the inequality from
-`bayesian_parameter_estimation_and_the_fisher_matrix.md`. In a basis where the Fisher
-matrix is diagonal, the off-diagonal terms vanish and
+In a basis where the Fisher matrix of
+`bayesian_parameter_estimation_and_the_fisher_matrix.md` is diagonal, the
+off-diagonal terms vanish and
 
 ```
 ( Gamma^-1 )_ii  =  1 / Gamma_ii
 ```
 
-**[verified]**: rotating to the eigenbasis makes the marginalized error equal the
-conditional one, and the inflation factor drops to exactly 1. **The correlation
-penalty is a coordinate artefact, not information loss** - the volume of the
-posterior is invariant, but the sampler's difficulty is not.
+Rotating to the eigenbasis makes the marginalized error equal the
+conditional one, and the inflation factor drops to exactly 1. The correlation
+penalty is a coordinate artefact: the volume of the posterior and its information
+content are invariant, but whether a sampler can move through the space is not.
 
-**And that is why this matters computationally rather than statistically.** The
-information content is unchanged; what changes is whether a sampler can move through
-the space.
+Checked in `scripts/check_sampling.py`: `check_diagonalizing_removes_the_correlation_penalty`.
 
 ## The symmetries
 
 `Roulet` identifies the physical origin. The map
 `(cos theta_JN, phi_JL) -> (-cos theta_JN, phi_JL + pi)` inverts the propagation
-direction in the binary's frame: **observing the system from the antipodal
-direction.** For a precessing quadrupole this reverses the handedness of the wave,
-which **coaligned detectors cannot distinguish.**
+direction in the binary's frame, observing the system from the antipodal
+direction. For a precessing quadrupole this reverses the handedness of the wave,
+which coaligned detectors cannot distinguish.
 
-The symmetry is *approximate* because the Earth's curvature means the detectors are
+The symmetry is approximate because the Earth's curvature means the detectors are
 not perfectly coaligned, so the arrival phase at a second detector carries some
-information. **Virgo breaks it**: a signal loud in Virgo and one LIGO detector
-typically has a unimodal posterior in these variables.
-
-**So multimodality here is a statement about detector geometry, not about the
-source.** The same event in a different network is not multimodal.
+information. Virgo breaks it: a signal loud in Virgo and one LIGO detector
+typically has a unimodal posterior in these variables. The multimodality is thus a
+property of detector geometry, not of the source; the same event in a different
+network is not multimodal.
 
 ## The folding algorithm
 
@@ -88,48 +84,48 @@ Ptilde(thetatilde)  =  sum_(i=1)^(2^N)  P( sigma_i(thetatilde) )
 sample that, then **unfold**: assign each folded sample `thetatilde_j` to one branch
 `sigma_i(thetatilde_j)` with probability proportional to `P(sigma_i(thetatilde_j))`.
 
-**The reconstruction is exact.** **[verified]** by simulation: folding a deliberately
+The reconstruction is exact. By simulation, folding a deliberately
 multimodal distribution, sampling the unimodal fold, and unfolding reproduces the
 original distribution to within Monte Carlo error, and the recovered mode weights
-match the true ones. **This is not an approximation that trades accuracy for speed.**
+match the true ones.
 
 Two consequences:
 
-- **The mode count falls by up to `2^N = 16`**, **[verified]** as an exact factor when
+- **The mode count falls by up to `2^N = 16`**, as an exact factor when
   the symmetry is exact and a reduction when it is approximate.
 - **The cost does not rise by `2^N`.** The folded parameters are extrinsic, so the
   expensive waveform is computed once and reused; only the antenna factors are
   recomputed per branch.
 
-**Crucially the folding does not require the symmetry to be exact.** It sums the
+The folding does not require the symmetry to be exact. It sums the
 actual posterior over the branches, so an approximate symmetry folds to a nearly
 unimodal distribution and the unfolding still reconstructs `P` exactly.
 
+Checked in `scripts/check_sampling.py`: `check_folding_reconstruction_is_exact`, `check_folding_reduces_the_mode_count`, `check_folding_cost_is_not_two_to_the_n`.
+
 ## Why this changes results, not just runtime
 
-`Roulet` benchmarks against nested sampling in the standard coordinates: **only the
-run with 16384 live points found all the modes, and even it undersampled one.**
+`Roulet` benchmarks against nested sampling in the standard coordinates: only the
+run with 16384 live points found all the modes, and even it undersampled one.
 Every run using the new coordinates and folding found all modes, at every live-point
 count.
 
-**A missing mode is not a slow answer, it is a wrong one**, and it is invisible from
-inside a single run. This is the concrete failure that
-`posterior_sampling_and_calibration.md`'s "compare independent samplers" advice is
-meant to catch, and it shows the advice is not sufficient: two samplers in the same
-bad coordinates can miss the same mode.
+A missing mode gives a wrong answer, not a slow one, and it is invisible from
+inside a single run. `posterior_sampling_and_calibration.md`'s
+"compare independent samplers" advice is meant to catch this, but it is not sufficient: two samplers in
+the same bad coordinates can miss the same mode.
+
+Checked in `scripts/check_sampling.py`: `check_missing_a_mode_is_a_wrong_answer_not_a_slow_one`.
 
 ## A new observable
 
 One coordinate introduced, the modified spin azimuth `phihat_JL`, describes the
 azimuth of the orbital angular momentum about the total angular momentum, and is
-**measured remarkably well in several GWTC-3 events.** `Roulet` suggests it is a
+measured well in several GWTC-3 events. `Roulet` suggests it is a
 sensitive indicator of orbital precession, hence of spin-orbit misalignment, which
 bears on the formation-channel question in
-`skills/knowledge/08_black_hole_astrophysics/formation_channels.md`.
-
-**Choosing better coordinates surfaced a measurable quantity that was previously
-spread across correlated ones.** That is the strongest argument in the paper for
-taking parametrization seriously.
+`skills/knowledge/08_black_hole_astrophysics/formation_channels.md`. The better
+coordinates surfaced a measurable quantity previously spread across correlated ones.
 
 ## Assumptions and domain of validity
 
@@ -147,18 +143,13 @@ taking parametrization seriously.
 
 ## Failure modes
 
-1. **Treating multimodality as sampler noise.** It has a known cause and an exact
-   remedy.
-2. **Concluding a degeneracy means lost information.** The Fisher volume is
-   coordinate independent; only the sampler's difficulty is not.
-3. **Assuming agreement between two samplers proves convergence.** In the same poor
-   coordinates both can miss the same mode.
+1. **Treating multimodality as sampler noise.** It has a known cause and an exact remedy.
+2. **Concluding a degeneracy means lost information.** The Fisher volume is coordinate independent; only the sampler's difficulty is not.
+3. **Assuming agreement between two samplers proves convergence.** In the same poor coordinates both can miss the same mode.
 4. **Changing coordinates without a unit Jacobian and reusing the prior.**
 5. **Expecting folding to find modes outside the assumed symmetry group.**
-6. **Carrying these symmetries to a different detector network** without rechecking;
-   they are geometry dependent.
-7. **Reporting a spin azimuth without stating the convention.** It is a new
-   coordinate, and conventions are not yet standard.
+6. **Carrying these symmetries to a different detector network** without rechecking; they are geometry dependent.
+7. **Reporting a spin azimuth without stating the convention.** It is a new coordinate, and conventions are not yet standard.
 
 ## Boundary of this source
 
@@ -173,4 +164,4 @@ established.
 Roulet, J., Olsen, S., Mushkin, J., Islam, T., Venumadhav, T., Zackay, B. and
 Zaldarriaga, M. (2022). "Removing degeneracy and multimodality in gravitational wave
 source parameters." *Phys. Rev. D* **106**, 123015. arXiv:2207.03508.
-**Open access.** The `cogwheel` package implements the methods.
+Open access. The `cogwheel` package implements the methods.

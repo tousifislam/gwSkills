@@ -17,10 +17,9 @@ checks:
 ## Purpose
 
 `skills/knowledge/01_fundamentals/geometric_optics_regime.md` names "gravitational lensing
-of waves" and "wave-optics diffraction" as outside its source. This file covers
-both, and records the one thing that makes lensing of gravitational waves a
-different subject from lensing of light: **detectors measure the phase, so a lensed
-gravitational wave is not merely delayed and magnified, it is reshaped.**
+of waves" and "wave-optics diffraction" as outside its source; both are covered
+here. Detectors measure the phase, so a lensed gravitational wave is delayed,
+magnified and reshaped by the Morse phase, Eq. (6.3.31).
 
 ## The polarization is not lensed
 
@@ -30,22 +29,21 @@ For a weak-field static mass density the only non-zero Riemann components are
 Rbar_(j0k0) = -Rbar_(j00k) = grad_j grad_k Phi
 ```
 
-and **these do not couple to a transverse-traceless `h_ij`.** So the Riemann term
-that acts as a mass in `short_wave_expansion.md` drops out, and what remains is the
-d'Alembertian alone.
+and these do not couple to a transverse-traceless `h_ij`. The Riemann term
+that acts as a mass in `short_wave_expansion.md` drops out, and the
+d'Alembertian alone remains.
 
 Estimating the rest, with `Phi ~ r_Sch/r` so `Gamma ~ dPhi ~ r_Sch/r^2` and `Gamma^2`
 negligible far from the lens, `EvdM` Eq. (6.3.9) leaves corrections of order
-`Phi / L_B`. **The trajectory is slightly deflected and the polarization slightly
-rotated, and nothing else happens to the tensor structure.**
+`Phi / L_B`: the trajectory is slightly deflected and the polarization slightly
+rotated, with no other change to the tensor structure.
 
-**So gravitational-wave lensing reduces to a scalar wave problem.** There is no
-birefringence and no polarization conversion in General Relativity. **Any observed
-polarization mixing would be new physics, not lensing** - which makes this a null
-prediction worth stating rather than an approximation to be improved.
+Gravitational-wave lensing therefore reduces to a scalar wave problem, with no
+birefringence and no polarization conversion in General Relativity. Observed
+polarization mixing would be new physics, not lensing.
 
-Note that `EvdM` deliberately does **not** assume `lambdabar << L_B` here. That is
-the point of the chapter: the wavelength can be comparable to the lens scale.
+`EvdM` does not assume `lambdabar << L_B` here: the wavelength can be comparable to
+the lens scale.
 
 ## Geometric optics: images, magnifications, Morse phases
 
@@ -66,86 +64,83 @@ with magnification `mu_j = 1/det(T_ab)` from the Hessian of the time delay, and 
 | 1 | II | saddle |
 | 2 | III | maximum |
 
-The Morse phase exists because the stationary phase approximation keeps the
-**quadratic** term, so the *signature* of the Hessian, not just its determinant,
-enters the Gaussian integral.
+The stationary phase approximation keeps the quadratic term, so the *signature* of
+the Hessian, not just its determinant, enters the Gaussian integral and produces
+the Morse phase.
 
-## Why this matters, and only for waves you can hear
+## The Morse phase is observable only in coherent detection
 
 An electromagnetic telescope measures intensity, `|F|^2`, in which the Morse phase
-cancels identically. **A gravitational-wave detector measures `h(t)` coherently, so
-the Morse phase is an observable.** And it is not a time shift:
+cancels identically. A gravitational-wave detector measures `h(t)` coherently, so
+the Morse phase is an observable, and it is not a time shift:
 
-- **Type III, `n = 2`:** the image is `-1` times the original. **[verified]**
-  A sign flip, degenerate with a polarization or phase convention.
+- **Type III, `n = 2`:** the image is `-1` times the original, a sign flip
+  degenerate with a polarization or phase convention.
 - **Type II, `n = 1`:** multiplying positive frequencies by `-i` and negative by
-  `+i` **is the Hilbert transform.** The type II image is the **Hilbert transform**
-  of the type I waveform, **[verified]** numerically against `scipy.signal.hilbert`.
+  `+i` is the Hilbert transform. The type II image is the Hilbert transform
+  of the type I waveform, checked numerically against `scipy.signal.hilbert`.
+
+Checked in `scripts/check_propagation.py`: `check_type_three_image_is_a_sign_flip`, `check_type_two_image_is_a_hilbert_transform`, `check_morse_phase_is_invisible_in_intensity`, `check_morse_phase_is_not_a_time_delay`.
 
 ### But whether it is *measurable* depends on the modes present
 
 A shift of the coalescence phase by `dphi` enters mode `m` as `m dphi`, whereas a
-Morse phase shifts **every** mode by the same `n pi/2`. So:
+Morse phase shifts every mode by the same `n pi/2`:
 
 - **Quadrupole only.** `2 dphi = n pi/2` always has a solution, `dphi = n pi/4`.
-  **The Morse phase is exactly degenerate with the coalescence phase and cannot be
-  measured** **[verified]**.
+  The Morse phase is exactly degenerate with the coalescence phase and cannot be
+  measured.
 - **With a second mode present**, `2 dphi` and `3 dphi` must both equal `n pi/2`,
-  which forces `dphi = 0` and `n = 0` or `4`. **No Morse phase with `n = 1, 2, 3` is
-  absorbable** **[verified]**.
+  which forces `dphi = 0` and `n = 0` or `4`. No Morse phase with `n = 1, 2, 3` is
+  absorbable.
 
-**So higher-order modes are what make the Morse phase observable.** For a
-narrowband or quadrupole-only signal the Hilbert transform is close to a time and
-phase shift, and the statement that a type II image is "a different waveform" is
-true of the mathematics but not yet of the measurement. **The observable is the
-inconsistency between modes**, not the shape of any one of them. This is a sharper
-claim than `EvdM` makes, and it is derived here.
+Higher-order modes make the Morse phase observable. For a narrowband or
+quadrupole-only signal the Hilbert transform is close to a time and phase shift,
+and a type II image is "a different waveform" in the mathematics but not yet in the
+measurement. The observable is the inconsistency between modes, not the shape of
+any one of them. Derived here, not in `EvdM`.
+
+Checked in `scripts/check_propagation.py`: `check_morse_phase_is_absorbable_only_without_higher_modes`.
 
 ## Beyond geometric optics
 
 The stationary phase approximation requires the phase to oscillate rapidly, that is
-`lambdabar` small against the lens scale. **Gravitational wavelengths are
-astrophysical**, so this fails far more readily than for light, and the amplification
+`lambdabar` small against the lens scale. Gravitational wavelengths are
+astrophysical, so this fails far more readily than for light, and the amplification
 factor must be evaluated as the full diffraction integral. `EvdM` notes that
 geometric optics is contained in the stationary phase approximation as a limit, and
 that there are configurations where the two differ.
 
-**In the geometric-optics limit the magnification diverges as the impact parameter
-goes to zero.** `EvdM` is explicit that this divergence is an artefact: it is cut
-off by the wavelength or by the source size, whichever is larger. **A finite
-wavelength regulates the caustic**, which is a wave-optics statement with no
-geometric-optics analogue.
+In the geometric-optics limit the magnification diverges as the impact parameter
+goes to zero. `EvdM` states that this divergence is an artefact, cut off by the
+wavelength or by the source size, whichever is larger. The finite wavelength
+regulating the caustic has no geometric-optics analogue.
 
 `EvdM` also observes that total magnification is not a very informative observable,
-since it is degenerate with distance, whereas **the time variability of the
-magnification depends more directly on the source-lens configuration.**
+since it is degenerate with distance, whereas the time variability of the
+magnification depends more directly on the source-lens configuration.
+
+Checked in `scripts/check_propagation.py`: `check_magnification_diverges_at_zero_impact_parameter`.
 
 ## Assumptions and domain of validity
 
 1. **Weak-field, static lens**, `Phi << 1`, with `Gamma^2` and `dGamma` dropped.
 2. **Thin lens**, implicit in writing a two-dimensional time-delay surface.
-3. **The stationary phase results require `lambdabar` small against the lens scale.**
-   This is exactly what gravitational waves often violate.
+3. **The stationary phase results require `lambdabar` small against the lens scale**,
+   which gravitational waves often violate.
 4. **The magnification `mu = 1/det(T)` is a geometric-optics quantity** and diverges
    at caustics, where it must be replaced by a wave calculation.
 5. **General Relativity**, for the statement that polarization is not mixed.
 
 ## Failure modes
 
-1. **Using `|F|` alone.** The Morse phase is the part electromagnetic lensing throws
-   away and gravitational-wave astronomy can keep.
-2. **Treating a type II image as a delayed copy.** It is the Hilbert transform, and
-   a matched filter built from unlensed templates will lose signal-to-noise on it.
-3. **Trusting a diverging magnification near a caustic.** It is regulated by the
-   wavelength or the source size.
-4. **Applying the stationary phase approximation at low frequency**, where the
-   diffraction integral is required.
-5. **Inferring a biased `d_L` without allowing for magnification.** A magnified
-   source looks closer, which propagates directly into
-   `cosmological_propagation_and_standard_sirens.md`.
-6. **Expecting lensing to mix `+` and `x`.** It does not.
-7. **Reading the Morse phase as a constant time delay.** A frequency-independent
-   phase shift is not a time shift; only a phase linear in frequency is.
+1. **Using `|F|` alone.** This discards the Morse phase, which a coherent gravitational-wave measurement retains.
+2. **Treating a type II image as a delayed copy.** It is the Hilbert transform, and a matched filter built from unlensed templates will lose signal-to-noise on it.
+3. **Trusting a diverging magnification near a caustic.** It is regulated by the wavelength or the source size.
+4. **Applying the stationary phase approximation at low frequency**, where the diffraction integral is required.
+5. **Inferring a biased `d_L` without allowing for magnification.** A magnified source looks closer, which propagates directly into `cosmological_propagation_and_standard_sirens.md`.
+6. **Expecting lensing to mix `+` and `x`.** It does not in General Relativity.
+7. **Reading the Morse phase as a constant time delay.** A frequency-independent phase shift is not a time shift; only a phase linear in frequency is.
 
 ## Boundary of this source
 

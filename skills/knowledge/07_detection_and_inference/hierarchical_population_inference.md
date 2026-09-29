@@ -17,46 +17,47 @@ checks:
 ## Purpose
 
 `skills/knowledge/08_black_hole_astrophysics/formation_channels.md` distinguishes channels
-by the mass and spin distributions they predict. Those distributions are measured by
-the machinery here, and **the measurement is dominated by a correction term rather
-than by the data.** This file exists so that term is never dropped.
+by the mass and spin distributions they predict. Those distributions are inferred with
+the hierarchical likelihood of `EvdM` Eq. (7.2.71), whose selection denominator
+`Int dtheta p_pop(theta|lambda) p_det(theta)` must not be dropped.
 
 ## The structure
 
 Given `N_obs` events with per-event posteriors `p(theta|d_i)` from
 `bayesian_parameter_estimation_and_the_fisher_matrix.md`, infer the
-**hyper-parameters** `lambda` of a population model `p_pop(theta|lambda)`. **This is
-hierarchical**: the per-event inference must happen first, and its output is the
-input here.
+**hyper-parameters** `lambda` of a population model `p_pop(theta|lambda)`. The
+inference is hierarchical: the per-event inference happens first, and its output is
+the input here.
 
 Naively, `EvdM` Eq. (7.2.68) is a product of `p_pop(theta_i|lambda)` over events.
-That assumes every event is detected and every parameter measured exactly. **Both
-assumptions fail, and the fixes are different in kind.**
+That assumes every event is detected and every parameter measured exactly. Both
+assumptions fail, and the fixes are different in kind.
 
 ## Selection effects: the denominator
 
 Detectors are not equally sensitive to all sources. Since `rho ~ h` and
-`h ~ M_z^(5/3)/d_L`, **heavy and nearby binaries are easier to see.** Defining
+`h ~ M_z^(5/3)/d_L`, heavy and nearby binaries are easier to see. Defining
 `p_det(theta)` in `[0,1]`, `EvdM` Eq. (7.2.69) becomes
 
 ```
 p({d_i}|lambda)  =  Prod_i  p_pop(theta_i|lambda) / Int dtheta p_pop(theta|lambda) p_det(theta)
 ```
 
-**The numerator's `p_det(theta_i)` cancels** because a detected event has
-`p_det = 1` by construction. **What survives is the denominator**, and it is the only
-place the selection function appears.
+The numerator's `p_det(theta_i)` cancels because a detected event has
+`p_det = 1` by construction. The denominator is the only place the selection
+function appears.
 
-**That denominator is the entire correction, and omitting it biases every result.**
-**[verified]** by simulation: drawing from a power-law mass distribution, applying a
-detection probability that rises with mass, and fitting **without** the denominator
-recovers a significantly flatter slope than the truth, while including it recovers
-the truth. **The detected population is not the astrophysical population**, and the
-difference is not small.
+Omitting the denominator biases every result. By simulation: drawing from a
+power-law mass distribution, applying a detection probability that rises with mass,
+and fitting without the denominator recovers a significantly flatter slope than the
+truth, while including it recovers the truth. The detected population is not the
+astrophysical population.
 
 `EvdM` notes the practical route: **injections.** Simulated signals added to real
 noise and passed through the real search measure `p_det(theta)` empirically, which is
 why injection campaigns are run alongside every catalogue.
+
+Checked in `scripts/check_inference.py`: `check_ignoring_selection_biases_the_population`.
 
 ## Measurement uncertainty: marginalize, do not point-estimate
 
@@ -74,16 +75,17 @@ p({d_i}|lambda) = Prod_i [ Int dtheta p(theta|d_i) p_pop(theta|lambda) ]
                         / [ Int dtheta p_pop(theta|lambda) p_det(theta) ]
 ```
 
-**Using each event's best-fit point instead of its posterior underestimates the
-population's width**, because the scatter of point estimates already contains
-measurement scatter that then gets attributed to the population. **[verified]** by
-simulation: point estimates recover a broader distribution than the truth, and the
+Using each event's best-fit point instead of its posterior underestimates the
+population's width, because the scatter of point estimates already contains
+measurement scatter that then gets attributed to the population. By
+simulation, point estimates recover a broader distribution than the truth, and the
 inflation grows as measurement error grows.
 
-**So the two corrections push in opposite directions on different quantities.**
-Selection biases the *location* of the inferred distribution toward what is easy to
-detect; ignoring measurement error inflates its *width*. Neither substitutes for the
-other.
+The two corrections push in opposite directions on different quantities. Selection biases the *location* of
+the inferred distribution toward what is easy to detect; ignoring measurement error
+inflates its *width*. Neither substitutes for the other.
+
+Checked in `scripts/check_inference.py`: `check_point_estimates_inflate_the_inferred_width`, `check_the_two_biases_act_on_different_quantities`.
 
 ## Assumptions and domain of validity
 
@@ -102,21 +104,13 @@ other.
 
 ## Failure modes
 
-1. **Omitting the selection denominator.** The single most consequential error: the
-   inferred distribution is the detected one, not the astrophysical one.
+1. **Omitting the selection denominator.** The inferred distribution is then the detected one, not the astrophysical one.
 2. **Using point estimates instead of posteriors.** Inflates the inferred width.
-3. **Forgetting to divide out the per-event sampling prior.** The posteriors were
-   computed under some prior, and reusing them under another double-counts it.
-4. **Trusting the denominator's Monte Carlo without an effective-sample-size check.**
-   A poorly converged integral silently biases everything.
-5. **Interpreting a mass function measured at high redshift without the redshifted
-   mass caveat** from
-   `skills/knowledge/06_propagation_and_cosmology/cosmological_propagation_and_standard_sirens.md`.
-   Distant sources appear heavier; that is redshift, not astrophysics.
-6. **Reporting a population feature whose significance rests on a handful of events
-   near threshold**, where `p_det` is smallest and its uncertainty largest.
-7. **Assuming a flexible model removes the need for the denominator.** It does not;
-   selection acts on the data regardless of the model.
+3. **Forgetting to divide out the per-event sampling prior.** The posteriors were computed under some prior, and reusing them under another double-counts it.
+4. **Trusting the denominator's Monte Carlo without an effective-sample-size check.** A poorly converged integral biases everything.
+5. **Interpreting a mass function measured at high redshift without the redshifted mass caveat** from `skills/knowledge/06_propagation_and_cosmology/cosmological_propagation_and_standard_sirens.md`. Distant sources appear heavier; that is redshift, not astrophysics.
+6. **Reporting a population feature whose significance rests on a handful of events near threshold**, where `p_det` is smallest and its uncertainty largest.
+7. **Assuming a flexible model removes the need for the denominator.** It does not; selection acts on the data regardless of the model.
 
 ## Boundary of this source
 
