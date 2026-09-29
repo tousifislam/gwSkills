@@ -30,7 +30,8 @@ f    = omega_R / (2 pi) = 1.207 kHz  (10 M_sun / M)
 tau  = 1 / |omega_I|    = 0.5537 ms  (M / 10 M_sun)
 ```
 
-**[verified]**: `1.2075 kHz` and `0.5534 ms`.
+`scripts/check_quasinormal_modes.py` reproduces both. The rounded `omega_I = 0.0890` above
+gives `0.5534 ms`; the unrounded `0.08896` gives `0.5537 ms`.
 
 **Both scale simply**: the frequency as `1/M` and the damping time as `M`. A
 `60 M_sun` remnant rings at about `200 Hz` with `tau ~ 3.3 ms`, which is why
