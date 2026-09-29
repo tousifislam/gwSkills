@@ -25,7 +25,7 @@ attachments instead.
 | `requires` edges declared | 562 |
 | `used_by` edges declared | 140 |
 | **Dependency edges, union** | **599** |
-| `[[wiki-link]]` references in prose | 456 |
+| `[[wiki-link]]` references in prose | 457 |
 | Software attachments | 142 |
 | Packages mapped | 112 |
 

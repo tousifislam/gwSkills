@@ -53,9 +53,8 @@ improved, in both quantities:**
 | 16 | `4.94` | `2.50` | **`2.0x`** | `6.45` | `2.14` | **`3.0x`** |
 
 Measured where the greedy basis has converged, so this is amplification and not basis
-error. **[verified]** also that the node set minimizing `Lambda_n` differs from the one
-minimizing the condition number at nearly every size, which is the ambiguity made
-concrete.
+error. The node set minimizing `Lambda_n` also differs from the one minimizing the
+condition number at nearly every size.
 
 **Why it costs something.** The conditioning is not decorative if the parametric fit is
 performed **at the nodes**, which is the natural implementation. Fit error then reaches
