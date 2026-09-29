@@ -18,12 +18,12 @@ checks:
 
 ## Purpose
 
-`black_hole_spectroscopy.md` treats quasinormal frequencies as a fingerprint to be
-measured. This file records the strongest known objection to that programme, and
-its resolution. **A tiny, distant deformation of the potential changes the
-quasinormal spectrum completely.** If that were the end of the story, spectroscopy
-would be hopeless. It is not, and understanding why is what separates a robust
-ringdown claim from a fragile one.
+A small, distant deformation of the potential changes the quasinormal spectrum
+completely, `CG` Eq. (3.3.25), yet the prompt ringdown still rings at the vacuum
+frequency, because it is a local process at the light ring. Echoes separate from it
+for a bump at `a >~ 7.79 M`. `black_hole_spectroscopy.md` treats quasinormal
+frequencies as a fingerprint to be measured; this is the strongest known objection
+to that programme, and its resolution.
 
 ## The instability
 
@@ -33,38 +33,33 @@ Deform the potential by an arbitrarily small bump far away, `CG` Eq. (3.3.25):
 V_eps = V_2^- + eps V_bump
 ```
 
-The bump is meant to mimic matter, a shell of gas, stars or dust, far from the hole.
-Together with the light-ring peak it forms a **cavity**. **The quasinormal spectrum
-of the deformed system bears no resemblance to the vacuum spectrum**: the
-longest-lived modes are now cavity modes with `Re(omega) ~ 1/a` for a bump at
-distance `a`, and damping *lower* than the vacuum fundamental. Since `a` can be
-made large, the new fundamental frequency can be made arbitrarily far from the
-Schwarzschild value by an arbitrarily small bump.
-
-**This is a genuine instability of the spectrum, not a numerical artefact.**
+The bump mimics matter, a shell of gas, stars or dust, far from the hole. Together
+with the light-ring peak it forms a **cavity**. The quasinormal spectrum of the
+deformed system bears no resemblance to the vacuum spectrum: the longest-lived modes
+are now cavity modes with `Re(omega) ~ 1/a` for a bump at distance `a`, and damping
+lower than the vacuum fundamental. Since `a` can be made large, the new fundamental
+frequency can be made arbitrarily far from the Schwarzschild value by an arbitrarily
+small bump. The instability is physical, not a numerical artefact.
 
 ## The resolution: the early signal is a local process
 
-`CG`'s argument is the important part, and it is a causality argument.
+`CG`'s resolution is a causality argument. When a source crosses the light ring it
+excites radiation there. This local relaxation cannot yet be causally influenced by a
+bump at distance `a`, so the prompt signal rings at the vacuum Schwarzschild quasinormal
+frequency, even though that frequency plays no role in the spectrum of the full
+system.
 
-When a source crosses the light ring it excites radiation there. That is **a local
-relaxation**, and it **cannot yet have known that a bump exists at distance `a`.**
-So the prompt signal rings at the **vacuum** Schwarzschild quasinormal frequency,
-**even though that frequency plays no role whatever in the spectrum of the full
-system.**
+The light-ring burst has high frequency, `Omega_LR ~ 1/M`, much larger than the
+cavity scale `1/a`, so it tunnels straight out. The low-frequency remnant is
+reflected by the bump, returns to the light ring, is partly reflected again, and a
+fraction escapes each round trip: these are the echoes. Only at very late times do
+the true modes of the full system appear.
 
-What happens next: the light-ring burst has high frequency, `Omega_LR ~ 1/M`, much
-larger than the cavity scale `1/a`, so it **tunnels straight out**. The
-low-frequency remnant is reflected by the bump, returns to the light ring, is
-partly reflected again, and a fraction escapes each round trip. **Those are the
-echoes.** Only at very late times do the true modes of the full system appear.
-
-**So the spectrum is unstable and the observable early signal is stable.** They are
-not in conflict, they are answers to different questions: the spectrum is a
-statement about `t -> infinity`, the prompt ringdown about a local process at
+The spectrum is unstable and the observable early signal is stable; the spectrum is
+a statement about `t -> infinity`, the prompt ringdown about a local process at
 `t ~ M`. `CG`'s analogy is a guitar struck in a concert hall: the string modes
-describe the attack, the room modes the late reverberation, and asking which is
-"the" spectrum is asking the wrong question.
+describe the attack, the room modes the late reverberation, and neither is "the"
+spectrum.
 
 ## When are the two phases separable
 
@@ -76,9 +71,11 @@ delay `2a`, `CG` Eq. (3.3.26):
 a  >~  (9 sqrt(3) / 2) M  =  7.79 M
 ```
 
-**[verified]** from the Lyapunov exponent of
-`light_ring_and_the_eikonal_correspondence.md`, not transcribed. **Below that
-separation the prompt ringdown and the echoes overlap and cannot be told apart.**
+This bound is derived from the Lyapunov exponent of
+`light_ring_and_the_eikonal_correspondence.md`. Below that separation the prompt
+ringdown and the echoes overlap and cannot be told apart.
+
+Checked in `scripts/check_response.py`: `check_echo_condition`.
 
 ## The cavity mode, and a dimensional slip
 
@@ -97,33 +94,34 @@ Reading that as `A ~ A_0 e^(Im(omega) t)` with `omega ~ 1/a` gives
 omega_QNM  ~  1/a  -  i 8 M^2 / a^3
 ```
 
-**`CG` prints `- i 8M/a^3`, which is dimensionally impossible**: in geometric units
-`M/a^3` has dimension `1/length^2`, not `1/length`. The correct power is `M^2`.
-**[verified]** by carrying the algebra through and by dimensional analysis. See
-`references/sources.md`. The physics is unaffected: **damping falls as `a^-3`, so a
-larger cavity traps longer**, which is the instability restated.
+`CG` prints `- i 8M/a^3`, which is dimensionally impossible: in geometric units
+`M/a^3` has dimension `1/length^2`, not `1/length`. The correct power is `M^2`,
+from carrying the algebra through and from dimensional analysis; see
+`references/sources.md`. The physics is unaffected: damping falls as `a^-3`, so a
+larger cavity traps longer.
 
-**The `16 (M omega)^2` is the horizon area in disguise.** The low-frequency `l = 0`
+The `16 (M omega)^2` is the horizon area rescaled. The low-frequency `l = 0`
 greybody factor is `A_H omega^2 / pi`, and with `A_H = 16 pi M^2` from
-`irreducible_mass_and_energy_extraction.md` that is exactly `16 (M omega)^2`
-**[verified]**. **The leak rate out of the cavity is set by the horizon area**, which
-is the one place the horizon enters this whole discussion.
+`irreducible_mass_and_energy_extraction.md` that is exactly `16 (M omega)^2`. The
+leak rate out of the cavity is set by the horizon area, the only place the horizon
+enters this discussion.
+
+Checked in `scripts/check_response.py`: `check_cavity_damping_power_of_mass`, `check_cavity_traps_longer_when_larger`, `check_greybody_factor_is_the_horizon_area`.
 
 ## Near-horizon structure: the same argument, inverted
 
-`CG` notes the analysis applies unchanged to a bump placed *close* to the hole,
+`CG` notes the analysis applies unchanged to a bump placed close to the hole,
 
 ```
 r_bump = 2M (2 + eps)
 ```
 
 which models a horizonless object whose surface sits just outside where the horizon
-would be. **This is why echoes are a horizon test and the ringdown is not.** The
-prompt ringdown comes from the light ring at `3M` and is identical for any object
-with the same light ring; the echoes come from whatever sits at `2M`, and their
-delay measures how close to the horizon the reflecting surface is. **Absence of
-echoes constrains the surface; presence of a normal ringdown constrains nothing
-about it.**
+would be. Echoes therefore test for a horizon and the ringdown does not. The prompt
+ringdown comes from the light ring at `3M` and is identical for any object with the
+same light ring; the echoes come from whatever sits at `2M`, and their delay
+measures how close to the horizon the reflecting surface is. Absence of echoes
+constrains the surface; a normal ringdown constrains nothing about it.
 
 ## Assumptions and domain of validity
 
@@ -135,8 +133,8 @@ about it.**
 3. **The cavity estimate assumes strong reflection** and `M/a << 1`, so that the
    low-frequency absorption formula applies.
 4. **Linear perturbation theory** throughout, on a static background.
-5. The matter is modelled as a change to the potential with **no back-reaction on
-   the geometry**; the honest treatment is the strong-field problem in `CG` Sec. 4.8.
+5. **No back-reaction on the geometry.** The matter is modelled as a change to the
+   potential; the full treatment is the strong-field problem in `CG` Sec. 4.8.
 
 ## Failure modes
 
@@ -146,13 +144,13 @@ about it.**
    and any analysis extending to late times.
 3. **Quoting `omega ~ 1/a - i 8M/a^3`.** The damping is `8M^2/a^3`.
 4. **Expecting resolvable echoes for a nearby bump.** They need `a >~ 7.8 M`.
-5. **Claiming a ringdown detection excludes an exotic compact object.** It cannot:
-   the prompt signal is a light-ring process. Echo searches are the relevant test.
-6. **Treating a measured deviation from the Kerr spectrum as new physics** without
-   bounding the environment. This is the same warning as in
-   `skills/knowledge/05_environmental_effects/environmental_dephasing.md`, arriving from
-   the ringdown rather than the inspiral.
-7. **Assuming the cavity mode has a lower quality factor.** It has a *higher* one:
+5. **Claiming a ringdown detection excludes an exotic compact object.** The prompt
+   signal is a light-ring process; echo searches are the relevant test.
+6. **Treating a measured deviation from the Kerr spectrum as new physics without
+   bounding the environment.** This is the same warning as
+   `skills/knowledge/05_environmental_effects/environmental_dephasing.md`, from the
+   ringdown rather than the inspiral.
+7. **Assuming the cavity mode has a lower quality factor.** It has a higher one:
    longer lived, and lower frequency.
 
 ## Boundary of this source
@@ -168,5 +166,5 @@ here.
 
 Cardoso, V., Biswas, S. and Sarkar, S. (2025). "The Physics of Black Holes and
 Their Environments: Consequences for Gravitational Wave Science."
-arXiv:2511.14841. **Open access.** Secs. 3.3, 3.3.1, 3.3.2,
+arXiv:2511.14841. Open access. Secs. 3.3, 3.3.1, 3.3.2,
 Eqs. (3.3.25)-(3.3.28).

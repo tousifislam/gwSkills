@@ -13,18 +13,18 @@ checks: scripts/check_quasinormal_modes.py
 
 ## Purpose
 
-The spectrum of the object every binary merger leaves behind, and the sign
-convention that `BCS` itself calls "a source of some confusion".
+Rotation splits the Kerr QNM spectrum by `m`, non-linearly at high spin, and every
+mode has a mirror partner at `-conj(omega)`, the convention `BCS` calls
+"a source of some confusion".
 
 ## Rotation splits the spectrum
 
-**Rotation acts like a magnetic field on atomic energy levels, causing a
-Zeeman-like splitting of the QNM frequencies by `m`.** [`BCS` Sec. 5.3] At `a = 0`
-all `m` are degenerate; as `a/M` grows, `m > 0` (co-rotating) modes move up in
-frequency and `m < 0` (counter-rotating) modes move down.
+Rotation acts like a magnetic field on atomic energy levels, causing a Zeeman-like
+splitting of the QNM frequencies by `m` [`BCS` Sec. 5.3]. At `a = 0` all `m` are
+degenerate; as `a/M` grows, `m > 0` (co-rotating) modes move up in frequency and
+`m < 0` (counter-rotating) modes move down.
 
 Measured for the fundamental `l = 2` gravitational mode, `M omega_R`:
-**[verified]**
 
 | `a/M` | `m=-2` | `m=-1` | `m=0` | `m=+1` | `m=+2` |
 |---|---|---|---|---|---|
@@ -35,15 +35,17 @@ Measured for the fundamental `l = 2` gravitational mode, `M omega_R`:
 | 0.99 | 0.292 | 0.344 | 0.424 | 0.573 | 0.871 |
 
 For low overtones and small `a/M` the splitting is roughly proportional to `m`, as
-`BCS` notes intuition suggests. **It is strongly non-linear at high spin**: from
+`BCS` notes intuition suggests. At high spin it is strongly non-linear: from
 `a = 0` to `a = 0.99` the `m = +2` frequency more than doubles while `m = -2`
-barely moves. That asymmetry is what makes the fundamental mode a sensitive spin
+barely moves. This asymmetry makes the fundamental mode a sensitive spin
 measurement.
+
+Checked in `scripts/check_quasinormal_modes.py`: `check_zeeman_splitting`.
 
 ## The mirror-mode trap
 
-The angular problem is the spin-weighted **spheroidal** harmonic equation, and for
-`a omega != 0` there is **no closed form** for the separation constant or the
+The angular problem is the spin-weighted spheroidal harmonic equation, and for
+`a omega != 0` there is no closed form for the separation constant or the
 harmonics. The eigenvalues obey symmetries [`BCS` Sec. 5.3]:
 
 ```
@@ -53,33 +55,35 @@ harmonics. The eigenvalues obey symmetries [`BCS` Sec. 5.3]:
       m -> -m,  omega -> -conj(omega),  sA_lm -> conj(sA_l,-m)
 ```
 
-`BCS` says outright that **"these symmetries are usually a source of some
-confusion"**, and gives a worked numerical example at `a = 0.6 M`, `s = -2`:
+`BCS` writes that "these symmetries are usually a source of some confusion", and
+gives a worked numerical example at `a = 0.6 M`, `s = -2`:
 
 ```
 M omega_22  = +0.49404 - 0.08376 i    M omega_2,-2 = -0.49404 - 0.08376 i   [Eq. (94)]
 M omega_22  = -0.31678 - 0.08889 i    M omega_2,-2 = +0.31678 - 0.08889 i   [Eq. (95)]
 ```
 
-**Every mode comes in a pair, at `omega` and at `-conj(omega)`.** Which member a
-code reports is a convention. **[verified]**: the `qnm` package returns
-`+0.49404 - 0.08376 i` for `m = +2` and `+0.31678 - 0.08889 i` for `m = -2`, that
-is it always returns the **positive-real-part** branch. `BCS` Eq. (95)'s "`omega_22`"
-is the mirror of that, `-conj` of the `m = -2` value. **[verified]** to `2e-5`.
+Every mode comes in a pair, at `omega` and at `-conj(omega)`, and which member a
+code reports is a convention. The `qnm` package returns `+0.49404 - 0.08376 i` for
+`m = +2` and `+0.31678 - 0.08889 i` for `m = -2`: it always returns the
+positive-real-part branch. `BCS` Eq. (95)'s "`omega_22`" is the mirror of that,
+`-conj` of the `m = -2` value, to `2e-5`.
 
 `BCS` explains the practice: "it is customary to plot only the positive-frequency
 part of the spectrum", since the symmetries supply the rest.
 
-**So a `m = -2` frequency from one source and a `m = +2` frequency from another may
-differ by a conjugation and a sign, and both are correct.** Before combining
+A `m = -2` frequency from one source and a `m = +2` frequency from another may
+therefore differ by a conjugation and a sign, and both are correct. Before combining
 frequencies from two codes, check which branch each returns. This is the layer 04
 analogue of the polarization-angle problem in layer 01.
 
+Checked in `scripts/check_quasinormal_modes.py`: `check_mirror_mode_relation`.
+
 ## Independent codes agree
 
-**[verified]** LALSimulation's `SimIMREOBGenerateQNMFreqV2fromFinal` and the `qnm`
-package agree on the `(2,2,0)` frequency and damping time to better than `1e-6`
-relative, across `a/M = 0` to `0.9`, for a `60 M_sun` remnant:
+LALSimulation's `SimIMREOBGenerateQNMFreqV2fromFinal` and the `qnm` package agree
+on the `(2,2,0)` frequency and damping time to better than `1e-6` relative, across
+`a/M = 0` to `0.9`, for a `60 M_sun` remnant:
 
 | `a/M` | `f` (Hz) | `tau` (ms) |
 |---|---|---|
@@ -88,10 +92,10 @@ relative, across `a/M = 0` to `0.9`, for a `60 M_sun` remnant:
 | 0.6 | 266.06 | 3.528 |
 | 0.9 | 361.69 | 4.556 |
 
-Two implementations using different methods, a fitting formula and Leaver's
-continued fraction, agreeing to six digits. That is the standard of evidence this
-repository asks for, and it means either code can be trusted for the fundamental
-mode.
+The two use different methods, a fitting formula and Leaver's continued fraction,
+and agree to six digits, so either code can be used for the fundamental mode.
+
+Checked in `scripts/check_quasinormal_modes.py`: `check_two_codes_agree`.
 
 ## Failure modes
 
@@ -99,14 +103,14 @@ mode.
    differ by `omega -> -conj(omega)`.
 2. **Assuming the splitting is linear in `m`.** It is only for small `a/M` and low
    overtone.
-3. **Using `a` as dimensionless.** `BCS` defines `a = J/M` in `[0, M]`, so it
+3. **Using `a` as dimensionless.** `BCS` defines `a = J/M` in `[0, M]`, which
    carries units of mass; the dimensionless spin is `a/M` or `chi`.
 4. **Expecting closed-form spheroidal harmonics.** There are none for
    `a omega != 0`; the angular and radial problems are coupled and must be solved
    together.
-5. **Assuming spherical harmonics diagonalise the Kerr problem.** They do not;
-   spheroidal harmonics do, and the two differ at nonzero spin, so a
-   spherical-harmonic mode decomposition of a Kerr ringdown mixes spheroidal modes.
+5. **Assuming spherical harmonics diagonalise the Kerr problem.** Spheroidal
+   harmonics do, and the two differ at nonzero spin, so a spherical-harmonic mode
+   decomposition of a Kerr ringdown mixes spheroidal modes.
 6. **Reading `m` as the azimuthal index of a spherical harmonic mode of the
    waveform.** They coincide only at `a = 0`.
 
@@ -115,8 +119,7 @@ mode.
 `BCS` also covers the exceptional overtone `n = 6` that fails to approach the
 superradiant critical frequency, the highly damped Kerr regime, and Kerr-Newman.
 The mapping between spheroidal QNMs and the spherical-harmonic modes a waveform
-model reports, which is where mode mixing enters, is not covered here and is a real
-gap.
+model reports, which is where mode mixing enters, is not covered here.
 
 ## Source
 
