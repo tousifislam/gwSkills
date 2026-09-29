@@ -17,22 +17,21 @@ checks: scripts/check_boson_mass.py
 
 ## Question
 
-**Superradiance turns a black hole into a detector for one boson mass. Which one?**
+Superradiance turns a black hole into a detector for one boson mass. Which one?
 
 ## Why it matters
 
-**The answer is fixed by the black hole's mass and nothing else**, which makes this the
-rare case where the reach of an experiment is set by the astrophysics of its sources
-rather than by its sensitivity. It also means the search strategy is a choice of source
-population, not a choice of pipeline.
+The answer is fixed by the black hole's mass alone, so the reach of the experiment is set
+by the astrophysics of its sources rather than by its sensitivity. The search strategy is
+a choice of source population, not of pipeline.
 
 ## The size of the gap
 
-[[superradiance]] establishes the condition: a bosonic field grows when
-`omega < m Omega_H`. The instability is strongest when the field's Compton wavelength is
-comparable to the black hole, that is when the gravitational fine structure constant
+[[superradiance]] gives the condition: a bosonic field grows when `omega < m Omega_H`. The
+instability is strongest when the field's Compton wavelength is comparable to the black
+hole, i.e. when the gravitational fine structure constant
 `alpha = G M mu / (hbar c^3)` is of order one. Solving for the boson mass gives
-`mu ~ hbar c^3 / (G M)`, and evaluating it: **[verified]**
+`mu ~ hbar c^3 / (G M)`:
 
 | black hole | `mu` at `alpha = 1` | reached by |
 |---|---|---|
@@ -42,8 +41,8 @@ comparable to the black hole, that is when the gravitational fine structure cons
 | `1e6` solar masses | `1.3e-16` eV | LISA |
 | `1e8` solar masses | `1.3e-18` eV | LISA, pulsar timing |
 
-**The mass reach and the boson reach are the same statement inverted**, since
-`mu ~ 1/M`. Two consequences follow and neither is usually stated.
+Since `mu ~ 1/M`, the mass reach and the boson reach are the same statement inverted. Two
+consequences follow.
 
 **The instruments do not overlap.** Taking `5` to `100` solar masses for ground-based
 detectors and `1e5` to `1e8` for LISA:
@@ -53,17 +52,19 @@ ground-based    1.3e-12  to  2.7e-11 eV
 LISA            1.3e-18  to  1.3e-15 eV
 ```
 
-**The two ranges are separated by three orders of magnitude with nothing between them**
-**[verified]**, and the gap corresponds exactly to the `1e2` to `1e5` solar mass black
-holes that nothing currently detects. **The boson mass gap and the black hole mass gap are
-the same gap**, which follows immediately from `mu ~ 1/M` and is why no improvement in
+The two ranges are separated by three orders of magnitude, and the gap corresponds to the
+`1e2` to `1e5` solar mass black holes that nothing currently detects. The boson mass gap
+and the black hole mass gap are the same gap, by `mu ~ 1/M`, so no improvement in
 sensitivity at either end can close it.
 
-**A null result is a statement about one decade, not about ultralight bosons.** Because
-`alpha` must be within roughly an order of magnitude of one for the instability to grow
-within a Hubble time and still be observable, **each source population covers about one
-decade in `mu`**. Excluding a decade is a real result and is often reported as though it
-were a general exclusion.
+**A null result constrains one decade.** Because `alpha` must be within roughly an order of
+magnitude of one for the instability to grow within a Hubble time and still be observable,
+each source population covers about one decade in `mu`. Excluding a decade is a real
+result and is often reported as though it were a general exclusion.
+
+Checked in `scripts/check_boson_mass.py`: `check_the_tabulated_masses`,
+`check_the_reach_is_the_inverse_of_the_mass`, `check_the_instruments_do_not_overlap`,
+`check_the_boson_gap_is_the_black_hole_mass_gap`, `check_a_null_result_covers_about_one_decade`.
 
 ## What is established
 
@@ -75,37 +76,37 @@ were a general exclusion.
 ## What is missing
 
 1. **The intermediate range.** `1.3e-15` to `1.3e-12` eV requires black holes of `1e2` to
-   `1e5` solar masses. **This is a decisive argument for a decihertz instrument** and it is
-   rarely made in these terms.
+   `1e5` solar masses. This is an argument for a decihertz instrument that is rarely made
+   in these terms.
 2. **A spin-distribution constraint that accounts for formation.** A cloud spins the black
    hole down, so a deficit of high spins at a particular mass is the signature. It competes
    with astrophysical explanations for the same deficit, and separating them is a
    population problem, not a waveform problem.
 3. **Continuous-wave searches at the cloud's annihilation frequency**, which is set by
-   `mu` and therefore inherits the same one-decade-per-population structure.
+   `mu` and so inherits the same one-decade-per-population structure.
 
 ## Possible routes
 
-- **The spin distribution of observed black holes**, available now, and confounded.
-- **Continuous waves from the cloud**, a direct detection with an unknown source location.
-- **Resonant depletion during an inspiral**, which is a waveform effect and connects this
-  to [[environmental-effects-in-waveforms]].
+- **The spin distribution of observed black holes**: available now, and confounded.
+- **Continuous waves from the cloud**: a direct detection with an unknown source location.
+- **Resonant depletion during an inspiral**: a waveform effect, connecting this to
+  [[environmental-effects-in-waveforms]].
 - **A stochastic background from the population of clouds.**
 
 ## How you would know you succeeded
 
 An exclusion or detection stated as a bound on `mu` over a specified decade, with the
-black hole population that supports it named. Bounds quoted without their supporting mass
-range are not comparable between experiments, and are usually presented as if they were.
+supporting black hole population named. Bounds quoted without their supporting mass range
+are not comparable between experiments.
 
 ## Epistemic status
 
 Ultralight bosons and superradiance are named by the LISA fundamental physics white paper
-[**community-identified-opportunity**]. The `alpha ~ 1` condition is standard. **The
-tabulated boson masses were computed here from `mu = hbar c^3/(G M)`, and the three-order
-gap between the instruments, its coincidence with the black hole mass gap, and the
-one-decade-per-population reading of a null result are derived here.**
+[community-identified-opportunity]. The `alpha ~ 1` condition is standard. Derived here,
+not in the white paper: the tabulated boson masses (from `mu = hbar c^3/(G M)`), the
+three-order gap between the instruments, its coincidence with the black hole mass gap, and
+the one-decade-per-population reading of a null result.
 
 ## Sources
 
-Arun, K. G. *et al.* (2022). arXiv:2205.01597. **Open access.**
+Arun, K. G. *et al.* (2022). arXiv:2205.01597. Open access.

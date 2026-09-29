@@ -17,41 +17,45 @@ checks: scripts/check_environment_degeneracy.py
 
 ## Question
 
-**A gas disc and a modification of gravity both add a term at negative post-Newtonian
-order. What breaks the degeneracy?**
+A gas disc and a modification of gravity both add a term at negative post-Newtonian
+order. What breaks the degeneracy?
 
 ## Why it matters
 
-**The astrophysical measurement and the fundamental-physics measurement are the same
-measurement.** Whichever one you are trying to make, the other is your systematic, and
-the LISA fundamental physics and waveform white papers both name it.
+The astrophysical measurement and the fundamental-physics measurement are the same
+measurement: whichever one you are trying to make, the other is your systematic. The LISA
+fundamental physics and waveform white papers both name it.
 
 ## The size of the gap
 
 [[environmental-dephasing]] establishes the structural result: an environmental
 contribution scaling as `r^gamma` in the radiation-reaction equation enters the phase at
-**`-3 - gamma`** post-Newtonian order. Negative, therefore **strongest at low frequency,
-early in the inspiral**, which is exactly where a long-lived source spends its cycles.
+`-3 - gamma` post-Newtonian order. Negative order means the effect is strongest at low
+frequency, early in the inspiral, where a long-lived source spends its cycles.
 
-**That is why the sensitivity is enormous.** An EMRI accumulates `1e4` to `1e5` orbits in
-band. A dephasing of `1` radian against `1e5` cycles is a fractional phase perturbation of
+An EMRI accumulates `1e4` to `1e5` orbits in band. A dephasing of `1` radian against `1e5`
+cycles is a fractional phase perturbation of
 
 ```
 1 / (2 pi x 1e5)  =  1.6e-6
 ```
 
-**[verified]**. **A binary observed for eight cycles, as GW150914 was, gives `2.0e-2`**,
-so the EMRI is **`1.25e4` times** more sensitive to a small secular perturbation
-**[verified]**. This is a measurement no other observation can make, and it is available
-only because the cycles are there.
+A binary observed for eight cycles, as GW150914 was, gives `2.0e-2`, so the EMRI is
+`1.25e4` times more sensitive to a small secular perturbation. No other observation
+reaches this sensitivity, and it exists only because of the cycle count.
 
-**And the degeneracy is exact in the same limit.** [[parametrized-post-einsteinian-framework]]
+The degeneracy is exact in the same limit. [[parametrized-post-einsteinian-framework]]
 parameterises beyond-GR effects as a power of frequency added to the phase; dipole
 radiation sits at `-1` PN. [[environmental-dephasing]] adds a power of frequency at
-`-3 - gamma` PN. **These are the same functional form.** A single source measures the
+`-3 - gamma` PN. The functional forms are identical, so a single source measures the
 coefficient at a given exponent and cannot say what produced it. The white paper's
 observation that environmental effects might leave a recognisable imprint in the
-eccentricity distribution is a statement that the way out is **not** in the phase.
+eccentricity distribution implies that the way out is not in the phase.
+
+Checked in `scripts/check_environment_degeneracy.py`:
+`check_the_cycle_count_sets_the_sensitivity`, `check_the_emri_advantage_is_the_cycle_ratio`,
+`check_environments_enter_at_negative_pn_order`,
+`check_the_degeneracy_with_a_ppe_term_is_exact`.
 
 ## What is established
 
@@ -64,24 +68,23 @@ eccentricity distribution is a statement that the way out is **not** in the phas
 
 1. **Environmental terms in production waveform models.** The theory gives the exponent;
    no widely used model carries a fitted amplitude at that exponent as a free parameter, so
-   the effect is currently either assumed absent or absorbed into other parameters.
+   the effect is either assumed absent or absorbed into other parameters.
 2. **A tabulation of which `gamma` corresponds to which environment**, with the density
-   normalisation attached, so a measured coefficient becomes a physical statement rather
-   than a number.
+   normalisation attached, so a measured coefficient becomes a physical statement.
 3. **A demonstrated degeneracy breaker.** Three candidates exist and none is established:
    eccentricity evolution, which responds differently to a drag than to a modified flux;
    the population, since gas discs are common around massive black holes and modified
    gravity is not selective; and multiband observation, where the same binary is seen at
    two widely separated frequencies and the exponent is measured rather than assumed.
 
-The third candidate is the strongest and is the least developed. **Measuring the exponent
-requires a long lever arm in frequency, which is precisely what
-[[multiband-binary-evolution]] supplies.**
+The third candidate is the strongest and the least developed. Measuring the exponent
+requires a long lever arm in frequency, which [[multiband-binary-evolution]] supplies
+(`check_a_frequency_lever_arm_is_what_separates_exponents`).
 
 ## Possible routes
 
 - **Fit amplitude and exponent together**, letting the data choose `-3 - gamma`. Expensive
-  in parameters, and the honest formulation.
+  in parameters, and the complete formulation.
 - **Population-level separation**, using the fact that environments correlate with host
   properties and modifications of gravity do not.
 - **Eccentricity as an independent tracer**, following the white paper's own suggestion.
@@ -90,23 +93,23 @@ requires a long lever arm in frequency, which is precisely what
 ## How you would know you succeeded
 
 An analysis that recovers an injected environmental dephasing without biasing a
-simultaneous beyond-GR coefficient, and vice versa, at LISA signal-to-noise. Both
-directions matter and only one is usually tested.
+simultaneous beyond-GR coefficient, and vice versa, at LISA signal-to-noise. Usually only
+one direction is tested.
 
 ## Epistemic status
 
 The white paper's position, that environmental effects are generally negligible in the
 LISA window except in specific circumstances and may show up in the eccentricity
-distribution, is [**community-identified-opportunity**], as is the fundamental physics
-white paper's treatment of dark matter environments. **The `1.6e-6` sensitivity, the
-comparison with an eight-cycle ground-based signal, the factor `1.25e4`, and the argument
-that the exponent degeneracy is broken by a frequency lever arm rather than within one
-band are derived here**; the last is [**agent-generated-hypothesis**].
+distribution, is [community-identified-opportunity], as is the fundamental physics white
+paper's treatment of dark matter environments. Derived here, not in either white paper:
+the `1.6e-6` sensitivity, the comparison with an eight-cycle ground-based signal, and the
+factor `1.25e4`. The argument that the exponent degeneracy is broken by a frequency lever
+arm rather than within one band is [agent-generated-hypothesis].
 
 ## Sources
 
-LISA Consortium Waveform Working Group (2023). arXiv:2311.01300. **Open access.**
+LISA Consortium Waveform Working Group (2023). arXiv:2311.01300. Open access.
 Sec. 2.1.2, Sec. 4.1.4, Sec. 4.2.5.
 
 Arun, K. G. *et al.* (2022). *New Horizons for Fundamental Physics with LISA*.
-arXiv:2205.01597. **Open access.**
+arXiv:2205.01597. Open access.

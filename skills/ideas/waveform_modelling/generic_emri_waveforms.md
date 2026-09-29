@@ -17,42 +17,41 @@ checks: scripts/check_emri_phasing.py
 
 ## Question
 
-**Can accuracy, generality and speed be had at once for a source that spends `1e4` to
-`1e5` orbits in band?**
+Can accuracy, generality and speed be had at once for a source that spends `1e4` to `1e5`
+orbits in band?
 
 ## Why it matters
 
-EMRIs are the reason to want a millihertz detector. **They measure the multipole structure
-of a massive black hole to fractional accuracy `1e-6` to `1e-4`**, which is not approached
-by any other observation of any kind. That precision is the direct consequence of the cycle
-count, and so is the difficulty: **the same `1e5` cycles that make the measurement possible
-make the waveform hard.**
+EMRIs measure the multipole structure of a massive black hole to fractional accuracy
+`1e-6` to `1e-4`, which no other observation approaches. That precision follows from the
+cycle count, and so does the difficulty: the same `1e5` cycles that make the measurement
+possible make the waveform hard.
 
 ## The size of the gap
 
-**The cycle count sets everything.** With `N ~ 1e5` cycles, coherence demands the phase be
-right to much better than a radian across all of them, which is a fractional frequency
-accuracy of `1/(2 pi N) = 1.6e-6` **[verified]**. **The same `1e5` is why the multipole
-measurement reaches `1e-6`.** They are one number seen from two sides, and no model gets
-one without paying for the other.
+With `N ~ 1e5` cycles, coherence demands the phase be right to much better than a radian
+across all of them, a fractional frequency accuracy of `1/(2 pi N) = 1.6e-6`. The same
+`1e5` is why the multipole measurement reaches `1e-6`: one number seen from two sides.
 
-Now the three requirements, and what each costs.
+The three requirements, and what each costs:
 
 | Requirement | Set by | Status |
 |---|---|---|
-| **Generic** in `(a, e, x)` plus secondary spin | astrophysics: EMRIs form eccentric and inclined | 2SF exists for `a = 0, e = 0` only |
-| **Accurate** to `<< 1` rad over `1e5` cycles | the coherence argument above | post-adiabatic suffices, and is incomplete |
-| **Fast** enough to sample | inference, see below | `FastEMRIWaveforms` achieves it, adiabatically |
+| Generic in `(a, e, x)` plus secondary spin | astrophysics: EMRIs form eccentric and inclined | 2SF exists for `a = 0, e = 0` only |
+| Accurate to `<< 1` rad over `1e5` cycles | the coherence argument above | post-adiabatic suffices, and is incomplete |
+| Fast enough to sample | inference, see below | `FastEMRIWaveforms` achieves it, adiabatically |
 
-**Speed is a hard requirement, not a convenience.** A stochastic sampler needs of order
-`1e6` likelihood evaluations for one source. At `0.1` s per waveform that is
-**`1.2` days for a single EMRI** **[verified]**, and the parameter space has enough
-structure that `1e6` is optimistic. The white paper's stated requirement, that waveform
-generation must enable parameter estimation over vast phase spaces, is this arithmetic.
+Speed is a hard requirement. A stochastic sampler needs of order `1e6` likelihood
+evaluations for one source. At `0.1` s per waveform that is `1.2` days for a single EMRI,
+and the parameter space has enough structure that `1e6` is optimistic. The white paper's
+stated requirement, that waveform generation must enable parameter estimation over vast
+phase spaces, is this arithmetic.
 
-**The three requirements are individually met and jointly unmet.** That is the actual
-state of the field, and it is worth stating in that form because it identifies the problem
-as one of combination rather than of any single missing capability.
+The three requirements are individually met and jointly unmet, so the problem is one of
+combination rather than of any single missing capability.
+
+Checked in `scripts/check_emri_phasing.py`: `check_the_leading_phase_is_the_cycle_count`,
+`check_coherence_over_the_cycle_count`, `check_the_sampling_cost_of_one_source`.
 
 ## What is established
 
@@ -65,7 +64,7 @@ as one of combination rather than of any single missing capability.
 
 ## What is missing
 
-**The generic case at post-adiabatic order, evaluable in under a second.** Concretely:
+The generic case at post-adiabatic order, evaluable in under a second:
 
 1. **Amplitudes for generic orbits**, on a grid dense enough to interpolate to `1e-3`
    relative accuracy, in the four dimensions the orbit and the primary spin require.
@@ -77,15 +76,15 @@ as one of combination rather than of any single missing capability.
 
 ## Possible routes
 
-- **Precompute amplitudes, interpolate online.** The established route, and the one that
-  makes the memory footprint rather than the arithmetic the constraint as dimensions grow.
+- **Precompute amplitudes, interpolate online.** The established route, in which the
+  memory footprint rather than the arithmetic becomes the constraint as dimensions grow.
 - **GPU evaluation of the mode sum.** Buys two to three orders of magnitude and does not
   reduce the amount that has to be precomputed.
-- **Reduced-order modelling of the trajectory** rather than the waveform, which is where
-  the sequential cost actually is.
-- **Neural interpolation of amplitudes.** Note the warning
-  [[the-dimensionality-wall-in-surrogate-training]] records from the comparable-mass case:
-  a neural surrogate bought comparable accuracy, not more coverage.
+- **Reduced-order modelling of the trajectory** rather than the waveform, where the
+  sequential cost is.
+- **Neural interpolation of amplitudes.** [[the-dimensionality-wall-in-surrogate-training]]
+  records from the comparable-mass case that a neural surrogate bought comparable
+  accuracy, not more coverage.
 
 ## How you would know you succeeded
 
@@ -96,12 +95,12 @@ second on one GPU. Every published model today satisfies a strict subset.
 ## Epistemic status
 
 The cycle counts, the `1e-6` to `1e-4` parameter accuracy and the speed requirement are the
-white paper's [**community-consensus**]. **The `1.6e-6` fractional frequency accuracy, the
-observation that it and the multipole precision are the same number, and the `1.2` days per
-source are derived here.** The `0.1` s per waveform is an assumption stated so the
-conclusion can be rescaled, not a measured figure.
+white paper's [community-consensus]. Derived here, not in the white paper: the `1.6e-6`
+fractional frequency accuracy, the observation that it and the multipole precision are the
+same number, and the `1.2` days per source. The `0.1` s per waveform is a stated
+assumption so the conclusion can be rescaled, not a measured figure.
 
 ## Sources
 
-LISA Consortium Waveform Working Group (2023). arXiv:2311.01300. **Open access.**
+LISA Consortium Waveform Working Group (2023). arXiv:2311.01300. Open access.
 Sec. 2.2.1 to 2.2.3, Sec. 3.3, Sec. 5.
