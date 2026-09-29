@@ -5,10 +5,9 @@
 Blanchet, L. "Gravitational Radiation from Post-Newtonian Sources and Inspiralling
 Compact Binaries." *Living Reviews in Relativity*. arXiv:1310.1528.
 
-**Open access.** This is the layer's primary anchor: it is the canonical modern
-reference for post-Newtonian binary dynamics, and it states the Newtonian results
-of Peters & Mathews and Peters with equation numbers that can be cited without
-redistributing a closed source.
+**Open access.** The canonical modern reference for post-Newtonian binary
+dynamics; it states the Newtonian results of Peters & Mathews and Peters with
+citable equation numbers.
 
 Equations used:
 
@@ -34,7 +33,7 @@ Buonanno, A., Iyer, B. R., Ochsner, E., Pan, Y. and Sathyaprakash, B. S. (2009).
 gravitational-wave detectors." *Phys. Rev. D* **80**, 084043. arXiv:0907.0700.
 
 **Open access.** The canonical taxonomy of the Taylor approximants, and the source
-`B` itself points to: `B` footnote 89 identifies its own phasing procedure as
+`B` points to: `B` footnote 89 identifies its own phasing procedure as
 TaylorT2 and refers to `BIOPS` for "the definition and usefulness of several types
 of approximants".
 
@@ -43,7 +42,7 @@ Used for `taylor_approximants.md`: Secs. III A to III F and Eqs. (3.3), (3.4),
 conclusion from the abstract.
 
 The transfer rule `C_k = 8 a_k / (8 - k)` between the TaylorT2 and TaylorF2 phase
-coefficients is **derived here**, not taken from `BIOPS`, which prints both series
+coefficients is derived here, not taken from `BIOPS`, which prints both series
 without relating them. It reproduces all nine printed TaylorF2 coefficients.
 
 ## Historical priority, and why it is a citation rather than a source
@@ -57,12 +56,10 @@ The results in this layer are due to:
   Masses." *Physical Review* **136**, B1224. The secular evolution `da/dt`,
   `de/dt`, and the closed-form `a(e)` relation.
 
-**Both are American Physical Society journals and are not open access.** They are
-cited here for priority. **No content in this layer is constructed from them.**
-
-Every equation in this layer is instead **derived from layer 01** and verified
-numerically or symbolically, then cross-checked against `B`'s open statement of the
-same result. Concretely:
+Both are American Physical Society journals and are not open access. They are
+cited for priority only; every layer-02 equation is derived from layer 01, verified
+numerically or symbolically, and cross-checked against `B`'s open statement of the
+same result:
 
 | Result | Derived from | Agreement |
 |---|---|---|
@@ -75,14 +72,10 @@ same result. Concretely:
 | `df/dt`, `f^(-8/3)` law | symbolic, from `E(f)` and `F(f)` | exact |
 | inclination factors | `Lambda` projection along general `n` | `1e-7` |
 
-This is the discipline CONTRIBUTING.md asks for, and it has the side effect that
-the layer does not depend on access to a paywalled paper.
-
 ## Derived without a source
 
-`inclination_and_polarization_amplitudes.md` is derived from layer 01 and is not
-taken from any reference. The result is standard and appears in every waveform
-text; it is absent from Flanagan & Hughes, which evaluates the waveform only on the
+`inclination_and_polarization_amplitudes.md` is derived from layer 01. The result
+is standard in waveform texts; it is absent from Flanagan & Hughes, which evaluates the waveform only on the
 orbital axis.
 
 ## Numerical inputs
@@ -94,8 +87,7 @@ and `lal.MTSUN_SI` for the mass-to-time conversion. The predicted
 
 ## Supplied by the deep-dive extension below
 
-The Newtonian core was written first, and these were its stated gaps. They are now
-covered in this same layer:
+Gaps of the Newtonian core and where they are now covered:
 
 | Named as missing | Now in |
 |---|---|
@@ -123,19 +115,19 @@ arXiv:2203.13025v2. **Open access.**
 | KMOC 3.2, Eqs. (3.13)-(3.19) | observables as expectation values, the two-term split | `amplitudes_to_classical_observables.md` |
 | SAGEX | the double copy, and the waveform as an amplitudes observable | `amplitudes_to_classical_observables.md` |
 
-**These three anchor a different expansion from Blanchet's.** Layer 02 is otherwise a
-post-Newtonian layer; these two files are post-Minkowskian, and
+These three anchor the post-Minkowskian expansion, used in
+`post_minkowskian_expansion.md` and `amplitudes_to_classical_observables.md`;
 `post_minkowskian_expansion.md` records that neither expansion contains the other.
 
 ### Results derived here rather than taken from these
 
 - **The counting relation.** `BCRSSZ` gives Fig. 1 as a table; that a term `G^n v^(2k)`
   sits at PN order `(n-1) + k`, and that `3PM` at `v^6` therefore lands at `5PN`, is
-  stated and generated here rather than read off.
-- **The two-term split requires unitarity.** `KMOC` says "using unitarity we..." and
-  moves on. Expanding `S^dagger P S - P` directly gives
-  `i P T - i T^dagger P + T^dagger P T`, which is **not** the commutator form;
-  substituting `i T^dagger = i T + T^dagger T` from `S^dagger S = 1` is what produces
+  derived here.
+- **The two-term split requires unitarity.** `KMOC` says "using unitarity we..."
+  without detail. Expanding `S^dagger P S - P` directly gives
+  `i P T - i T^dagger P + T^dagger P T`, which is not the commutator form;
+  substituting `i T^dagger = i T + T^dagger T` from `S^dagger S = 1` produces
   it. Both halves are asserted in the check.
 - **Boundary-to-bound is imaginary momentum.** That `p_infinity` is real for
   `gamma > 1` and imaginary for `gamma < 1`, and that even powers survive the
@@ -143,8 +135,8 @@ post-Newtonian layer; these two files are post-Minkowskian, and
 
 ### What is not taken
 
-**No explicit 3PM Hamiltonian coefficients.** `BCRSSZ` is 134 pages of calculation;
-this layer takes its framing and its counting, not its results. The loop integration,
+**No explicit 3PM Hamiltonian coefficients.** From `BCRSSZ`, 134 pages of
+calculation, only the framing and the counting are used. The loop integration,
 integration-by-parts reduction, iteration subtraction and the explicit potential are
 outside. Likewise `KMOC`'s electrodynamic worked examples and `SAGEX`'s classical
 double copy for exact solutions.
@@ -155,8 +147,8 @@ Schäfer, G. and Jaranowski, P. (2024). "Hamiltonian formulation of general rela
 post-Newtonian dynamics of compact binaries." *Living Rev. Relativ.* **27**, 2.
 arXiv:1805.07240v5. **Open access.**
 
-**This is the second lineage.** The layer is anchored on Blanchet's harmonic-coordinate
-route; the Arnowitt-Deser-Misner Hamiltonian computes the same dynamics canonically, and
+The second lineage. Blanchet's route uses harmonic coordinates; the
+Arnowitt-Deser-Misner Hamiltonian computes the same dynamics canonically, and
 `the_adm_hamiltonian_lineage.md` records what the comparison showed. Only the account of
 the 4PN infrared ambiguity and the 5PN and 6PN status is used; the Hamiltonians
 themselves, the tetrad spin formulation, the tidal Hamiltonians and the radiation-reaction
@@ -164,31 +156,28 @@ dynamics are all available as further cross-checks and are not used.
 
 | Result derived here | Where |
 |---|---|
-| **`C = -1681/1536` is a small rational, so analytic and not fitted** | `check_adm.py` |
+| `C = -1681/1536` is a small rational, so analytic and not fitted | `check_adm.py` |
 | `1536 = 2^9 x 3` and `1681 = 41^2` | `check_adm.py` |
 | one unresolved coefficient at 4PN, three rationals at 5PN, four unknown at 6PN | `check_adm.py` |
 | only gauge invariants are comparable between the lineages | `check_adm.py` |
 
-**The structural point**, which `SJ` supply and this repository did not have: at 4PN the
-near-zone post-Newtonian expansion could not determine one coefficient by itself. It was
+From `SJ`: at 4PN the near-zone post-Newtonian expansion could not determine one coefficient by itself. It was
 fixed using the nonlocal tail, the first law of binary black-hole mechanics, and a
 first-order self-force redshift computation that matched the near zone to the far zone.
 `first_law_and_self_force_comparison.md` already carried the last two as a validation;
-they were an **input**.
+they were an input.
 
 ## Still needed
 
 - **The harmonic decomposition of eccentric emission.** Peters & Mathews give the
   power in each harmonic of the orbital frequency; this layer gives only the total.
-- **The effective-one-body resummation**, which is how these results are actually
-  extended to merger. Buonanno & Damour. It is the missing bridge between this
-  layer and layer 04, and `skills/knowledge/03_waveform_modelling/modelling_approach_domains.md`
+- **The effective-one-body resummation**, which extends these results to merger.
+  Buonanno & Damour. It bridges layer 02 and layer 04, and `skills/knowledge/03_waveform_modelling/modelling_approach_domains.md`
   currently describes it only as a category.
 
 ## Deep-dive extension: the post-Newtonian structure files
 
-The seven files added in the PN-structure group draw on much more of `B` than the
-Newtonian core does. Sections used:
+Sections of `B` used by the PN-structure files:
 
 | Section | Content | Knowledge file |
 |---|---|---|
@@ -203,63 +192,16 @@ Newtonian core does. Sections used:
 | 3.4.2, Eqs. (459)-(461) | post-adiabatic evaluation of the tail integrals | `post_adiabatic_hereditary_integrals.md` |
 | 3.6.3, Eqs. (593)-(604) | precession geometry, Euler angles, the carrier phase | `orbital_precession_and_the_carrier_phase.md` |
 
-`B` is 285 pages with 619 numbered equations. These files cover the **structural
-and conventional** content: what the order counting means, which quantities are
+`B` is 285 pages with 619 numbered equations. These files cover the structural
+and conventional content: what the order counting means, which quantities are
 gauge dependent, which effects are hereditary, and where a coefficient is a claim
-about a regularization scheme. They deliberately do **not** carry the PN series
-coefficients themselves.
-
-## `BCRSSZ`, `KMOC`, `SAGEX`
-
-Bern, Z., Cheung, C., Roiban, R., Shen, C.-H., Solon, M. P. and Zeng, M. (2019).
-"Black Hole Binary Dynamics from the Double Copy and Effective Theory."
-*JHEP* **10**, 206. arXiv:1908.01493v2. **Open access.**
-
-Kosower, D. A., Maybee, B. and O'Connell, D. (2019). "Amplitudes, Observables, and
-Classical Scattering." *JHEP* **02**, 137. arXiv:1811.10950v1. **Open access.**
-
-Kosower, D. A., Monteiro, R. and O'Connell, D. (2022). "The SAGEX Review on Scattering
-Amplitudes, Chapter 14: Classical Gravity from Scattering Amplitudes."
-arXiv:2203.13025v2. **Open access.**
-
-| Source | Content | Knowledge file |
-|---|---|---|
-| BCRSSZ 1, Eq. (1.2), Fig. 1 | the PM organization and the PM/PN counting table | `post_minkowskian_expansion.md` |
-| KMOC 3.2, Eqs. (3.13)-(3.19) | observables as expectation values, the two-term split | `amplitudes_to_classical_observables.md` |
-| SAGEX | the double copy, and the waveform as an amplitudes observable | `amplitudes_to_classical_observables.md` |
-
-**These three anchor a different expansion from Blanchet's.** Layer 02 is otherwise a
-post-Newtonian layer; these two files are post-Minkowskian, and
-`post_minkowskian_expansion.md` records that neither expansion contains the other.
-
-### Results derived here rather than taken from these
-
-- **The counting relation.** `BCRSSZ` gives Fig. 1 as a table; that a term `G^n v^(2k)`
-  sits at PN order `(n-1) + k`, and that `3PM` at `v^6` therefore lands at `5PN`, is
-  stated and generated here rather than read off.
-- **The two-term split requires unitarity.** `KMOC` says "using unitarity we..." and
-  moves on. Expanding `S^dagger P S - P` directly gives
-  `i P T - i T^dagger P + T^dagger P T`, which is **not** the commutator form;
-  substituting `i T^dagger = i T + T^dagger T` from `S^dagger S = 1` is what produces
-  it. Both halves are asserted in the check.
-- **Boundary-to-bound is imaginary momentum.** That `p_infinity` is real for
-  `gamma > 1` and imaginary for `gamma < 1`, and that even powers survive the
-  continuation while odd ones do not, is checked rather than asserted.
-
-### What is not taken
-
-**No explicit 3PM Hamiltonian coefficients.** `BCRSSZ` is 134 pages of calculation;
-this layer takes its framing and its counting, not its results. The loop integration,
-integration-by-parts reduction, iteration subtraction and the explicit potential are
-outside. Likewise `KMOC`'s electrodynamic worked examples and `SAGEX`'s classical
-double copy for exact solutions.
+about a regularization scheme. They do not carry the PN series coefficients.
 
 ## Still needed after the deep dive
 
-- **The full high-order coefficients.** This layer carries the structure of the
-  4PN energy and 4.5PN flux and their low orders, not every printed term. `B`
+- **The full high-order coefficients.** Only the structure of the 4PN energy and
+  4.5PN flux and their low orders are carried, not every printed term. `B`
   Eqs. (377) and (483) remain the reference.
-
 - **The eccentric-orbit treatment of hereditary integrals.** `B` Sec. 3.4.2 and
   `post_adiabatic_hereditary_integrals.md` cover quasi-circular orbits only.
 - **The full SO and SS coefficient series**, `B` Eqs. (592), (612), (614), (617).

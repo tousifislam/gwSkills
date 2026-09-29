@@ -13,9 +13,8 @@ checks: scripts/check_inclination.py
 
 ## Purpose
 
-Give the two polarizations of a circular binary as seen from an arbitrary
-direction. Layer 01 evaluates the waveform only on the orbital axis and names this
-as an explicit gap; this file closes it.
+A circular binary viewed at inclination `iota` has `h+ ∝ (1 + cos^2 iota)/2` and
+`hx ∝ cos iota`, 90 degrees out of phase.
 
 ## Core equations
 
@@ -31,13 +30,17 @@ h+ = A ( 1 + cos^2(iota) ) / 2  cos( 2 Omega t + phi )
 hx = A cos(iota)                sin( 2 Omega t + phi )
 ```
 
-**[verified]** by projecting the binary quadrupole of
+These follow from projecting the binary quadrupole of
 [[circular-binary-strain]] with the operator of [[tt-projection-operator]]
-along a general direction, and extracting the two polarizations in the
+along a general direction and extracting the two polarizations in the
 `(e_theta, e_phi)` transverse basis.
 
 `f_GW = 2 f_orbital = Omega / pi`, so `(pi f_GW)^(2/3) = Omega^(2/3)`. See
 [[circular-binary-strain]].
+
+Checked in `scripts/check_inclination.py`: `check_plus_angular_factor`,
+`check_cross_angular_factor`, `check_on_axis_amplitude_matches_layer_one`,
+`check_chirp_mass_form_of_the_amplitude`.
 
 ## The two limits
 
@@ -46,28 +49,30 @@ along a general direction, and extracting the two polarizations in the
 | Face on | `0` or `180` deg | `A` | `A` | circularly polarized |
 | Edge on | `90` deg | `A/2` | `0` | linearly polarized, `+` only |
 
-**[verified]** including that `hx` vanishes identically edge on, to `6e-17`.
+Edge on, `hx` vanishes identically, to `6e-17`.
 
-Two consequences worth carrying:
-
-- **The amplitude ratio `A_x / A_+ = 2 cos(iota) / (1 + cos^2 iota)` is a direct
-  measure of inclination.** It is the only leading-order handle on `iota` in the
+- The amplitude ratio `A_x / A_+ = 2 cos(iota) / (1 + cos^2 iota)` measures
+  inclination directly. It is the only leading-order handle on `iota` in the
   waveform itself.
-- **Face-on sources are louder by a factor of 2 in `h+`, and are the only ones
-  radiating circular polarization.** Detected populations are therefore biased
-  towards face-on, which is a selection effect, not a physical preference.
+- Face-on sources are louder by a factor of 2 in `h+` than edge-on ones, and are
+  the only ones radiating circular polarization. Detected populations are therefore
+  biased towards face-on, a selection effect.
 
-The two polarizations are **90 degrees out of phase**, `cos` against `sin`.
-**[verified]** Their relative phase is not free; it is fixed by the sense of the
-orbit. Reversing the orbital sense flips the sign of `hx` and not of `h+`, which is
+The two polarizations are 90 degrees out of phase, `cos` against `sin`.
+Their relative phase is fixed by the sense of the orbit. Reversing the orbital sense flips the sign of `hx` and not of `h+`, which is
 how a waveform encodes whether the binary rotates clockwise or anticlockwise on the
 sky.
+
+Checked in `scripts/check_inclination.py`: `check_face_on_is_circularly_polarized`,
+`check_edge_on_kills_the_cross_polarization`, `check_edge_on_is_not_silent`,
+`check_polarizations_are_ninety_degrees_out_of_phase`,
+`check_amplitude_ratio_measures_inclination`.
 
 ## Inputs and output
 
 | Symbol | Meaning |
 |---|---|
-| `M_c` | chirp mass, **detector frame** if `f` is the observed frequency |
+| `M_c` | chirp mass, detector frame if `f` is the observed frequency |
 | `Omega` | orbital angular frequency |
 | `r` | luminosity distance |
 | `iota` | inclination, angle between orbital angular momentum and the line of sight |
@@ -77,7 +82,7 @@ sky.
 
 1. Everything inherited from [[circular-binary-strain]]: circular, Newtonian,
    point masses, leading multipole, no radiation reaction within a cycle.
-2. **Quadrupole order only.** At this order the radiation is entirely in the
+2. Quadrupole order only. At this order the radiation is entirely in the
    `(l, m) = (2, +-2)` modes and the inclination dependence is exactly the two
    factors above. Higher modes, which enter at relative order `v/c` and are
    strongest for unequal masses and edge-on viewing, break this. See
@@ -87,8 +92,8 @@ sky.
 
 ## Conventions
 
-**This file does not define a polarization angle.** The expressions above hold in
-the basis stated. Rotating the transverse axes by `psi` mixes them:
+The expressions above hold in the stated basis, with no polarization angle.
+Rotating the transverse axes by `psi` mixes them:
 
 ```
 h+' =  h+ cos(2 psi) + hx sin(2 psi)
@@ -98,30 +103,25 @@ hx' = -h+ sin(2 psi) + hx cos(2 psi)
 Before combining these with an antenna pattern, settle the `psi` convention.
 `skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md`
 verifies that `psi_ABCF = psi_LAL`; treatments using the opposite sign exist, and the
-error is silent until two of them are mixed.
+error shows only when two of them are mixed (`check_rotating_the_basis_mixes_the_polarizations`).
 
 `iota` is measured from the orbital angular momentum, so `iota` and `180 - iota`
-give the same `h+` but opposite-sign `hx`. **[verified]** A waveform model that
-reports `iota` in `[0, pi]` is not redundant.
+give the same `h+` but opposite-sign `hx`, so a waveform model that
+reports `iota` in `[0, pi]` is not redundant
+(`check_inclination_and_its_supplement_differ_in_the_cross_sign`).
 
 ## Failure modes
 
-1. **Using the on-axis amplitude `A` for a general source.** It is the maximum,
-   attained only face on. A population estimate that uses it overestimates.
-2. **Dropping the `(1 + cos^2 iota)/2` and `cos iota` factors and sky-averaging
-   instead.** Legitimate for a rate calculation, wrong for a single event.
+1. **Using the on-axis amplitude `A` for a general source.** It is the maximum, attained only face on; a population estimate that uses it overestimates.
+2. **Dropping the `(1 + cos^2 iota)/2` and `cos iota` factors and sky-averaging instead.** Legitimate for a rate calculation, wrong for a single event.
 3. **Assuming `iota = 90` degrees gives zero signal.** `h+` is still `A/2`.
-4. **Assuming inclination is degenerate with distance.** It is strongly correlated
-   with it, since both scale the amplitude, but the polarization **ratio** breaks
-   the degeneracy given two detectors with different orientations.
-5. **Using these expressions with a `psi` from a different convention.** Section
-   above.
-6. **Applying them to an unequal-mass or edge-on system where higher modes
-   matter.** The `(2, 2)`-only inclination dependence is a leading-order statement.
+4. **Assuming inclination is degenerate with distance.** Both scale the amplitude, so they are strongly correlated, but the polarization ratio breaks the degeneracy given two detectors with different orientations.
+5. **Using these expressions with a `psi` from a different convention.** See Conventions.
+6. **Applying them to an unequal-mass or edge-on system where higher modes matter.** The `(2, 2)`-only inclination dependence is a leading-order statement.
 
 ## Boundary of this source
 
-This is derived here from layer 01 rather than taken from a source. The PN
+Derived here from layer 01 rather than taken from a source. The PN
 amplitude corrections, which introduce `cos iota` dependence at every half-order
 and are the origin of higher modes, are in `B` Sec. 9 and belong to layer 03.
 

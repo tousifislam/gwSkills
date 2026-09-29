@@ -14,7 +14,7 @@ checks: scripts/check_quadrupole_luminosity.py
 ## Purpose
 
 Evaluate the quadrupole luminosity for two point masses on a circular Newtonian
-orbit. This is the single most-used formula in gravitational-wave astronomy.
+orbit: `F = (32/5) (c^5/G) ( G M_c Omega / c^3 )^(10/3)`.
 
 ## Core equations
 
@@ -26,7 +26,7 @@ F = (32/5) (G^4/c^5) m1^2 m2^2 M / a^5
   = (32/5) (G^4/c^5) mu^2 M^3 / a^5
 ```
 
-**[verified]** by direct evaluation of [`B` Eq. (5)] on the orbit, and equal to the
+This follows from direct evaluation of [`B` Eq. (5)] on the orbit and equals the
 `e = 0` limit of [[peters-mathews-enhancement]].
 
 Eliminating `a` with Kepler's third law collapses the two mass parameters into one:
@@ -36,7 +36,7 @@ F = (32/5) (G^4/c^5) mu^2 M^(4/3) Omega^(10/3)
   = (32/5) (c^5/G) ( G M_c Omega / c^3 )^(10/3)
 ```
 
-**[verified]** exactly, using `mu M^(2/3) = M_c^(5/3)`. See [[chirp-mass]].
+The second form uses `mu M^(2/3) = M_c^(5/3)`; see [[chirp-mass]].
 
 In the symmetric-mass-ratio variables `B` uses, with `nu = mu/M` and
 `x = (G M Omega / c^3)^(2/3)`:
@@ -44,6 +44,9 @@ In the symmetric-mass-ratio variables `B` uses, with `nu = mu/M` and
 ```
 F = (32/5) (c^5/G) nu^2 x^5                                    [B Eq. (31b)]
 ```
+
+Checked in `scripts/check_quadrupole_luminosity.py`: `check_circular_flux_forms_agree`,
+`check_symmetric_mass_ratio_form`.
 
 ## The Newtonian orbit
 
@@ -56,11 +59,12 @@ For a circular orbit `e = 0`, and `E = -G mu M / (2a)`.
 
 ## Scale of the result
 
-`c^5/G = 3.63e52 W` is the natural unit of gravitational-wave luminosity. It is
-enormous, which is why a binary near merger can briefly outshine the electromagnetic
+`c^5/G = 3.63e52 W` is the natural unit of gravitational-wave luminosity, so a binary near merger can briefly outshine the electromagnetic
 output of the observable universe while producing a strain of `1e-21`. Compare
-[[effective-stress-energy-tensor]], where the same tension appears as a
-milliwatt-per-square-metre flux from a `1e-22` strain.
+[[effective-stress-energy-tensor]], where a `1e-22` strain carries a
+milliwatt-per-square-metre flux.
+
+Checked in `scripts/check_quadrupole_luminosity.py`: `check_natural_luminosity_unit`.
 
 ## Inputs and output
 
@@ -68,7 +72,7 @@ milliwatt-per-square-metre flux from a `1e-22` strain.
 |---|---|
 | `m1`, `m2` | component masses |
 | `a` | orbital separation, or `Omega` via Kepler |
-| `Omega` | **orbital** angular frequency, not the GW frequency |
+| `Omega` | orbital angular frequency, not the GW frequency |
 
 Output: `F`, total power radiated in all directions, in watts.
 
@@ -79,26 +83,19 @@ Output: `F`, total power radiated in all directions, in watts.
 2. Newtonian point-mass dynamics, via Kepler's third law.
 3. Leading PN order. The 1PN correction to `F` scales as `x`, so for
    `v/c ~ 0.3` it is a tens-of-percent effect.
-4. **The orbit is treated as fixed while `F` is computed.** Using `F` to then
-   evolve the orbit is the adiabatic approximation, and is only consistent while
+4. The orbit is treated as fixed while `F` is computed. Using `F` to then
+   evolve the orbit is the adiabatic approximation, consistent only while
    the radiation-reaction timescale is long compared with an orbit. See
    [[circular-orbital-decay]].
 5. No spins, no tides, no finite-size effects.
 
 ## Failure modes
 
-1. **Reading `Omega` as the gravitational-wave angular frequency.** It is the
-   orbital one. `omega_GW = 2 Omega`. This is a factor of `2^(10/3) = 10.1` in `F`.
-2. **Using `M_c` in the `mu^2 M^3 / a^5` form.** The chirp-mass collapse happens
-   only after Kepler's law is used to remove `a`. At fixed **separation** the flux
-   depends on `mu` and `M` separately.
-3. **Applying it to an eccentric orbit.** At `e = 0.6171`, the Hulse-Taylor value,
-   the true flux is larger by a factor of 11.9.
-4. **Using it through merger.** Both the PN expansion and the adiabatic assumption
-   fail.
-5. **Forgetting that `F` is a total, integrated over all directions.** It is not
-   the flux an observer sees, which depends on inclination. See
-   [[inclination-and-polarization-amplitudes]].
+1. **Reading `Omega` as the gravitational-wave angular frequency.** It is orbital, `omega_GW = 2 Omega`; the error is a factor `2^(10/3) = 10.1` in `F`.
+2. **Using `M_c` in the `mu^2 M^3 / a^5` form.** The chirp-mass collapse needs Kepler's law to remove `a`; at fixed separation the flux depends on `mu` and `M` separately.
+3. **Applying it to an eccentric orbit.** At `e = 0.6171`, the Hulse-Taylor value, the true flux is larger by a factor of 11.9.
+4. **Using it through merger.** Both the PN expansion and the adiabatic assumption fail.
+5. **Treating `F` as the flux an observer sees.** `F` is integrated over all directions; the observed flux depends on inclination, see [[inclination-and-polarization-amplitudes]].
 
 ## Boundary of this source
 

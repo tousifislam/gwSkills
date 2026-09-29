@@ -13,15 +13,15 @@ checks: scripts/check_pn_structure.py
 
 ## Purpose
 
-Settle what "the eccentricity" means beyond Newtonian order. It means three
-different numbers, none of which is gauge invariant, and the ambiguity is a named
-open item across the literature.
+Beyond Newtonian order "the eccentricity" of a quasi-Keplerian orbit is three numbers,
+`e_r`, `e_t`, `e_phi`, none gauge invariant; the invariants are `n`, `K` and `x`
+[`B` Sec. 3.5.2].
 
 ## The quasi-Keplerian parametrization
 
-A post-Newtonian eccentric orbit is **doubly periodic**: the radial and angular
-motions have different periods, so the orbit precesses. [`B` Sec. 3.5.1] Capturing
-that requires more parameters than a Kepler ellipse, and the standard scheme is the
+A post-Newtonian eccentric orbit is doubly periodic: the radial and angular
+motions have different periods, so the orbit precesses [`B` Sec. 3.5.1]. This
+requires more parameters than a Kepler ellipse; the standard scheme is the
 quasi-Keplerian parametrization, which at 3PN carries the orbital elements
 
 ```
@@ -29,22 +29,21 @@ a_r, e_r, e_t, e_phi, f_t, g_t, i_t, h_t, f_phi, g_phi, i_phi, h_phi
                                                               [B Secs. 3.5.1, 3.5.2]
 ```
 
-**Three separate eccentricities appear**, and they are not equal beyond Newtonian
-order:
+Three eccentricities appear, unequal beyond Newtonian order:
 
 | Symbol | Appears in |
 |---|---|
-| `e_r` | the **radial** motion |
-| `e_t` | the **time** or Kepler equation |
-| `e_phi` | the **angular** motion |
+| `e_r` | the radial motion |
+| `e_t` | the time or Kepler equation |
+| `e_phi` | the angular motion |
 
 At Newtonian order all three reduce to the single Kepler eccentricity `e` of
-[[eccentricity-evolution]]. **The splitting is a post-Newtonian effect, not a
-choice.**
+[[eccentricity-evolution]]. The splitting is a post-Newtonian effect, not a
+choice.
 
 ## What is gauge invariant and what is not
 
-`B` is explicit, and this is the operative sentence:
+`B`:
 
 > Besides the very useful gauge-invariant quantities `n`, `K` and `x`, the other
 > orbital elements `a_r, e_r, e_t, e_phi, f_t, g_t, i_t, h_t, f_phi, g_phi, i_phi,
@@ -59,12 +58,12 @@ choice.**
 | `K`, the periastron advance | every remaining orbital element |
 | `x = (G m Omega / c^3)^(2/3)` | |
 
-**So a quoted eccentricity is meaningless without its coordinate system.** `B`
-gives `e_t` explicitly in **modified harmonic (MH)** coordinates [`B` Eq. (542)]
+A quoted eccentricity is therefore meaningless without its coordinate system. `B`
+gives `e_t` explicitly in modified harmonic (MH) coordinates [`B` Eq. (542)]
 and refers to Memmesheimer et al. and Arun et al. for the full expressions in both
-MH and **ADM** coordinates. The two differ.
+MH and ADM coordinates, which differ.
 
-`B` repeats the warning where it matters most, noting that results are expressed
+`B` repeats the warning, noting that results are expressed
 in terms of a gauge-invariant variable "and the time eccentricity `e_t` which
 however is gauge dependent". [`B` Sec. 3.5.3]
 
@@ -72,32 +71,25 @@ however is gauge dependent". [`B` Sec. 3.5.3]
 
 The eccentric energy flux of `B` Eq. (547), whose Newtonian coefficient `I_0` is
 the Peters and Mathews enhancement factor of
-[[peters-mathews-enhancement]], is written in terms of **`e_t` in MH
-coordinates**:
+[[peters-mathews-enhancement]], is written in terms of `e_t` in MH
+coordinates:
 
 ```
 I_0 = ( 1 + (73/24) e_t^2 + (37/96) e_t^4 ) / (1 - e_t^2)^(7/2)   [B Eq. (548a)]
 ```
 
-At Newtonian order the distinction is invisible, which is exactly why it is easy to
-carry an MH `e_t` into an expression that wanted an ADM one, or a numerical-relativity
-eccentricity, and see nothing wrong until the PN corrections matter.
+At Newtonian order the distinction is invisible, so an MH `e_t` carried into an
+expression that needs an ADM one, or a numerical-relativity eccentricity, shows no
+discrepancy until the PN corrections matter.
 
 ## Failure modes
 
-1. **Quoting an eccentricity without its definition and coordinate system.** There
-   are at least three definitions and at least two coordinate systems in common
-   use.
+1. **Quoting an eccentricity without its definition and coordinate system.** There are at least three definitions and at least two coordinate systems in common use.
 2. **Assuming `e_r = e_t = e_phi` beyond Newtonian order.** They differ at 1PN.
-3. **Feeding an ADM `e_t` into an MH expression**, or either into a
-   numerical-relativity eccentricity estimator, which uses yet another definition.
-4. **Treating the eccentricity as a measured, physical quantity.** It is gauge
-   dependent. The invariants are `n`, `K` and `x`.
-5. **Assuming the Newtonian Peters results of [[eccentricity-evolution]] carry a
-   well-defined `e` at PN order.** They define `e` only at Newtonian order, which
-   is where they are valid.
-6. **Ignoring periastron advance.** The orbit is doubly periodic; a single period
-   does not describe it, and `K` is the invariant that measures the difference.
+3. **Feeding an ADM `e_t` into an MH expression**, or either into a numerical-relativity eccentricity estimator, which uses yet another definition.
+4. **Treating the eccentricity as a measured, physical quantity.** It is gauge dependent; the invariants are `n`, `K` and `x`.
+5. **Assuming the Newtonian Peters results of [[eccentricity-evolution]] carry a well-defined `e` at PN order.** They define `e` only at Newtonian order, where they are valid.
+6. **Ignoring periastron advance.** The orbit is doubly periodic; a single period does not describe it, and `K` is the invariant that measures the difference.
 
 ## Boundary of this source
 
@@ -105,7 +97,7 @@ eccentricity, and see nothing wrong until the PN corrections matter.
 elsewhere for the full orbital elements in both coordinate systems. Eccentric
 waveform models, the mapping between PN and numerical-relativity eccentricity
 definitions, and eccentricity estimators used in data analysis are outside this
-paper and remain, as far as this repository is concerned, unsettled.
+paper and unsettled here.
 
 ## Source
 

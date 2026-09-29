@@ -13,18 +13,16 @@ checks: scripts/check_spherical_modes.py
 
 ## Purpose
 
-Name the end of the inspiral precisely. Two different things are called the
-"innermost circular orbit", they coincide only in the test-mass limit, and the
-comparison that validates the post-Newtonian value has a caveat that undercuts
-part of it.
+Two things are called the "innermost circular orbit": the ICO (energy minimum)
+and the ISCO (stability boundary). They coincide at
+`x = 1/6` only in the test-mass limit, and the PN-versus-NR ICO agreement uses
+conformally flat numerics that are inconsistent with PN from 2PN onward.
 
 ## ICO is not ISCO
 
-`B` defines the **innermost circular orbit (ICO)** as the **minimum of the total
-relativistic energy** `M = m + E(x)` for circular orbits, when such a minimum
-exists.
-
-It then says, explicitly:
+`B` defines the **innermost circular orbit (ICO)** as the minimum of the total
+relativistic energy `M = m + E(x)` for circular orbits, when such a minimum
+exists, and adds:
 
 > Notice that the ICO is **not** defined as a point of dynamical
 > general-relativistic instability. Hence, we prefer to call this point the ICO
@@ -35,27 +33,30 @@ Sec. 3.3.2 with a gauge-invariant criterion derived two independent ways, by
 perturbing the harmonic-coordinate equations of motion and by perturbing the ADM
 Hamiltonian.
 
-**The two definitions coincide for a test particle in Schwarzschild and need not
-coincide at finite mass ratio.** For a test particle,
+The two definitions coincide for a test particle in Schwarzschild and need not
+coincide at finite mass ratio. For a test particle,
 
 ```
 E(u)/mu = (1 - 2u) / sqrt(1 - 3u)        with  u = M/r
 dE/du = 0   =>   u = 1/6   =>   r = 6M
 ```
 
-**[verified]** symbolically, and the same `r = 6M` follows from the stability
-condition. In the orbital-frequency variable,
+and the same `r = 6M` follows from the stability condition. In the
+orbital-frequency variable,
 
 ```
 x_ISCO = 1/6 = 0.1667        M Omega_ISCO = 6^(-3/2) = 0.06804
 ```
 
-**[verified]** So quoting "the ISCO" for a comparable-mass binary is already a
-choice: which of two definitions, extrapolated from a limit where they agree.
+Quoting "the ISCO" for a comparable-mass binary therefore means choosing one of
+two definitions, extrapolated from a limit where they agree.
+
+Checked in `scripts/check_spherical_modes.py`: `check_test_mass_isco`,
+`check_ico_and_isco_are_different_definitions`.
 
 ## What the PN series says
 
-`B` compares the PN ICO against numerical relativity for **corotating** black
+`B` compares the PN ICO against numerical relativity for corotating black
 holes, which requires including the spin of two corotating Kerr holes. The
 relevant relations use the Christodoulou mass formula,
 
@@ -68,22 +69,20 @@ S_a = I_a omega_a + O(omega_a^3),  m_a = mu_a + (1/2) I_a omega_a^2 + ...
 
 with `I_a = 4 mu_a^3` the moment of inertia.
 
-**`mu_a` here is the irreducible mass, not the reduced mass.** `B` flags the clash
-itself. Everywhere else in layer 02, `mu` is `m1 m2 / m`. See
-[[chirp-mass]].
+`mu_a` here is the irreducible mass, not the reduced mass; `B` flags the clash.
+Everywhere else in layer 02, `mu` is `m1 m2 / m`. See [[chirp-mass]].
 
-The comparison result: **the 2PN, 3PN and 4PN ICO values are close to one another
-and in good agreement with numerical relativity.** `B` reads the closeness of
+The 2PN, 3PN and 4PN ICO values are close to one another and in good agreement
+with numerical relativity. `B` reads the closeness of
 successive orders as "a good sign of the convergence of the (Taylor-expanded)
 series". [`B` Sec. 3.3.1]
 
-That is genuinely reassuring, and it is a change of situation: the **first**
-post-Newtonian and numerical estimates of the ICO disagreed with each other and
-match neither the modern 3PN nor 4PN result.
+The first post-Newtonian and numerical estimates of the ICO disagreed with each
+other and match neither the modern 3PN nor 4PN result.
 
 ## The caveat on that agreement
 
-`B` attaches a footnote that matters more than the agreement does:
+`B` attaches a footnote:
 
 > As a caveat recall that the numerical works assume that the spatial metric is
 > **conformally flat, which is incompatible with the post-Newtonian approximation
@@ -91,15 +90,15 @@ match neither the modern 3PN nor 4PN result.
 
 [`B` Sec. 3.3.1, footnote 79]
 
-The numerical calculations also impose a **helical Killing vector**, so there are
-no gravitational waves at all: the field is periodic in time, and the scheme solves
-**five of the ten** Einstein field equations, the Isenberg-Nester-Wilson-Mathews
+The numerical calculations also impose a helical Killing vector, so there are
+no gravitational waves: the field is periodic in time, and the scheme solves
+five of the ten Einstein field equations, the Isenberg-Nester-Wilson-Mathews
 approximation.
 
-**So the PN and numerical results being compared are not calculations of the same
-thing beyond 2PN.** The agreement is evidence, but not the clean cross-validation
-it first looks like, and the disagreement that would show up at 2PN and beyond is
-precisely where the interesting physics is.
+Beyond 2PN the PN and numerical results being compared are therefore calculations
+of different things. The agreement is evidence, not a clean cross-validation, and
+any disagreement would appear at 2PN and beyond. Checked in
+`scripts/check_spherical_modes.py`: `check_conformal_flatness_caveat_starts_at_two_pn`.
 
 ## Practical consequence
 
@@ -111,28 +110,19 @@ regimes beyond are numerical relativity and calibrated effective models; see
 
 ## Failure modes
 
-1. **Using "ISCO" and "ICO" interchangeably.** One is an energy minimum, the other
-   a dynamical stability boundary. `B` uses the distinct term deliberately.
-2. **Quoting `x = 1/6` as the ISCO for a comparable-mass binary.** It is the
-   test-mass value; finite mass ratio moves it, and by an amount that depends on
-   which definition is used.
-3. **Reading the PN-versus-NR ICO agreement as validation of the PN series beyond
-   2PN.** Conformal flatness is inconsistent with PN from 2PN onward.
-4. **Confusing the irreducible mass `mu_a` of `B` Eq. (394) with the reduced
-   mass.**
-5. **Treating the numerical comparison sequences as full solutions of general
-   relativity.** They solve five of the ten field equations and contain no
-   radiation.
-6. **Extending an inspiral waveform past the ICO** and treating the result as
-   physical.
-7. **Assuming close successive PN orders proves convergence.** It is evidence for
-   it; `B` says "a good sign", not a proof.
+1. **Using "ISCO" and "ICO" interchangeably.** One is an energy minimum, the other a dynamical stability boundary; `B` uses the distinct term deliberately.
+2. **Quoting `x = 1/6` as the ISCO for a comparable-mass binary.** It is the test-mass value; finite mass ratio moves it by an amount that depends on the definition.
+3. **Reading the PN-versus-NR ICO agreement as validation of the PN series beyond 2PN.** Conformal flatness is inconsistent with PN from 2PN onward.
+4. **Confusing the irreducible mass `mu_a` of `B` Eq. (394) with the reduced mass.**
+5. **Treating the numerical comparison sequences as full solutions of general relativity.** They solve five of the ten field equations and contain no radiation.
+6. **Extending an inspiral waveform past the ICO** and treating the result as physical.
+7. **Assuming close successive PN orders proves convergence.** It is evidence; `B` says "a good sign", not a proof.
 
 ## Boundary of this source
 
 `B` Sec. 3.3.2 gives the gauge-invariant dynamical stability criterion, and
 Secs. 3.3.3 and 3.3.4 the first law of binary mechanics and the comparison with
-gravitational self-force. None of that is carried here. The plunge, merger and
+gravitational self-force. The plunge, merger and
 ringdown are layers 03 and 04.
 
 ## Source
