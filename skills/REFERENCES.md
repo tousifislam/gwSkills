@@ -1,12 +1,11 @@
 # References
 
-Every source consulted during the build of this repository, in the order it was added,
-with where each one ended up.
+Sources consulted, in the order added, with the layer and number of files that use each.
 
-**All two hundred and four rows are open access; two are the same paper supplied
+All two hundred and four rows are open access; two are the same paper supplied
 twice, so two hundred and three distinct works. Three are recorded as assessed and
-not used, with the reason on the row.** No closed textbook anchors any knowledge file; the
-policy on textbooks is at the end.
+not used, with the reason on the row. No closed textbook anchors any knowledge file; see
+[Sources deliberately not used](#sources-deliberately-not-used).
 
 ## Sources used
 
@@ -68,7 +67,7 @@ policy on textbooks is at the end.
 | 54 | Albanesi, S. (2025). "Real modes and null memory contributions in effective-one-body models." | [2411.04024](https://arxiv.org/abs/2411.04024) | `03_waveform_modelling` | 1 |
 | 55 | Julié, F.-L., Pompili, L. and Buonanno, A. (2024). "Inspiral-merger-ringdown waveforms in Einstein-scalar-Gauss-Bonnet gravity within EOB." | [2406.13654](https://arxiv.org/abs/2406.13654) | `03_waveform_modelling` | 1 |
 | 56 | Estellés, H. *et al.* (2026). "Adding equatorial-asymmetric effects for spin-precessing binaries into SEOBNRv5PHM." | [2506.19911](https://arxiv.org/abs/2506.19911) | `03_waveform_modelling` | 1 |
-| 57 | Mahesh, S., McWilliams, S. T. and Etienne, Z. (2025). "Spinning Effective-to-Backwards One Body (SEBOB)" **supplied twice; see entry 112, where it is written up** | [2508.20418](https://arxiv.org/abs/2508.20418) | `03_waveform_modelling` | 0 |
+| 57 | Mahesh, S., McWilliams, S. T. and Etienne, Z. (2025). "Spinning Effective-to-Backwards One Body (SEBOB)" supplied twice; see entry 112, where it is written up | [2508.20418](https://arxiv.org/abs/2508.20418) | `03_waveform_modelling` | 0 |
 | 58 | Pratten, G. *et al.* (2020). "Setting the cornerstone for the IMRPhenomX family" (IMRPhenomXAS) | [2001.11412](https://arxiv.org/abs/2001.11412) | `03_waveform_modelling` | 1 |
 | 59 | García-Quirós, C. *et al.* (2020). "IMRPhenomXHM: A multi-mode frequency-domain model" | [2001.10914](https://arxiv.org/abs/2001.10914) | `03_waveform_modelling` | 2 |
 | 60 | García-Quirós, C., Husa, S., Mateu-Lucena, M. and Borchers, A. (2020). "Accelerating the evaluation of IMR waveforms with adapted grids" | [2001.10897](https://arxiv.org/abs/2001.10897) | `03_waveform_modelling` | 1 |
@@ -89,7 +88,7 @@ policy on textbooks is at the end.
 | 75 | Abac, A. *et al.* (2025). "Leveraging NRTidalv3 to develop GW models with higher-order modes for BNS systems" | [2507.15426](https://arxiv.org/abs/2507.15426) | `03_waveform_modelling` | 1 |
 | 76 | London, L. *et al.* (2018). "First higher-multipole model of gravitational waves from spinning and coalescing BBHs" (PhenomHM) | [1708.00404](https://arxiv.org/abs/1708.00404) | `03_waveform_modelling` | 1 |
 | 77 | Khan, S., Chatziioannou, K., Hannam, M. and Ohme, F. (2018). "Phenomenological model for the GW signal from precessing BBHs with two-spin effects" (IMRPhenomPv3) | [1809.10113](https://arxiv.org/abs/1809.10113) | `03_waveform_modelling` | 1 |
-| 78 | Field, S. E., Galley, C. R., Hesthaven, J. S., Kaye, J. and Tiglio, M. (2014). "Fast prediction and evaluation of gravitational waveforms using surrogate models." *Phys. Rev. X* **4**, 031006 **recorded, method already covered** | [1308.3565](https://arxiv.org/abs/1308.3565) | `03_waveform_modelling` | 0 |
+| 78 | Field, S. E., Galley, C. R., Hesthaven, J. S., Kaye, J. and Tiglio, M. (2014). "Fast prediction and evaluation of gravitational waveforms using surrogate models." *Phys. Rev. X* **4**, 031006 recorded, method already covered | [1308.3565](https://arxiv.org/abs/1308.3565) | `03_waveform_modelling` | 0 |
 | 79 | Blackman, J. *et al.* (2015). "Fast and accurate prediction of NR waveforms using surrogate models." *PRL* **115**, 121102 | [1502.07758](https://arxiv.org/abs/1502.07758) | `03_waveform_modelling` | 1 |
 | 80 | Blackman, J. *et al.* (2017). "A Surrogate Model of GWs from NR Simulations of Precessing BBH Mergers" (NRSur4d2s) | [1701.00550](https://arxiv.org/abs/1701.00550) | `03_waveform_modelling` | 1 |
 | 81 | Blackman, J. *et al.* (2018). "A NR Waveform Surrogate Model for Generically Precessing BBH Mergers" (NRSur7dq2) | [1705.07089](https://arxiv.org/abs/1705.07089) | `03_waveform_modelling` | 1 |
@@ -103,10 +102,10 @@ policy on textbooks is at the end.
 | 89 | Yoo, J. *et al.* (2023). "NR surrogate model with memory effects and post-Newtonian hybridization" (NRHybSur3dq8_CCE) | [2306.03148](https://arxiv.org/abs/2306.03148) | `03_waveform_modelling` | 1 |
 | 90 | Boschini, M., Gerosa, D., Varma, V. *et al.* (2023). "Extending black-hole remnant surrogate models to extreme mass ratios" | [2307.03435](https://arxiv.org/abs/2307.03435) | `03_waveform_modelling` | 1 |
 | 91 | Rink, K., Bachhar, R., Islam, T. *et al.* (2026). "GW surrogate model for spinning, intermediate mass ratio binaries" (BHPTNRSur2dq1e3) | [2407.18319](https://arxiv.org/abs/2407.18319) | `03_waveform_modelling` | 1 |
-| 92 | Magaña Zertuche, L., Stein, L. C., Mitman, K. *et al.* (2024). "High-Precision Ringdown Surrogate Model" (NRSur3dq8_RD) **recorded, not used** | [2408.05300](https://arxiv.org/abs/2408.05300) | `03_waveform_modelling` | 0 |
+| 92 | Magaña Zertuche, L., Stein, L. C., Mitman, K. *et al.* (2024). "High-Precision Ringdown Surrogate Model" (NRSur3dq8_RD) recorded, not used | [2408.05300](https://arxiv.org/abs/2408.05300) | `03_waveform_modelling` | 0 |
 | 93 | Thomas, L. M., Chatziioannou, K., Varma, V. and Field, S. E. (2025). "Optimizing Neural Network Surrogate Models: Application to BH Merger Remnants" | [2501.16462](https://arxiv.org/abs/2501.16462) | `03_waveform_modelling` | 2 |
 | 94 | Da Re, G., Mitman, K., Stein, L. C. *et al.* (2025). "Modeling the BMS transformation induced by a BBH merger" | [2503.09569](https://arxiv.org/abs/2503.09569) | `03_waveform_modelling` | 1 |
-| 95 | Field, S. E., Varma, V., Blackman, J. *et al.* (2025). "GWSurrogate: A Python package for GW surrogate models" **software map** | [2504.08839](https://arxiv.org/abs/2504.08839) | `03_waveform_modelling` | 0 |
+| 95 | Field, S. E., Varma, V., Blackman, J. *et al.* (2025). "GWSurrogate: A Python package for GW surrogate models" software map | [2504.08839](https://arxiv.org/abs/2504.08839) | `03_waveform_modelling` | 0 |
 | 96 | Nee, P. J., Ravichandran, A., Field, S. E., Islam, T. *et al.* (2025). "Eccentric BBHs: A new framework for NR waveform surrogates" (NRSurE) | [2510.00106](https://arxiv.org/abs/2510.00106) | `03_waveform_modelling` | 1 |
 | 97 | Islam, T., Ravichandran, A., Nee, P. J. *et al.* (2026). "Including higher-order modes in a quadrupolar eccentric NR surrogate" | [2604.17868](https://arxiv.org/abs/2604.17868) | `03_waveform_modelling` | 1 |
 | 98 | Ravichandran, A., Nee, P. J., Mitman, K. *et al.* (2026). "Merger remnant and eccentricity dynamics surrogates for eccentric nonspinning BBHs" | [2605.00124](https://arxiv.org/abs/2605.00124) | `03_waveform_modelling` | 1 |
@@ -118,8 +117,8 @@ policy on textbooks is at the end.
 | 104 | Wildberger, J. *et al.* (2023). "Adapting to noise distribution shifts in flow-based GW inference" | [2211.08801](https://arxiv.org/abs/2211.08801) | `12_machine_learning` | 1 |
 | 105 | Wildberger, J. B. *et al.* (2023). "Flow Matching for Scalable Simulation-Based Inference" | [2305.17161](https://arxiv.org/abs/2305.17161) | `12_machine_learning` | 1 |
 | 106 | Dax, M. *et al.* (2025). "Real-time gravitational-wave inference for binary neutron stars using machine learning" (DINGO-BNS), *Nature* | [2407.09602](https://arxiv.org/abs/2407.09602) | `12_machine_learning` | 1 |
-| 107 | Kofler, A. *et al.* (2026). "Flexible Gravitational-Wave Parameter Estimation with Transformers" (DINGO-T1) **located by search** | [2512.02968](https://arxiv.org/abs/2512.02968) | `12_machine_learning` | 1 |
-| 108 | Leyde, K., Green, S. R., Dax, M., Mould, M., Fabbri, C. M. and Gair, J. (2026). "End-to-End Population Inference from GW Strain using Transformers" (DINGO-Pop) **located by search** | [2605.11274](https://arxiv.org/abs/2605.11274) | `12_machine_learning` | 1 |
+| 107 | Kofler, A. *et al.* (2026). "Flexible Gravitational-Wave Parameter Estimation with Transformers" (DINGO-T1) located by search | [2512.02968](https://arxiv.org/abs/2512.02968) | `12_machine_learning` | 1 |
+| 108 | Leyde, K., Green, S. R., Dax, M., Mould, M., Fabbri, C. M. and Gair, J. (2026). "End-to-End Population Inference from GW Strain using Transformers" (DINGO-Pop) located by search | [2605.11274](https://arxiv.org/abs/2605.11274) | `12_machine_learning` | 1 |
 | 109 | McWilliams, S. T. (2019). "Analytical Black-Hole Binary Merger Waveforms" (BOB), *PRL* **122**, 191102 | [1810.00040](https://arxiv.org/abs/1810.00040) | `03_waveform_modelling` | 1 |
 | 110 | Ma, S. *et al.* (2021). "Universal features of gravitational waves emitted by superkick binary black hole systems" | [2107.04890](https://arxiv.org/abs/2107.04890) | `03_waveform_modelling` | 1 |
 | 111 | Buskirk, D. and Babiuc-Hamilton, M. (2022). "Merging Black Holes: Assessing the Performance of Two Analytic Gravitational Waves Models" | [2205.14742](https://arxiv.org/abs/2205.14742) | `03_waveform_modelling` | 1 |
@@ -130,13 +129,13 @@ policy on textbooks is at the end.
 | 116 | Kyutoku, K., Shibata, M. and Taniguchi, K. (2021). "Coalescence of black hole-neutron star binaries." *Living Rev. Relativ.* **24**, 5 | [2110.06218](https://arxiv.org/abs/2110.06218) | `11_multimessenger` | 1 |
 | 117 | Mandel, I. and Broekgaarden, F. S. (2022). "Rates of compact object coalescences." *Living Rev. Relativ.* **25**, 1 | [2107.14239](https://arxiv.org/abs/2107.14239) | `08_black_hole_astrophysics` | 1 |
 | 118 | Freire, P. C. C. and Wex, N. (2024). "Gravity experiments with radio pulsars." *Living Rev. Relativ.* **27**, 5 | [2407.16540](https://arxiv.org/abs/2407.16540) | `09_tests_of_general_relativity` | 1 |
-| 119 | Schäfer, G. and Jaranowski, P. (2024). "Hamiltonian formulation of GR and post-Newtonian dynamics of compact binaries." *Living Rev. Relativ.* **27**, 2 **arXiv ID located by search** | [1805.07240](https://arxiv.org/abs/1805.07240) | `02_binary_dynamics` | 1 |
-| 120 | Cardoso, V. and Pani, P. (2019). "Testing the nature of dark compact objects: a status report" **assessed, not used: superseded here by arXiv:2511.14841** | [1904.05363](https://arxiv.org/abs/1904.05363) | `not used` | 0 |
-| 121 | Liebling, S. L. and Palenzuela, C. "Dynamical Boson Stars" **assessed, not used: one ECO model, subsumed by the above** **arXiv ID located by search** | [1202.5809](https://arxiv.org/abs/1202.5809) | `not used` | 0 |
-| 122 | Amaro-Seoane, P. *et al.* (2023). "Astrophysics with the Laser Interferometer Space Antenna." *Living Rev. Rel.* **26**, 2 **reclassified, see below** | [2203.06016](https://arxiv.org/abs/2203.06016) | `ideas/astrophysics` | 5 |
-| 123 | Auclair, P. *et al.* (2023). "Cosmology with the Laser Interferometer Space Antenna." *Living Rev. Rel.* **26**, 5 **reclassified, see below** | [2204.05434](https://arxiv.org/abs/2204.05434) | `ideas/cosmology` | 5 |
-| 124 | "Primordial black holes and their gravitational-wave signatures" **assessed, not used: no existing hook** | [2310.19857](https://arxiv.org/abs/2310.19857) | `not used` | 0 |
-| 125 | Foucart, F. (2023). "Neutrino transport in general relativistic neutron star merger simulations." *Living Rev. Comput. Astrophys.* **9**, 1 **located by search** | [2209.02538](https://arxiv.org/abs/2209.02538) | `10_numerical_relativity` | 1 |
+| 119 | Schäfer, G. and Jaranowski, P. (2024). "Hamiltonian formulation of GR and post-Newtonian dynamics of compact binaries." *Living Rev. Relativ.* **27**, 2 arXiv ID located by search | [1805.07240](https://arxiv.org/abs/1805.07240) | `02_binary_dynamics` | 1 |
+| 120 | Cardoso, V. and Pani, P. (2019). "Testing the nature of dark compact objects: a status report" assessed, not used: superseded here by arXiv:2511.14841 | [1904.05363](https://arxiv.org/abs/1904.05363) | `not used` | 0 |
+| 121 | Liebling, S. L. and Palenzuela, C. "Dynamical Boson Stars" assessed, not used: one ECO model, subsumed by the above arXiv ID located by search | [1202.5809](https://arxiv.org/abs/1202.5809) | `not used` | 0 |
+| 122 | Amaro-Seoane, P. *et al.* (2023). "Astrophysics with the Laser Interferometer Space Antenna." *Living Rev. Rel.* **26**, 2 reclassified, see below | [2203.06016](https://arxiv.org/abs/2203.06016) | `ideas/astrophysics` | 5 |
+| 123 | Auclair, P. *et al.* (2023). "Cosmology with the Laser Interferometer Space Antenna." *Living Rev. Rel.* **26**, 5 reclassified, see below | [2204.05434](https://arxiv.org/abs/2204.05434) | `ideas/cosmology` | 5 |
+| 124 | "Primordial black holes and their gravitational-wave signatures" assessed, not used: no existing hook | [2310.19857](https://arxiv.org/abs/2310.19857) | `not used` | 0 |
+| 125 | Foucart, F. (2023). "Neutrino transport in general relativistic neutron star merger simulations." *Living Rev. Comput. Astrophys.* **9**, 1 located by search | [2209.02538](https://arxiv.org/abs/2209.02538) | `10_numerical_relativity` | 1 |
 | 126 | Arun, K. G. *et al.* (2022). "New Horizons for Fundamental Physics with LISA." *Living Rev. Rel.* **25**, 4 | [2205.01597](https://arxiv.org/abs/2205.01597) | `ideas/fundamental_physics` | 6 |
 | 127 | Evans, M. *et al.* (2023). "Cosmic Explorer: A Submission to the NSF MPSAC ngGW Subcommittee" | [2306.13745](https://arxiv.org/abs/2306.13745) | `ideas/cosmology`, `ideas/waveform_modelling`, `ideas/data_analysis` | 3 |
 | 128 | Tiglio, M. and Villanueva, A. (2021). "On the stability and accuracy of the Empirical Interpolation Method and Gravitational Wave Surrogates." *Class. Quantum Grav.* **38**, 145014 | [2009.06151v2](https://arxiv.org/abs/2009.06151) | `03_waveform_modelling`, `pitfalls/surrogate_modeling` | 10 |
@@ -166,6 +165,7 @@ policy on textbooks is at the end.
 | 152 | Nitz, A. H. (2024). "Robust, Rapid, and Simple Gravitational-wave Parameter Estimation" (GAMES) | [2410.05190](https://arxiv.org/abs/2410.05190) | `software/games-rapid-pe` | 0 |
 | 153 | Speagle, J. S. (2020). "dynesty: a dynamic nested sampling package for estimating Bayesian posteriors and evidences." *MNRAS* **493**, 3132 | [doi:10.1093/mnras/staa278](https://doi.org/10.1093/mnras/staa278) | `software/dynesty` | 0 |
 | 154 | Williams, M. J., Veitch, J. and Messenger, C. (2021). "Nested sampling with normalizing flows for gravitational-wave inference." *Phys. Rev. D* **103**, 103006 | [2102.11056](https://arxiv.org/abs/2102.11056) | `software/nessai` | 0 |
+| 155 | Hoy, C. and Raymond, V. (2021). "PESummary: The code agnostic Parameter Estimation Summary page builder." *SoftwareX* **15**, 100765 | [doi:10.1016/j.softx.2021.100765](https://doi.org/10.1016/j.softx.2021.100765) | `software/pesummary` | 0 |
 | 156 | Williams, M. J., Veitch, J. and Messenger, C. (2023). "Importance nested sampling with normalising flows" | [2302.08526](https://arxiv.org/abs/2302.08526) | `software/nessai` | 0 |
 | 157 | Katz, M. L., Marsat, S., Chua, A. J. K., Babak, S. and Larson, S. L. (2020). "GPU-accelerated massive black hole binary parameter estimation with LISA" | [2005.01827](https://arxiv.org/abs/2005.01827) | `software/BBHx` | 0 |
 | 158 | Katz, M. L., Bayle, J.-B., Chua, A. J. K. and Vallisneri, M. (2022). "Assessing the data-analysis impact of LISA orbit approximations using a GPU-accelerated response model" | [2204.06633](https://arxiv.org/abs/2204.06633) | `software/fastlisaresponse` | 0 |
@@ -178,7 +178,7 @@ policy on textbooks is at the end.
 | 165 | Wade, M., Betzwieser, J., Bhattacharjee, D. *et al.* (2025). "Toward Low-Latency, High-Fidelity Calibration of the LIGO Detectors with Enhanced Monitoring Tools" | [2508.08423v2](https://arxiv.org/abs/2508.08423) | `13_detector_characterization` | 0 |
 | 166 | LIGO Scientific Collaboration (2015). "Advanced LIGO." *Class. Quantum Grav.* **32**, 074001 | [1411.4547v1](https://arxiv.org/abs/1411.4547) | `13_detector_characterization` | 4 |
 | 167 | Danilishin, S. L. and Khalili, F. Ya. (2012). "Quantum Measurement Theory in Gravitational-Wave Detectors." *Living Rev. Rel.* **15**, 5 | [1203.1706v2](https://arxiv.org/abs/1203.1706) | `13_detector_characterization` | 4 |
-| 168 | Bond, C., Brown, D., Freise, A. and Strain, K. (2016). "Interferometer Techniques for Gravitational-Wave Detection." *Living Rev. Rel.* **19**, 3 **barely used, see layer sources** | [0909.3661v3](https://arxiv.org/abs/0909.3661) | `13_detector_characterization` | 0 |
+| 168 | Bond, C., Brown, D., Freise, A. and Strain, K. (2016). "Interferometer Techniques for Gravitational-Wave Detection." *Living Rev. Rel.* **19**, 3 barely used, see layer sources | [0909.3661v3](https://arxiv.org/abs/0909.3661) | `13_detector_characterization` | 0 |
 | 169 | Nguyen, P., Schofield, R. M. S., Effler, A. *et al.* (2021). "Environmental Noise in Advanced LIGO Detectors." *Class. Quantum Grav.* **38**, 145001 | [2101.09935v2](https://arxiv.org/abs/2101.09935) | `13_detector_characterization` | 4 |
 | 170 | LIGO and Virgo Collaborations (2016). "Characterization of transient noise in Advanced LIGO relevant to gravitational wave signal GW150914." *Class. Quantum Grav.* **33**, 134001 | [1602.03844v3](https://arxiv.org/abs/1602.03844) | `13_detector_characterization` | 4 |
 | 171 | Virgo Collaboration (2023). "Virgo Detector Characterization and Data Quality: tools." *Class. Quantum Grav.* **40**, 185006 | [2210.15634v2](https://arxiv.org/abs/2210.15634) | `13_detector_characterization` | 5 |
@@ -195,12 +195,12 @@ policy on textbooks is at the end.
 | 182 | Georgoudis, A., Heissenberg, C. and Russo, R. (2024). "An eikonal-inspired approach to the gravitational scattering waveform." *JHEP* **03**, 089 | [2312.07452v2](https://arxiv.org/abs/2312.07452) | `14_scattering_amplitudes` | 3 |
 | 183 | Georgoudis, A., Heissenberg, C. and Russo, R. (2024). "Post-Newtonian Multipoles from the Next-to-Leading Post-Minkowskian Gravitational Waveform." *Phys. Rev. D* | [2402.06361v3](https://arxiv.org/abs/2402.06361) | `14_scattering_amplitudes` | 3 |
 | 184 | Alessio, F. and Di Vecchia, P. (2024). "2PM waveform from loop corrected soft theorems" | [2402.06533v2](https://arxiv.org/abs/2402.06533) | `14_scattering_amplitudes` | 1 |
-| 185 | Bini, D., Damour, T. and Geralico, A. (2024). "Comparing One-loop Gravitational Bremsstrahlung Amplitudes to the Multipolar-Post-Minkowskian Waveform." *Phys. Rev. D* **108**, 124052 **use v3, which corrects Eqs. (8.11) to (8.13) and (9.14)** | [2309.14925v3](https://arxiv.org/abs/2309.14925) | `14_scattering_amplitudes` | 2 |
+| 185 | Bini, D., Damour, T. and Geralico, A. (2024). "Comparing One-loop Gravitational Bremsstrahlung Amplitudes to the Multipolar-Post-Minkowskian Waveform." *Phys. Rev. D* **108**, 124052 use v3, which corrects Eqs. (8.11) to (8.13) and (9.14) | [2309.14925v3](https://arxiv.org/abs/2309.14925) | `14_scattering_amplitudes` | 2 |
 | 186 | Bini, D., Damour, T. and Geralico, A. (2024). "Gravitational Bremsstrahlung Waveform at the fourth Post-Minkowskian order and the second Post-Newtonian level" | [2407.02076v1](https://arxiv.org/abs/2407.02076) | `14_scattering_amplitudes` | 1 |
 | 187 | Sen, A. (2025). "Gravitational Wave Tails from Soft Theorem: A Short Review" | [2408.08851v2](https://arxiv.org/abs/2408.08851) | `14_scattering_amplitudes` | 1 |
 | 188 | Georgoudis, A., Gonçalves, V., Heissenberg, C. and Parra-Martinez, J. (2025). "Nonlinear Gravitational Memory in the Post-Minkowskian Expansion" | [2506.20733v1](https://arxiv.org/abs/2506.20733) | `14_scattering_amplitudes` | 1 |
-| 189 | Damour, T. (2020). "Radiative contribution to classical gravitational scattering at the third order in G." *Phys. Rev. D* **102**, 124008 **added, see layer sources** | [2010.01641v1](https://arxiv.org/abs/2010.01641) | `14_scattering_amplitudes` | 4 |
-| 190 | Kälin, G. and Porto, R. A. (2020). "From Boundary Data to Bound States." *JHEP* **01**, 072 **added, see layer sources** | [1910.03008v4](https://arxiv.org/abs/1910.03008) | `14_scattering_amplitudes` | 2 |
+| 189 | Damour, T. (2020). "Radiative contribution to classical gravitational scattering at the third order in G." *Phys. Rev. D* **102**, 124008 added, see layer sources | [2010.01641v1](https://arxiv.org/abs/2010.01641) | `14_scattering_amplitudes` | 4 |
+| 190 | Kälin, G. and Porto, R. A. (2020). "From Boundary Data to Bound States." *JHEP* **01**, 072 added, see layer sources | [1910.03008v4](https://arxiv.org/abs/1910.03008) | `14_scattering_amplitudes` | 2 |
 | 191 | Abac, A. G. *et al.* (LVK) (2025). "GWTC-4.0: Methods for Identifying and Characterizing Gravitational-wave Transients." *ApJL* **1004**, L21 | [2508.18081](https://arxiv.org/abs/2508.18081) | `07_detection_and_inference` | 1 |
 | 192 | Abbott, R. *et al.* (LVK) (2023). "GWTC-3: Compact Binary Coalescences Observed by LIGO and Virgo during the Second Part of the Third Observing Run." *Phys. Rev. X* **13** | [2111.03606](https://arxiv.org/abs/2111.03606) | `07_detection_and_inference` | 1 |
 | 193 | Abbott, R. *et al.* (LVK) (2024). "GWTC-2.1: Deep extended catalog of compact binary coalescences observed by LIGO and Virgo during the first half of the third observing run." *Phys. Rev. D* **109** | [2108.01045](https://arxiv.org/abs/2108.01045) | `07_detection_and_inference` | 1 |
@@ -215,68 +215,59 @@ policy on textbooks is at the end.
 | 202 | Knee, A. M. *et al.* (2022). "A Rosetta Stone for Eccentric Gravitational Waveform Models." *ApJ* **936** | [2207.14346](https://arxiv.org/abs/2207.14346) | `07_detection_and_inference` | 1 |
 | 203 | Clarke, T. A. *et al.* (2022). "Gravitational-wave inference for eccentric binaries: the argument of periapsis." *MNRAS* **517** | [2206.14006](https://arxiv.org/abs/2206.14006) | `07_detection_and_inference` | 1 |
 | 204 | Romero-Shaw, I. M., Lasky, P. D. and Thrane, E. (2019). "Searching for Eccentricity: Signatures of Dynamical Formation in the First Gravitational-Wave Transient Catalogue." *MNRAS* **490** | [1909.05466](https://arxiv.org/abs/1909.05466) | `07_detection_and_inference` | 1 |
-| 155 | Hoy, C. and Raymond, V. (2021). "PESummary: The code agnostic Parameter Estimation Summary page builder." *SoftwareX* **15**, 100765 | [doi:10.1016/j.softx.2021.100765](https://doi.org/10.1016/j.softx.2021.100765) | `software/pesummary` | 0 |
 
 Items 1, 7, 8, 9, 19 and 24 entered as PDF or publisher links rather than arXiv abstract
 pages. The arXiv identifiers above were resolved afterwards and are recorded so the
 citations survive a dead link.
 
-**Item 22 is a code repository, not a paper.** It has no version identifier or DOI.
+Item 22 is a code repository. It has no version identifier or DOI.
 The material used from it is stable textbook content (the Hellings-Downs function, the
 timing likelihood, the power-law spectral density), and every result taken from it is
 re-derived in a check script rather than transcribed.
 
 ## Two sources that were rejected and are now used
 
-Rows 122 and 123 were recorded as **assessed and not used**, on these grounds:
+Rows 122 and 123 were recorded as assessed and not used, on these grounds:
 
 > `2203.06016` **a source-class catalogue**
 > `2204.05434` **LISA-specific**
 
-Both judgements were correct for `knowledge/`, and **both are the reason the same
-documents are right for `ideas/`.** A knowledge layer needs a source that establishes a
-transferable result, and a catalogue of what a mission will observe does not establish
-one. An idea file needs a source that establishes **what a community regards as open**,
-and for that a mission-specific consensus document is the strongest evidence available,
-better than any individual paper.
-
-**The rows are reclassified rather than rewritten**, so that the original judgement and
-its reversal are both visible. Nothing about the assessment of their content changed; what
-changed is that a tree now exists whose contract they satisfy. The same logic admits
+A knowledge layer needs a source that establishes a transferable result, and a catalogue
+of what a mission will observe does not establish one. An idea file needs a source that
+establishes what a community regards as open, and for that a mission-specific consensus
+document is stronger evidence than any individual paper. Both documents are therefore used
+in `ideas/` and not in `knowledge/`. The rows are reclassified rather than rewritten, so
+the original judgement and its reversal are both visible. The same criterion admits
 `2205.01597` and `2306.13745`, which are new.
 
-`2310.19857`, on primordial black hole signatures, remains **not used**, and its recorded
-reason, "no existing hook", is now out of date, since
-`skills/ideas/cosmology/primordial_black_holes.md` would be one. It was not ingested
-because that file is anchored on the LISA cosmology white paper, which covers the same
-ground with a working group's attribution. **It is a genuine candidate for a later pass**,
-unlike the two above, which are now used.
+`2310.19857`, on primordial black hole signatures, remains not used. Its recorded reason,
+"no existing hook", is out of date, since `skills/ideas/cosmology/primordial_black_holes.md`
+would be one. It was not ingested because that file is anchored on the LISA cosmology white
+paper, which covers the same ground with a working group's attribution. It is a candidate
+for a later pass.
 
 ## The one paper source that is not version-stable
 
-**Item 9**, the Ezquiaga & van de Meent NBI lecture notes, has **no arXiv identifier
-and no DOI**, and its own Prelude states it is "very much under construction" and
+Item 9, the Ezquiaga & van de Meent NBI lecture notes, has no arXiv identifier
+and no DOI, and its own Prelude states it is "very much under construction" and
 "will be updated regularly". Every other source above is pinned to a published version
 or a specific arXiv version.
 
-The copy used is dated **3 March 2026**, retrieved 2026-09-01, from
+The copy used is dated 3 March 2026, retrieved 2026-09-01, from
 `https://the-center-of-gravity.com/documents/522/`, with
 
 ```
 sha256 = 01e36a5dbdf70479a93f6c14ed674a2b75b9316f7a763a7eeace8ec8fa7ca5a9
 ```
 
-**Equation numbers from it will drift.** They are recorded for traceability only:
+Equation numbers from it will drift. They are recorded for traceability only:
 every result taken from it is re-derived in a check script, so the checks survive
 renumbering. The five layers that use it each carry this caveat.
 
 Item 8, the Cardoso ICTS-TIFR notes, was also supplied as a Center of Gravity PDF
-link, but **does** have an arXiv identifier (2511.14841) and is pinned to it.
+link, but has an arXiv identifier (2511.14841) and is pinned to it.
 
-## Sources added without being asked
-
-Seven sources were introduced to fill gaps rather than supplied by you, and are listed
-here for completeness:
+## Sources added to fill gaps
 
 | Reference | Identifier | Layer |
 |---|---|---|
@@ -292,12 +283,12 @@ All seven are open access.
 
 ## Sources deliberately not used
 
-The standard graduate texts in the field are copyrighted, and are **private
-cross-checking references only**. No knowledge file is anchored on one, and no result is
+The standard graduate texts in the field are copyrighted, and are private
+cross-checking references only. No knowledge file is anchored on one, and no result is
 transcribed from one.
 
 Where a standard result would otherwise have needed a textbook citation, it is
-established by derivation or numerical experiment instead and marked **[verified]**.
+established by derivation or numerical experiment instead, reproduced in a check script.
 Two examples: the sky-and-polarization average `<F+^2> = sin^2(zeta)/5` in
 `skills/knowledge/01_fundamentals/antenna_patterns_and_network_geometry.md`, and every
 practical result in
@@ -305,7 +296,7 @@ practical result in
 
 ## Errata and slips found in the sources
 
-Reading these closely surfaced **twelve discrepancies in the published text**, plus two
+The sources contain twelve discrepancies in the published text, plus two
 cases judged to be PDF-extraction artefacts rather than errors in the papers. Each is
 recorded in the relevant layer's `references/sources.md` and asserted in a check
 script. The consequential ones:
@@ -321,22 +312,19 @@ script. The consequential ones:
 | Cardoso *et al.* Fig. 3.11 caption | late-time tail written `t^(-2l+3)`; the body text has the correct `t^(-2l-3)` |
 | Cardoso *et al.* Sec. 4.8.1 | Eqs. (4.8.50), (4.8.53) and (4.8.55) cannot all hold; they differ by one sign |
 | Cardoso *et al.* Eq. (4.8.68) | light-ring prefactor `M U'` does not reproduce the expansion printed above it; `M_BH U'` does |
-| Cuoco *et al.* Eq. (1) | binary cross entropy printed with `log yhat` twice and no minus sign; as printed it simplifies to `log yhat`, so **the loss cannot see the label** |
+| Cuoco *et al.* Eq. (1) | binary cross entropy printed with `log yhat` twice and no minus sign; as printed it simplifies to `log yhat`, so the loss cannot see the label |
 | Cuoco *et al.* Eq. (3) | Kullback-Leibler printed as a ratio of logarithms, with `q` where the mixture `m` belongs; gives `JS(p,p) = 1` against the same paper's `0` on the next line |
 | Cuoco *et al.* Sec. 8.5 | a Jensen-Shannon divergence of `O(few)` nats is quoted; the statistic is bounded by `log 2 = 0.693`, stated in the same paper at Eq. (2) |
 
-**No erratum is known to us for any of these**, and none is a fatal error: in every
-case the surrounding argument survives. They are recorded so a reader following a
-citation is not misled, and each is asserted in a check so it cannot be silently
-reintroduced.
+No erratum is known for any of these, and in every case the surrounding argument
+survives.
 
-Two further discrepancies are recorded as **probable extraction artefacts** rather
+Two further discrepancies are recorded as probable extraction artefacts rather
 than errors: a core-collapse exponent in Celoria *et al.* Sec. 4.2.4, and the
 sign convention question in Cardoso *et al.* Sec. 4.8.1 above, both of which could
 not be distinguished from PDF text-layer damage. Where that was the case, the
 affected quantity was derived from first principles and the printed value not relied
 on.
 
-**Deriving rather than transcribing is what surfaced all of them.** The repository's
-checks build results from definitions, so a transcription error fails a test instead
-of propagating.
+All of them were found by deriving rather than transcribing: the checks build results
+from definitions, so a transcription error fails a test instead of propagating.

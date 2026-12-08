@@ -9,24 +9,24 @@ gwBenchmarks/
 ├── pyproject.toml
 ├── gwbenchmarks/
 │   ├── __init__.py                      # exports all 8 benchmark classes + BenchmarkRunner
-│   ├── runner.py                       # BenchmarkRunner — orchestrates benchmark evaluation
+│   ├── runner.py                       # BenchmarkRunner: orchestrates benchmark evaluation
 │   ├── metrics.py                      # physics-motivated numeric metrics
 │   ├── plot_settings.py                # matplotlib styling
 │   ├── rg_tail_reference.py            # ringdown tail reference data
 │   ├── benchmarks/
-│   │   ├── base.py                     # BaseBenchmark — abstract base class
-│   │   ├── waveform.py                 # WaveformBench — waveform generation accuracy
-│   │   ├── remnant.py                  # RemnantBench — remnant kick velocity prediction
-│   │   ├── dynamics.py                 # DynamicsBench — orbital dynamics implementation
-│   │   ├── ringdown.py                 # RingdownBench — QNM frequency prediction
-│   │   ├── analytic.py                 # AnalyticBench — analytic waveform expressions
-│   │   ├── validity.py                 # ValidityBench — model validity range assessment
-│   │   ├── template_bank.py           # TemplateBankBench — template bank construction
-│   │   └── new_physics.py             # NewPhysicsBench — beyond-GR implementation
+│   │   ├── base.py                     # BaseBenchmark: abstract base class
+│   │   ├── waveform.py                 # WaveformBench: waveform generation accuracy
+│   │   ├── remnant.py                  # RemnantBench: remnant kick velocity prediction
+│   │   ├── dynamics.py                 # DynamicsBench: orbital dynamics implementation
+│   │   ├── ringdown.py                 # RingdownBench: QNM frequency prediction
+│   │   ├── analytic.py                 # AnalyticBench: analytic waveform expressions
+│   │   ├── validity.py                 # ValidityBench: model validity range assessment
+│   │   ├── template_bank.py           # TemplateBankBench: template bank construction
+│   │   └── new_physics.py             # NewPhysicsBench: beyond-GR implementation
 │   └── models/
-│       ├── base.py                     # LLMModel — abstract LLM interface
-│       ├── anthropic.py                # ClaudeModel — Anthropic API wrapper
-│       ├── openai.py                   # OpenAIModel — OpenAI API wrapper
+│       ├── base.py                     # LLMModel: abstract LLM interface
+│       ├── anthropic.py                # ClaudeModel: Anthropic API wrapper
+│       ├── openai.py                   # OpenAIModel: OpenAI API wrapper
 │       └── registry.py                # MODELS dict + get_model() factory
 ├── datasets/                            # benchmark datasets with curation scripts
 │   ├── waveform/scripts/

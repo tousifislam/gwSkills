@@ -10,9 +10,9 @@ BHPTNR_Remnant/
 ├── __init__.py
 ├── BHPTNRremnant/
 │   ├── __init__.py                      # exports BHPTNRSurRemnant, BHPTAnalyticalFits, PointParticle
-│   ├── remnant.py                      # BHPTNRSurRemnant — GPR-based remnant predictions
-│   ├── analytical_fits.py              # BHPTAnalyticalFits — closed-form remnant formulas
-│   ├── point_particle.py              # PointParticle — test-particle limit predictions
+│   ├── remnant.py                      # BHPTNRSurRemnant: GPR-based remnant predictions
+│   ├── analytical_fits.py              # BHPTAnalyticalFits: closed-form remnant formulas
+│   ├── point_particle.py              # PointParticle: test-particle limit predictions
 │   ├── data/                           # GPR model data files (.pkl)
 │   └── tests/
 │       └── test_remnant.py            # unit tests

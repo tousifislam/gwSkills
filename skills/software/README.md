@@ -3,28 +3,25 @@
 One hundred and eleven codes used in gravitational wave research, each mapped once so an agent does not have to read the
 repository before it can use it.
 
-One of the hundred and eleven, [`bhptoolkit`](bhptoolkit/), is an **index rather than a map**:
+One of the hundred and eleven, [`bhptoolkit`](bhptoolkit/), is an index rather than a map:
 the Black Hole Perturbation Toolkit is an umbrella of twenty-four packages, of which
 five (`qnm`, `KerrGeoPy`, `FastEMRIWaveforms`, `BHPTNRSurrogate`, `WaSABI`) are mapped
-in source here and the rest are listed with language, status and purpose so they can be found. It says so explicitly,
-because an index that reads like a map is worse than no index.
+in source here and the rest are listed with language, status and purpose.
 
-**For "which code should I even be looking at", start at
-[`_ecosystems/`](_ecosystems/README.md)**, which groups the maps by research domain and
+For "which code should I even be looking at", start at
+[`_ecosystems/`](_ecosystems/README.md), which groups the maps by research domain and
 draws the path data takes through them. A crosswalk there may only point at maps, never
 assert anything of its own, and a check enforces that.
 
-This tree answers a different question from [`../knowledge/`](../knowledge). That tree
-carry physics: what a quantity means, which convention a paper uses, how a correct-looking
-calculation goes wrong. This one carries **where the code is**: what a package is for,
-which module does which job, what the entry point looks like, and which of its
-conventions will bite you.
+[`../knowledge/`](../knowledge) carries physics: what a quantity means, which convention a
+paper uses, how a correct-looking calculation goes wrong. The maps carry where the code is:
+what a package is for, which module does which job, what the entry point looks like, and
+which of its conventions cause errors.
 
-Both are needed and neither substitutes for the other. `skills/knowledge/07_detection_and_inference/mismatch_in_practice.md`
+`skills/knowledge/07_detection_and_inference/mismatch_in_practice.md`
 tells you that `pycbc.filter.match` has a discrete-grid floor around `1.7e-3`; the
 `pycbc` map here tells you that `pycbc.filter` is where `match` lives and what else is in
-there. A map without the physics skill leads you to call the function; the physics skill
-without the map leaves you searching for it.
+there.
 
 ## What is in each directory
 
@@ -40,34 +37,27 @@ Plus two shared files:
 - [`EXPLORATION.md`](EXPLORATION.md), the fallback protocol every skill points at
 - `_checks/scripts/check_software_maps.py`, run by `../../run_checks.py`
 
-## Three rules this tree is built on
+## Three rules for every map
 
-**Every path is relative to the software, never to a machine.** Paths in a `CODEMAP.md`
-start at the repository root, or at the installed package root for pip-only packages. No
-home directory, no environment name, no `sys.path` from someone's laptop. A check
-enforces this, because the failure is invisible to whoever introduced it.
+**Relative paths.** Every path is relative to the software, never to a machine. Paths in a
+`CODEMAP.md` start at the repository root, or at the installed package root for pip-only
+packages. No home directory, no environment name, no `sys.path` from someone's laptop.
 
-**Every map is a snapshot, and the code is the authority.** Each `SKILL.md` frontmatter
-carries a `mapped_against` field naming the version and date it describes, and each one
-ends with a section telling the reader to stop trusting the map and go look, with the
-commands for doing so. Research software moves; a map that presents itself as current
-when it is two years stale does more damage than no map at all.
+**Snapshot.** Each `SKILL.md` frontmatter carries a `mapped_against` field naming the
+version and date it describes, and each one ends with a section telling the reader to stop
+trusting the map and go look, with the commands for doing so.
 
-A map lists what was found. It never proves what is absent. "Not in the code map" and
-"the package cannot do it" are different claims, and only the second one requires opening
-the repository.
+**Source.** A forge URL (GitHub, GitLab, Bitbucket, LIGO GitLab) in the frontmatter and
+again in the Links table, and an explicit answer to "is this on PyPI", either the project
+URL or the words *not on PyPI*.
 
-**Every map names where the code lives.** A forge URL (GitHub, GitLab, Bitbucket, LIGO
-GitLab) in the frontmatter and again in the Links table, and an explicit answer to "is
-this on PyPI", either the project URL or the words *not on PyPI*. A reader who cannot
-find the source cannot check the map, and a missing PyPI row reads as an oversight where
-"not on PyPI" reads as a fact. Checks enforce all three rules.
+Checks in `_checks/scripts/check_software_maps.py` enforce all three rules.
 
 ## Domain tags
 
 Every `SKILL.md` carries a `domain:` list drawn from the vocabulary below, primary tag
-first, so an agent can load one domain of this tree rather than all hundred and eleven
-maps. Filter by **family** for a coarse cut ("waveforms", "detection") and by **tag**
+first, so an agent can load one domain rather than all hundred and eleven
+maps. Filter by family for a coarse cut ("waveforms", "detection") and by tag
 for a fine one. Where a name already exists elsewhere in `skills/`, the tag reuses it,
 so a filter reaches the matching knowledge layers, idea domains, ecosystem crosswalks
 and pitfall domains with no lookup table in between.
@@ -105,7 +95,7 @@ difference between it and this table, and on a tag no map carries.
 ## The maps
 
 Every map names its source forge and settles the PyPI question, in the table
-below and again in its own `SKILL.md`. A check enforces both.
+below and again in its own `SKILL.md`. A check enforces both in each `SKILL.md`.
 
 ### Waveform models and generation
 
@@ -122,6 +112,15 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`WF4Py`](WF4Py) | [GitHub](https://github.com/CosmoStatGW/WF4Py) | not on PyPI | Frequency-domain models in pure numpy, vectorised over a whole catalogue |
 | [`jax-nrsur7dq4-nn`](jax-nrsur7dq4-nn) | [GitHub](https://github.com/mpuerrer/jax-nrsur7dq4-nn) | not on PyPI | JAX neural emulator of NRSur7dq4, jit and vmap compatible |
 | [`gw_eccentricity`](gw_eccentricity) | [GitHub](https://github.com/vijayvarma392/gw_eccentricity) | [gw-eccentricity](https://pypi.org/project/gw-eccentricity/) | Six eccentricity definitions, all valid, none agreeing |
+| [`FastEMRIWaveforms`](FastEMRIWaveforms) | [GitHub](https://github.com/BlackHolePerturbationToolkit/FastEMRIWaveforms) | [fastemriwaveforms](https://pypi.org/project/fastemriwaveforms/) | EMRI waveforms on CPU or GPU from interchangeable trajectory, amplitude, mode-selection and summation modules |
+| [`pyEFPE`](pyEFPE) | [GitHub](https://github.com/gmorras/pyEFPE) | not on PyPI | Frequency-domain PN inspiral for binaries both precessing and eccentric; no merger or ringdown |
+
+### Black hole perturbation theory
+
+| Map | Source | PyPI | What for |
+|---|---|---|---|
+| [`bhptoolkit`](bhptoolkit) | [GitHub](https://github.com/BlackHolePerturbationToolkit) | not on PyPI | Index of the Black Hole Perturbation Toolkit's twenty-four packages, with language and status |
+| [`KerrGeoPy`](KerrGeoPy) | [GitHub](https://github.com/BlackHolePerturbationToolkit/KerrGeoPy) | [kerrgeopy](https://pypi.org/project/kerrgeopy/) | Bound and plunging Kerr geodesics: constants of motion, fundamental frequencies, trajectories |
 
 ### Building surrogates
 
@@ -129,6 +128,9 @@ below and again in its own `SKILL.md`. A check enforces both.
 |---|---|---|---|
 | [`pysr`](pysr) | [GitHub](https://github.com/MilesCranmer/PySR) | [pysr](https://pypi.org/project/pysr/) | Symbolic regression over a Julia backend, returning a Pareto front of closed forms |
 | [`gplearn`](gplearn) | [GitHub](https://github.com/trevorstephens/gplearn) | [gplearn](https://pypi.org/project/gplearn/) | Genetic-programming symbolic regression in pure Python, with protected operators |
+| [`rompy`](rompy) | [Bitbucket](https://bitbucket.org/chadgalley/rompy) | [forked-rompy](https://pypi.org/project/forked-rompy/) | Greedy reduced bases, EIM and reduced-order quadrature; the reference implementation, unmaintained since 2018 |
+| [`EigROQ`](EigROQ) | [GitHub](https://github.com/gmorras/EigROQ) | not on PyPI | ROQ construction by eigendecomposition, with EIM nodes improved by a local walk |
+| [`JenpyROQ`](JenpyROQ) | [GitHub](https://github.com/GCArullo/JenpyROQ) | not on PyPI | Linear and quadratic ROQ bases built from a config file for a chosen parameter box |
 
 ### Waveform handling and analysis
 
@@ -149,14 +151,25 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`CHIMERA`](CHIMERA) | [GitHub](https://github.com/CosmoStatGW/CHIMERA) | [chimera-gw](https://pypi.org/project/chimera-gw/) | Hierarchical standard-siren cosmology, with or without a galaxy catalogue |
 | [`GWFish`](GWFish) | [GitHub](https://github.com/janosch314/GWFish) | [GWFish](https://pypi.org/project/GWFish/) | Fisher forecasts with detector motion and localization as a primary output |
 | [`gwbench`](gwbench) | [GitLab](https://gitlab.com/sborhanian/gwbench) | [gwbench](https://pypi.org/project/gwbench/) | Fisher forecasts with three derivative routes and Cutler-Vallisneri bias |
+| [`bilby`](bilby) | [GitHub](https://github.com/bilby-dev/bilby) | [bilby](https://pypi.org/project/bilby/) | Bayesian inference: priors, likelihoods, seventeen samplers behind one interface, population modelling |
+| [`dynesty`](dynesty) | [GitHub](https://github.com/joshspeagle/dynesty) | [dynesty](https://pypi.org/project/dynesty/) | Dynamic nested sampling, the sampler under most bilby runs |
+| [`nessai`](nessai) | [GitHub](https://github.com/mj-will/nessai) | [nessai](https://pypi.org/project/nessai/) | Nested sampling with a normalizing-flow proposal trained during the run |
+| [`pesummary`](pesummary) | [LIGO GitLab](https://git.ligo.org/lscsoft/pesummary) | [pesummary](https://pypi.org/project/pesummary/) | One file format for every sampler's output, posterior comparison and summary pages |
+| [`games-rapid-pe`](games-rapid-pe) | [GitHub](https://github.com/gwastro/games-rapid-pe) | not on PyPI | Reproduction package for GAMES metric-based importance sampling; the sampler lives in PyCBC |
+| [`flywheel`](flywheel) | [GitHub](https://github.com/JayWadekar/flywheel) | not on PyPI | Low-latency NSBH parameter estimation with higher modes, adapted from cogwheel |
 
-### Numerical relativity data
+### Numerical relativity codes and data
 
 | Map | Source | PyPI | What for |
 |---|---|---|---|
 | [`sxs`](sxs) | [GitHub](https://github.com/sxs-collaboration/sxs) | [sxs](https://pypi.org/project/sxs/) | The SXS catalog: waveforms, horizons, metadata |
 | [`scri`](scri) | [GitHub](https://github.com/moble/scri) | [scri](https://pypi.org/project/scri/) | BMS transformations, Bondi charges, asymptotic frames |
 | [`mayawaves`](mayawaves) | [GitHub](https://github.com/MayaWaves/mayawaves) | [mayawaves](https://pypi.org/project/mayawaves/) | The Maya catalog and Einstein Toolkit postprocessing |
+| [`spectre`](spectre) | [GitHub](https://github.com/sxs-collaboration/spectre) | not on PyPI | Task-based discontinuous Galerkin NR code built to replace SpEC, with Cauchy characteristic evolution |
+| [`GRChombo`](GRChombo) | [GitHub](https://github.com/GRTLCollaboration/GRChombo) | not on PyPI | CCZ4 evolution on block-structured AMR, with matter and cosmology |
+| [`Dendro-GR`](Dendro-GR) | [GitHub](https://github.com/paralab/Dendro-GR) | not on PyPI | Wavelet-adaptive octree BSSN on multiple GPUs, targeting mass ratios up to 100:1 |
+| [`nrpy`](nrpy) | [GitHub](https://github.com/nrpy/nrpy) | [nrpy](https://pypi.org/project/nrpy/) | Symbolic NR code generation: SymPy in, C, CUDA, Einstein Toolkit thorns or JAX out |
+| [`kuibit`](kuibit) | [GitHub](https://github.com/Sbozzolo/kuibit) | [kuibit](https://pypi.org/project/kuibit/) | Reading and analysing Einstein Toolkit output: grid functions, horizons, multipoles, waveforms |
 
 ### Remnants and ringdown
 
@@ -169,6 +182,8 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`surfinBH`](surfinBH) | [GitHub](https://github.com/vijayvarma392/surfinBH) | [surfinBH](https://pypi.org/project/surfinBH/) | Remnant mass, spin and kick surrogate fits, with error estimates |
 | [`ringdown`](ringdown) | [GitHub](https://github.com/maxisi/ringdown) | [ringdown](https://pypi.org/project/ringdown/) | Bayesian ringdown inference with the start time as a first-class choice |
 | [`jaxqualin`](jaxqualin) | [GitHub](https://github.com/mhycheung/jaxqualin) | [jaxqualin](https://pypi.org/project/jaxqualin/) | Agnostic ringdown fitting with free frequencies and stability selection |
+| [`qnm`](qnm) | [GitHub](https://github.com/BlackHolePerturbationToolkit/qnm) | [qnm](https://pypi.org/project/qnm/) | Kerr quasinormal frequencies, separation constants and mixing coefficients by Leaver's continued fraction |
+| [`bayRing`](bayRing) | [GitHub](https://github.com/GCArullo/bayRing) | [bayRing](https://pypi.org/project/bayRing/) | Bayesian ringdown inference on NR waveforms by nested sampling, with start-time scans |
 
 ### Populations and dynamics
 
@@ -187,6 +202,9 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`gwpopulation`](gwpopulation) | [GitHub](https://github.com/ColmTalbot/gwpopulation) | [gwpopulation](https://pypi.org/project/gwpopulation/) | Hierarchical population inference on numpy, cupy or jax |
 | [`gwpopulation_pipe`](gwpopulation_pipe) | [LIGO GitLab](https://git.ligo.org/RatesAndPopulations/gwpopulation_pipe) | [gwpopulation-pipe](https://pypi.org/project/gwpopulation-pipe/) | The workflow layer: posterior collection and the selection function |
 | [`gravpop`](gravpop) | [GitHub](https://github.com/potatoasad/gravpop) | [gravpop](https://pypi.org/project/gravpop/) | Population features at the edges of a bounded domain |
+| [`POSYDON`](POSYDON) | [GitHub](https://github.com/POSYDON-code/POSYDON) | [posydon](https://pypi.org/project/posydon/) | Population synthesis on precomputed MESA grids with machine-learning interpolation |
+| [`mobse`](mobse) | [GitLab](https://gitlab.com/micmap/mobse_open) | not on PyPI | MOBSE and MOSSE, a BSE and SSE derivative with metallicity-dependent winds, in Fortran |
+| [`gaiamock`](gaiamock) | [GitHub](https://github.com/kareemelbadry/gaiamock) | not on PyPI | Forward model of Gaia epoch astrometry and its orbit-catalogue selection function |
 
 ### Lensing
 
@@ -198,7 +216,7 @@ below and again in its own `SKILL.md`. A check enforces both.
 | [`modwaveforms`](modwaveforms) | [GitHub](https://github.com/ezquiaga/modwaveforms) | not on PyPI | Lensed waveforms for bilby: Morse phase, caustics, point lens |
 | [`lenstronomy`](lenstronomy) | [GitHub](https://github.com/lenstronomy/lenstronomy) | [lenstronomy](https://pypi.org/project/lenstronomy/) | The lens models and conventions the others are built on |
 
-**They answer different questions and the maps say which**: how often lensing happens, which
+They answer different questions and the maps say which: how often lensing happens, which
 images result, what if geometric optics fails, what the template looks like, and what the
 lens model is.
 
@@ -209,7 +227,7 @@ lens model is.
 | [`ripple`](ripple) | [GitHub](https://github.com/kazewong/ripple) | not on PyPI | Differentiable frequency-domain waveforms |
 | [`JaxNRSur`](JaxNRSur) | [GitHub](https://github.com/kazewong/JaxNRSur) | not on PyPI | NR surrogates ported to JAX, accuracy inherited exactly |
 | [`flowMC`](flowMC) | [GitHub](https://github.com/kazewong/flowMC) | [flowMC](https://pypi.org/project/flowMC/) | The normalizing-flow sampler under `jim` |
-| [`jaxNR`](jaxNR) | [GitHub](https://github.com/kazewong/jaxNR) | not on PyPI | **Experimental** GPU numerical relativity in JAX |
+| [`jaxNR`](jaxNR) | [GitHub](https://github.com/kazewong/jaxNR) | not on PyPI | Experimental GPU numerical relativity in JAX |
 
 ### Searches, bursts and detector characterisation
 
@@ -221,6 +239,41 @@ lens model is.
 | [`pyomicron`](pyomicron) | [GitHub](https://github.com/gwpy/pyomicron) | [pyomicron](https://pypi.org/project/pyomicron/) | Workflow around the Omicron trigger generator |
 | [`iDQ`](iDQ) | [LIGO GitLab](https://git.ligo.org/reed.essick/iDQ) | [idq](https://pypi.org/project/idq/) | Low-latency statistical data quality from auxiliary channels |
 | [`gwIAS-HM`](gwIAS-HM) | [GitHub](https://github.com/JayWadekar/gwIAS-HM) | not on PyPI | The IAS search with higher modes, by mode-by-mode filtering |
+| [`TIER_GW`](TIER_GW) | [GitHub](https://github.com/JayWadekar/TIER_GW) | not on PyPI | Machine-learning classifier that augments a search pipeline's detection statistic |
+
+### Alerts, data access and kilonovae
+
+| Map | Source | PyPI | What for |
+|---|---|---|---|
+| [`gwcelery`](gwcelery) | [LIGO GitLab](https://git.ligo.org/emfollow/gwcelery) | [gwcelery](https://pypi.org/project/gwcelery/) | The low-latency pipeline from detector triggers to public alerts |
+| [`ligo-gracedb`](ligo-gracedb) | [LIGO GitLab](https://git.ligo.org/computing/gracedb/client) | [ligo-gracedb](https://pypi.org/project/ligo-gracedb/) | Python client for GraceDB, the database every candidate passes through |
+| [`ligo.skymap`](ligo.skymap) | [LIGO GitLab](https://git.ligo.org/lscsoft/ligo.skymap) | [ligo.skymap](https://pypi.org/project/ligo.skymap/) | BAYESTAR rapid localization and the three-dimensional sky-map format |
+| [`gwdatafind`](gwdatafind) | [LIGO GitLab](https://git.ligo.org/gwdatafind/gwdatafind) | [gwdatafind](https://pypi.org/project/gwdatafind/) | Frame-file discovery by observatory, frame type and time range |
+| [`gwosc`](gwosc) | [LIGO GitLab](https://git.ligo.org/gwosc/client) | [gwosc](https://pypi.org/project/gwosc/) | Client for public GWOSC datasets, event GPS times and strain file URLs |
+| [`kilonovanet`](kilonovanet) | [GitHub](https://github.com/klukosiute/kilonovanet) | [kilonovanet](https://pypi.org/project/kilonovanet/) | Conditional variational autoencoder surrogates for kilonova spectra |
+| [`surrogate_kne`](surrogate_kne) | [GitHub](https://github.com/markoris/surrogate_kne) | not on PyPI | Gaussian process surrogates for kilonova multiband light curves |
+
+### Pulsar timing, continuous waves and stochastic backgrounds
+
+| Map | Source | PyPI | What for |
+|---|---|---|---|
+| [`enterprise`](enterprise) | [GitHub](https://github.com/nanograv/enterprise) | [enterprise-pulsar](https://pypi.org/project/enterprise-pulsar/) | NANOGrav's pulsar-timing-array signal model and likelihood |
+| [`enterprise_extensions`](enterprise_extensions) | [GitHub](https://github.com/nanograv/enterprise_extensions) | [enterprise_extensions](https://pypi.org/project/enterprise_extensions/) | Standard PTA models, alternative overlap reduction functions, hypermodel selection |
+| [`PTMCMCSampler`](PTMCMCSampler) | [GitHub](https://github.com/jellis18/PTMCMCSampler) | [ptmcmcsampler](https://pypi.org/project/ptmcmcsampler/) | Parallel-tempered MCMC that PTA likelihoods are run through |
+| [`hasasia`](hasasia) | [GitHub](https://github.com/Hazboun6/hasasia) | [hasasia](https://pypi.org/project/hasasia/) | PTA sensitivity curves from the timing-model projection and noise model |
+| [`cwinpy`](cwinpy) | [GitHub](https://github.com/cwinpy/cwinpy) | [cwinpy](https://pypi.org/project/cwinpy/) | Bayesian inference for continuous waves from known pulsars, built on bilby |
+| [`PyFstat`](PyFstat) | [GitHub](https://github.com/PyFstat/PyFstat) | [pyfstat](https://pypi.org/project/pyfstat/) | F-statistic continuous-wave searches over LALSuite: grid, MCMC, semi-coherent, transient |
+| [`soapcw`](soapcw) | [GitHub](https://github.com/jcbayley/soapcw) | [soapcw](https://pypi.org/project/soapcw/) | SOAP, a Viterbi search tracking a frequency path through the time-frequency plane |
+| [`pygwb`](pygwb) | [LIGO GitLab](https://git.ligo.org/pygwb/pygwb) | [pygwb](https://pypi.org/project/pygwb/) | The LVK isotropic stochastic-background pipeline |
+
+### LISA
+
+| Map | Source | PyPI | What for |
+|---|---|---|---|
+| [`BBHx`](BBHx) | [GitHub](https://github.com/mikekatz04/BBHx) | [bbhx](https://pypi.org/project/bbhx/) | GPU massive black hole binary waveforms, LISA response and heterodyned likelihood |
+| [`fastlisaresponse`](fastlisaresponse) | [GitHub](https://github.com/mikekatz04/lisa-on-gpu) | [fastlisaresponse](https://pypi.org/project/fastlisaresponse/) | GPU time-domain LISA response; the repository is named lisa-on-gpu |
+| [`lisaanalysistools`](lisaanalysistools) | [GitHub](https://github.com/mikekatz04/LISAanalysistools) | [lisaanalysistools](https://pypi.org/project/lisaanalysistools/) | Sensitivity curves, orbits, data containers and global-fit sampling for LISA |
+| [`lisabeta`](lisabeta) | [IN2P3 GitLab](https://gitlab.in2p3.fr/marsat/lisabeta) | [lisabeta](https://pypi.org/project/lisabeta/) | Fourier-domain LISA response and TDI, with Fisher and Bayesian inference |
 
 ### LLMs and gravitational wave physics
 
@@ -230,36 +283,16 @@ lens model is.
 | [`gwAgent`](gwAgent) | [GitHub](https://github.com/tousifislam/gwAgent) | not on PyPI | LLM-driven analytic surrogate discovery, and fast eccentric EOB dynamics |
 
 "Restricted" means the repository did not answer an anonymous request when the map
-was made. It is a note about access, not about existence: the map still describes
-the code, and the `SKILL.md` says so.
-
-**Three answers in that table were established by asking rather than by reading a README,
-and all three differ from what a README says.** `CHIMERA` installs from the
-distribution **`chimera-gw`**; the PyPI project literally named `CHIMERA` is an
-unrelated image-generation package that installs cleanly and then fails at import.
-And `jax-nrsur7dq4-nn`'s README gives a `pip install` line for a project that does not
-exist on PyPI under that name or any normalisation of it, so the repository is the only
-install route. **A fourth was a stale fork**: `gipagano/lenstronomy`, the fork the lensingGW
-work was developed against, was last pushed in **June 2020** while upstream was pushed in
-**August 2026**, so the map describes upstream and records the fork. And the GitHub mirror
-of `bilby_pipe` has a head commit from **August 2021** while the LIGO GitLab repository is current and PyPI is at `1.9.2`, so that map was
-rebuilt from GitLab after the mirror was found stale. This is the reason the PyPI and forge
-columns are required fields rather than a courtesy.
+was made. The map still describes the code, and the `SKILL.md` says so.
 
 ## Adding a map
 
-Same discipline as the rest of the repository, plus the two rules above.
-
 1. Write `CODEMAP.md` from the repository, not from its documentation. Structure first,
    then a module guide, then dependencies, then a working entry point.
-2. Write `SKILL.md`. The `description` says *when to load this*. The conventions section
-   is the part that earns the file: name the traps, the silent ones first.
+2. Write `SKILL.md`. The `description` says *when to load this*. In the conventions
+   section, name the traps, the silent ones first.
 3. Fill `mapped_against` with the version and date you actually read.
 4. Give `repository`, `repository_access` and `pypi`, and echo the first and third in the
-   Links table. Verify the URLs resolve rather than assuming the obvious one exists; the
-   obvious one is wrong often enough to be worth the two seconds.
+   Links table. Verify the URLs resolve rather than assuming the obvious one exists.
 5. Keep every path relative to the software.
 6. `python ../../run_checks.py` before opening a PR.
-
-A map whose conventions section is empty is a table of contents. If you cannot name a way
-the package is quietly misused, you have not finished reading it.

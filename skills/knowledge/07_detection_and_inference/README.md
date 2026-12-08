@@ -8,16 +8,14 @@ arXiv:0903.0338, for detection statistics, and five pipeline papers
 (arXiv:1902.10341, 2010.05082, 2407.07820, 2310.15233, 2405.17400) for how searches
 are actually built.
 
-Machine-learning alternatives to everything in this layer are treated in
-`skills/knowledge/12_machine_learning`, which is anchored on a separate review and derives why
-a learned detection statistic cannot beat the matched filter where the matched filter
-is optimal.
+Machine-learning alternatives are treated in `skills/knowledge/12_machine_learning`,
+which is anchored on a separate review and derives why a learned detection statistic
+cannot beat the matched filter where the matched filter is optimal.
 
-This layer supplies the statistical foundations that
-`skills/knowledge/07_detection_and_inference/mismatch_in_practice.md` assumes. **That skill is practical**:
-inner products, match, PyCBC, power-spectral-density traps. **This layer is why**:
-where the inner product comes from, why the matched filter is optimal, and what an
-uncertainty on a measured parameter actually means.
+`skills/knowledge/07_detection_and_inference/mismatch_in_practice.md` covers practice:
+inner products, match, PyCBC, power-spectral-density traps. The other files cover the
+statistical foundations it assumes: where the inner product comes from, why the
+matched filter is optimal, and what an uncertainty on a measured parameter means.
 
 ## Files
 
@@ -44,8 +42,8 @@ uncertainty on a measured parameter actually means.
 ## One object appears three times
 
 For stationary Gaussian noise the probability of a noise realization is
-`p[n] ~ exp(-(n|n)/2)`. **So the noise-weighted inner product is the log-likelihood**,
-not a convenient definition. Every downstream quantity is the same object:
+`p[n] ~ exp(-(n|n)/2)`, so the noise-weighted inner product is the log-likelihood.
+Every downstream quantity is the same object:
 
 | Appearance | Expression |
 |---|---|
@@ -53,31 +51,47 @@ not a convenient definition. Every downstream quantity is the same object:
 | posterior | `~ p(theta) exp[(d|h) - (h|h)/2]` |
 | Fisher matrix | `Gamma_ij = (d_i h | d_j h)` |
 
-**Change the noise model and all three change together.** Detection and parameter
+A change of noise model changes all three together. Detection and parameter
 estimation are the same calculation read two ways.
 
-## Three results the layer exists to state
+## Optimality, Fisher errors and selection
 
-**Matched filtering is optimal by Cauchy-Schwarz**, and the optimal filter is
-`stilde/S_n` **[verified]** as the maximum over random filters. It is independent of
+Matched filtering is optimal by Cauchy-Schwarz, and the optimal filter is
+`stilde/S_n`, confirmed as the maximum over random filters. It is independent of
 amplitude, which is why distance is marginalized analytically rather than searched.
 
-**Errors fall as `1/rho`, and correlations always inflate them.** For any Fisher
-matrix, `(Gamma^-1)_ii >= 1/Gamma_ii` **[verified]** symbolically and numerically,
-with equality only for an uncorrelated parameter. **`1/sqrt(Gamma_ii)` is the error
-you would have if everything else were known exactly**, and quoting it as a
-measurement understates the uncertainty, sometimes by more than an order of
-magnitude.
+Errors fall as `1/rho`, and correlations always inflate them. For any Fisher matrix,
+`(Gamma^-1)_ii >= 1/Gamma_ii`, symbolically and numerically, with equality only for
+an uncorrelated parameter. `1/sqrt(Gamma_ii)` is the error you would have if
+everything else were known exactly, and quoting it as a measurement understates the
+uncertainty, sometimes by more than an order of magnitude.
 
-**The selection denominator is the whole population problem.** Simulating a power-law
+The selection denominator controls the population problem. Simulating a power-law
 mass function with a mass-dependent detection probability, fitting without the
-denominator recovers a significantly flatter slope; including it recovers the truth
-**[verified]**. And using per-event point estimates instead of posteriors inflates
-the inferred width **[verified]**. **The two biases act on different quantities:
-selection moves the location, ignored measurement error broadens the width.**
+denominator recovers a significantly flatter slope; including it recovers the truth.
+Using per-event point estimates instead of posteriors inflates the inferred width.
+The two biases act on different quantities: selection moves the location, ignored
+measurement error broadens the width.
+
+Checked in `scripts/check_inference.py`: `check_optimal_filter_is_the_signal_over_the_noise`,
+`check_filter_is_independent_of_amplitude`, `check_fisher_toy_model_gives_one_over_snr`,
+`check_marginalized_error_never_beats_the_conditional_one`,
+`check_ignoring_selection_biases_the_population`,
+`check_point_estimates_inflate_the_inferred_width`,
+`check_the_two_biases_act_on_different_quantities`.
 
 ## Checks
 
 ```
 python scripts/check_inference.py
+python scripts/check_continuous_waves.py
+python scripts/check_eccentric_priors.py
+python scripts/check_higher_modes.py
+python scripts/check_mismatch_practice.py
+python scripts/check_non_uniqueness.py
+python scripts/check_pipelines.py
+python scripts/check_priors.py
+python scripts/check_pulsar_timing.py
+python scripts/check_sampling.py
+python scripts/check_thresholds.py
 ```

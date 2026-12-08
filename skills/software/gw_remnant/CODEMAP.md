@@ -10,20 +10,20 @@ gw_remnant/
 ├── __init__.py                          # top-level (re-exports package)
 ├── gw_remnant/
 │   ├── __init__.py                      # v0.3.0, exports all submodules
-│   ├── gw_remnant_calculator.py         # GWRemnantCalculator — main user-facing class
+│   ├── gw_remnant_calculator.py         # GWRemnantCalculator: main user-facing class
 │   ├── gw_waveform_generator.py         # re-exports gw_utils.waveform_generator
 │   ├── remnant_calculators/
 │   │   ├── __init__.py
-│   │   ├── initial_energy_momenta.py    # InitialEnergyMomenta — PN initial E, L (base class)
-│   │   ├── remnant_mass_calculator.py   # RemnantMassCalculator — energy flux, radiated E, Bondi mass
-│   │   ├── kick_velocity_calculator.py  # LinearMomentumCalculator — linear momentum flux, kick velocity
-│   │   ├── trajectory_calculator.py     # TrajectoryCalculator — center-of-mass displacement
-│   │   ├── remnant_spin_calculator.py   # AngularMomentumCalculator — angular momentum flux, remnant spin
-│   │   └── peak_luminosity_calculator.py# PeakLuminosityCalculator — peak GW luminosity
+│   │   ├── initial_energy_momenta.py    # InitialEnergyMomenta: PN initial E, L (base class)
+│   │   ├── remnant_mass_calculator.py   # RemnantMassCalculator: energy flux, radiated E, Bondi mass
+│   │   ├── kick_velocity_calculator.py  # LinearMomentumCalculator: linear momentum flux, kick velocity
+│   │   ├── trajectory_calculator.py     # TrajectoryCalculator: center-of-mass displacement
+│   │   ├── remnant_spin_calculator.py   # AngularMomentumCalculator: angular momentum flux, remnant spin
+│   │   └── peak_luminosity_calculator.py# PeakLuminosityCalculator: peak GW luminosity
 │   └── gw_utils/
 │       ├── __init__.py
 │       ├── waveform_generator.py        # surrogate waveform generators + surfinBH remnant fits
-│       └── gw_plotter.py               # GWPlotter — diagnostic time-series plots
+│       └── gw_plotter.py               # GWPlotter: diagnostic time-series plots
 ├── tests/
 │   ├── conftest.py
 │   ├── test_remnant_properties.py       # end-to-end remnant property tests

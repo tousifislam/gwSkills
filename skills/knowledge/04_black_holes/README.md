@@ -7,10 +7,8 @@ Berti & Klein (2014), arXiv:1408.1860, for mode mixing and Jiménez-Forteza et a
 arXiv:gr-qc/0605118, for excitation, and Cardoso, Biswas & Sarkar (2025),
 arXiv:2511.14841, for the light ring and black hole mechanics. All open access.
 
-This layer exists because layers 01 and 03 both explicitly hand off to it:
-Flanagan & Hughes Sec. 7 points at Teukolsky, and the LISA waveform white paper
-Sec. 4.4 points at quasi-normal modes. Until now the repository covered inspiral
-thoroughly and merger-ringdown not at all.
+Layers 01 and 03 both hand off here: Flanagan & Hughes Sec. 7 points at Teukolsky,
+and the LISA waveform white paper Sec. 4.4 points at quasi-normal modes.
 
 ## Files
 
@@ -45,73 +43,86 @@ f   = 1.207 kHz  (10 M_sun / M)
 tau = 0.5537 ms  (M / 10 M_sun)
 ```
 
-**[verified]** against two independent codes. Frequency scales as `1/M`, damping
-time as `M`, and there is no other scale in the problem: a `60 M_sun` remnant rings
-at `201 Hz` with `tau = 3.3 ms`.
+Computed with two independent codes. Frequency scales as `1/M`, damping time as `M`,
+and there is no other scale in the problem: a `60 M_sun` remnant rings at `201 Hz`
+with `tau = 3.3 ms`.
 
-## Three results worth the click
+Checked in `scripts/check_quasinormal_modes.py`: `check_schwarzschild_fundamental_modes`,
+`check_frequency_and_damping_scalings`, `check_two_codes_agree`.
 
-**Quasinormal modes are not a complete set.** A mode that decays in time has
-`Im(omega) < 0`, which makes its spatial dependence **blow up** at infinity. So
-QNMs are not normalisable and, in `BCS`'s words, "it is in general impossible to
-represent regular initial data on the spacetime as a sum of QNMs". This is the fact
-behind every difficulty in overtone fitting: an N-overtone fit is not a projection
-onto an orthogonal basis, and a better fit with more overtones is not by itself
-evidence that those overtones are physically excited.
+## Completeness, branch conventions and spectroscopy
 
-**Every Kerr mode has a mirror at `-conj(omega)`, and which one a code returns is a
-convention.** `BCS` says the spheroidal symmetries "are usually a source of some
-confusion" and gives a worked example at `a = 0.6M`. **[verified]**: the `qnm`
-package always returns the positive-real-part branch, whereas `BCS` Eq. (95) labels
-the negative one. Two correct sources can therefore disagree by a conjugation and a
-sign. This is the layer 04 analogue of the polarization-angle problem in layer 01.
+Quasinormal modes are not a complete set. A mode that decays in time has
+`Im(omega) < 0`, which makes its spatial dependence blow up at infinity. So QNMs are
+not normalisable and, in `BCS`'s words, "it is in general impossible to represent
+regular initial data on the spacetime as a sum of QNMs". Every difficulty in overtone
+fitting follows from this: an N-overtone fit is not a projection onto an orthogonal
+basis, and a better fit with more overtones is not by itself evidence that those
+overtones are physically excited.
 
-**The loudest mergers are the worst ones for spectroscopy.** A no-hair test needs a
-second mode, usually `l = m = 3`, and `BCS` requires `q >~ 1.5` for it. The reason
-is in layer 02: `spherical_harmonic_modes.md` verifies that odd-`m` modes vanish
-exactly at equal mass and reach 21 percent of `(2,2)` only by `q = 3`. Loud and
-asymmetric pull against each other, and that tension is the central practical fact
-about ringdown tests of general relativity.
+Every Kerr mode has a mirror at `-conj(omega)`, and which one a code returns is a
+convention. `BCS` says the spheroidal symmetries "are usually a source of some
+confusion" and gives a worked example at `a = 0.6M`. The `qnm` package always returns
+the positive-real-part branch, whereas `BCS` Eq. (95) labels the negative one, so two
+correct sources can disagree by a conjugation and a sign. This is the layer 04
+analogue of the polarization-angle problem in layer 01.
+
+A no-hair test needs a second mode, usually `l = m = 3`, and `BCS` requires
+`q >~ 1.5` for it, so the loudest mergers are the worst ones for spectroscopy.
+`spherical_harmonic_modes.md` in layer 02 shows that odd-`m` modes vanish exactly at
+equal mass and reach 21 percent of `(2,2)` only by `q = 3`.
+
+Checked in `scripts/check_quasinormal_modes.py`: `check_mirror_mode_relation`,
+`check_spectroscopy_needs_a_second_mode`.
 
 ## Verification
 
-Every frequency here was computed, not transcribed. **`qnm`** (Leaver's continued
-fraction) and **LALSimulation** (a fitting formula) agree to better than `1e-5`
-relative across `a/M = 0` to `0.9`, and both reproduce `BCS`'s printed Schwarzschild
-values.
+Every frequency here was computed, not transcribed. `qnm` (Leaver's continued
+fraction) and LALSimulation (a fitting formula) agree to better than `1e-5` relative
+across `a/M = 0` to `0.9`, and both reproduce `BCS`'s printed Schwarzschild values.
 
-**How many overtones ring is a property of the perturbation, not of the black
-hole.** `BC`'s vibrating-string analogy, **[verified]** symbolically: a plucked
-string, continuous but with a kink, gives coefficients falling as `1/n^2`, while
-delta-function initial data excites every mode to comparable amplitude. At `n = 20`
-the two differ by a factor of 270. That is the honest answer to "how many overtones
-should I fit", and it is why the question has no universal answer. **[verified]**
-too: a mode with a node at the excitation point is not excited at all.
+How many overtones ring is a property of the perturbation, not of the black hole.
+In `BC`'s vibrating-string analogy, a plucked string, continuous but with a kink,
+gives coefficients falling as `1/n^2`, while delta-function initial data excites
+every mode to comparable amplitude. At `n = 20` the two differ by a factor of 270,
+so the number of overtones to fit has no universal answer. A mode with a node at the
+excitation point is not excited at all.
 
-**The two analytic limits that anchor the remnant fits are the layer 02 test-mass
-results.** As `eta -> 0`, `a_f/eta -> 2 sqrt(3)` and `E_rad/eta -> 1 - sqrt(8/9)`,
-the Schwarzschild ISCO orbital angular momentum and binding energy. Both
-**[verified]** to converge. But the linear form `a_f ~ 2 sqrt(3) eta` is **26
-percent high at equal mass**: it is a limit, not an approximation. And the ringdown
-needs `(M_f, a_f)`, not the total mass and the initial spins: using `M` instead of
-`M_f` biases the frequency by 5 percent before spin is even considered, and
-`a_f = 0.686` moves `M omega_R` from `0.374` to `0.53`.
+The two analytic limits that anchor the remnant fits are the layer 02 test-mass
+results. As `eta -> 0`, `a_f/eta -> 2 sqrt(3)` and `E_rad/eta -> 1 - sqrt(8/9)`, the
+Schwarzschild ISCO orbital angular momentum and binding energy, and both converge.
+The linear form `a_f ~ 2 sqrt(3) eta` is 26 percent high at equal mass: it is a
+limit, not an approximation. The ringdown needs `(M_f, a_f)`, not the total mass and
+the initial spins: using `M` instead of `M_f` biases the frequency by 5 percent
+before spin is even considered, and `a_f = 0.686` moves `M omega_R` from `0.374` to
+`0.53`.
 
-**A spherical waveform mode is not a quasinormal mode.** Kerr perturbations
-separate in **spheroidal** harmonics; every waveform model reports **spherical**
-ones. They coincide only at `a = 0`. **[verified]**: the `(2,2,0)` spheroidal mode
-leaks 7 percent of its amplitude into the spherical `l = 3` harmonic at `a = 0.7`
-and 16 percent at `a = 0.99`. For a weakly excited `(3,2)` that leak is **larger
-than the genuine signal**, which is why the spherical `(3,2)` mode beats between
-`omega_220` and `omega_320`. The beat period matches `1/|Delta f|` to 0.2 percent,
-and **less than half a beat fits inside one damping time**, which is why the effect
-looked like a puzzle rather than an obvious two-tone superposition.
+A spherical waveform mode is not a quasinormal mode. Kerr perturbations separate in
+spheroidal harmonics; every waveform model reports spherical ones. They coincide
+only at `a = 0`. The `(2,2,0)` spheroidal mode leaks 7 percent of its amplitude into
+the spherical `l = 3` harmonic at `a = 0.7` and 16 percent at `a = 0.99`. For a
+weakly excited `(3,2)` that leak is larger than the intrinsic signal, so the
+spherical `(3,2)` mode beats between `omega_220` and `omega_320`. The beat period
+matches `1/|Delta f|` to 0.2 percent, and less than half a beat fits inside one
+damping time, which is why the effect looked like a puzzle rather than an obvious
+two-tone superposition.
+
+Checked in `scripts/check_quasinormal_modes.py`: `check_two_codes_agree`. Checked in
+`scripts/check_excitation.py`: `check_plucked_string_coefficient`,
+`check_delta_function_coefficient`, `check_smoothness_sets_the_overtone_falloff`,
+`check_nodes_are_not_excited`. Checked in `scripts/check_final_state.py`:
+`check_extreme_mass_ratio_spin_limit`, `check_extreme_mass_ratio_energy_limit`,
+`check_linear_estimate_fails_at_comparable_mass`,
+`check_remnant_mass_biases_the_ringdown_frequency`,
+`check_spin_shifts_the_ringdown_frequency_further`. Checked in
+`scripts/check_mode_mixing.py`: `check_mixing_grows_monotonically_with_spin`,
+`check_leak_can_exceed_the_intrinsic_signal`,
+`check_beat_period_matches_the_frequency_difference`,
+`check_signal_dies_before_a_full_beat`.
 
 ## Boundary
 
 `BCS` is from 2009 and predates every observed ringdown, so all of its
 detectability and rate estimates are superseded; only the spectrum, conventions,
 definitions and criteria are carried. Remaining gaps are named in
-`references/sources.md`; the largest are **excitation factors**, which decide how
-strongly each mode is actually rung up, and **final mass and spin fits**, which are
-the bridge from layer 02 to this layer.
+`references/sources.md`.

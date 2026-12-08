@@ -12,7 +12,7 @@ gwsurrogate/
 ├── pyproject.toml, setup.py
 ├── gwsurrogate/
 │   ├── __init__.py                      # top-level API: LoadSurrogate, catalog
-│   ├── surrogate.py                    # EvaluateSurrogate — legacy text-based surrogate evaluator
+│   ├── surrogate.py                    # EvaluateSurrogate: legacy text-based surrogate evaluator
 │   ├── surrogateIO.py                  # I/O for text-based surrogate data
 │   ├── catalog.py                     # surrogate model catalog + download manager
 │   ├── parametric_funcs.py            # parametric fitting functions

@@ -27,7 +27,7 @@ attachments instead.
 | **Dependency edges, union** | **599** |
 | `[[wiki-link]]` references in prose | 457 |
 | Software attachments | 142 |
-| Packages mapped | 112 |
+| Packages mapped | 111 |
 
 ## Structure
 
@@ -295,7 +295,7 @@ foundational rather than close to the research frontier.
 | `phenomxpy` | 1 |
 | `pyEFPE` | 1 |
 
-**29 of 112 mapped packages** are
+**29 of 111 mapped packages** are
 named by a file. A package nobody names is not unused either, since the maps are
 reference material in their own right, but it does mean no result or open problem in
 this set currently routes through it.

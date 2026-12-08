@@ -16,15 +16,15 @@ Explorer's submission (arXiv:2306.13745) for the ground-based cases.
 
 ## What these five share
 
-**The limiting factor is a foreground, not an instrument, in four of the five.** That
-changes what progress means: a quieter detector does not help, and a discriminator does.
-The strongest discriminator identified here is **isotropy**, which separates a cosmological
-background from a galactic one by five orders of magnitude in a quantity that needs only
-observing time, and which is the least developed of the four available.
+The limiting factor is a foreground, not an instrument, in four of the five, so a quieter
+detector does not help and a discriminator does. The strongest discriminator identified
+here is isotropy, which separates a cosmological background from a galactic one by five
+orders of magnitude in a quantity that needs only observing time, and which is the least
+developed of the four available.
 
-**And the decihertz gap appears again.** The high-redshift primordial signature lands at
-`3.2` Hz for a `30 + 30` merger at `z = 30`, in the band where no detector operates. The
-fundamental physics directory reaches the same gap from superradiance, and the astrophysics
-directory from multiband formation-channel measurements. **Three independent science cases,
-one missing instrument**, and none of the three white papers makes that argument because
-each is written for a different mission.
+The high-redshift primordial signature lands at `3.2` Hz for a `30 + 30` merger at
+`z = 30`, in the band where no detector operates. The fundamental physics directory
+reaches the same decihertz gap from superradiance, and the astrophysics directory from
+multiband formation-channel measurements and from intermediate-mass black hole mergers.
+Four independent science cases need one missing instrument, and none of the white papers
+makes that argument because each is written for a different mission.

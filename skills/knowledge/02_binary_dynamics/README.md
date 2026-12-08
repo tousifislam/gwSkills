@@ -1,7 +1,7 @@
 # Layer 02: Binary dynamics
 
-Twenty-seven knowledge files, 125 checks, all passing. This layer takes the waveform and
-the wave energy from layer 01 and produces the inspiral: how fast a binary loses
+Twenty-seven knowledge files, 125 checks, all passing. The files take the waveform
+and the wave energy from layer 01 and produce the inspiral: how fast a binary loses
 energy, how its orbit shrinks, how eccentricity decays, and what an observer at an
 arbitrary inclination sees.
 
@@ -9,8 +9,7 @@ arbitrary inclination sees.
 
 Layer 01 stops at the waveform. It contains no luminosity, no chirp mass, no
 orbital decay and no inclination dependence, and says so explicitly in each file's
-`Boundary of this source` section. This layer supplies exactly those, and closes
-two items left open elsewhere in this repository:
+`Boundary of this source` section. Two items left open elsewhere are closed here:
 
 - **The chirp mass frame.** `M_c^detector = (1+z) M_c^source`, and the degeneracy
   is exact at leading order. See `chirp_mass.md`.
@@ -19,16 +18,14 @@ two items left open elsewhere in this repository:
 
 ## The join
 
-The most important single result here is not a formula, it is a derivation. The
-factor of `1/5` in the Einstein quadrupole luminosity is obtained by integrating
-the Isaacson effective stress-energy tensor of layer 01 over a sphere, using the
-quadrupole waveform of layer 01 and the idempotence of the TT projector:
+The factor of `1/5` in the Einstein quadrupole luminosity is obtained, with no new
+physical input, by integrating the Isaacson effective stress-energy tensor of layer
+01 over a sphere, using the quadrupole waveform of layer 01 and the idempotence of
+the TT projector:
 
 ```
 F = INT r^2 T^GW,eff_tr dOmega = (1/5) < Q'''_ij Q'''_ij >     verified to 2e-13
 ```
-
-No new physical input. That is what the layer structure is for.
 
 ## Files, in dependency order
 
@@ -68,6 +65,14 @@ a poor guide to their size.
 | `post_adiabatic_hereditary_integrals.md` | B 3.4.2, (459)-(461) | Evaluating tails adiabatically in a 4PN calculation |
 | `orbital_precession_and_the_carrier_phase.md` | B 3.6.3, (593)-(604) | Building an inertial frame on L instead of J |
 
+### Post-Minkowskian and ADM lineages
+
+| File | Source | Exists to prevent |
+|---|---|---|
+| `post_minkowskian_expansion.md` | arXiv:1908.01493, (1.2) | Reading `nPM` as "more accurate than `nPN`" |
+| `amplitudes_to_classical_observables.md` | KMOC, arXiv:1811.10950, (3.13)-(3.19) | Dropping the quadratic term `I_(2)` |
+| `the_adm_hamiltonian_lineage.md` | Schäfer & Jaranowski 2024, arXiv:1805.07240 | Assuming a post-Newtonian coefficient is determined by post-Newtonian work |
+
 ## Checks
 
 | Script | Checks | Covers |
@@ -82,11 +87,12 @@ a poor guide to their size.
 | `check_spin_contributions.py` | 9 | the adiabatic parameter, spin combinations, the carrier-phase trap |
 | `check_precession.py` | 9 | the Euler-angle system, the O(S^2) residual, frame conventions |
 | `check_energy_and_flux.py` | 13 | the exact test-mass energy limit, the tail structure of the flux, the 3PN stability failure |
+| `check_post_minkowskian.py` | 9 | the PM/PN counting table, the KMOC quadratic term, boundary-to-bound continuation |
+| `check_adm.py` | 5 | the 4PN coefficient as a small rational, gauge-invariant comparison between lineages |
 
 Run them with `python run_checks.py` from the repository root.
 
-**Nothing in this layer is transcribed.** Every equation is derived from layer 01
-and verified, then cross-checked against Blanchet's open statement of the same
+Derived equations are cross-checked against Blanchet's open statement of the same
 result. The agreements are recorded in `references/sources.md`, and they run from
 `2e-16` to `3e-10`.
 
@@ -95,84 +101,19 @@ third derivatives of the quadrupole. The integrands are smooth and periodic in
 eccentric anomaly, so the uniform trapezoid rule converges spectrally: 256 nodes
 reaches machine precision, where a 4000-node Gauss-Legendre rule does not.
 
-## Three results worth the click
-
-**The Hulse-Taylor orbital decay comes out with no free parameters.** Feeding
-`m1 = 1.4414`, `m2 = 1.3867` solar masses, `P = 27906.98 s` and `e = 0.6171` into
-the leading-order formula gives `<dP/dt> = -2.40e-12`, the measured value. Without
-the eccentricity enhancement factor `f(0.6171) = 11.9` it would be wrong by an
-order of magnitude, so the factor is not a refinement.
-
-**Flanagan & Hughes Eq. (4.43) already contains the chirp mass.** `mu M^(2/3) =
-M_c^(5/3)` exactly, so the layer 01 amplitude is `4 M_c^(5/3) Omega^(2/3)/r`. The
-paper never names it. This is the hinge on which layer 02 attaches.
-
-**`Phi = phi - alpha` is not a definition, it is an `O(S^2)` result.** Adding the
-Euler-angle equations for `alpha` and `Phi` leaves
-`varpi sin(Phi) tan(iota/2)`, **[verified]**, and both `varpi` and `sin(iota)` are
-first order in spin, so the leftover is second order. That is why the carrier phase
-works at all, and why it stops working for strongly precessing systems.
-
-**The adiabatic approximation is exactly good enough for 3.5PN and not for 4PN.**
-The tail enters the moments at 1.5PN and the first post-adiabatic correction is
-2.5PN relative, so it lands at **4PN**. The controlling parameter is
-`xi = Omegadot/Omega^2 = (96/5) nu x^(5/2)`, **[verified]**, which is the *same*
-ratio `circular_orbital_decay.md` uses to say the inspiral is adiabatic, up to a
-factor of `3/2`. One number, two uses, and it reaches `5e-2` near the ISCO.
-
-**At 3PN the stability criterion says an equal-mass binary has no last stable
-orbit.** `C_0 > 0` for all `x` once `nu > nu_c`, and **[verified]**
-`nu_c = 0.1834` against Blanchet's quoted `0.183`. Equal-mass binaries
-demonstrably do plunge, so this is the truncated series failing, not physics, and
-it fails at 3PN where 2PN was fine. Meanwhile the 4PN **energy** series reduces
-**exactly**, term by term, to the Schwarzschild test-mass result. Same review,
-same order, opposite verdicts: which quantity you ask for decides whether the
-series is trustworthy.
-
-**Blanchet's mode normalization closes the loop back to layer 01.** Setting
-`H^22 = 1` in `B` Eq. (490) and summing the `(2, +-2)` modes reproduces the
-inclination amplitudes derived in `inclination_and_polarization_amplitudes.md`
-exactly, at every inclination. Two independent routes from the quadrupole formula
-to the same numbers.
-
-**Six waveform families carry identical PN information and disagree by two
-gravitational-wave cycles.** At 3.5PN a binary neutron star accumulates ~10,100 rad
-from 40 Hz, and TaylorT1 and TaylorT4 differ by **11.9 rad**. They differ in one
-thing only: whether the ratio `F/E'` is re-expanded. Measured mismatches reach
-`3.7e-2`, so **the approximant choice alone exceeds the `1/SNR^2` systematic
-threshold above about SNR 20**.
-
-**The time-domain and frequency-domain phase coefficients are different numbers,
-related by `C_k = 8 a_k / (8 - k)`.** Derived here and verified against all nine
-printed TaylorF2 coefficients. The 1PN coefficient is `3715/1008` in the time
-domain and `3715/756` in the frequency domain. There is no single rescaling: the
-factor is `4/3` at 1PN and `8/5` at 1.5PN, and the rule is singular at 4PN where
-logarithms appear.
-
-**Formal PN order is a bad guide to magnitude, in both directions.** Tidal effects
-enter at 5PN yet are an **11 percent correction to the flux** at neutron-star
-merger, because `Lambda ~ 1000` beats the `x^5 ~ 7.6e-5` suppression. The
-non-linear memory originates at 2.5PN yet **contributes at Newtonian order** in the
-waveform. Both are verified here. "Effaced" means "high order", not "negligible".
-
-**Peters' exponents are not round numbers.** `a(e) ~ e^(12/19) (1 + 121e^2/304)^(870/2299)
-/ (1-e^2)`. A derivation that produces `2/3` and `3/8` has gone wrong, and
-`check_eccentric_orbits.py` asserts the difference.
-
 ## Boundary of this layer
 
-Everything here is **Newtonian order, non-spinning, point-mass, secular**. In
-particular there is no post-Newtonian correction, no spin-orbit or spin-spin term,
-no tidal contribution, no harmonic decomposition of eccentric emission, and no
+The files in the first table are Newtonian order, non-spinning, point-mass and
+secular. The layer has no harmonic decomposition of eccentric emission and no
 effective-one-body resummation. `references/sources.md` names where each of those
 comes from.
 
-For the PN phasing that a real template uses, see `skills/knowledge/02_binary_dynamics/taylor_approximants.md` in
-this repository.
+For the PN phasing that a real template uses, see
+`skills/knowledge/02_binary_dynamics/taylor_approximants.md`.
 
 ## Sources
 
-Anchored on **Blanchet, *Living Reviews in Relativity*, arXiv:1310.1528**, which is
+Anchored on Blanchet, *Living Reviews in Relativity*, arXiv:1310.1528, which is
 open access. Peters & Mathews (1963) and Peters (1964) are cited for priority
-only; both are behind a paywall and **no content is constructed from them**. See
+only; both are behind a paywall and no content is constructed from them. See
 `references/sources.md` for the full accounting.

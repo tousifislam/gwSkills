@@ -13,9 +13,9 @@ gwtails/
 ├── __init__.py
 ├── gwtails/
 │   ├── __init__.py                      # exports PostMergerAmplitudeFit, TailFitMCMC, auxiliary functions
-│   ├── tails.py                        # PostMergerAmplitudeFit — power-law tail fitting
+│   ├── tails.py                        # PostMergerAmplitudeFit: power-law tail fitting
 │   ├── auxiliary.py                    # helper functions (tail exponent, frequency, chi-square)
-│   └── bayesian_tails.py              # TailFitMCMC — Bayesian tail fitting with emcee
+│   └── bayesian_tails.py              # TailFitMCMC: Bayesian tail fitting with emcee
 ├── example/                             # example notebooks
 └── docs/                                # Sphinx documentation
 ```
