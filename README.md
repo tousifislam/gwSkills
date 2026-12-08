@@ -10,11 +10,15 @@ and executable checks.
 
 The library and its use by coding agents are described in Islam, Zhou & Wadekar,
 [arXiv:2612.10543](https://arxiv.org/abs/2612.10543), and Islam & Wadekar,
-[arXiv:2612.10544](https://arxiv.org/abs/2612.10544); see [Citing](#citing). Related work:
-[gwBenchmarks](https://github.com/tousifislam/gwBenchmarks) (arXiv:2605.11269), which
-measures whether LLM agents can do gravitational-wave modelling, and
-[GWAgent](https://github.com/tousifislam/GWAgent) (arXiv:2605.11280), an agentic workflow
-for interpretable surrogates.
+[arXiv:2612.10544](https://arxiv.org/abs/2612.10544); see [Citing](#citing).
+
+## Sister repositories
+
+| Repository | What it is |
+|---|---|
+| [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks) | Benchmark suite measuring whether LLM coding agents can do high-precision gravitational-wave modelling (arXiv:2605.11269) |
+| [kickbench](https://github.com/tousifislam/kickbench-tutorial/tree/main/kickbench) | Tutorial for the black-hole recoil benchmark of arXiv:2612.10544: agents with and without skills and a validation loop |
+| [GWAgent](https://github.com/tousifislam/GWAgent) | Agentic workflow that builds interpretable analytic surrogates from simulation data (arXiv:2605.11280) |
 
 ## Layout
 
