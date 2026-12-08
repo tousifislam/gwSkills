@@ -14,11 +14,13 @@ The library and its use by coding agents are described in Islam, Zhou & Wadekar,
 
 ## Sister repositories
 
-| Repository | What it is |
-|---|---|
-| [gwBenchmarks](https://github.com/tousifislam/gwBenchmarks) | Benchmark suite measuring whether LLM coding agents can do high-precision gravitational-wave modelling (arXiv:2605.11269) |
-| [kickbench](https://github.com/tousifislam/kickbench-tutorial/tree/main/kickbench) | Tutorial for the black-hole recoil benchmark of arXiv:2612.10544: agents with and without skills and a validation loop |
-| [GWAgent](https://github.com/tousifislam/GWAgent) | Agentic workflow that builds interpretable analytic surrogates from simulation data (arXiv:2605.11280) |
+[![gwBenchmarks](https://img.shields.io/badge/GitHub-gwBenchmarks-181717?logo=github)](https://github.com/tousifislam/gwBenchmarks)
+[![kickbench](https://img.shields.io/badge/GitHub-kickbench-181717?logo=github)](https://github.com/tousifislam/kickbench-tutorial/tree/main/kickbench)
+[![GWAgent](https://img.shields.io/badge/GitHub-GWAgent-181717?logo=github)](https://github.com/tousifislam/GWAgent)
+
+- gwBenchmarks: benchmark suite measuring whether LLM coding agents can do high-precision gravitational-wave modelling (arXiv:2605.11269).
+- kickbench: tutorial for the black-hole recoil benchmark of arXiv:2612.10544, with agents run with and without skills and a validation loop.
+- GWAgent: agentic workflow that builds interpretable analytic surrogates from simulation data (arXiv:2605.11280).
 
 ## Layout
 
