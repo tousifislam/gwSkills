@@ -284,3 +284,10 @@ If you use gwSkills, please cite:
   primaryClass  = {gr-qc}
 }
 ```
+
+## License
+
+Code (`run_checks.py` and every `.py` check script and generator) is released under the
+MIT License; all other content is released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) and
+[LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0).
