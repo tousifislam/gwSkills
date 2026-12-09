@@ -1,5 +1,8 @@
 # gwSkills
 
+[![Website](https://img.shields.io/badge/Website-tousifislam.com%2FgwSkills-0b5d63)](https://tousifislam.com/gwSkills/)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.10543-b31b1b)](https://arxiv.org/abs/2612.10543)
+
 Machine-readable gravitational-wave domain knowledge, for agents and for people.
 
 Much of the field's working knowledge is passed on in group meetings rather than written
