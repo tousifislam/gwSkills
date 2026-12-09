@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gwSkills results</title>
+<meta name="claude:search" content="A project page summarising the results of the gwSkills paper on curated agent skills and skill routing for gravitational-wave research tasks. It shows a log-scale chart of waveform errors, tables of skill loading and held-out scores per benchmark, and the paper's figures. Similar to an academic paper website or results explainer.">
+<meta name="description" content="Curated skills and low-cost Jev routing close the weak-to-frontier agent gap in gravitational-wave research. Results, figures and citation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a paper's results page, read by physicists and ML researchers
+   IDEA a journal's results bulletin: finding as headline, the numbers on rules, figures as plates
+   PICTURE log-scale chart of Haiku 4.5's MFSurBench error across the four library conditions
+   COLOUR white, ink, the paper's task colours (kick red, surrogate blue, beyond-GR teal, bank purple)
+   TYPE Source Serif 4 600 display + Inter text
+   LAYOUT laptop: title and links over a full-width chart, figures row below; phone: title, chart, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111416);--ink:light-dark(#15171a,#e8eaec);--mute:light-dark(#5b6168,#9aa1a8);--rule:light-dark(#dfe2e5,#2a2f34);--panel:light-dark(#f3f5f6,#181c1f);--kick:#e0442f;--sur:#2f6fb8;--bgr:#10967c;--bank:#7a4fb3;--acc:light-dark(#2f6fb8,#6fa3e0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);max-width:24ch}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--rule)}
+.tint{background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:10px max(5vw,16px);font-size:14px}
+nav b{font-family:"Source Serif 4",serif;font-size:18px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--acc)}
+.authors{margin:14px 0 4px;font-size:17px}
+.aff{color:var(--mute);font-size:14px;margin-bottom:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.main:hover{background:var(--acc);color:#fff}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lede{font-size:18px;max-width:64ch}
+.hero{display:grid;gap:22px}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end}
+.top h1{max-width:none}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.chart{border:1px solid var(--rule);border-radius:8px;padding:18px 18px 10px}
+.chart h3{font-size:19px}
+.chart .sub{color:var(--mute);font-size:14px;margin-bottom:4px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.plate{margin:0;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px}
+.plate img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:#4a4f55;padding:8px 4px 2px}
+.scroll{overflow-x:auto}
+table.plain td,table.plain th{white-space:normal;text-align:left;vertical-align:top}
+table.plain{min-width:760px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 6px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-weight:600;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);vertical-align:bottom}
+td.good{font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+.note{font-size:13px;color:var(--mute)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px;font-size:13px;line-height:1.5;margin:0}
+.copy{min-height:44px;padding:0 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;font:500 14px Inter,sans-serif;cursor:pointer;margin-bottom:10px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}</style>
+</head>
+<body>
+<nav><div class="wrap"><b>gwSkills</b><a href="#tasks">Tasks</a><a href="#skills">Curated skills</a><a href="#library">Library</a><a href="#routing">Routing</a><a href="#skillsbench">SkillsBench</a><a href="#more">More models</a><a href="#cite">Cite</a></div></nav>
+
+<header class="band">
+<div class="wrap hero">
+<div class="top">
+<div>
+<h1>Curated skills and low-cost Jev routing close the weak-to-frontier agent gap in gravitational-wave research</h1>
+<p class="authors">Tousif Islam, Zihan Zhou, Digvijay Wadekar</p>
+<p class="aff">University of Texas at Austin · Princeton University</p>
+</div>
+<div>
+<div class="btns">
+<a class="btn main" href="https://arxiv.org/abs/2612.10543">Paper, arXiv:2612.10543</a>
+<a class="btn" href="https://github.com/tousifislam/gwSkills">gwSkills library</a>
+<a class="btn" href="https://arxiv.org/abs/2612.10544">kickbench (IEEE), arXiv:2612.10544</a>
+<a class="btn" href="https://github.com/tousifislam/kickbench-tutorial">kickbench (NASA AI/ML lecture)</a>
+</div>
+<p class="lede" style="margin:0">Two curated skills cut Claude Haiku 4.5's held-out waveform error by about 2.5 orders of magnitude. Installed beside the full 112-skill library, the same skills are never loaded and the gain disappears. A Jev router, one yes/no question per skill before the session, restores it.</p>
+</div>
+</div>
+<div class="chart">
+<h3>Haiku 4.5 on MFSurBench: median waveform error, 20 sessions each</h3>
+<div class="sub">Lower is better. Log scale. Dashed line: the worked reduced-basis surrogate supplied with the skill, 1.31 × 10⁻³.</div>
+<div class="fig" id="hero"><svg aria-label="Median error by condition"></svg></div>
+</div>
+</div>
+</header>
+
+
+<section class="band" id="tasks">
+<div class="wrap">
+<h2>Framework and tasks</h2>
+<div class="two">
+<div>
+<p>Each agent works in a fresh sandbox with the public task data, a 60-minute limit and a $10 cap, with no web access. Submissions are scored on held-out data by expert-written code, and correctness checks test physical constraints such as recoil symmetries and the GR limit.</p>
+<p>Conditions: <b>bare</b> (task only), <b>curated skills</b> (read-only skill files), <b>skills + loop</b> (local evaluation and export tools, a template and a workflow), and, for skill selection, the curated skills installed beside the 112-skill gwSkills library with no help, a generic nudge, or routing by Jev or CLM. A router answers one relevance question per skill from its name and description; up to four skills with p ≥ 0.5 are named in the session instructions.</p>
+<p class="note">Models: Claude Haiku, Sonnet and Opus 4.5 and 5.5 in Claude Code; DeepSeek V4.1 Flash and Qwen3.8 27B through OpenRouter in a minimal harness with the same tools; Gemini 3.8 Flash and Gemini 4 Carbon on MFSurBench.</p>
+</div>
+<figure class="plate"><img src="fig/framework_tasks.png" alt="Framework: Jev routing before the session, sandboxed agent session with a tool loop, hidden evaluation; and the four tasks." loading="lazy"><figcaption>(a) Routing, session and evaluation. (b) The four tasks.</figcaption></figure>
+</div>
+<figure class="plate" style="margin-top:22px"><img src="fig/arms_table.png" alt="Grid of experimental conditions: which ingredients each condition adds (task, curated skill, one-line hint, tool loop, skill library, skill router) and which benchmarks it runs on." loading="lazy"><figcaption>Experimental conditions. Each row adds ingredients to the task; filled dots mark the benchmarks where that condition was run, open dots where it was not. The top five rows run on nine LLMs, the bottom three on Haiku 4.5.</figcaption></figure>
+<div class="scroll">
+<table class="plain">
+<thead><tr><th>Benchmark</th><th>Task</th><th>Data</th><th>Held-out score</th><th>References</th></tr></thead>
+<tbody>
+<tr><td>AnaKickBench</td><td>Closed-form recoil speed of precessing binaries, at most 30 constants</td><td>2,245 SXS simulations</td><td>Median |Δv| on 620 simulations</td><td>Constant predictor 272 km/s; published fits 208 km/s; NRSur7dq4Remnant 60 km/s in its domain</td></tr>
+<tr><td>MFSurBench</td><td>Aligned-spin h22 surrogate</td><td>434 waveforms from SXS, RIT and two perturbation-theory models, in different conventions</td><td>Median normalized error E on 162 NR waveforms</td><td>Worked surrogate 1.31 × 10⁻³</td></tr>
+<tr><td>BeyondGRBench</td><td>Inspiral phase deformation from three papers, in every IMRPhenomXPHM mode</td><td>Three papers and LALSuite</td><td>Median √(M/M_GR) on 200 cases</td><td>Unmodified GR 1; below 0.1 reproduces the deformation</td></tr>
+<tr><td>TemplateBankBench</td><td>Up to 32 filters and a detection statistic for higher-harmonic signals</td><td>Gaussian-noise trials</td><td>Volume loss 1 − VT/VT_oracle at false-alarm probability 10⁻⁴</td><td>Starter 0.240; worked statistic 0.098</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band tint" id="skills">
+<div class="wrap two">
+<div>
+<h2>Curated skills bring weaker models close to frontier performance</h2>
+<p>On MFSurBench both curated skills cut the median errors of the three Claude 4.5 models by factors of 220 to 320. Haiku 4.5 and Sonnet 4.5 reach 1.31 × 10⁻³ and 1.32 × 10⁻³, matching Opus 5.5 with the task alone (1.3 × 10⁻³). Six of eight models land within 1% of the worked example; for Sonnet 5.5 that is a loss, from 2.9 × 10⁻⁴ bare to 1.31 × 10⁻³. With the loop Haiku reaches 7.0 × 10⁻⁴.</p>
+<p>On AnaKickBench both skills take Haiku from 206 to 127 km/s. On BeyondGRBench DeepSeek goes from 5.5 to 9.5 × 10⁻⁴ when the skill is named in the prompt. On TemplateBankBench six models reach volume losses of 0.097 to 0.108 when pointed to the skills directory, against the worked 0.098.</p>
+<p>Agents also pass more correctness checks: on MFSurBench Haiku passes 1.5 of 12 bare, 8.0 with both skills and 10.0 with the loop. On BeyondGRBench Claude models pass 9 to 11 of 11 with the loop, yet several submissions still return the plain GR waveform, which local checks cannot catch.</p>
+</div>
+<figure class="plate"><img src="fig/arms_scores_checks_four_benches.png" alt="Scores and correctness checks for eight models across four tasks and conditions." loading="lazy"><figcaption>Five runs per model and condition; bars are medians over valid runs, crosses are invalid runs. Tables give mean checks passed.</figcaption></figure>
+</div>
+</section>
+
+<section class="band" id="library">
+<div class="wrap two">
+<div>
+<h2>The full library erases the gain</h2>
+<p>With only the two curated skills installed, Haiku 4.5 loads one in every MFSurBench session and its median error falls from 0.41 to 1.31 × 10⁻³. With the same skills beside the 112-skill library it loads neither in 20 sessions; the error returns to 0.40 and the mean checks passed drop from 8.3 to the bare 1.1 of 12.</p>
+<p>The drop is abrupt: eight extra library skills already take MFSurBench loading from 30 of 30 sessions to zero. On AnaKickBench loading falls from 10 of 20 to zero and the error rises from 186 to 212 km/s, against 207 bare. A single skill can also be missed: in the curated-only condition Haiku loads it in 0 of 20 BeyondGRBench and 3 of 20 TemplateBankBench sessions.</p>
+</div>
+<figure class="plate"><img src="fig/skill_loading.png" alt="Fraction of sessions loading a needed skill versus library size, and by condition." loading="lazy"><figcaption>Fraction of Haiku 4.5 sessions loading a task-relevant skill, with Wilson 95% intervals. (a) SkillsBench, (b) our tasks by library size, (c) pointers, nudges and routing.</figcaption></figure>
+</div>
+</section>
+
+<section class="band tint" id="routing">
+<div class="wrap">
+<h2>Jev routing restores loading and accuracy</h2>
+<p>Haiku 4.5, 20 sessions per condition. Loading counts sessions that called the Skill tool for, or read the SKILL.md of, a curated skill. Scores are medians; lower is better.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Benchmark</th><th>Curated only</th><th>+ hint</th><th>Full library</th><th>Library + Jev</th></tr></thead>
+<tbody id="rt"></tbody>
+</table>
+</div>
+<p class="note">Hint: one generic line (AnaKick), naming the skill (BeyondGR) or pointing to the skills directory (TemplateBank). Full-library runs on BeyondGR and TemplateBank are not reported in the paper's text. On AnaKick the skills + loop arm scores 124 km/s. BeyondGR stays above 1, the score of the unmodified GR waveform.</p>
+<p>The open-weight router CLM recovers the benefit on MFSurBench alone: it names a curated skill there, Haiku loads it in all 20 sessions and matches Jev. On the other three tasks it names none and scores stay near bare.</p>
+<figure class="plate" style="margin-top:18px"><img src="fig/haiku45_arms_four_benches.png" alt="Haiku 4.5 scores across conditions on the four benchmarks." loading="lazy"><figcaption>Haiku 4.5 across conditions on all four benchmarks; shading marks the full-library conditions.</figcaption></figure>
+</div>
+</section>
+
+<section class="band" id="skillsbench">
+<div class="wrap two">
+<div>
+<h2>The same failure and recovery on SkillsBench</h2>
+<p>On 24 SkillsBench tasks, one Haiku 4.5 session per task and condition, the share of sessions loading a needed skill falls from 54% with only the needed skills installed (2.7 per task) to 8% with all 307 installed (McNemar p = 0.001). Liu et al. report a similar decline in recall, 0.74 to 0.27 from 3 to 1003 skills, for open-weight models in another harness.</p>
+<p>With no routing Haiku opens 0.04 unrelated skills per session; when a router names unrelated skills it opens about one. Large libraries make the agent skip loading altogether, and the router's choice steers what it opens.</p>
+</div>
+<div>
+<h3>Sessions loading a needed skill, all 307 skills installed</h3>
+<table>
+<thead><tr><th>Condition</th><th>Sessions (of 24)</th></tr></thead>
+<tbody>
+<tr><td>No routing</td><td>2</td></tr>
+<tr><td>Generic reminder</td><td>7</td></tr>
+<tr><td>CLM router</td><td>14</td></tr>
+<tr><td>Jev router</td><td>23</td></tr>
+<tr><td>Only the needed skills installed, named in the prompt</td><td>24</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band tint" id="more">
+<div class="wrap">
+<h2>Open-weight models and Gemini</h2>
+<div class="two">
+<div>
+<h3>DeepSeek V4.1 Flash and Qwen3.8 27B, 20 seeds</h3>
+<p>DeepSeek: both skills lower MFSurBench from 5.6 × 10⁻² to 3.2 × 10⁻⁴ and AnaKickBench from 171 to 85 km/s. With the loop the MFSur median is 3.0 × 10⁻⁴, a factor of 190 below bare, and all 20 loop sessions are valid on both benchmarks.</p>
+<p>Qwen: on AnaKickBench both skills raise valid submissions from 6 to 18 of 20 and bring the median from the invalid score of 272 to 110 km/s. On MFSurBench it submits in 6 of 20 bare and 1 of 20 both-skill sessions; the loop raises that to 14 of 20 at 1.3 × 10⁻³.</p>
+<figure class="plate"><img src="fig/open_weight_models.png" alt="DeepSeek and Qwen scores on MFSurBench and AnaKickBench over 20 seeds." loading="lazy"><figcaption>Seed-matched sessions on both benchmarks; invalid sessions enter at E = 1 and 272 km/s.</figcaption></figure>
+</div>
+<div>
+<h3>Gemini on MFSurBench, 5 sessions</h3>
+<p>For Gemini 3.8 Flash the surrogate skill alone beats the worked baseline at low and medium effort; the loop gives the most checks passed, 7.2 to 12 of 12 at low and 7.0 to 11.6 at medium effort.</p>
+<p>Gemini 4 Carbon already reaches about 10⁻⁴ bare, with one invalid session in five. With skills and the loop all five are valid, the median falls to about 6 × 10⁻⁵, and every submission passes all 12 checks.</p>
+<figure class="plate"><img src="fig/gemini_mfsur_arms_and_checks.png" alt="Gemini scores and physics checks on MFSurBench." loading="lazy"><figcaption>(a) Held-out errors, (b) mean physics checks passed of 12.</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="cite">
+<div class="wrap">
+<h2>Cite</h2>
+<p>The skills are in the public <a href="https://github.com/tousifislam/gwSkills">gwSkills</a> repository; the experiments used commit <code>17a6843</code>. Related: <a href="https://github.com/tousifislam/gwBenchmarks">gwBenchmarks</a> (arXiv:2605.11269), kickbench (<a href="https://arxiv.org/abs/2612.10544">IEEE BigData, arXiv:2612.10544</a>; <a href="https://github.com/tousifislam/kickbench-tutorial">NASA AI/ML STIG lecture tutorial</a>) and <a href="https://github.com/tousifislam/GWAgent">GWAgent</a> (arXiv:2605.11280).</p>
+<button class="copy" id="cp" type="button">Copy BibTeX</button>
+<pre id="bib">@article{Islam:2026gwskills,
+  author        = {Islam, Tousif and Zhou, Zihan and Wadekar, Digvijay},
+  title         = {{gwSkills: Curated skills and low-cost Jev routing close the weak-to-frontier agent gap in gravitational-wave research}},
+  year          = {2026},
+  eprint        = {2612.10543},
+  archivePrefix = {arXiv},
+  primaryClass  = {gr-qc}
+}
+
+@inproceedings{Islam:2026kickbench,
+  author        = {Islam, Tousif and Wadekar, Digvijay},
+  title         = {{Validating Autonomous Scientific Modeling: Agent Skills and Black-Hole Recoil Prediction}},
+  booktitle     = {Proc. 2026 IEEE International Conference on Big Data (IEEE BigData), 1st Workshop on AI for Autonomous Experimental Science},
+  year          = {2026},
+  eprint        = {2612.10544},
+  archivePrefix = {arXiv},
+  primaryClass  = {gr-qc}
+}
+
+@misc{Islam:2026nasatalk,
+  author        = {Islam, Tousif},
+  title         = {{Skills and Benchmarks: Teaching an agent your domain, and measuring whether it learned}},
+  howpublished  = {Talk, NASA AI/ML Science and Technology Interest Group (AI/ML STIG) lecture series},
+  year          = {2026},
+  month         = nov,
+  note          = {2 November 2026. Tutorial: \url{https://github.com/tousifislam/kickbench-tutorial}}
+}</pre>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Numbers and figures from arXiv:2612.10543. Skills: MIT (code) and CC BY 4.0 (content).</div></footer>
+
+<script>
+{
+const hero=[
+{k:"Task only",v:0.41,load:"no skills"},
+{k:"Two curated skills",v:1.31e-3,load:"loaded 20/20"},
+{k:"Curated + 112-skill library",v:0.40,load:"loaded 0/20"},
+{k:"Library + Jev routing",v:1.31e-3,load:"loaded 20/20"}];
+const s=document.querySelector("#hero svg");
+const lg=Math.log10;
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+const L=narrow?8:230,R=narrow?16:150,T=14,B=34;
+const x0=-4,x1=0;
+const X=v=>L+(lg(v)-x0)/(x1-x0)*(W-L-R);
+const rowH=(H-T-B)/hero.length;
+let g="";
+for(let e=x0;e<=x1;e++){const x=X(10**e);g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${x}" y="${H-10}" text-anchor="middle">${e===0?"1":"10"+["⁻⁴","⁻³","⁻²","⁻¹"][e+4]}</text>`}
+const ref=X(1.31e-3);
+g+=`<line x1="${ref}" x2="${ref}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
+hero.forEach((d,i)=>{
+const yc=T+rowH*(i+.5),good=d.v<0.01,c=good?"var(--sur)":"var(--mute)";
+const lx=narrow?L:L-14,ly=narrow?yc-rowH*.28:yc+5;
+g+=`<text x="${lx}" y="${ly}" text-anchor="${narrow?"start":"end"}" style="font-weight:600">${d.k}</text>`;
+const y=narrow?yc+rowH*.12:yc;
+g+=`<line x1="${X(1e-4)}" x2="${X(d.v)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".35"/>`;
+g+=`<circle cx="${X(d.v)}" cy="${y}" r="9" fill="${c}"/>`;
+const lab=(d.v<0.01?d.v.toExponential(2).replace("e-3"," × 10⁻³"):d.v.toFixed(2));
+const right=narrow?X(d.v)>W*.55:X(d.v)>W-R-10;
+g+=`<text x="${right?X(d.v)-16:X(d.v)+16}" y="${y+5}" text-anchor="${right?"end":"start"}">${lab}${narrow?"":" · "+d.load}</text>`;
+});
+s.innerHTML=g;};
+const ro=new ResizeObserver(draw);
+ro.observe(s);
+
+const rows=[
+{b:"AnaKickBench, km/s",c:"var(--kick)",cur:["10/20","186"],hint:["20/20","117"],lib:["0/20","212"],jev:["20/20","126"]},
+{b:"MFSurBench, E",c:"var(--sur)",cur:["20/20","1.31e-3"],hint:["",""],lib:["0/20","0.40"],jev:["20/20","1.31e-3"]},
+{b:"BeyondGRBench, √(M/M_GR)",c:"var(--bgr)",cur:["0/20","6.27"],hint:["20/20","3.05"],lib:["",""],jev:["19/20","3.89"]},
+{b:"TemplateBankBench, volume loss",c:"var(--bank)",cur:["3/20","0.160"],hint:["15/20","0.108"],lib:["",""],jev:["13/20","0.106"]}];
+const cell=a=>a[0]?`${a[1]} <span class="note">(${a[0]})</span>`:"";
+document.getElementById("rt").innerHTML=rows.map(r=>`<tr><td>${r.b}</td><td>${cell(r.cur)}</td><td>${cell(r.hint)}</td><td>${cell(r.lib)}</td><td class="good">${cell(r.jev)}</td></tr>`).join("");
+
+
+
+const cp=document.getElementById("cp");
+cp.addEventListener("click",()=>{
+navigator.clipboard.writeText(document.getElementById("bib").textContent).then(()=>{cp.textContent="Copied"},()=>{cp.textContent="Select the text to copy"});
+});
+}
+</script>
+</body>
+</html>
